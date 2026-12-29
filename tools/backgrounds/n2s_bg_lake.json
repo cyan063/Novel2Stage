@@ -1,0 +1,878 @@
+{
+  "library": {
+    "id": "n2s_bg_lake",
+    "name": "冰湖与沙滩",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vgsnow": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/snow-lake-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgbeach": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/beach-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vgsnow": {
+      "license_ref": "lic_bg_vgsnow",
+      "source_file": "https://vgdr.itch.io/snow-lake-background-pack/file/7949814",
+      "source_sha256": "908f207e50b1144aeed1c3f3e85cd3805a5be93cb5db0f3c099193770314c9c2"
+    },
+    "vgbeach": {
+      "license_ref": "lic_bg_vgbeach",
+      "source_file": "https://vgdr.itch.io/beach-background-pack/file/7821955",
+      "source_sha256": "26d060a89c1b450b1c0a0ca9e8e809a8bd057aa79df0b6b91aa281349cd02803"
+    }
+  },
+  "output_width": 1472,
+  "assets": [
+    {
+      "file": "bg/snow_lake_01.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 01",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_1.jpg",
+      "source_sha256": "4331f26285655c563718df927225deb941e21b044bed805896ef2486f4aa58b8",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_02.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 02",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_2.jpg",
+      "source_sha256": "cb0445933c68af80b024774eda52e3ce8f2aae394330877380dc1cc74e35bc53",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_03.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 03",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_3.jpg",
+      "source_sha256": "0c571d83c187682888952a360c55542b0aaee52e0b11b5b82219698134a29c57",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_04.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 04",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_4.jpg",
+      "source_sha256": "1eb74e8d75513539d3b514eecb5ffe1ad7e5b283b2cc0ddebe1fad286aa15a05",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_05.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 05",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_5.jpg",
+      "source_sha256": "5a92551bf32e44567b41727db5ce9d5fce7a20617620fbf8292d73b8b3124afd",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_06.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 06",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_6.jpg",
+      "source_sha256": "978853e2597ad508fe4d5b329402c356d5a9648dbf9106c28642c048bbccb10b",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_07.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 07",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_7.jpg",
+      "source_sha256": "977431a97afafa6c2a979799692a1fab86988dad05cfb60483cdcd907871e33c",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_08.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 08",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_8.jpg",
+      "source_sha256": "54b2ce838fe2292433227e780aa725003d9e82d9dce7b0a49b48f65fbb223c03",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_09.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 09",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_9.jpg",
+      "source_sha256": "8dd107cf19a05e46ad619aaefdd4bde344fc27e2979ec330e0fb111c36ae81b4",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_10.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 10",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Afternoon/SnowLake_Afternoon_10.jpg",
+      "source_sha256": "d50e6d51bf188c43f64833620b5b6e025c5615c2fb875222e426fee7994cc9a2",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/snow_lake_11.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 11",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_1.jpg",
+      "source_sha256": "7885dfed9c49c9522a337b85b217ee90231972157fa3967f979fe4b5865032c5",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_12.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 12",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_2.jpg",
+      "source_sha256": "d5f7ad0b6219bc4bec74816f49829e3ccd5480ca267a69674ce8f9d9e891e69c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_13.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 13",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_3.jpg",
+      "source_sha256": "250c700f99107054bb9e4e2d415909dd29f01e7931cfc08f0379c15606c29bb7",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_14.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 14",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_4.jpg",
+      "source_sha256": "f7f80199e40c874b5de90b91f2a90819cd9e097ca84d1f605719cb7f0ff816c9",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_15.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 15",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_5.jpg",
+      "source_sha256": "b6ebe2e8781e8d6820b356c341621dd70caa154400b15b7e7edde530d4d1833c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_16.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 16",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_6.jpg",
+      "source_sha256": "de75a03a5908d82e03aedda760b11615d8d0d6f1e05e09d8201dd5d8d8db3f07",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_17.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 17",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_7.jpg",
+      "source_sha256": "a530ff425a30fe34edaf07bae06f8e5bb1468a29b457232a6835dd1045928a38",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_18.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 18",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_8.jpg",
+      "source_sha256": "cbe96f665fa81b72cb843760f77b688eab95ca5330e959cf244ad7c180ff7895",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_19.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 19",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_9.jpg",
+      "source_sha256": "50d8b910f2b6c227a92804a76e69ebbb18cf27c49ffdc524e7fc38ce2673e22a",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_20.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 20",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Morning/SnowLake_Morning_10.jpg",
+      "source_sha256": "607d433dd72e6c0fbf162a85a57dd97b488a8f4ffc9bcbf9ddd1eebed287566f",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/snow_lake_21.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 21",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_1.jpg",
+      "source_sha256": "6f5f6d32aec16e05b831e1242b05b7c14cfff89d3200082775ad787807c431ef",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_22.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 22",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_2.jpg",
+      "source_sha256": "2f2bcd3039953e1648d1d27c668cc52b3caedbc81915e83a0ad644c9c96feb32",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_25.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 25",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_5.jpg",
+      "source_sha256": "d3991ec281e4f2646a61fa1365d000be1cc9735e5759b81e3190dc15dd44fbe1",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_26.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 26",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_6.jpg",
+      "source_sha256": "74432f5910051154fc70a55384e305487de67cf81d7b684c7a73849abe0692dd",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_27.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 27",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_7.jpg",
+      "source_sha256": "23cab3ce8eb861e1d41a5d535db3d4b7ed494a253f6dd65e249107517ed17c93",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_28.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 28",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_8.jpg",
+      "source_sha256": "332a593a793a8e4ddafe143c785e25b411413732607e75cfdc4cbffdc6aaf30b",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_29.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 29",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_9.jpg",
+      "source_sha256": "81ed09ba364aa842182d658ad5a989c6e3ce630917cb4a55d830c964ec83bd6f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snow_lake_30.webp",
+      "kind": "background",
+      "location": "snow_lake",
+      "tags": [
+        "雪山湖畔 30",
+        "雪山湖畔",
+        "冰湖",
+        "雪湖",
+        "高山湖泊",
+        "冬日湖畔"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_10.jpg",
+      "source_sha256": "5267f9a463686d14412e443e377eafb6ddfd23b1e0a8c7c1cde5ef8ee1b6c790",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/lakeside_cabin_23.webp",
+      "kind": "background",
+      "location": "lakeside_cabin",
+      "tags": [
+        "冰湖木屋 23",
+        "冰湖木屋",
+        "湖边小屋",
+        "湖畔木屋"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_3.jpg",
+      "source_sha256": "5c8f276a953182d2ac5b380db9f741ee7c55ad0b0309ef6af0a9cc6998ac5cb2",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/lakeside_cabin_24.webp",
+      "kind": "background",
+      "location": "lakeside_cabin",
+      "tags": [
+        "冰湖木屋 24",
+        "冰湖木屋",
+        "湖边小屋",
+        "湖畔木屋"
+      ],
+      "license_ref": "lic_bg_vgsnow",
+      "archive": "vgsnow",
+      "member": "Snow Lake Pack/Night/SnowLake_Night_4.jpg",
+      "source_sha256": "4e386150e68d97726704b661582b880eb4c926a47f2163a22f3ec7f1bad88182",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/sandy_beach_01.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 01",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_1.jpg",
+      "source_sha256": "519e9a697b0001907a3b835bd88fe88585dd3a0f78ebdf319c3e479ce3308417",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/sandy_beach_02.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 02",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_2.jpg",
+      "source_sha256": "650c90bab0ff0a608fa4d886c40dae91c295f6009b5c566d60c36f094fe47b34",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/sandy_beach_03.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 03",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_3.jpg",
+      "source_sha256": "1dafd8d36e8df63d3e35ababcecc41bafc8a53d5ba3d843a5c64a7c51b711278",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/sandy_beach_04.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 04",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_4.jpg",
+      "source_sha256": "9a9df41fc985dd830597fe46b8c88e4ab6ffc92e98e06928d27f684c984b096e",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/sandy_beach_05.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 05",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_5.jpg",
+      "source_sha256": "0c67c2573c7b0858103dbb137223ccbdeebe080d5bb397402fc8e20eeabaeec3",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/sandy_beach_07.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 07",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_7.jpg",
+      "source_sha256": "6e1eea8e3d3607e97d80b9a20b60b2268ec26695874610637ad0d5d1b33a06d1",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/sandy_beach_08.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 08",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_8.jpg",
+      "source_sha256": "e2ef771e0f0073660147c7a19179b8dce8f71b5e6ffdc5aec4372c226d7d894e",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/sandy_beach_09.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 09",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_9.jpg",
+      "source_sha256": "e19b7ea672b58f234fffe5a977d6bddf569021dfbc496bfe87c311ef87ddaa0d",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/sandy_beach_10.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 10",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_10.jpg",
+      "source_sha256": "61a487616efbfef14812e927b5982342d4194dccefc6cea9572472effb8041da",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/sandy_beach_11.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 11",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_11.jpg",
+      "source_sha256": "a2aaab838cd401869df8b01128f03ae45754a2a151d5d4d3da00fc14d1085ad6",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/sandy_beach_12.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 12",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_12.jpg",
+      "source_sha256": "7aa359c13033323c8d13ecc5d90b2ad018f72d85503b7c90f949fb69088942bb",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/sandy_beach_13.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 13",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_13.jpg",
+      "source_sha256": "ae78a679ad87a6b4ae2548d234915b5eec1c3b39e1279c7e3bcc388875164ae0"
+    },
+    {
+      "file": "bg/sandy_beach_14.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 14",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_14.jpg",
+      "source_sha256": "2c333107c2dd041290691433d5a5edd3103e012389f7d66039ea54f289f39d57"
+    },
+    {
+      "file": "bg/sandy_beach_15.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 15",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_15.jpg",
+      "source_sha256": "e2dcd5c7e3deed71f2ba1144ca1cb3e9c40ab631f2e0ff58a30bd5608f6d502a"
+    },
+    {
+      "file": "bg/sandy_beach_16.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 16",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_16.jpg",
+      "source_sha256": "5d0428e1a00a1109ca8fe0f819c977b52425822cedb6827a3637139d385a4bc5"
+    },
+    {
+      "file": "bg/sandy_beach_17.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 17",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_17.jpg",
+      "source_sha256": "ae7c3a922388bc227db72d37bf02fed4638fb87e3f991e9c351c72f9c69c0a1c"
+    },
+    {
+      "file": "bg/sandy_beach_18.webp",
+      "kind": "background",
+      "location": "sandy_beach",
+      "tags": [
+        "海滨沙滩 18",
+        "海滨沙滩",
+        "沙滩",
+        "海滩",
+        "海边",
+        "沙滩边"
+      ],
+      "license_ref": "lic_bg_vgbeach",
+      "archive": "vgbeach",
+      "member": "Beach Pack/Beach_18.jpg",
+      "source_sha256": "f764f31517afeace46d4ff3bcfdd3dd375e0ce4d65e3082a9eee0cfb57080636"
+    }
+  ]
+}

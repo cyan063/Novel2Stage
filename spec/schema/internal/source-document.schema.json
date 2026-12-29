@@ -1,0 +1,461 @@
+{
+  "$defs": {
+    "AttributionCue": {
+      "description": "规则抽取的说话线索，只是候选证据，最终说话人由 S4 判断。\n\n- ``pre``：引号前的叙述，例如 ``闰土说：“……”``；\n- ``post``：引号后的叙述，例如 ``“……”母亲笑道``；\n- ``inner``：同一句话被叙述打断后的后半段，例如 ``“……，”他说，“……”`` 中的\n  第二个引号；同一个动词对第一个引号记为 ``post``。\n\n``char_start``/``char_end`` 覆盖从候选说话人到说话动词的范围，无候选时只覆盖动词。",
+      "properties": {
+        "addressee_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Addressee Hint"
+        },
+        "char_end": {
+          "title": "Char End",
+          "type": "integer"
+        },
+        "char_start": {
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "is_inner_monologue": {
+          "default": false,
+          "title": "Is Inner Monologue",
+          "type": "boolean"
+        },
+        "mention_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "known_name",
+                "pronoun"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "候选来源：已知角色名（known_name）或代词（pronoun）",
+          "title": "Mention Source"
+        },
+        "mention_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "弱候选说话人，可能为代词",
+          "title": "Mention Text"
+        },
+        "narration_segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narration Segment Id"
+        },
+        "strength": {
+          "default": "medium",
+          "enum": [
+            "strong",
+            "medium",
+            "weak"
+          ],
+          "title": "Strength",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "pre",
+            "post",
+            "inner"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "verb": {
+          "title": "Verb",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "verb",
+        "char_start",
+        "char_end"
+      ],
+      "title": "AttributionCue",
+      "type": "object"
+    },
+    "Chapter": {
+      "description": "章节。没有识别到章节标题时，整篇作为一个无标题章节。",
+      "properties": {
+        "heading_paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "标题所在段落；标题段本身也保留在段落列表中",
+          "title": "Heading Paragraph Id"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "paragraph_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paragraph Ids",
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "标题文本（去掉 Markdown 的 # 前缀）",
+          "title": "Title"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Chapter",
+      "type": "object"
+    },
+    "Issue": {
+      "description": "各阶段产生的问题记录，最终汇总到 `artifacts/issues.json` 供审核队列使用。",
+      "properties": {
+        "code": {
+          "description": "稳定的错误码，例如 ING_QUOTE_UNCLOSED",
+          "title": "Code",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "相关对象 ID，例如段落或片段 ID",
+          "title": "Location"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "code",
+        "message"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "LineOffset": {
+      "description": "规范化文本中一行与原始文本中对应区间的映射。\n\n原始区间指解码后的原始字符串中，去掉首尾空白后的那一段。NFC 和零宽字符删除\n可能让两段长度不同，因此行内只能按整行定位，不能逐字符换算。",
+      "properties": {
+        "norm_end": {
+          "title": "Norm End",
+          "type": "integer"
+        },
+        "norm_start": {
+          "title": "Norm Start",
+          "type": "integer"
+        },
+        "raw_end": {
+          "title": "Raw End",
+          "type": "integer"
+        },
+        "raw_start": {
+          "title": "Raw Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "norm_start",
+        "norm_end",
+        "raw_start",
+        "raw_end"
+      ],
+      "title": "LineOffset",
+      "type": "object"
+    },
+    "Paragraph": {
+      "description": "段落：规范化文本中的一个非空行。",
+      "properties": {
+        "chapter_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter Id"
+        },
+        "char_end": {
+          "title": "Char End",
+          "type": "integer"
+        },
+        "char_start": {
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "is_heading": {
+          "default": false,
+          "description": "是否为章节标题行",
+          "title": "Is Heading",
+          "type": "boolean"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "char_start",
+        "char_end",
+        "text"
+      ],
+      "title": "Paragraph",
+      "type": "object"
+    },
+    "Segment": {
+      "description": "片段：段落内的引号部分或叙述部分。\n\n引号片段的 ``text`` 包含引号本身。``kind`` 只区分有无引号，\n引号内是对白、心理还是引用由 S4 判断。",
+      "properties": {
+        "attribution_cues": {
+          "items": {
+            "$ref": "#/$defs/AttributionCue"
+          },
+          "title": "Attribution Cues",
+          "type": "array"
+        },
+        "char_end": {
+          "title": "Char End",
+          "type": "integer"
+        },
+        "char_start": {
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "continues_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "跨段续接时指向上一段未闭合的引号片段",
+          "title": "Continues From"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "quote",
+            "narration"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "paragraph_id": {
+          "title": "Paragraph Id",
+          "type": "string"
+        },
+        "quote_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "外层开引号字符，叙述片段为空",
+          "title": "Quote Style"
+        },
+        "sentences": {
+          "description": "仅叙述片段填充",
+          "items": {
+            "$ref": "#/$defs/Sentence"
+          },
+          "title": "Sentences",
+          "type": "array"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "paragraph_id",
+        "kind",
+        "char_start",
+        "char_end",
+        "text"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Sentence": {
+      "description": "叙述片段的显示单位（分句结果）。拼接后严格等于片段原文。",
+      "properties": {
+        "char_end": {
+          "title": "Char End",
+          "type": "integer"
+        },
+        "char_start": {
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "char_start",
+        "char_end",
+        "text"
+      ],
+      "title": "Sentence",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/internal/source-document.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "S0 接入阶段的完整产物（`artifacts/00_source.json`）。",
+  "properties": {
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/Chapter"
+      },
+      "title": "Chapters",
+      "type": "array"
+    },
+    "char_count": {
+      "title": "Char Count",
+      "type": "integer"
+    },
+    "encoding": {
+      "title": "Encoding",
+      "type": "string"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "normalized_sha256": {
+      "title": "Normalized Sha256",
+      "type": "string"
+    },
+    "normalizer_version": {
+      "title": "Normalizer Version",
+      "type": "string"
+    },
+    "offset_map": {
+      "items": {
+        "$ref": "#/$defs/LineOffset"
+      },
+      "title": "Offset Map",
+      "type": "array"
+    },
+    "paragraphs": {
+      "items": {
+        "$ref": "#/$defs/Paragraph"
+      },
+      "title": "Paragraphs",
+      "type": "array"
+    },
+    "segmenter_version": {
+      "title": "Segmenter Version",
+      "type": "string"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "source_name": {
+      "title": "Source Name",
+      "type": "string"
+    },
+    "text": {
+      "description": "规范化全文；所有偏移以它为准",
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_name",
+    "encoding",
+    "normalizer_version",
+    "segmenter_version",
+    "normalized_sha256",
+    "char_count",
+    "text"
+  ],
+  "title": "SourceDocument",
+  "type": "object"
+}

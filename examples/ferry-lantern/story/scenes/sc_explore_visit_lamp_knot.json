@@ -1,0 +1,116 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.n2s.exploration_map",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_a4776df3",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_ahe",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_97ba3bcb",
+      "position": "M",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 1.0,
+      "delivery": null,
+      "display_name_override": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_cdf0f008",
+      "presentation": "condensed",
+      "source_refs": [
+        {
+          "char_end": 42,
+          "char_start": 0,
+          "match": "derived",
+          "segment": "p_000001.s01"
+        }
+      ],
+      "speaker": "char_ahe",
+      "speaker_evidence": null,
+      "target": null,
+      "text": "外边这一圈是新的。你摸摸里边，怎么拆都有一个小疙瘩。",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 1.0,
+      "delivery": null,
+      "display_name_override": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_6186b807",
+      "presentation": "condensed",
+      "source_refs": [
+        {
+          "char_end": 42,
+          "char_start": 0,
+          "match": "derived",
+          "segment": "p_000001.s01"
+        }
+      ],
+      "speaker": "char_ahe",
+      "speaker_evidence": null,
+      "target": null,
+      "text": "我学做灯那年它就在了。柳婶认得这个结。",
+      "type": "dialogue"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_explore_visit_lamp_knot",
+  "location_id": "loc_lamp",
+  "mood": [],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_explore_4e90fc2d348d"
+    }
+  ],
+  "source_span": {
+    "from": "p_000001",
+    "to": "p_000001"
+  },
+  "time_of_day": "afternoon",
+  "timeline": "present",
+  "title": "灯罩里的线结",
+  "type": "linear",
+  "weather": "clear"
+}

@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "AuthorCredit": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "original_author",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "AuthorCredit",
+      "type": "object"
+    },
+    "GeneratorInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "n2s",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "GeneratorInfo",
+      "type": "object"
+    },
+    "PackageFileMap": {
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "default": "story/assets.json",
+          "title": "Assets",
+          "type": "string"
+        },
+        "chapters": {
+          "default": "story/chapters.json",
+          "title": "Chapters",
+          "type": "string"
+        },
+        "characters": {
+          "default": "story/characters.json",
+          "title": "Characters",
+          "type": "string"
+        },
+        "locations": {
+          "default": "story/locations.json",
+          "title": "Locations",
+          "type": "string"
+        },
+        "scenes": {
+          "default": "story/scenes/",
+          "title": "Scenes",
+          "type": "string"
+        }
+      },
+      "title": "PackageFileMap",
+      "type": "object"
+    },
+    "ParentPackageRef": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "package_id",
+        "version",
+        "content_hash"
+      ],
+      "title": "ParentPackageRef",
+      "type": "object"
+    },
+    "SourceLicenseInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "spdx": {
+          "title": "Spdx",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spdx"
+      ],
+      "title": "SourceLicenseInfo",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapters": {
+      "items": {
+        "$ref": "#/$defs/AuthorCredit"
+      },
+      "title": "Adapters",
+      "type": "array"
+    },
+    "authors": {
+      "items": {
+        "$ref": "#/$defs/AuthorCredit"
+      },
+      "title": "Authors",
+      "type": "array"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "entry_scene": {
+      "title": "Entry Scene",
+      "type": "string"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    },
+    "files": {
+      "$ref": "#/$defs/PackageFileMap"
+    },
+    "generator": {
+      "$ref": "#/$defs/GeneratorInfo"
+    },
+    "language": {
+      "default": "zh-Hans",
+      "title": "Language",
+      "type": "string"
+    },
+    "package_id": {
+      "title": "Package Id",
+      "type": "string"
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ParentPackageRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "runtime_requirements": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Runtime Requirements",
+      "type": "object"
+    },
+    "source_license": {
+      "$ref": "#/$defs/SourceLicenseInfo"
+    },
+    "spec_version": {
+      "default": "0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "visibility": {
+      "default": "private",
+      "enum": [
+        "private",
+        "public"
+      ],
+      "title": "Visibility",
+      "type": "string"
+    },
+    "vocab_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Vocab Versions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "package_id",
+    "title",
+    "source_license",
+    "entry_scene",
+    "created_at"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

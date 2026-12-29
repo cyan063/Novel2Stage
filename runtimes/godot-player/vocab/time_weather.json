@@ -1,0 +1,23 @@
+{
+  "time_of_day": [
+    "dawn",
+    "morning",
+    "noon",
+    "afternoon",
+    "dusk",
+    "night",
+    "late_night",
+    "unknown"
+  ],
+  "vocab_version": "0.1.0",
+  "weather": [
+    "clear",
+    "overcast",
+    "rain",
+    "heavy_rain",
+    "snow",
+    "fog",
+    "storm",
+    "unknown"
+  ]
+}

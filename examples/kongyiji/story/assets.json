@@ -1,0 +1,156 @@
+{
+  "assets": [
+    {
+      "file": "assets/backgrounds/bg_loc_luzhendejiudian_unknown.png",
+      "id": "bg.loc_luzhendejiudian.unknown",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_luzhendejiudian",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "unknown",
+        "variant": null,
+        "weather": "unknown"
+      },
+      "resolver": "placeholder",
+      "sha256": "8c3542745dc2dc7182ad1a7ec2c479a0c5542d0a423f17b3305eac3d0377b6c3"
+    },
+    {
+      "file": "assets/audio/bgm_comic_mid.wav",
+      "id": "bgm.comic_mid",
+      "kind": "bgm",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "bgm",
+        "location": null,
+        "outfit": null,
+        "tag": "comic_mid",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ef54da641616b48267b5c5ae3e940b9765113a0f84f6417147a59a4e9190768a"
+    },
+    {
+      "file": "assets/characters/char_kongyiji/angry.png",
+      "id": "ch.char_kongyiji.angry",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_kongyiji",
+        "expression": "angry",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "2fde24e7a8293498bf6126167f8d765e33dcce1b849d70c94076e94bc1acfba9"
+    },
+    {
+      "file": "assets/characters/char_kongyiji/neutral.png",
+      "id": "ch.char_kongyiji.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_kongyiji",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "0c090b5547a68457b90145337cff3a96cbf5a4464df0e1eef6672d027692d2fe"
+    },
+    {
+      "file": "assets/characters/char_kongyiji/surprised.png",
+      "id": "ch.char_kongyiji.surprised",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_kongyiji",
+        "expression": "surprised",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "7afa787e3e9440f7da4bb015d0aa5ca85121252227c08db48315f74c55678618"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/neutral.png",
+      "id": "ch.char_narrator_self.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "f3f4dc336537d430ab095825da93dba6803ab4fae636a65714ec695f57bffa1b"
+    },
+    {
+      "file": "assets/audio/sfx_coin_drop.wav",
+      "id": "sfx.coin_drop",
+      "kind": "sfx",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "sfx",
+        "location": null,
+        "outfit": null,
+        "tag": "coin_drop",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "8a29668a49c396576f1c721ed70658392b913294976a7e3029ef0b566fba4127"
+    },
+    {
+      "file": "assets/audio/sfx_cup_place.wav",
+      "id": "sfx.cup_place",
+      "kind": "sfx",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "sfx",
+        "location": null,
+        "outfit": null,
+        "tag": "cup_place",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ab006b28b47db82166b943fe9814b47c4da1b7c631999c16ef81bd545287a982"
+    }
+  ]
+}

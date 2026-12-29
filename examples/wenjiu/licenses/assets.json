@@ -1,0 +1,124 @@
+{
+  "licenses": {
+    "foley_fs_404922": {
+      "author": "squidge316",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://freesound.org/people/squidge316/sounds/404922/",
+      "spdx": "CC0-1.0",
+      "terms_note": "putting down a mug on a table.wav"
+    },
+    "foley_oga_20_sword_sound_effects_attacks_and_clashes": {
+      "author": "StarNinjas",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "spdx": "CC0-1.0",
+      "terms_note": "20 Sword Sound Effects (Attacks and Clashes)"
+    },
+    "foley_oga_50_rpg_sound_effects": {
+      "author": "Kenney",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "spdx": "CC0-1.0",
+      "terms_note": "50 RPG sound effects"
+    },
+    "foley_oga_75_cc0_breaking_falling_hit_sfx": {
+      "author": "rubberduck",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+      "spdx": "CC0-1.0",
+      "terms_note": "75 CC0 breaking / falling / hit sfx"
+    },
+    "foley_oga_battle_sound_effects": {
+      "author": "Ogrebane",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/battle-sound-effects",
+      "spdx": "CC0-1.0",
+      "terms_note": "Battle Sound Effects"
+    },
+    "foley_oga_horse_trotting": {
+      "author": "EZduzziteh",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/horse-trotting",
+      "spdx": "CC0-1.0",
+      "terms_note": "Horse Trotting"
+    },
+    "foley_oga_rpg_sound_pack": {
+      "author": "artisticdude",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "RPG Sound Pack"
+    },
+    "foley_oga_short_wind_sound": {
+      "author": "remaxim",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/short-wind-sound",
+      "spdx": "CC0-1.0",
+      "terms_note": "Short wind sound"
+    },
+    "n2s_music_medieval_battle": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/medieval-battle",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Battle. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_medieval_victory": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/medieval-victory-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Victory Theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_samurai_and_ninja": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Samurai Eats Ninja for Breakfast. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_prepare_your_swords": {
+      "author": "bojidar-bg",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/prepare-your-swords",
+      "spdx": "CC0-1.0",
+      "terms_note": "\"Prepare your swords\". Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_suspense": {
+      "author": "wipics",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": "https://opengameart.org/content/suspense-0",
+      "spdx": "CC0-1.0",
+      "terms_note": "Suspense. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "wj_art": {
+      "author": "Novel2Stage",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": null,
+      "spdx": "LicenseRef-Novel2Stage-Original",
+      "terms_note": "本版原创矢量美术。PNG 立绘、WebP 背景与剧情插画均由本作原始图层制作，允许随本作和 Novel2Stage 公开再分发。"
+    },
+    "wj_drum": {
+      "author": "Novel2Stage",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": null,
+      "spdx": "LicenseRef-Novel2Stage-Original",
+      "terms_note": "本作原创战鼓音效。以膜振动、瞬态噪声与延时合成，无采样。允许随本作和 Novel2Stage 公开再分发。"
+    }
+  }
+}

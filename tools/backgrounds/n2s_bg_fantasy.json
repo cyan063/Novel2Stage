@@ -1,0 +1,356 @@
+{
+  "library": {
+    "id": "n2s_bg_fantasy",
+    "name": "西幻城镇与古堡",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_willyee_fantasy": {
+      "author": "willYEE",
+      "source_url": "https://willyee.itch.io/fantasy-visual-novel-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "奇幻场景，作者披露使用 Krea 2 生成及 Real-ESRGAN 放大。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "day": {
+      "license_ref": "lic_bg_willyee_fantasy",
+      "source_file": "https://willyee.itch.io/fantasy-visual-novel-backgrounds/file/19552403",
+      "source_sha256": "7a75ba3c4b3b0c8969f3cf929ad4256e90cc76d85a486ef015801fd97d67e47a"
+    },
+    "night": {
+      "license_ref": "lic_bg_willyee_fantasy",
+      "source_file": "https://willyee.itch.io/fantasy-visual-novel-backgrounds/file/19552407",
+      "source_sha256": "3e3f4906aba7644020b7f9db2bec271fd5bf3771ae39f11183d2581b7f0fda62"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/tavern.webp",
+      "kind": "background",
+      "location": "tavern",
+      "tags": [
+        "木屋酒馆",
+        "酒馆",
+        "酒馆大厅",
+        "小酒馆",
+        "旅店大厅"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/01_tavern_day.jpg",
+      "source_sha256": "e65dd8d5bca564fb0f305032832f2e19d6481d0dec509c7f33538021a9ff5f5b"
+    },
+    {
+      "file": "bg/tavern_night.webp",
+      "kind": "background",
+      "location": "tavern",
+      "tags": [
+        "木屋酒馆",
+        "酒馆",
+        "酒馆大厅",
+        "小酒馆",
+        "旅店大厅"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/01_tavern_night.jpg",
+      "source_sha256": "75e79d64631ce9a8d03695c455e5ceb01433a7007ad681eedab21bed4e58b108",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/throne_room.webp",
+      "kind": "background",
+      "location": "throne_room",
+      "tags": [
+        "王座大厅",
+        "王座室",
+        "王宫大殿",
+        "王座厅",
+        "王宫正殿"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/02_throne_room_day.jpg",
+      "source_sha256": "0cfdfc168ddba86e9cd282d2fc53ea1b76830d3a556ceb9d77bb663d4b412d74"
+    },
+    {
+      "file": "bg/throne_room_night.webp",
+      "kind": "background",
+      "location": "throne_room",
+      "tags": [
+        "王座大厅",
+        "王座室",
+        "王宫大殿",
+        "王座厅",
+        "王宫正殿"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/02_throne_room_night.jpg",
+      "source_sha256": "91a2b7ea8198afd7693ee8c417ab84c82c7464937c6b5b418db7b59adb826b3c",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/village_square.webp",
+      "kind": "background",
+      "location": "village_square",
+      "tags": [
+        "村庄广场",
+        "村口水井",
+        "村中广场",
+        "村庄中心"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/04_village_square_day.jpg",
+      "source_sha256": "ca437f12548f4793112b11a4c4d96ba218fd2f1cd19e49f9552fbafd050ae9ff"
+    },
+    {
+      "file": "bg/village_square_night.webp",
+      "kind": "background",
+      "location": "village_square",
+      "tags": [
+        "村庄广场",
+        "村口水井",
+        "村中广场",
+        "村庄中心"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/04_village_square_night.jpg",
+      "source_sha256": "36b0139b7a2336d37dd270c50abeb6a3de643aa3ca40e2cd69a8a15b21029eb8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ancient_library.webp",
+      "kind": "background",
+      "location": "ancient_library",
+      "tags": [
+        "古老图书馆",
+        "古图书馆",
+        "古堡书库",
+        "魔法图书馆",
+        "藏书室"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/05_ancient_library_day.jpg",
+      "source_sha256": "686e3dc1f742876251f6f8361ce172b943b6c7a574a860f3659919e72c312d3e"
+    },
+    {
+      "file": "bg/ancient_library_night.webp",
+      "kind": "background",
+      "location": "ancient_library",
+      "tags": [
+        "古老图书馆",
+        "古图书馆",
+        "古堡书库",
+        "魔法图书馆",
+        "藏书室"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/05_ancient_library_night.jpg",
+      "source_sha256": "0d4970e8d15b94c87e876d5ca98b6b688e9019f460017feb184de1e0b4e1df48",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/mage_tower_study.webp",
+      "kind": "background",
+      "location": "mage_tower_study",
+      "tags": [
+        "法师塔书房",
+        "魔法塔",
+        "巫师塔",
+        "法师塔",
+        "魔法师书房"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/06_mage_tower_study_day.jpg",
+      "source_sha256": "5b710776798c19be5be29b1581d351c2b7e725c9ee9a3a3354021b9217a2daf2"
+    },
+    {
+      "file": "bg/mage_tower_study_night.webp",
+      "kind": "background",
+      "location": "mage_tower_study",
+      "tags": [
+        "法师塔书房",
+        "魔法塔",
+        "巫师塔",
+        "法师塔",
+        "魔法师书房"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/06_mage_tower_study_night.jpg",
+      "source_sha256": "55fd3d7e78f896b27d0e5042f39d994906434d10c4925d8f0d031f2ac786e889",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/harbor.webp",
+      "kind": "background",
+      "location": "harbor",
+      "tags": [
+        "港口码头",
+        "海港",
+        "港口",
+        "码头",
+        "港湾"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/10_harbor_day.jpg",
+      "source_sha256": "7b7967e478d54b168b105970add895ddae6a1e57b38975831eba434094709736"
+    },
+    {
+      "file": "bg/harbor_night.webp",
+      "kind": "background",
+      "location": "harbor",
+      "tags": [
+        "港口码头",
+        "海港",
+        "港口",
+        "码头",
+        "港湾"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/10_harbor_night.jpg",
+      "source_sha256": "809608a4a9a45420e11f28035552092c1624d4412dec0ca48ff100c53c3ecd40",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/inn_bedroom.webp",
+      "kind": "background",
+      "location": "inn_bedroom",
+      "tags": [
+        "旅店客房",
+        "旅馆客房",
+        "旅店房间",
+        "旅馆房间"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/13_inn_bedroom_day.jpg",
+      "source_sha256": "41efa647dea91ac0d494ab1a62cc1d53bf6d46747a030523f16e1f7e4400b3ab"
+    },
+    {
+      "file": "bg/inn_bedroom_night.webp",
+      "kind": "background",
+      "location": "inn_bedroom",
+      "tags": [
+        "旅店客房",
+        "旅馆客房",
+        "旅店房间",
+        "旅馆房间"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/13_inn_bedroom_night.jpg",
+      "source_sha256": "5c4e75f6b5d4be25dcc516066adfd4a3e4c783fc5d2fd60ca53c9b4e7114c406",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/snowy_village.webp",
+      "kind": "background",
+      "location": "snowy_village",
+      "tags": [
+        "雪中村庄",
+        "雪村",
+        "雪乡",
+        "雪山村落"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/18_snowy_village_day.jpg",
+      "source_sha256": "b845554b2c248a329b82dbf9814ed7fbf2d3b17ea2898366fed128bff5f9b20c"
+    },
+    {
+      "file": "bg/snowy_village_night.webp",
+      "kind": "background",
+      "location": "snowy_village",
+      "tags": [
+        "雪中村庄",
+        "雪村",
+        "雪乡",
+        "雪山村落"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/18_snowy_village_night.jpg",
+      "source_sha256": "987ebc3789f053d7d30011315f6b7d79d951f51b85e91fa6f1bcd549e17de652",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/palace_garden.webp",
+      "kind": "background",
+      "location": "palace_garden",
+      "tags": [
+        "王宫花园",
+        "宫廷花园",
+        "城堡花园",
+        "皇家花园"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/20_palace_garden_day.jpg",
+      "source_sha256": "a1f37fabff152642f0bee99a2841beae95408d472830fa94dcdef821d3a2fcc8"
+    },
+    {
+      "file": "bg/palace_garden_night.webp",
+      "kind": "background",
+      "location": "palace_garden",
+      "tags": [
+        "王宫花园",
+        "宫廷花园",
+        "城堡花园",
+        "皇家花园"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/20_palace_garden_night.jpg",
+      "source_sha256": "a89f65a2b94f62f5d09d88a3e404d3a3888e374d52faba2996efbdf27e9d2001",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/city_gate.webp",
+      "kind": "background",
+      "location": "city_gate",
+      "tags": [
+        "城堡大门",
+        "城门",
+        "城堡入口",
+        "城堡吊桥",
+        "城门口"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/23_city_gate_day.jpg",
+      "source_sha256": "cec4e29c3c1003c383910fa28d712ed5403e9e35044f93079bbb4db012b8cb34"
+    },
+    {
+      "file": "bg/city_gate_night.webp",
+      "kind": "background",
+      "location": "city_gate",
+      "tags": [
+        "城堡大门",
+        "城门",
+        "城堡入口",
+        "城堡吊桥",
+        "城门口"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/23_city_gate_night.jpg",
+      "source_sha256": "fb9f70115558794a160255cd9a40b7ee2c8bf00b5d6fdde1e3e92157fc586187",
+      "time_of_day": "night"
+    }
+  ]
+}

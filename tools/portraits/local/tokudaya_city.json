@@ -1,0 +1,204 @@
+{
+  "library": {
+    "id": "tokudaya_city",
+    "name": "都市近景 · 手选专用"
+  },
+  "default_license": {
+    "spdx": "LicenseRef-Tokudaya",
+    "author": "柘植（とくだ屋）",
+    "source_url": "https://tokudaya.net/index.html#k",
+    "terms_note": "仅限按原作者条款选用原画。禁止用于生成式 AI、与 AI 生成图合成、改色、添加表情、大幅修改或单独再分发。使用前阅读 https://tokudaya.net/q-a.html 及原作者许可。"
+  },
+  "assets": [
+    {
+      "bank_id": "m01",
+      "name": "都市男士01",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya1.zip",
+      "source_sha256": "6102f24483ce955ff04a697abda959c340516f2984cdcfd4f6231386bbacf422",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya1.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m02",
+      "name": "都市男士02",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya2.zip",
+      "source_sha256": "78c3cb0cf3012178cf8ff8623a2b2a3cf75d6d828ed15171da5102e01d5ebc95",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya2.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m03",
+      "name": "都市男士03",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya3.zip",
+      "source_sha256": "3a8f91fe2a92d6ca206679993f1f6e15275c724a1845fe2b8b3015eb7e4bcf2f",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya3.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜png", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m04",
+      "name": "都市男士04",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya4.zip",
+      "source_sha256": "e4cb1a3ddeda0fc8e08e57d0029abc235646b2386ef5e2315add53b798474694",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya4.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m05",
+      "name": "都市男士05",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya5.zip",
+      "source_sha256": "9deaa90a592841c8826186f4070e1584f459c46baf5fc2c5157090a32266fe1a",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya5.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m06",
+      "name": "都市男士06",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya6.zip",
+      "source_sha256": "b908fcf905c340baa5c135c56726050620f22cd7190edd27a1418b2b27f4dce9",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya6.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m07",
+      "name": "都市男士07",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya7.zip",
+      "source_sha256": "620cec9d4c9e20107170529a6c0dd2cddef89f0d4426c7601c84a7061a8f9c70",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya7.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m08",
+      "name": "都市男士08",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya8.zip",
+      "source_sha256": "fb404dab96b83690c87b9b0dcded7b86a774fcdc22568742cb06c77d6696ec69",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya8.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m09",
+      "name": "都市男士09",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya9.zip",
+      "source_sha256": "19dcc9e79dc00b8c583cdcdd0fac75f7f4387f6afb6530a543e362c8b041f943",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya9.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m10",
+      "name": "都市男士10",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya10.zip",
+      "source_sha256": "591fbbc32d2be7efb242df3eb647bc76fa69ff19eb2c1e129320b0b54f54289d",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya10.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m11",
+      "name": "都市男士11",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya11.zip",
+      "source_sha256": "b746062324cd573e5d22877b1f07d8399afc82613754297a340dda98494ba314",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya11.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m12",
+      "name": "都市男士12",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya12.zip",
+      "source_sha256": "23219e35c26559f1312df577ab8a191d43fc9c3e6a88585eee788a73bdf4b61d",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya12.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "m13",
+      "name": "都市男士13",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "男"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya13.zip",
+      "source_sha256": "2e97a4d6c03ea594fcc7c0f37fc26a1d1b74da1f2b24d42c0b76b286ce794d5d",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya13.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "f01",
+      "name": "都市女士01",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "女"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya14.zip",
+      "source_sha256": "1d01816cfa5852b811ac227323e6c886b8b45724115f3fb6efaf4afd9225a3f6",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya14.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "f02",
+      "name": "都市女士02",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "女"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya15.zip",
+      "source_sha256": "581e5b45327bb7f3ca0827f789de9a426f449d55a7dd787e1cb9c515c0ad2bc6",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya15.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "f03",
+      "name": "都市女士03",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "女"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya16.zip",
+      "source_sha256": "58a604d356b80e6189b2c0130f1ceea877f2929dcd002fd74648fc1b00e8464e",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya16.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "f04",
+      "name": "都市女士04",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "女"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya17.zip",
+      "source_sha256": "9f8e97418a76370826b5b6cdbc85d0e15afcc347d4809462137e085cf8519f9a",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya17.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "f05",
+      "name": "都市女士05",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "女"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya18.zip",
+      "source_sha256": "536707b6a3df5636beed61323b3570f8409f87352120c378f50bd11e022d3920",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya18.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    },
+    {
+      "bank_id": "f06",
+      "name": "都市女士06",
+      "tags": ["都市", "现代", "近景", "仅手选", "禁用于生成式AI", "女"],
+      "page": "https://tokudaya.net/sozai.html",
+      "source_file": "free-tokudaya19.zip",
+      "source_sha256": "abf4f4cdcbf5819dc2b615b28a154ad02399a2dc7147e06250958f848a50305e",
+      "download_url": "https://tokudaya.net/zip/free-tokudaya19.zip",
+      "images": {"neutral": "ノーマル", "happy": "喜", "sad": "哀", "angry": "怒", "surprised": "驚く"}
+    }
+  ]
+}

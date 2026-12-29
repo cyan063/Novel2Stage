@@ -1,0 +1,62 @@
+{
+  "library": {
+    "id": "n2s_bg_astral",
+    "name": "血月与星河",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_willyee_xuanhuan": {
+      "author": "willYEE",
+      "source_url": "https://willyee.itch.io/xuanhuan-mood-art",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "东方玄幻，作者披露使用 Krea 2 生成及 Real-ESRGAN 放大。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "east": {
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "source_file": "https://willyee.itch.io/xuanhuan-mood-art/file/19556222",
+      "source_sha256": "84b9d41e46c202fa0a4e34464e8ec9141244fa699a01575c7c0bad9d83e20bb2"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/blood_moon_field.webp",
+      "kind": "background",
+      "location": "blood_moon_field",
+      "tags": [
+        "血月战场",
+        "血月",
+        "旌旗",
+        "战旗"
+      ],
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "archive": "east",
+      "member": "Xuanhuan_Mood_Art/20_blood_moon_battlefield.jpg",
+      "source_sha256": "881cfb5dc8efffe50cdcb599b765ec3fbd6dcff9a612c05f8ea86333d97886c9",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/astral_boat.webp",
+      "kind": "background",
+      "location": "astral_boat",
+      "tags": [
+        "星河小舟",
+        "星河",
+        "星海",
+        "天河",
+        "星河孤舟"
+      ],
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "archive": "east",
+      "member": "Xuanhuan_Mood_Art/23_star_river_boat.jpg",
+      "source_sha256": "0fbf9ab391f8b67bcbb43a3b2a2b4ea333ce1e303fca5655a2b5de66421aff05",
+      "time_of_day": "night"
+    }
+  ]
+}

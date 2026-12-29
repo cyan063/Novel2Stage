@@ -1,0 +1,318 @@
+{
+  "source_name": "source.txt",
+  "encoding": "utf-8",
+  "normalizer_version": "1",
+  "segmenter_version": "1",
+  "normalized_sha256": "b61f14c0ccf3215938a70f9d2a9f2f3c4884889fb082db1963bc24b06a712565",
+  "char_count": 252,
+  "text": "孔乙己\n\n鲁镇的酒店的格局，是和别处不同的：都是当街一个曲尺形的大柜台，柜里面预备着热水，可以随时温酒。\n\n孔乙己一到店，所有喝酒的人便都看着他笑，有的叫道，“孔乙己，你脸上又添上新伤疤了！”他不回答，对柜里说，“温两碗酒，要一碟茴香豆。”便排出九文大钱。他们又故意的高声嚷道，“你一定又偷了人家的东西了！”孔乙己睁大眼睛说，“你怎么这样凭空污人清白……”“什么清白？我前天亲眼见你偷了何家的书，吊着打。”孔乙己便涨红了脸，额上的青筋条条绽出，争辩道，“窃书不能算偷……窃书！……读书人的事，能算偷么？”",
+  "offset_map": [
+    {
+      "norm_start": 0,
+      "norm_end": 3,
+      "raw_start": 0,
+      "raw_end": 3
+    },
+    {
+      "norm_start": 5,
+      "norm_end": 52,
+      "raw_start": 7,
+      "raw_end": 54
+    },
+    {
+      "norm_start": 54,
+      "norm_end": 252,
+      "raw_start": 58,
+      "raw_end": 256
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch_0001",
+      "title": null,
+      "heading_paragraph_id": null,
+      "paragraph_ids": [
+        "p_000001",
+        "p_000002",
+        "p_000003"
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "p_000001",
+      "chapter_id": "ch_0001",
+      "is_heading": false,
+      "char_start": 0,
+      "char_end": 3,
+      "text": "孔乙己"
+    },
+    {
+      "id": "p_000002",
+      "chapter_id": "ch_0001",
+      "is_heading": false,
+      "char_start": 5,
+      "char_end": 52,
+      "text": "鲁镇的酒店的格局，是和别处不同的：都是当街一个曲尺形的大柜台，柜里面预备着热水，可以随时温酒。"
+    },
+    {
+      "id": "p_000003",
+      "chapter_id": "ch_0001",
+      "is_heading": false,
+      "char_start": 54,
+      "char_end": 252,
+      "text": "孔乙己一到店，所有喝酒的人便都看着他笑，有的叫道，“孔乙己，你脸上又添上新伤疤了！”他不回答，对柜里说，“温两碗酒，要一碟茴香豆。”便排出九文大钱。他们又故意的高声嚷道，“你一定又偷了人家的东西了！”孔乙己睁大眼睛说，“你怎么这样凭空污人清白……”“什么清白？我前天亲眼见你偷了何家的书，吊着打。”孔乙己便涨红了脸，额上的青筋条条绽出，争辩道，“窃书不能算偷……窃书！……读书人的事，能算偷么？”"
+    }
+  ],
+  "segments": [
+    {
+      "id": "p_000001.s01",
+      "paragraph_id": "p_000001",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 0,
+      "char_end": 3,
+      "text": "孔乙己",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 3,
+          "text": "孔乙己"
+        }
+      ]
+    },
+    {
+      "id": "p_000002.s01",
+      "paragraph_id": "p_000002",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 5,
+      "char_end": 52,
+      "text": "鲁镇的酒店的格局，是和别处不同的：都是当街一个曲尺形的大柜台，柜里面预备着热水，可以随时温酒。",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 5,
+          "char_end": 52,
+          "text": "鲁镇的酒店的格局，是和别处不同的：都是当街一个曲尺形的大柜台，柜里面预备着热水，可以随时温酒。"
+        }
+      ]
+    },
+    {
+      "id": "p_000003.s01",
+      "paragraph_id": "p_000003",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 54,
+      "char_end": 79,
+      "text": "孔乙己一到店，所有喝酒的人便都看着他笑，有的叫道，",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 54,
+          "char_end": 79,
+          "text": "孔乙己一到店，所有喝酒的人便都看着他笑，有的叫道，"
+        }
+      ]
+    },
+    {
+      "id": "p_000003.s02",
+      "paragraph_id": "p_000003",
+      "kind": "quote",
+      "quote_style": "“",
+      "char_start": 79,
+      "char_end": 96,
+      "text": "“孔乙己，你脸上又添上新伤疤了！”",
+      "attribution_cues": [
+        {
+          "type": "pre",
+          "verb": "叫道",
+          "mention_text": "有的",
+          "mention_source": "pronoun",
+          "char_start": 74,
+          "char_end": 78
+        }
+      ],
+      "continues_from": null,
+      "sentences": []
+    },
+    {
+      "id": "p_000003.s03",
+      "paragraph_id": "p_000003",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 96,
+      "char_end": 106,
+      "text": "他不回答，对柜里说，",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 96,
+          "char_end": 106,
+          "text": "他不回答，对柜里说，"
+        }
+      ]
+    },
+    {
+      "id": "p_000003.s04",
+      "paragraph_id": "p_000003",
+      "kind": "quote",
+      "quote_style": "“",
+      "char_start": 106,
+      "char_end": 120,
+      "text": "“温两碗酒，要一碟茴香豆。”",
+      "attribution_cues": [
+        {
+          "type": "pre",
+          "verb": "说",
+          "mention_text": "他",
+          "mention_source": "pronoun",
+          "char_start": 96,
+          "char_end": 105
+        }
+      ],
+      "continues_from": null,
+      "sentences": []
+    },
+    {
+      "id": "p_000003.s05",
+      "paragraph_id": "p_000003",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 120,
+      "char_end": 139,
+      "text": "便排出九文大钱。他们又故意的高声嚷道，",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 120,
+          "char_end": 128,
+          "text": "便排出九文大钱。"
+        },
+        {
+          "char_start": 128,
+          "char_end": 139,
+          "text": "他们又故意的高声嚷道，"
+        }
+      ]
+    },
+    {
+      "id": "p_000003.s06",
+      "paragraph_id": "p_000003",
+      "kind": "quote",
+      "quote_style": "“",
+      "char_start": 139,
+      "char_end": 154,
+      "text": "“你一定又偷了人家的东西了！”",
+      "attribution_cues": [
+        {
+          "type": "pre",
+          "verb": "嚷道",
+          "mention_text": "他们",
+          "mention_source": "pronoun",
+          "char_start": 128,
+          "char_end": 138
+        }
+      ],
+      "continues_from": null,
+      "sentences": []
+    },
+    {
+      "id": "p_000003.s07",
+      "paragraph_id": "p_000003",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 154,
+      "char_end": 163,
+      "text": "孔乙己睁大眼睛说，",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 154,
+          "char_end": 163,
+          "text": "孔乙己睁大眼睛说，"
+        }
+      ]
+    },
+    {
+      "id": "p_000003.s08",
+      "paragraph_id": "p_000003",
+      "kind": "quote",
+      "quote_style": "“",
+      "char_start": 163,
+      "char_end": 178,
+      "text": "“你怎么这样凭空污人清白……”",
+      "attribution_cues": [
+        {
+          "type": "pre",
+          "verb": "说",
+          "mention_text": null,
+          "mention_source": null,
+          "char_start": 161,
+          "char_end": 162
+        }
+      ],
+      "continues_from": null,
+      "sentences": []
+    },
+    {
+      "id": "p_000003.s09",
+      "paragraph_id": "p_000003",
+      "kind": "quote",
+      "quote_style": "“",
+      "char_start": 178,
+      "char_end": 203,
+      "text": "“什么清白？我前天亲眼见你偷了何家的书，吊着打。”",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": []
+    },
+    {
+      "id": "p_000003.s10",
+      "paragraph_id": "p_000003",
+      "kind": "narration",
+      "quote_style": null,
+      "char_start": 203,
+      "char_end": 226,
+      "text": "孔乙己便涨红了脸，额上的青筋条条绽出，争辩道，",
+      "attribution_cues": [],
+      "continues_from": null,
+      "sentences": [
+        {
+          "char_start": 203,
+          "char_end": 226,
+          "text": "孔乙己便涨红了脸，额上的青筋条条绽出，争辩道，"
+        }
+      ]
+    },
+    {
+      "id": "p_000003.s11",
+      "paragraph_id": "p_000003",
+      "kind": "quote",
+      "quote_style": "“",
+      "char_start": 226,
+      "char_end": 252,
+      "text": "“窃书不能算偷……窃书！……读书人的事，能算偷么？”",
+      "attribution_cues": [
+        {
+          "type": "pre",
+          "verb": "道",
+          "mention_text": null,
+          "mention_source": null,
+          "char_start": 224,
+          "char_end": 225
+        }
+      ],
+      "continues_from": null,
+      "sentences": []
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,477 @@
+{
+  "library": {
+    "id": "n2s_bg_haunted",
+    "name": "幽林木屋与熔炉",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vghen": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/haunted-henhouse-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgforge": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/the-forge-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vghen": {
+      "license_ref": "lic_bg_vghen",
+      "source_file": "https://vgdr.itch.io/haunted-henhouse-background-pack/file/8027606",
+      "source_sha256": "7f6fbe5168ceed40a5a1d2ed1bd9852d28dd87df0a9f933ec0febebfcaf60939"
+    },
+    "vgforge": {
+      "license_ref": "lic_bg_vgforge",
+      "source_file": "https://vgdr.itch.io/the-forge-background-pack/file/8110102",
+      "source_sha256": "39ca84683c71d9a46302370eb930c750eb5066f24f39c605ed9ba5ffb407ecd4"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/haunted_hut_01.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 01",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_1.jpg",
+      "source_sha256": "343352b669bae2e86db89f9169e809659bda35e88e92efbec93d6b0f7f83e8d8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_03.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 03",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_3.jpg",
+      "source_sha256": "86978bb757b1aa7c61ce0fce99cc2b191cc08cd852defe3d26377c9415decbdc",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_04.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 04",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_4.jpg",
+      "source_sha256": "2f10bd4e8635ad89c7662890230e91cbbf02e63a0559f272a62168937aaadd76",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_06.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 06",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_6.jpg",
+      "source_sha256": "b6d2b119a1f1e734775e78ba30d56f5426a5d6280233f4bec251a847ab561d16",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_07.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 07",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_7.jpg",
+      "source_sha256": "953dbebab22a9d38dab5f0cce8bf44fa90fbfb976647bdc4723d9976b827c2f0",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_09.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 09",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_9.jpg",
+      "source_sha256": "fb64712f7f2c5d6444c6b10c1c04c4f93d39f508f8537c9884d8bb0723181f54",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_10.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 10",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_10.jpg",
+      "source_sha256": "a3fbc62910b9a683cf0783bcf802f3db34729e3957027bcdb8e7e79694746c54",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_12.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 12",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_12.jpg",
+      "source_sha256": "bf9d74bd71898070af9659ca340611694c149ff5ca3e039a6cc7be293fc245b3",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_15.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 15",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_15.jpg",
+      "source_sha256": "2986b68fdb972fe740c91ed4878996f6c2590725e63738bce807b332bf5645e0",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_16.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 16",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_16.jpg",
+      "source_sha256": "c098282322f3eb048510ea3c9ea23bf5242798752c56ca1527fcef86a98e1c4e",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/haunted_hut_20.webp",
+      "kind": "background",
+      "location": "haunted_hut",
+      "tags": [
+        "幽林木屋 20",
+        "幽林木屋",
+        "林中小屋",
+        "林中木屋",
+        "鬼屋",
+        "闹鬼小屋"
+      ],
+      "license_ref": "lic_bg_vghen",
+      "archive": "vghen",
+      "member": "Haunted Henhouse Pack/HauntedHenhouse_20.jpg",
+      "source_sha256": "f43887451144ce8b0de49a5a2b107dcb18afab584443db9ccbc4c4a99297061d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ancient_forge_01.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 01",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_1.jpg",
+      "source_sha256": "731881a5ebf1027a893dfc36c34a9e7eee6b96e8517963d46a4defcec029fe3a"
+    },
+    {
+      "file": "bg/ancient_forge_02.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 02",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_2.jpg",
+      "source_sha256": "f2898b87726b6c8d99ce926a2144072ddd139e739e361df0fbb2aaace21e292c"
+    },
+    {
+      "file": "bg/ancient_forge_03.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 03",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_3.jpg",
+      "source_sha256": "d9cfe39dfb7f8c30d06f0dd9159b79a96e7ea62747909a230c49a403ebfc5daf"
+    },
+    {
+      "file": "bg/ancient_forge_05.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 05",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_5.jpg",
+      "source_sha256": "686b8e3f56e2f3fff2fcf2f822fd6cc57f3b27f3568aedcb236a9879a5bcaecb"
+    },
+    {
+      "file": "bg/ancient_forge_06.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 06",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_6.jpg",
+      "source_sha256": "fb85dfdabe9c228d7bcf8e5e158fcdbb97413a53cd5bb3ffdb6d0b3a055ceaed"
+    },
+    {
+      "file": "bg/ancient_forge_07.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 07",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_7.jpg",
+      "source_sha256": "ce1b1587cefae883304d2221d4d89203a6c1862beaedd7af426f771aab117d4e"
+    },
+    {
+      "file": "bg/ancient_forge_08.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 08",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_8.jpg",
+      "source_sha256": "634bad127816d3adcc070b55c9f3d7fd269375aa2d15ec092f32ef9beff4e56f"
+    },
+    {
+      "file": "bg/ancient_forge_11.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 11",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_11.jpg",
+      "source_sha256": "2ae701b2a8e731345a8822b35798630bfc4f7d0054cf3be9ece4a7ca8adeb6a8"
+    },
+    {
+      "file": "bg/ancient_forge_12.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 12",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_12.jpg",
+      "source_sha256": "563457460d48154c265850ac3c14ffc7804dd309811aee10ba7fa779df847074"
+    },
+    {
+      "file": "bg/ancient_forge_15.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 15",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_15.jpg",
+      "source_sha256": "0458ccb988632dc4cbb856c2da911e4718f6cd170b4c2c9cb03771920ea95791"
+    },
+    {
+      "file": "bg/ancient_forge_16.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 16",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_16.jpg",
+      "source_sha256": "1b612c7f21445a1e6f8ea59258c8e53a6ce01ca790c50f7c2225086c2d284e04"
+    },
+    {
+      "file": "bg/ancient_forge_19.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 19",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_19.jpg",
+      "source_sha256": "f99eaf96fcabc454d19f07c501b47d1681540d865923c3a89da2cb71965b4635"
+    },
+    {
+      "file": "bg/ancient_forge_20.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 20",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_20.jpg",
+      "source_sha256": "d4617d771e422d7d4f85155364fdbb19167cc70a893844123165dabac1521c64"
+    },
+    {
+      "file": "bg/ancient_forge_21.webp",
+      "kind": "background",
+      "location": "ancient_forge",
+      "tags": [
+        "熔炉大厅 21",
+        "熔炉大厅",
+        "锻造厅",
+        "熔炉",
+        "锻造室",
+        "铸造厂"
+      ],
+      "license_ref": "lic_bg_vgforge",
+      "archive": "vgforge",
+      "member": "The Forge Pack/TheForge_21.jpg",
+      "source_sha256": "74d81b39630f820f59f6eac55f9b3fc286d3c843cfc2a9d02fcefc6ef9d557e7"
+    }
+  ]
+}

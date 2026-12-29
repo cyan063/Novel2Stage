@@ -1,0 +1,551 @@
+{
+  "assets": [
+    {
+      "file": "bgm/creepy.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_creepy",
+      "sha256": "b211b3046e65abe9634ee04a1359dc7ff745838464555342cb72f5972a1f69cb",
+      "source_file": "https://opengameart.org/sites/default/files/CrEEP.ogg",
+      "source_sha256": "819f03df9383a41538bfe101d792de9a5dd5ae3c69423d8c3c67fbb6c7afb894",
+      "tag": "tense_mid",
+      "tags": [
+        "悬疑",
+        "惊悚",
+        "中速",
+        "怪异",
+        "循环版",
+        "估算 BPM:86",
+        "曲名:Creepy",
+        "时长:1:29"
+      ]
+    },
+    {
+      "file": "bgm/dark-cavern-ambient.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_dark_cavern_ambient",
+      "sha256": "a2fc8c2f1440976189e046a8c54544579715ef200e1ed836dc5c41a6f0968e71",
+      "source_file": "https://opengameart.org/sites/default/files/dark_cavern_ambient_002.ogg",
+      "source_sha256": "d010bb0c3f9e9f855e0ce36486f30673db414739c02d62344398197927fdc24a",
+      "tag": "mysterious_slow",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "慢速",
+        "洞穴",
+        "循环版",
+        "曲名:Dark Cavern Ambient",
+        "时长:2:00"
+      ]
+    },
+    {
+      "file": "bgm/sector.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_sector",
+      "sha256": "51fc38c56bff612de6a67e5d6b49b6c5001b9eb026522f92cf91c58fa5b598b6",
+      "source_file": "https://opengameart.org/sites/default/files/sector_0.mp3",
+      "source_sha256": "4f5e7f035dad8ce32d8c04393ec11470da52383dce0ffd421220c2de0ee2bf5d",
+      "tag": "mysterious_mid",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "中速",
+        "空间站",
+        "探索",
+        "估算 BPM:91",
+        "曲名:Sector",
+        "时长:0:57"
+      ]
+    },
+    {
+      "file": "bgm/airy.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_airy",
+      "sha256": "09eee3decbd563eaf1ce8ef4bda80be90e45364ad84bfee6787b618971f153ce",
+      "source_file": "https://opengameart.org/sites/default/files/airy_0.mp3",
+      "source_sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+      "tag": "calm_slow",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "慢速",
+        "氛围",
+        "漂浮",
+        "曲名:Airy",
+        "时长:1:04"
+      ]
+    },
+    {
+      "file": "bgm/pulse.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_pulse",
+      "sha256": "4a6f91dd3b567cf23c56cdf2843a5f37b856fa1ea0add743ef624563df541c6f",
+      "source_file": "https://opengameart.org/sites/default/files/pulse_0.mp3",
+      "source_sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+      "tag": "tense_mid",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "中速",
+        "电子",
+        "脉冲",
+        "估算 BPM:67",
+        "曲名:Pulse",
+        "时长:1:11"
+      ]
+    },
+    {
+      "file": "bgm/urgent.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_urgent",
+      "sha256": "8d2dd84d54caa70f51827ef26098a0d5453408d57a288f01903d4c5bbeb765ae",
+      "source_file": "https://opengameart.org/sites/default/files/urgent_0.mp3",
+      "source_sha256": "4aba1f1a01f328e0337a3764eb89d8d69e13ea2a86929840c787f4d736565b82",
+      "tag": "danger_fast",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "快速",
+        "危机",
+        "警报",
+        "估算 BPM:77",
+        "曲名:Urgent",
+        "时长:0:57"
+      ]
+    },
+    {
+      "file": "bgm/transmission.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_transmission",
+      "sha256": "c59a9164862fdb52f2cd09ba850dda3229eb6e1d412e37f31f7288af29a2d6a6",
+      "source_file": "https://opengameart.org/sites/default/files/transmission_1.mp3",
+      "source_sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+      "tag": "serious_mid",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "中速",
+        "通讯",
+        "信号",
+        "曲名:Transmission",
+        "时长:1:34"
+      ]
+    },
+    {
+      "file": "bgm/darkest-hour.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_darkest_hour",
+      "sha256": "4890989490bb4fbac40aa2d7f501e458056d474a8a3a174ceb23cfad0fdfc6ef",
+      "source_file": "https://opengameart.org/sites/default/files/Darkest%20Hour_0.mp3",
+      "source_sha256": "af0901dd86c7cf86fbfab1ae6994f551d645834aba8dc828e3aab70b4618ed77",
+      "tag": "tense_mid",
+      "tags": [
+        "悬疑",
+        "惊悚",
+        "中速",
+        "黑暗",
+        "对峙",
+        "估算 BPM:67",
+        "曲名:Darkest Hour",
+        "时长:1:36"
+      ]
+    },
+    {
+      "file": "bgm/deep-as-it-gets.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_deep_as_it_gets",
+      "sha256": "b5b85f3659ccabf285b4f9cf99d4ae8266c1d189b0bc87a6e28865eda92030d5",
+      "source_file": "https://opengameart.org/sites/default/files/deepasitgets.mp3",
+      "source_sha256": "f24c00bd03de7303279a6c9f641d8edb02a62970594b8fa8b9a53574b4937d9a",
+      "tag": "tense_slow",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "慢速",
+        "黑暗",
+        "潜行",
+        "曲名:Deep as it gets",
+        "时长:0:28"
+      ]
+    },
+    {
+      "file": "bgm/deep-space-array.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_deep_space_array",
+      "sha256": "e762e5c4d78bc1ff2d079c24686c1fa941dffcd97f5de19aa860a10d16b01d5d",
+      "source_file": "https://opengameart.org/sites/default/files/Spacearray_0.ogg",
+      "source_sha256": "638f2526beb8d24ca0168a62c6043c19753576a6332ed01bb30fb6150fba568c",
+      "tag": "mysterious_slow",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "慢速",
+        "氛围",
+        "深空",
+        "曲名:Deep Space Array",
+        "时长:1:44"
+      ]
+    },
+    {
+      "file": "bgm/dream-2-ambience.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_dream_2_ambience",
+      "sha256": "72f03f0e95f036f5bacac0bacfe9a5fb19252fbb202ba7266d6b10da94f141e1",
+      "source_file": "https://opengameart.org/sites/default/files/Dream%202%20%28Ambience%29.ogg",
+      "source_sha256": "09371312f86814cab01de54ccb9f0147aae674ba7983f8c0aafef4a9d7c1328e",
+      "tag": "mysterious_slow",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "慢速",
+        "梦境",
+        "怪异",
+        "曲名:Dream 2 Ambience",
+        "时长:2:09"
+      ]
+    },
+    {
+      "file": "bgm/dungeon-ambience.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_dungeon_ambience",
+      "sha256": "1560bcfdc3197fdaaed490e74429f21db04e8aae896fb9647b9a9ad071239c7a",
+      "source_file": "https://opengameart.org/sites/default/files/dungeon002_0.ogg",
+      "source_sha256": "18da6d6c4492d744f5ebde5bb128a636770df4197d2d4a0b5e8d65df6e27f57b",
+      "tag": "danger_slow",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "慢速",
+        "地牢",
+        "黑暗",
+        "曲名:Dungeon Ambience",
+        "时长:3:26"
+      ]
+    },
+    {
+      "file": "bgm/echoes-of-the-past.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_echoes_of_the_past",
+      "sha256": "12b0de5f82b4bfb2601a9473eb8353a4b67ab9fe336a4625eaf9ed1e2282cbb1",
+      "source_file": "https://opengameart.org/sites/default/files/echoes_of_the_past.wav",
+      "source_sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+      "tag": "mysterious_mid",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "中速",
+        "往事",
+        "不安",
+        "无缝循环",
+        "曲名:Echoes of the Past",
+        "时长:0:48"
+      ]
+    },
+    {
+      "file": "bgm/emptycity-background-music.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_emptycity_background_music",
+      "sha256": "bacb28f022654574c6c533c94b72a485c29218b5b6c7a9489bf96641e18fdf3c",
+      "source_file": "https://opengameart.org/sites/default/files/EmptyCity.ogg",
+      "source_sha256": "10cdeb8e7ede29f8afeedaec23f16297752a89aac36c37b06a0262b5190efaad",
+      "tag": "melancholy_mid",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "中速",
+        "废墟",
+        "都市",
+        "循环版",
+        "曲名:EmptyCity: Background Music",
+        "时长:1:40"
+      ]
+    },
+    {
+      "file": "bgm/horror-cliche.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_horror_cliche",
+      "sha256": "31a9b27f7c2b2239e24ade5911bb9bdae6cd656ff4ff05c3cb9ceb0cac3e4cde",
+      "source_file": "https://opengameart.org/sites/default/files/Horror%20Clich%C3%A9_0.mp3",
+      "source_sha256": "e98769d867658459734aefbea1ae13971069db80922e5bd53bb338f750f94906",
+      "tag": "danger_mid",
+      "tags": [
+        "悬疑",
+        "惊悚",
+        "中速",
+        "黑暗",
+        "追逐",
+        "曲名:Horror Cliche",
+        "时长:2:35"
+      ]
+    },
+    {
+      "file": "bgm/night-of-the-streets-horrorsuspense.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_night_of_the_streets_horrorsuspense",
+      "sha256": "d2b638b205b7782e10d4c9b488256a42a78f928dee553f0854b8a1cece063c43",
+      "source_file": "https://opengameart.org/sites/default/files/Night%20of%20the%20Streets_0.mp3",
+      "source_sha256": "4bb17590f70a05007a236c9818604763dfb176c16e1348bb75a2d016d1c91e76",
+      "tag": "danger_mid",
+      "tags": [
+        "悬疑",
+        "钢琴",
+        "中速",
+        "合唱",
+        "夜行",
+        "估算 BPM:130",
+        "曲名:Night of the Streets [Horror/Suspense]",
+        "时长:2:44"
+      ]
+    },
+    {
+      "file": "bgm/ps2-horror-mystery-ambient-theme.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_ps2_horror_mystery_ambient_theme",
+      "sha256": "20a0ceb166ea97fb9e7955603695669dc7b8ff1fd10e93ebf1e9d6eab3f964ab",
+      "source_file": "https://opengameart.org/sites/default/files/amb.mp3",
+      "source_sha256": "3fdde74b4e22762c3ef3108aa7df1d9401de4bbec20a9452cf922d7125fe5903",
+      "tag": "mysterious_slow",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "慢速",
+        "迷雾",
+        "调查",
+        "曲名:PS2 horror / mystery ambient theme",
+        "时长:1:38"
+      ]
+    },
+    {
+      "file": "bgm/puppet-warehouse.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_puppet_warehouse",
+      "sha256": "40b0882e7120ee636fca9ad1fe8e4bd0dba198adaa0967758e534b14ce5d5649",
+      "source_file": "https://opengameart.org/sites/default/files/S31-Puppet%20Warehouse.ogg",
+      "source_sha256": "c8a3fb99b23e4863e993cdb7c11270606e5471036f4475eaa1d698337b8ed026",
+      "tag": "tense_mid",
+      "tags": [
+        "悬疑",
+        "电子",
+        "中速",
+        "科幻",
+        "仓库",
+        "估算 BPM:73",
+        "曲名:Puppet Warehouse",
+        "时长:4:26"
+      ]
+    },
+    {
+      "file": "bgm/space-graveyard-ambient-track.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_space_graveyard_ambient_track",
+      "sha256": "5f1b137ff8b1f2dcd84bc5f305b42fa7c36ee8613ec89ee287ef9ae10dd0c27e",
+      "source_file": "https://opengameart.org/sites/default/files/space_graveyard_4.mp3",
+      "source_sha256": "21af1b4854e6ce4330a0fad51e4b68227b37182be4b4beede70f9906991d2c60",
+      "tag": "serious_slow",
+      "tags": [
+        "悬疑",
+        "科幻",
+        "慢速",
+        "氛围",
+        "太空",
+        "无缝循环",
+        "曲名:Space Graveyard - Ambient Track",
+        "时长:5:13"
+      ]
+    },
+    {
+      "file": "bgm/tragic-ambient-main-menu.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_tragic_ambient_main_menu",
+      "sha256": "4384ed56bc8cc0d1350de460009de4640596017fbb678944fab061ab252fa22e",
+      "source_file": "https://opengameart.org/sites/default/files/ambientmain_0.ogg",
+      "source_sha256": "9dbe685e40d6cc8876ff08938b011424b802c2757ac4052e3eb93f8634208969",
+      "tag": "melancholy_slow",
+      "tags": [
+        "悬疑",
+        "氛围",
+        "慢速",
+        "末世",
+        "失落",
+        "曲名:Tragic ambient main menu",
+        "时长:1:40"
+      ]
+    },
+    {
+      "file": "bgm/sirens-in-darkness.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_suspense_sirens_in_darkness",
+      "sha256": "22cc1d6a470389fa93516004633c6498cfa8f9b84c1de81797df1e2762453395",
+      "source_file": "https://opengameart.org/sites/default/files/012_Sirens_in_Darkness_0.mp3",
+      "source_sha256": "54c1abdd5ca5d67cf43c29bdf9d8332510dd1d74e8498569e5d9a2824a77079e",
+      "tag": "mysterious_slow",
+      "tags": [
+        "悬疑",
+        "钢琴",
+        "慢速",
+        "氛围",
+        "探索",
+        "曲名:Sirens in Darkness",
+        "时长:3:50"
+      ]
+    }
+  ],
+  "default_license": {
+    "confirmed_by_user": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "spdx": "CC0-1.0",
+    "terms_note": "Per-track authors and source releases are recorded in licenses."
+  },
+  "library": {
+    "id": "n2s_suspense",
+    "name": "悬疑与暗黑"
+  },
+  "licenses": {
+    "n2s_suspense_airy": {
+      "author": "SRG774",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "Airy. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_creepy": {
+      "author": "TokyoGeisha",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/creepy",
+      "spdx": "CC0-1.0",
+      "terms_note": "Creepy. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_dark_cavern_ambient": {
+      "author": "Paul Wortmann",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-cavern-ambient",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dark Cavern Ambient. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_darkest_hour": {
+      "author": "Indieteur",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/darkest-hour",
+      "spdx": "CC0-1.0",
+      "terms_note": "Darkest Hour. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_deep_as_it_gets": {
+      "author": "mutantleg",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/deep-as-it-gets",
+      "spdx": "CC0-1.0",
+      "terms_note": "Deep as it gets. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_deep_space_array": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/deep-space-array",
+      "spdx": "CC0-1.0",
+      "terms_note": "Deep Space Array. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_dream_2_ambience": {
+      "author": "TokyoGeisha",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dream-2-ambience",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dream 2 Ambience. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_dungeon_ambience": {
+      "author": "yd",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dungeon-ambience",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dungeon Ambience. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_echoes_of_the_past": {
+      "author": "isaiah658",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/echoes-of-the-past",
+      "spdx": "CC0-1.0",
+      "terms_note": "Echoes of the Past. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_emptycity_background_music": {
+      "author": "yd",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/emptycity-background-music",
+      "spdx": "CC0-1.0",
+      "terms_note": "EmptyCity: Background Music. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_horror_cliche": {
+      "author": "Indieteur",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/horror-cliche",
+      "spdx": "CC0-1.0",
+      "terms_note": "Horror Cliche. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_night_of_the_streets_horrorsuspense": {
+      "author": "nene",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/night-of-the-streets-horrorsuspense",
+      "spdx": "CC0-1.0",
+      "terms_note": "Night of the Streets [Horror/Suspense]. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_ps2_horror_mystery_ambient_theme": {
+      "author": "Tarush Singhal",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/ps2-horror-mystery-ambient-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "PS2 horror / mystery ambient theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_pulse": {
+      "author": "SRG774",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "Pulse. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_puppet_warehouse": {
+      "author": "section31",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/puppet-warehouse",
+      "spdx": "CC0-1.0",
+      "terms_note": "Puppet Warehouse. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_sector": {
+      "author": "SRG774",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "Sector. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_sirens_in_darkness": {
+      "author": "cynicmusic",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/sirens-in-darkness",
+      "spdx": "CC0-1.0",
+      "terms_note": "Sirens in Darkness. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_space_graveyard_ambient_track": {
+      "author": "TinyWorlds",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/space-graveyard-ambient-track",
+      "spdx": "CC0-1.0",
+      "terms_note": "Space Graveyard - Ambient Track. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_tragic_ambient_main_menu": {
+      "author": "brandon75689 (Submitted by HaelDB )",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tragic-ambient-main-menu",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tragic ambient main menu. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_transmission": {
+      "author": "SRG774",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "Transmission. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_suspense_urgent": {
+      "author": "SRG774",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "Urgent. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    }
+  }
+}

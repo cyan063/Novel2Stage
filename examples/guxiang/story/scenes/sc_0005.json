@@ -1,0 +1,1785 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_guxianglaowu.afternoon",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_49988f01",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "wipe_lr"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_635a62cf",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.tense_mid",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_49424041",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "surprised",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_55108602",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "stand",
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_8d3df5a1",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "stand",
+      "actor": "char_narrator_self",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "我见有人进来慌忙起身",
+      "expression": "surprised",
+      "extensions": {},
+      "id": "b_176ff5d4",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2975,
+          "char_start": 2937,
+          "match": "exact",
+          "segment": "p_000054.s01"
+        }
+      ],
+      "target": null,
+      "text": "一日是天气很冷的午后，我吃过午饭，坐着喝茶，觉得外面有人进来了，便回头去看。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_23dc764d",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2998,
+          "char_start": 2975,
+          "match": "exact",
+          "segment": "p_000054.s01"
+        }
+      ],
+      "target": null,
+      "text": "我看时，不由的非常出惊，慌忙站起身，迎着走去。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_4e513426",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": "middle_aged"
+    },
+    {
+      "action": "enter",
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土外貌变化巨大",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_7e66a39f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3008,
+          "char_start": 3000,
+          "match": "exact",
+          "segment": "p_000055.s01"
+        }
+      ],
+      "target": null,
+      "text": "这来的便是闰土。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_d05cd541",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3034,
+          "char_start": 3008,
+          "match": "exact",
+          "segment": "p_000055.s01"
+        }
+      ],
+      "target": null,
+      "text": "虽然我一见便知道是闰土，但又不是我这记忆上的闰土了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_23827b99",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3115,
+          "char_start": 3034,
+          "match": "exact",
+          "segment": "p_000055.s01"
+        }
+      ],
+      "target": null,
+      "text": "他身材增加了一倍；先前的紫色的圆脸，已经变作灰黄，而且加上了很深的皱纹；眼睛也像他父亲一样，周围都肿得通红，这我知道，在海边种地的人，终日吹着海风，大抵是这样的。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_6cac908a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3191,
+          "char_start": 3115,
+          "match": "exact",
+          "segment": "p_000055.s01"
+        }
+      ],
+      "target": null,
+      "text": "他头上是一顶破毡帽，身上只一件极薄的棉衣，浑身瑟索着；手里提着一个纸包和一枝长烟管，那手也不是我所记得的红活圆实的手，却又粗又笨而且开裂，像是松树皮了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_1014d370",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_narrator_self",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "我兴奋但不知如何开口",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_097627a9",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3214,
+          "char_start": 3193,
+          "match": "exact",
+          "segment": "p_000056.s01"
+        }
+      ],
+      "target": null,
+      "text": "我这时很兴奋，但不知道怎么说才好，只是说：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_c210212b",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3232,
+          "char_start": 3216,
+          "match": "exact",
+          "segment": "p_000057.s01"
+        }
+      ],
+      "speaker": "char_narrator_self",
+      "speaker_evidence": "implicit",
+      "target": "char_runtu",
+      "text": "‘阿！闰土哥，——你来了？……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "thinking",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_32e9bb98",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_narrator_self",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "我欲言又止",
+      "expression": "thinking",
+      "extensions": {},
+      "id": "b_b98a1806",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3266,
+          "char_start": 3234,
+          "match": "exact",
+          "segment": "p_000058.s01"
+        }
+      ],
+      "target": null,
+      "text": "我接着便有许多话，想要连珠一般涌出：角鸡、跳鱼儿、贝壳、猹，……",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_8800c4ad",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3279,
+          "char_start": 3266,
+          "match": "exact",
+          "segment": "p_000058.s01"
+        }
+      ],
+      "target": null,
+      "text": "但又总觉得被什么挡着似的。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_4aa762dc",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3294,
+          "char_start": 3279,
+          "match": "exact",
+          "segment": "p_000058.s01"
+        }
+      ],
+      "target": null,
+      "text": "单在脑里面回旋，吐不出口外去。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "hurt",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_bc1d35fa",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "stand",
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_5fb56a95",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "stand",
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土站住神情复杂",
+      "expression": "hurt",
+      "extensions": {},
+      "id": "b_63cfe657",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3325,
+          "char_start": 3296,
+          "match": "exact",
+          "segment": "p_000059.s01"
+        }
+      ],
+      "target": "char_narrator_self",
+      "text": "他站住了，脸上现出欢喜和凄凉的神情；动着嘴唇，却没有作声。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_78781797",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3343,
+          "char_start": 3325,
+          "match": "exact",
+          "segment": "p_000059.s01"
+        }
+      ],
+      "target": null,
+      "text": "他的态度终于恭敬起来了，分明的叫道：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "gloomy",
+      "extensions": {},
+      "id": "b_1d549d65",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3352,
+          "char_start": 3345,
+          "match": "exact",
+          "segment": "p_000060.s01"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "implicit",
+      "target": "char_narrator_self",
+      "text": "‘老爷！……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "hurt",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_b3c37749",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "condition": null,
+      "extensions": {},
+      "id": "b_choice_runtu_reunion",
+      "options": [
+        {
+          "blocks": [
+            {
+              "action": null,
+              "actor": "char_narrator_self",
+              "condition": null,
+              "confidence": 0.85,
+              "event_summary": "我感到与闰土隔了厚障壁",
+              "expression": "hurt",
+              "extensions": {},
+              "id": "b_70566b55",
+              "layout": "default",
+              "presentation": "excerpt",
+              "source_refs": [
+                {
+                  "char_end": 3387,
+                  "char_start": 3354,
+                  "match": "exact",
+                  "segment": "p_000061.s01"
+                }
+              ],
+              "target": null,
+              "text": "我似乎打了一个寒噤；我就知道，我们之间已经隔了一层可悲的厚障壁了。",
+              "type": "narration"
+            },
+            {
+              "action": null,
+              "actor": null,
+              "condition": null,
+              "confidence": 0.85,
+              "event_summary": null,
+              "expression": null,
+              "extensions": {},
+              "id": "b_c7cee287",
+              "layout": "default",
+              "presentation": "excerpt",
+              "source_refs": [
+                {
+                  "char_end": 3394,
+                  "char_start": 3387,
+                  "match": "exact",
+                  "segment": "p_000061.s01"
+                }
+              ],
+              "target": null,
+              "text": "我也说不出话。",
+              "type": "narration"
+            }
+          ],
+          "condition": null,
+          "disabled_hint": null,
+          "extensions": {},
+          "flags": [],
+          "id": "opt_canon",
+          "lineage": "canon",
+          "set": null,
+          "text": "【原著】默然震颤，说不出话来",
+          "to": null
+        },
+        {
+          "blocks": [
+            {
+              "action": "step_forward",
+              "condition": null,
+              "confidence": 1.0,
+              "delivery": "normal",
+              "display_name_override": null,
+              "expression": "sad",
+              "extensions": {},
+              "id": "b_if_wo_reunion_01",
+              "presentation": "condensed",
+              "source_refs": [
+                {
+                  "char_end": 3394,
+                  "char_start": 3354,
+                  "match": "derived",
+                  "segment": "p_000061.s01"
+                }
+              ],
+              "speaker": "char_narrator_self",
+              "speaker_evidence": null,
+              "target": "char_runtu",
+              "text": "“闰土哥！怎的连你也这样称呼我？我们还像从前一样！”",
+              "type": "dialogue"
+            },
+            {
+              "action": "bow",
+              "condition": null,
+              "confidence": 1.0,
+              "delivery": "normal",
+              "display_name_override": null,
+              "expression": "awkward",
+              "extensions": {},
+              "id": "b_if_runtu_reunion_01",
+              "presentation": "condensed",
+              "source_refs": [
+                {
+                  "char_end": 3394,
+                  "char_start": 3354,
+                  "match": "derived",
+                  "segment": "p_000061.s01"
+                }
+              ],
+              "speaker": "char_runtu",
+              "speaker_evidence": null,
+              "target": "char_narrator_self",
+              "text": "“阿……使不得，使不得，这却如何使得……”",
+              "type": "dialogue"
+            }
+          ],
+          "condition": null,
+          "disabled_hint": null,
+          "extensions": {},
+          "flags": [
+            "challenged_barrier"
+          ],
+          "id": "opt_if_hold_hands",
+          "lineage": "derived",
+          "set": {
+            "challenged_barrier": true,
+            "warmth+": 10
+          },
+          "text": "【IF·破壁】上前一步握住他皲裂的手：“闰土哥，休叫什么老爷！”",
+          "to": null
+        },
+        {
+          "blocks": [
+            {
+              "action": "give",
+              "condition": null,
+              "confidence": 1.0,
+              "delivery": "normal",
+              "display_name_override": null,
+              "expression": "happy",
+              "extensions": {},
+              "id": "b_if_wo_reunion_02",
+              "presentation": "condensed",
+              "source_refs": [
+                {
+                  "char_end": 3394,
+                  "char_start": 3354,
+                  "match": "derived",
+                  "segment": "p_000061.s01"
+                }
+              ],
+              "speaker": "char_narrator_self",
+              "speaker_evidence": null,
+              "target": "char_runtu",
+              "text": "“闰土哥，不必生分。屋里这些桌椅木器，你只管挑用得着的带回去。”",
+              "type": "dialogue"
+            }
+          ],
+          "condition": "gifted_gloves == true",
+          "disabled_hint": "需先在杨二嫂来访时主动赠予旧手套",
+          "extensions": {},
+          "flags": [],
+          "id": "opt_if_gift_talk",
+          "lineage": "derived",
+          "set": {
+            "warmth+": 20
+          },
+          "text": "【IF·温情】提及刚送给杨二嫂旧物，请闰土也挑几件趁手器物",
+          "to": null
+        }
+      ],
+      "prompt": "闰土恭敬地叫了一声“老爷！……”，面对这道无形的隔膜，你决定——",
+      "source_refs": [
+        {
+          "char_end": 3394,
+          "char_start": 3354,
+          "match": "exact",
+          "segment": "p_000061.s01"
+        }
+      ],
+      "type": "choice"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_shuisheng",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_29d51499",
+      "position": "R2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "move",
+      "condition": null,
+      "duration": 0.2,
+      "expression": null,
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_985b7951",
+      "position": null,
+      "to_position": "R1",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "turn_away",
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土回头对水生说话",
+      "expression": null,
+      "extensions": {},
+      "id": "b_ffa6d6b7",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3403,
+          "char_start": 3396,
+          "match": "exact",
+          "segment": "p_000062.s01"
+        }
+      ],
+      "target": "char_shuisheng",
+      "text": "他回过头去说：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "serious",
+      "extensions": {},
+      "id": "b_86f02263",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3414,
+          "char_start": 3403,
+          "match": "exact",
+          "segment": "p_000062.s02"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_shuisheng",
+      "text": "‘水生，给老爷磕头。’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "move",
+      "condition": null,
+      "duration": 0.2,
+      "expression": null,
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_ca3e3870",
+      "position": null,
+      "to_position": "R1",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "take",
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土拖出躲在背后的水生",
+      "expression": null,
+      "extensions": {},
+      "id": "b_7a5f7233",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3455,
+          "char_start": 3414,
+          "match": "exact",
+          "segment": "p_000062.s03"
+        }
+      ],
+      "target": "char_shuisheng",
+      "text": "便拖出躲在背后的孩子来，这正是一个二十年前的闰土，只是黄瘦些，颈子上没有银圈罢了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.8,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "awkward",
+      "extensions": {},
+      "id": "b_d2c18616",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3479,
+          "char_start": 3455,
+          "match": "exact",
+          "segment": "p_000062.s04"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "implicit",
+      "target": "char_narrator_self",
+      "text": "‘这是第五个孩子，没有见过世面，躲躲闪闪。……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_muqin",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": "SL",
+      "id": "b_ccf2ea6c",
+      "position": "L2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "enter",
+      "actor": "char_muqin",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "母亲和宏儿下楼来到现场",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_7c70b953",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3502,
+          "char_start": 3481,
+          "match": "exact",
+          "segment": "p_000063.s01"
+        }
+      ],
+      "target": null,
+      "text": "母亲和宏儿下楼来了，他们大约也听到了声音。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_274eafb5",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3535,
+          "char_start": 3504,
+          "match": "exact",
+          "segment": "p_000064.s01"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_muqin",
+      "text": "‘老太太。信是早收到了。我实在喜欢的了不得，知道老爷回来……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_d2d86792",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_d598ecf1",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3539,
+          "char_start": 3535,
+          "match": "exact",
+          "segment": "p_000064.s02"
+        }
+      ],
+      "target": null,
+      "text": "闰土说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_7bd0a913",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3576,
+          "char_start": 3541,
+          "match": "exact",
+          "segment": "p_000065.s01"
+        }
+      ],
+      "speaker": "char_muqin",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_runtu",
+      "text": "‘阿，你怎的这样客气起来。你们先前不是哥弟称呼么？还是照旧：迅哥儿。’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_muqin",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_69ab4153",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3583,
+          "char_start": 3576,
+          "match": "exact",
+          "segment": "p_000065.s02"
+        }
+      ],
+      "target": null,
+      "text": "母亲高兴的说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "awkward",
+      "extensions": {},
+      "id": "b_15006706",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3615,
+          "char_start": 3585,
+          "match": "exact",
+          "segment": "p_000066.s01"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_muqin",
+      "text": "‘阿呀，老太太真是……这成什么规矩。那时是孩子，不懂事……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "move",
+      "condition": null,
+      "duration": 0.2,
+      "expression": null,
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_a04c2508",
+      "position": null,
+      "to_position": "R1",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_7c3ed4b8",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "give",
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_4b5a35ab",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "give",
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土叫水生上来打拱",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_419bb3c6",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3646,
+          "char_start": 3615,
+          "match": "exact",
+          "segment": "p_000066.s02"
+        }
+      ],
+      "target": "char_shuisheng",
+      "text": "闰土说着，又叫水生上来打拱，那孩子却害羞，紧紧的只贴在他背后。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_fb86a627",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3682,
+          "char_start": 3648,
+          "match": "exact",
+          "segment": "p_000067.s01"
+        }
+      ],
+      "speaker": "char_muqin",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_runtu",
+      "text": "‘他就是水生？第五个？都是生人，怕生也难怪的；还是宏儿和他去走走。’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_muqin",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_86729100",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3686,
+          "char_start": 3682,
+          "match": "exact",
+          "segment": "p_000067.s02"
+        }
+      ],
+      "target": null,
+      "text": "母亲说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_honger",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": "SL",
+      "id": "b_028f1ce9",
+      "position": "L3",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_shuisheng",
+      "command": "move",
+      "condition": null,
+      "duration": 0.32,
+      "expression": null,
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_78cdb0c2",
+      "position": null,
+      "to_position": "M",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "move",
+      "condition": null,
+      "duration": 0.35,
+      "expression": null,
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_439f9c79",
+      "position": null,
+      "to_position": "R1",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_honger",
+      "command": "move",
+      "condition": null,
+      "duration": 0.35,
+      "expression": null,
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_ab4d4ab6",
+      "position": null,
+      "to_position": "R2",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "asset": null,
+      "backstage": false,
+      "character": "char_honger",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_eb23703d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "actor": "char_honger",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "宏儿招水生一起出去",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_2a016491",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3716,
+          "char_start": 3688,
+          "match": "exact",
+          "segment": "p_000068.s01"
+        }
+      ],
+      "target": "char_shuisheng",
+      "text": "宏儿听得这话，便来招水生，水生却松松爽爽同他一路出去了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_c959eccc",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3753,
+          "char_start": 3716,
+          "match": "exact",
+          "segment": "p_000068.s01"
+        }
+      ],
+      "target": null,
+      "text": "母亲叫闰土坐，他迟疑了一回，终于就了坐，将长烟管靠在桌旁，递过纸包来，说：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "awkward",
+      "extensions": {},
+      "id": "b_1605b449",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3788,
+          "char_start": 3755,
+          "match": "exact",
+          "segment": "p_000069.s01"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "implicit",
+      "target": "char_narrator_self",
+      "text": "‘冬天没有什么东西了。这一点干青豆倒是自家晒在那里的，请老爷……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_10e07ff4",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_narrator_self",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "我询问闰土景况",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_40e57b71",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3798,
+          "char_start": 3790,
+          "match": "exact",
+          "segment": "p_000070.s01"
+        }
+      ],
+      "target": "char_runtu",
+      "text": "我问问他的景况。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_76ef0350",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3804,
+          "char_start": 3798,
+          "match": "exact",
+          "segment": "p_000070.s01"
+        }
+      ],
+      "target": null,
+      "text": "他只是摇头。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.8,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "sad",
+      "extensions": {},
+      "id": "b_2a603876",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3889,
+          "char_start": 3806,
+          "match": "exact",
+          "segment": "p_000071.s01"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "implicit",
+      "target": "char_narrator_self",
+      "text": "‘非常难。第六个孩子也会帮忙了，却总是吃不够……又不太平……什么地方都要钱，没有定规……收成又坏。种出东西来，挑去卖，总要捐几回钱，折了本；不去卖，又只能烂掉。……’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "gloomy",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_45e59574",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土沉默吸烟",
+      "expression": "gloomy",
+      "extensions": {},
+      "id": "b_233371be",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3921,
+          "char_start": 3891,
+          "match": "exact",
+          "segment": "p_000072.s01"
+        }
+      ],
+      "target": null,
+      "text": "他只是摇头；脸上虽然刻着许多皱纹，却全然不动，仿佛石像一般。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_e14974ba",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3956,
+          "char_start": 3921,
+          "match": "exact",
+          "segment": "p_000072.s01"
+        }
+      ],
+      "target": null,
+      "text": "他大约只是觉得苦，却又形容不出，沉默了片时，便拿起烟管来默默的吸烟了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": "char_muqin",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "母亲询问闰土情况",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_6da5b8ce",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4001,
+          "char_start": 3958,
+          "match": "exact",
+          "segment": "p_000073.s01"
+        }
+      ],
+      "target": "char_runtu",
+      "text": "母亲问他，知道他的家里事务忙，明天便得回去；又没有吃过午饭，便叫他自己到厨下炒饭吃去。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_33aefb8e",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "sfx.sigh",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_d9b1977b",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_runtu",
+      "command": "hide",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_c7fe9140",
+      "position": null,
+      "to_position": "SR",
+      "transition": {
+        "duration": 0.35,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_honger",
+      "command": "move",
+      "condition": null,
+      "duration": 0.32,
+      "expression": null,
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_f480d507",
+      "position": null,
+      "to_position": "R1",
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "leave",
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土离开去厨房",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_6be4d44f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4049,
+          "char_start": 4003,
+          "match": "exact",
+          "segment": "p_000074.s01"
+        }
+      ],
+      "target": null,
+      "text": "他出去了；母亲和我都叹息他的景况：多子、饥荒、苛税、兵、匪、官、绅，都苦得他像一个木偶人了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_388888d6",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4081,
+          "char_start": 4049,
+          "match": "exact",
+          "segment": "p_000074.s01"
+        }
+      ],
+      "target": null,
+      "text": "母亲对我说，凡是不必搬走的东西，尽可以送他，可以听他自己去拣择。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土拣选物品",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_400867e9",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4118,
+          "char_start": 4083,
+          "match": "exact",
+          "segment": "p_000075.s01"
+        }
+      ],
+      "target": null,
+      "text": "下午，他拣好了几件东西：两条长桌，四个椅子，一副香炉和烛台，一杆抬秤。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_a47a4737",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4168,
+          "char_start": 4118,
+          "match": "exact",
+          "segment": "p_000075.s01"
+        }
+      ],
+      "target": null,
+      "text": "他又要所有的草灰（我们这里煮饭是烧稻草的，那灰，可以做沙地的肥料），待我们启程的时候，他用船来载去。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": "char_runtu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "闰土带水生离开",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_999cd52f",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4206,
+          "char_start": 4170,
+          "match": "exact",
+          "segment": "p_000076.s01"
+        }
+      ],
+      "target": null,
+      "text": "夜间，我们又谈些闲天，都是无关紧要的话；第二天早晨，他就领了水生回去了。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {
+    "char_runtu": "middle_aged"
+  },
+  "extensions": {},
+  "id": "sc_0005",
+  "location_id": "loc_guxianglaowu",
+  "mood": [
+    "tense",
+    "melancholy"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0006"
+    }
+  ],
+  "source_span": {
+    "from": "p_000054",
+    "to": "p_000076"
+  },
+  "time_of_day": "afternoon",
+  "timeline": "present",
+  "title": "中年闰土重逢",
+  "type": "branching",
+  "weather": "unknown"
+}

@@ -1,0 +1,7 @@
+作品名：{{ work_title }}
+
+<source>
+{% for p in paragraphs -%}
+[{{ p.id }}] {{ p.text }}
+{% endfor -%}
+</source>

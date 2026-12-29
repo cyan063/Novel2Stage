@@ -1,0 +1,14 @@
+{
+  "id": "preset_wuxia",
+  "name": "江湖刀剑（武侠预设）",
+  "version": "1.0.0",
+  "author": "Novel2Stage",
+  "license": "CC0-1.0",
+  "description": "交锋时快速切镜，在刀剑与风声中突出对峙感。",
+  "visual_style": "古典武侠工笔淡彩，墨色线条有提按，靛青与竹青配少量朱砂，薄绢质感，冷暖分明的侧光与疏朗的明暗层次。",
+  "fx_genre": "武侠",
+  "music_preference": "古风、武侠",
+  "fx": [],
+  "style": "wuxia_cold",
+  "libraries": []
+}

@@ -1,0 +1,55 @@
+[project]
+name = "novel2stage"
+version = "0.1.0"
+description = "Turn novels into playable visual-novel story packages."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "pydantic>=2.7",
+    "charset-normalizer>=3.3",
+    "typer>=0.12",
+    "pypinyin>=0.53",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "Pillow>=10.3",
+]
+
+[project.scripts]
+n2s = "n2s.cli.main:app"
+
+[project.optional-dependencies]
+vectors = ["numpy>=1.26", "onnxruntime>=1.20", "tokenizers>=0.20,<2"]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6",
+    "ruff>=0.6",
+    "zhconv>=1.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/n2s"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"spec/vocab" = "n2s/spec/vocab"
+"python/prompts" = "n2s/prompts"
+"plugins/libraries/cc0_fx_foley" = "n2s/data/cc0_fx_foley"
+"plugins/libraries/n2s_story_music" = "n2s/data/n2s_story_music"
+"plugins/libraries/n2s_story_backgrounds" = "n2s/data/n2s_story_backgrounds"
+"plugins/libraries/n2s_portraits" = "n2s/data/n2s_portraits"
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["python"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]

@@ -1,0 +1,13 @@
+{
+  "title": "ContinuityResponse", "type": "object", "additionalProperties": false,
+  "required": ["frames"], "properties": {"frames": {"type": "array", "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["first","last","evidence","time","place","cast","change"],
+    "properties": {
+      "first":{"type":"integer"}, "last":{"type":"integer"}, "evidence":{"type":"string"},
+      "time":{"enum":["now","remembered","imagined"]}, "place":{"type":"string"},
+      "cast":{"type":"array","items":{"type":"string"}},
+      "change":{"enum":["continue","time","place","cast"]}
+    }
+  }}}
+}

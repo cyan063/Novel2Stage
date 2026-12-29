@@ -1,0 +1,405 @@
+{
+  "library": {
+    "id": "n2s_bg_neon",
+    "name": "霓虹街区与交通",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_city1": {
+      "author": "LazyNeonStudio",
+      "source_url": "https://lazyneonstudio.itch.io/night-city-backgrounds-vol1",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。只取原版横图，不含工作室名称和标志。"
+    },
+    "lic_bg_city2": {
+      "author": "LazyNeonStudio",
+      "source_url": "https://lazyneonstudio.itch.io/night-city-backgrounds-vol2",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。只取原版横图，不含工作室名称和标志。"
+    }
+  },
+  "archives": {
+    "city1": {
+      "license_ref": "lic_bg_city1",
+      "source_file": "https://lazyneonstudio.itch.io/night-city-backgrounds-vol1/file/20740040",
+      "source_sha256": "b0b7c6e163bc2a9a7a185fbd2ea5fc6216b498354d393519cb0ff11ba8b76668"
+    },
+    "city2": {
+      "license_ref": "lic_bg_city2",
+      "source_file": "https://lazyneonstudio.itch.io/night-city-backgrounds-vol2/file/20740076",
+      "source_sha256": "757b98c682e26820555caf4785f96ea58e6c5d105a10fb0dcea2a4f26c302323"
+    }
+  },
+  "output_width": 1536,
+  "assets": [
+    {
+      "file": "bg/neon_arcade.webp",
+      "kind": "background",
+      "location": "neon_arcade",
+      "tags": [
+        "游戏厅",
+        "电玩城",
+        "街机厅"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-arcade.png",
+      "source_sha256": "fb9b5020bceabd4347ee3382529d758af8c226cc33c4f1fe070a26448fdf8070",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_back_alley.webp",
+      "kind": "background",
+      "location": "neon_back_alley",
+      "tags": [
+        "霓虹后巷",
+        "后巷",
+        "暗巷"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-back-alley.png",
+      "source_sha256": "d9052e8751ac78288d41444d6f63552b5e13bcdaf8dc785e7c1a8d1cae91c96f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_bedroom.webp",
+      "kind": "background",
+      "location": "neon_bedroom",
+      "tags": [
+        "都市卧室",
+        "卧室",
+        "卧房"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-bedroom.png",
+      "source_sha256": "4d71b82787cf5446b82377d0aadb7f14e21420b4ba910caaa04c3102a35a0793",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_corner_store.webp",
+      "kind": "background",
+      "location": "neon_corner_store",
+      "tags": [
+        "便利店门口",
+        "便利店",
+        "超市门口"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-corner-store.png",
+      "source_sha256": "9302f7ee0ba299d877e7148b939e52c12977ad61a112bebb46e0ae3e2acce162",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_crosswalk.webp",
+      "kind": "background",
+      "location": "neon_crosswalk",
+      "tags": [
+        "十字路口",
+        "斑马线",
+        "路口"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-crosswalk.png",
+      "source_sha256": "4f44c984b19bc090b39d0c932f5618b485df12f2c7cb1bb7bfb8ef32f62d6cdf",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_dusk_skyline.webp",
+      "kind": "background",
+      "location": "neon_dusk_skyline",
+      "tags": [
+        "暮色天际线",
+        "城市天际线",
+        "城市远景"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-dusk-skyline.png",
+      "source_sha256": "3c292580cd66ed99d18771ed92ac226980ba7b31310367c152121a20655e79f5",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/neon_harbor.webp",
+      "kind": "background",
+      "location": "neon_harbor",
+      "tags": [
+        "城市海港",
+        "现代港口",
+        "港湾"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-harbor.png",
+      "source_sha256": "be1455fa2e77f0d98f25fdd0c159ff05801b51cf10b22bd7c07b51089249202f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_highway.webp",
+      "kind": "background",
+      "location": "neon_highway",
+      "tags": [
+        "高架公路",
+        "高速公路",
+        "高架桥"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-highway.png",
+      "source_sha256": "5c5266673ac13341dae2b47af9139729d7253d214855fd27c29c7e001e6dddc1",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_rainy_street.webp",
+      "kind": "background",
+      "location": "neon_rainy_street",
+      "tags": [
+        "雨夜街道",
+        "雨夜",
+        "马路",
+        "街道"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-rainy-street.png",
+      "source_sha256": "1ba1afa2258185fe8280a5a5cab475c587e57dd9a1fba40ded6b12b2778738cd",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_rooftop.webp",
+      "kind": "background",
+      "location": "neon_rooftop",
+      "tags": [
+        "城市天台",
+        "天台",
+        "楼顶",
+        "屋顶"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-rooftop.png",
+      "source_sha256": "b21afa5701887dd41a86e7520d64c267a517c801331d8aeac0f78a6a9bc04503",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_train_window.webp",
+      "kind": "background",
+      "location": "neon_train_window",
+      "tags": [
+        "电车车厢",
+        "车厢",
+        "列车",
+        "火车上",
+        "车窗"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-train-window.png",
+      "source_sha256": "92cfdbd97eac856a9672fecfb0b7960558adbd17ee96c885e954f351383ac799",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_vending_machines.webp",
+      "kind": "background",
+      "location": "neon_vending_machines",
+      "tags": [
+        "自动售货机",
+        "售货机",
+        "贩卖机"
+      ],
+      "license_ref": "lic_bg_city1",
+      "archive": "city1",
+      "member": "night-city-backgrounds-vol1/16x9/ln-bg-vending-machines.png",
+      "source_sha256": "b493a19cf68d9a2a205ef33dcadf62b11aad917d5e12b518a4ee46d9bc86c5f0",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_bus_stop.webp",
+      "kind": "background",
+      "location": "neon_bus_stop",
+      "tags": [
+        "公交站",
+        "公交车站",
+        "公交站台",
+        "公车站"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-bus-stop.png",
+      "source_sha256": "ad62af8d5e01b3c363f915c01484f69c3a6e25513f1654d8dcedd59c7945988d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_canal_bridge.webp",
+      "kind": "background",
+      "location": "neon_canal_bridge",
+      "tags": [
+        "运河桥",
+        "河上小桥",
+        "桥头"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-canal-bridge.png",
+      "source_sha256": "4e6573f4e7e17898c3e3cccc0093d634cb79f6bb840f44f41030ab3b61f72461",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_ferris_wheel.webp",
+      "kind": "background",
+      "location": "neon_ferris_wheel",
+      "tags": [
+        "摩天轮",
+        "游乐场",
+        "游乐园"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-ferris-wheel.png",
+      "source_sha256": "817051b14a6a394a3ff264619f39bb12ab41e0d8a6bdb903426798d75dab7b62",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_gas_station.webp",
+      "kind": "background",
+      "location": "neon_gas_station",
+      "tags": [
+        "加油站"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-gas-station.png",
+      "source_sha256": "b78866eae36fae43bf7224bd411a4b4e5c489ca47ee0f6347e1867834c26aade",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_laundromat.webp",
+      "kind": "background",
+      "location": "neon_laundromat",
+      "tags": [
+        "自助洗衣店",
+        "洗衣店",
+        "洗衣房"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-laundromat.png",
+      "source_sha256": "4c726e834409d27016c00fa97af1a9b65de8fd3ae1c3d3f6fba716ca6c541951",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_overpass.webp",
+      "kind": "background",
+      "location": "neon_overpass",
+      "tags": [
+        "人行天桥",
+        "天桥",
+        "过街天桥"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-overpass.png",
+      "source_sha256": "6c2c8ec552a4bfc08313f28c5f1fd662f71a2c4e36a6f2dc9fadad7e937bd137",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_parking_rooftop.webp",
+      "kind": "background",
+      "location": "neon_parking_rooftop",
+      "tags": [
+        "楼顶停车场",
+        "停车场"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-parking-rooftop.png",
+      "source_sha256": "cec148d6fc30302508af20387d5a84271e09f28975d302a46c5d92c8f470ce69",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_phone_booth.webp",
+      "kind": "background",
+      "location": "neon_phone_booth",
+      "tags": [
+        "电话亭",
+        "公用电话亭"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-phone-booth.png",
+      "source_sha256": "ebd15d098165ba5b46fb492421890bf4df35bd20864cd4a42b2eca9f6a9561b1",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_ramen_stall.webp",
+      "kind": "background",
+      "location": "neon_ramen_stall",
+      "tags": [
+        "拉面摊",
+        "面摊",
+        "小吃摊",
+        "夜市"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-ramen-stall.png",
+      "source_sha256": "460b210ff909840a9ba9ff05947c47576be7454364d05619fe8f15c326c230f7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_sign_street.webp",
+      "kind": "background",
+      "location": "neon_sign_street",
+      "tags": [
+        "霓虹商街",
+        "商业街",
+        "繁华街道"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-sign-street.png",
+      "source_sha256": "2c1f823c8b8570e031a03cbb34130deed57d1f7d1efac04753fe1437941e89aa",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_snowy_street.webp",
+      "kind": "background",
+      "location": "neon_snowy_street",
+      "tags": [
+        "雪夜步行街",
+        "步行街",
+        "雪中街道"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-snowy-street.png",
+      "source_sha256": "77980e64d70e104d4a1f60c78127573b52308b6c687d6bd2bb95eb8267fa25cc",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_subway_platform.webp",
+      "kind": "background",
+      "location": "neon_subway_platform",
+      "tags": [
+        "地铁站台",
+        "地铁站",
+        "地铁月台",
+        "站台"
+      ],
+      "license_ref": "lic_bg_city2",
+      "archive": "city2",
+      "member": "night-city-backgrounds-vol2/16x9/ln-bg-subway-platform.png",
+      "source_sha256": "89511c2210ca32c4ff88c76de9613627b2a6e056627637e1f8ed29ea34bff28c",
+      "time_of_day": "night"
+    }
+  ]
+}

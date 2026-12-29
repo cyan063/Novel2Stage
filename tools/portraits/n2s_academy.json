@@ -1,0 +1,81 @@
+{
+  "library": {
+    "id": "n2s_academy",
+    "name": "绿领带 · 学院日常"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "author": "Anna",
+    "source_url": "https://lemmasoft.renai.us/forums/viewtopic.php?p=339764",
+    "terms_note": "Public Domain - sprites (boy and girl) · 作者声明为公有领域，OpenGameArt 分图清单标注 CC0 · https://creativecommons.org/publicdomain/zero/1.0/ · Novel2Stage 已按角色身高裁切、缩放并调整透明画布。"
+  },
+  "archive": {
+    "source_file": "portraits_cc0_0.zip",
+    "source_sha256": "ec59d679500b65c198c8c6c06eb866b27f3d6bf371f44b6dd6d7fbad920e5713",
+    "download_url": "https://opengameart.org/sites/default/files/portraits_cc0_0.zip"
+  },
+  "assets": [
+    {
+      "bank_id": "boy",
+      "portrait_facing": "left",
+      "name": "浅棕发校服男生",
+      "height_cm": 176,
+      "tags": ["现代", "校园", "男", "少年", "学生", "校服", "领带", "短发", "modern", "male", "youth", "student", "uniform", "tie", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/neutral.png",
+          "source_sha256": "20715a72076539aa7ddae2b1418cbf700d5f63bfd7c882cd13b3a8f5121a541c"
+        },
+        "happy": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/smile.png",
+          "source_sha256": "b6daa739d691967fd81116db1adc3057b9a6302a4869719e23d4fd9211216dbb"
+        },
+        "angry": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/scold.png",
+          "source_sha256": "7beefb5207e55b2101c2736b3eca1dd3f68ac37e1a7fa7b7e4407e52b410814a"
+        },
+        "doubt": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/meh.png",
+          "source_sha256": "f4c3f58c026cca08cc3efce9ade543ee2f461696f23186cace11abca5d0d7209"
+        },
+        "awkward": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/betweter.png",
+          "source_sha256": "a928ad96cc390f915b193d26d4c3ecee650eda71a45da0214505588c97f0b973"
+        }
+      }
+    },
+    {
+      "bank_id": "girl",
+      "portrait_facing": "left",
+      "name": "蓝短发校服女生",
+      "height_cm": 162,
+      "tags": ["现代", "校园", "女", "少女", "学生", "校服", "领带", "短发", "modern", "female", "youth", "student", "uniform", "tie", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/Cecile/smile.png",
+          "source_sha256": "9bb92baaa56023d39b4796ea603ae39a4794ba8cbf0b24e625a007522e6b0454"
+        },
+        "shy": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/Cecile/smile blush.png",
+          "source_sha256": "21fd8d6711e243293a792dbfea5b2c15f0e32d7fa3974e52f331989f8f252f8b"
+        },
+        "surprised": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/Cecile/shy or surprise without blush.png",
+          "source_sha256": "d44680387e95b3d50659bc82f429e4f3baad0203333ee32ff2b5ec3757ecc01e"
+        },
+        "sad": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/Cecile/sad.png",
+          "source_sha256": "7794931c0c984e7de5bf8e3c451fa342e44f0b99a76a04bdaacbede961093e3f"
+        },
+        "thinking": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/Cecile/eyes closed.png",
+          "source_sha256": "e29b03118899c9ab291e972c091adfb71ca73f1f052024db1d9fd91403b37c0d"
+        },
+        "bitter": {
+          "source_file": "portraits CC0/Anna - Public Domain - sprites (boy and girl)/Cecile/relieved or sighing.png",
+          "source_sha256": "3cc487db86e0f6f589a7d76031c51e8d655dad4d2283bf63ba5b0669411c31e9"
+        }
+      }
+    }
+  ]
+}

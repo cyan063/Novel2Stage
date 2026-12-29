@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 108,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": "为演示地图中的可选人物支线创作的微型小说。",
+        "spdx": "LicenseRef-N2S-Original"
+      },
+      "normalized_sha256": "12e76f1d825063dad87231d5f716f27860c478a8c4f5a649321d6f80a77cf73e",
+      "normalizer_version": "1",
+      "origin": "渡口留灯.txt",
+      "paragraph_count": 3,
+      "raw_sha256": "12e76f1d825063dad87231d5f716f27860c478a8c4f5a649321d6f80a77cf73e",
+      "source_id": "src_0001",
+      "title": "渡口留灯"
+    }
+  ]
+}

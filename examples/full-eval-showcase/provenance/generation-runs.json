@@ -1,0 +1,2620 @@
+{
+  "runs": [
+    {
+      "finished_at": "2026-11-29T01:32:26.456060+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0001_20261129_013226_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 209,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:32:26.198857+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:33:18.417967+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0002_20261129_013318_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 196,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:33:18.178877+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:34:11.731985+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0003_20261129_013411_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 11,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 215,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:34:11.466582+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:36:17.330222+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0004_20261129_013617_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 191,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:36:17.096832+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:36:35.774168+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0005_20261129_013635_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 217,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:36:35.518568+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:36:55.886072+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0006_20261129_013655_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 188,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:36:55.659830+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:37:13.241523+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0007_20261129_013713_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 3,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 190,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:37:13.024284+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:38:01.110072+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0008_20261129_013801_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 4,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 195,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:38:00.884657+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:38:21.940630+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0009_20261129_013821_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 201,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:38:21.696761+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:38:51.242637+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0010_20261129_013851_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 189,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:38:51.017501+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:39:14.103529+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0011_20261129_013914_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 216,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:39:13.840237+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:51:34.500108+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0012_20261129_015134_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 217,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:51:34.243475+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:51:37.501928+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0013_20261129_015137_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 199,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:51:37.275068+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:02:30.888653+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0014_20261129_020230_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 202,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:02:30.646585+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:02:34.014068+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0015_20261129_020234_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 207,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:02:33.783267+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:03:25.330128+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0016_20261129_020325_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 15,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 11,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 218,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:03:25.054559+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:03:26.502855+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0017_20261129_020326_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 3,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 203,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:03:26.273989+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:23:50.877375+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0018_20261129_022350_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 18,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 226,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:23:50.595335+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T14:51:14.244970+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0019_20261129_145114_001eaf",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 20,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 12,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 234,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T14:51:13.933801+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T15:16:53.568423+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0020_20261129_151653_f7bdf4",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 221,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T15:16:53.303487+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T15:17:54.108624+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0021_20261129_151754_f7bdf4",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 3,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 213,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T15:17:53.855444+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T15:54:10.969827+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0022_20261129_155410_f7bdf4",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 223,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T15:54:10.704892+00:00"
+    },
+    {
+      "finished_at": "2026-11-30T06:41:37.785160+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0023_20261130_064137_f7bdf4",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 236,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-30T06:41:37.501464+00:00"
+    },
+    {
+      "finished_at": "2026-11-30T06:52:02.826855+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0024_20261130_065202_f7bdf4",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 229,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-30T06:52:02.551396+00:00"
+    }
+  ]
+}

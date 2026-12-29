@@ -1,0 +1,56 @@
+# 复制为 n2s.toml 后填写。n2s.toml 不要提交到仓库（含端点信息和预算）。
+
+[project]
+title = "故乡"
+language = "zh-Hans"
+
+[privacy]
+# 远程端点默认关闭：原文会离开本机。确认后改成 true，或每次命令行加 --allow-remote
+allow_remote = false
+
+[cache]
+dir = ".n2s/cache"
+
+[assets]
+chain = ["local_library", "placeholder"]
+library_dirs = []
+min_score = 0.5
+pin = true
+
+[llm]
+default_endpoint = "deepseek"
+concurrency = 4
+temperature = 0
+max_repair_attempts = 2
+
+# 默认导入模型（Q3）。价格单位：元 / 百万 token，用于费用估算和预算上限。
+[[llm.endpoints]]
+name = "deepseek"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+api_key_env = "DEEPSEEK_API_KEY"
+locality = "remote"
+supports_json_schema = true
+max_context_tokens = 64000
+price_per_mtok_in = 2.0
+price_per_mtok_out = 8.0
+
+[[llm.endpoints]]
+name = "qwen"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+model = "qwen-plus"
+api_key_env = "DASHSCOPE_API_KEY"
+locality = "remote"
+supports_json_schema = true
+max_context_tokens = 128000
+price_per_mtok_in = 0.8
+price_per_mtok_out = 2.0
+
+# 本地模型：显存/内存不够时用它做离线冒烟。
+[[llm.endpoints]]
+name = "local"
+base_url = "http://127.0.0.1:11434/v1"
+model = "qwen3.5:9b"
+locality = "local"
+supports_json_schema = false
+max_context_tokens = 32768

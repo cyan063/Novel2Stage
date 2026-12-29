@@ -1,0 +1,252 @@
+{
+  "library": {
+    "id": "n2s_bg_crypt",
+    "name": "彩绘遗址与地宫",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_ruins": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-ruins-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_cells": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-dungeon-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "ruins": {
+      "license_ref": "lic_bg_ruins",
+      "source_file": "https://the-outlander.itch.io/free-ruins-backgrounds/file/7030834",
+      "source_sha256": "416f857eaf22dcf866f961e1694b7c900ef777b5f346a8038cef29685f266a6c"
+    },
+    "cells": {
+      "license_ref": "lic_bg_cells",
+      "source_file": "https://the-outlander.itch.io/free-dungeon-backgrounds/file/7110554",
+      "source_sha256": "cb95fb862d25c259d2ad7561565c63a4a31070040ee962f5463e6f4d8ca46e36"
+    }
+  },
+  "output_width": 1536,
+  "assets": [
+    {
+      "file": "bg/marble_ruins_01.webp",
+      "kind": "background",
+      "location": "marble_ruins",
+      "tags": [
+        "石柱遗址 01",
+        "石柱遗址",
+        "神庙废墟",
+        "石柱废墟",
+        "古代遗址"
+      ],
+      "license_ref": "lic_bg_ruins",
+      "archive": "ruins",
+      "member": "Ruins Background 1.png",
+      "source_sha256": "01024e97fa18f0b89fa9a9ea7e7d085b340029c417b572a57c43a22bd40117ea"
+    },
+    {
+      "file": "bg/marble_ruins_02.webp",
+      "kind": "background",
+      "location": "marble_ruins",
+      "tags": [
+        "石柱遗址 02",
+        "石柱遗址",
+        "神庙废墟",
+        "石柱废墟",
+        "古代遗址"
+      ],
+      "license_ref": "lic_bg_ruins",
+      "archive": "ruins",
+      "member": "Ruins Background 2.png",
+      "source_sha256": "92f02bf998ee9089a6e9275c7a3cfa43fea3d6c1f65e3e09a408ab977de83391"
+    },
+    {
+      "file": "bg/marble_ruins_03.webp",
+      "kind": "background",
+      "location": "marble_ruins",
+      "tags": [
+        "石柱遗址 03",
+        "石柱遗址",
+        "神庙废墟",
+        "石柱废墟",
+        "古代遗址"
+      ],
+      "license_ref": "lic_bg_ruins",
+      "archive": "ruins",
+      "member": "Ruins Background 3.png",
+      "source_sha256": "9e7cb339a765c6abffb49e6d5148d427ec46e01edc9607e2e33cd88d5a7d6842"
+    },
+    {
+      "file": "bg/marble_ruins_04.webp",
+      "kind": "background",
+      "location": "marble_ruins",
+      "tags": [
+        "石柱遗址 04",
+        "石柱遗址",
+        "神庙废墟",
+        "石柱废墟",
+        "古代遗址"
+      ],
+      "license_ref": "lic_bg_ruins",
+      "archive": "ruins",
+      "member": "Ruins Background 4.png",
+      "source_sha256": "1f329ab1c5c7f87b4fd4da2a9e09df8dc5a8a7ebb2139f638a60dbd8f6eba50d"
+    },
+    {
+      "file": "bg/crypt_gate.webp",
+      "kind": "background",
+      "location": "crypt_gate",
+      "tags": [
+        "墓穴入口",
+        "墓穴",
+        "地下墓室入口"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 1.png",
+      "source_sha256": "953d1d8b98954baeaaf04eaf3ae8e96b7a03e956a4e91da780483ecf85b92b3d"
+    },
+    {
+      "file": "bg/crypt_chamber.webp",
+      "kind": "background",
+      "location": "crypt_chamber",
+      "tags": [
+        "十字墓室",
+        "墓室"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 3.png",
+      "source_sha256": "4f9dc1867ca8788206e751673df3c4cb813f13f7218089932eeb719ff4c5b0f2"
+    },
+    {
+      "file": "bg/crypt_tunnel.webp",
+      "kind": "background",
+      "location": "crypt_tunnel",
+      "tags": [
+        "墓道入口",
+        "墓道"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 4.png",
+      "source_sha256": "393991edd30a0124ff149ddfeb3e3a3105f8bd7eb1f33949c08fe80efa95b89f"
+    },
+    {
+      "file": "bg/crypt_hall.webp",
+      "kind": "background",
+      "location": "crypt_hall",
+      "tags": [
+        "火把石厅",
+        "地宫大厅"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 5.png",
+      "source_sha256": "b80fea49d8038008e46c0a9af03991d2082c3cf531d832fe36f9835f1a65bf0e"
+    },
+    {
+      "file": "bg/crypt_door.webp",
+      "kind": "background",
+      "location": "crypt_door",
+      "tags": [
+        "地下石门",
+        "石门"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 6.png",
+      "source_sha256": "06efef8acb42dd20b9cfe13c6dd48d7eeb96ea56effe07e23a01c997837f3956"
+    },
+    {
+      "file": "bg/crypt_cell.webp",
+      "kind": "background",
+      "location": "crypt_cell",
+      "tags": [
+        "青光牢房",
+        "囚室",
+        "牢房"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 7.png",
+      "source_sha256": "2cbdec1ddd8bb03d2c338dccfb78e39336c19cceb7bdeff9a8470c347bf18a12"
+    },
+    {
+      "file": "bg/crypt_chapel.webp",
+      "kind": "background",
+      "location": "crypt_chapel",
+      "tags": [
+        "彩窗密室",
+        "地下礼拜堂"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 8.png",
+      "source_sha256": "af6d6bc3e843c7a2aea49743687f1fe8cacae537dd76952a6e5c357ce5f00e20"
+    },
+    {
+      "file": "bg/crypt_barrels.webp",
+      "kind": "background",
+      "location": "crypt_barrels",
+      "tags": [
+        "木桶地窖",
+        "地窖",
+        "酒窖"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 9.png",
+      "source_sha256": "7165f2c23350f4bbaea3f387dcfa51d3af708425667eafb0f5cef53a81238a75"
+    },
+    {
+      "file": "bg/crypt_end.webp",
+      "kind": "background",
+      "location": "crypt_end",
+      "tags": [
+        "石室木门",
+        "地下石室"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 10.png",
+      "source_sha256": "098201cd81c94258d4daf1dc9f5e5cdaa3a186c6de5ed48121aea7e3f52b0329"
+    },
+    {
+      "file": "bg/crypt_yard.webp",
+      "kind": "background",
+      "location": "crypt_yard",
+      "tags": [
+        "墓园石门",
+        "墓园入口"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 11.png",
+      "source_sha256": "1defca038f5dfbcfc1f0f5bc1531707805cb76ab0d7351f434cf96fc97957b46"
+    },
+    {
+      "file": "bg/crypt_forest.webp",
+      "kind": "background",
+      "location": "crypt_forest",
+      "tags": [
+        "地宫出口",
+        "隧道出口"
+      ],
+      "license_ref": "lic_bg_cells",
+      "archive": "cells",
+      "member": "dungeon background 12.png",
+      "source_sha256": "66504ffa374c201cad35ac597494e0d11b24f86df9f8647c5bc11ea6e508025d"
+    }
+  ]
+}

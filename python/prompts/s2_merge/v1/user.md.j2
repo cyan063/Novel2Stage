@@ -1,0 +1,16 @@
+作品名：{{ work_title }}
+{% if separate | default(false) %}
+分段核验。先判断上下文能否相互印证同一身份。若是，严格从以下两组各摘一段原文，段号必须不同，保留足以辨认主体的上下文。
+first_named_quote 必须含长称「{{ full }}」，可选段号：{% for p in evidence if full in forms[p.id] %} {{ p.id }}{% endfor %}
+corroborating_quote 必须独立使用短称「{{ short }}」，在长称内出现不算，可选段号：{% for p in evidence if short in forms[p.id] %} {{ p.id }}{% endfor %}
+不得用两处长称互证。缺任一依据时设 same_entity = false。
+{% else %}
+如有明确揭名，在 first_named_quote 逐字摘取同段中能确认两者同指的原文，再用 corroborating_quote 摘取另一段独立佐证该身份的原文。每条引文须同时包含独立出现的主名与别称，无此引文填 null。若不同上下文已分别支持同一身份，无须编造揭名引文。
+{% endif %}
+<source>
+候选 A：{{ cand_a.name }}（别名：{{ cand_a.aliases | join("、") }}；描述：{{ cand_a.description }}）
+候选 B：{{ cand_b.name }}（别名：{{ cand_b.aliases | join("、") }}；描述：{{ cand_b.description }}）
+{% for passage in evidence | default([]) %}
+{{ passage.id }} {{ passage.text }}
+{% endfor %}
+</source>

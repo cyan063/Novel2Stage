@@ -1,0 +1,25 @@
+{
+  "title": "IdentityEvidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["links"],
+  "properties": {
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alias", "name", "alias_ref", "name_ref", "support", "corroboration", "confidence"],
+        "properties": {
+          "alias": {"type": "string"},
+          "name": {"type": "string"},
+          "alias_ref": {"type": "string"},
+          "name_ref": {"type": "string"},
+          "support": {"type": "string"},
+          "corroboration": {"type": "string"},
+          "confidence": {"type": "number"}
+        }
+      }
+    }
+  }
+}

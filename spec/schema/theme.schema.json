@@ -1,0 +1,1028 @@
+{
+  "$defs": {
+    "ComponentStyle": {
+      "additionalProperties": true,
+      "description": "样式选择器覆盖属性表，字段全部可选。",
+      "properties": {
+        "bg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bg"
+        },
+        "border": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Border"
+        },
+        "border_width": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Border Width"
+        },
+        "font_size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "pad_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pad H"
+        },
+        "pad_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pad V"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "shadow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shadow"
+        },
+        "shadow_size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shadow Size"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "texture": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "``assets`` 中的键名",
+          "title": "Texture"
+        },
+        "texture_margin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Texture Margin"
+        }
+      },
+      "title": "ComponentStyle",
+      "type": "object"
+    },
+    "ThemeColors": {
+      "additionalProperties": true,
+      "description": "语义色令牌；缺失项由 ``extends`` 或客户端默认推导。",
+      "properties": {
+        "accent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accent"
+        },
+        "accent_hover": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accent Hover"
+        },
+        "bg_elevated": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bg Elevated"
+        },
+        "bg_panel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bg Panel"
+        },
+        "bg_primary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bg Primary"
+        },
+        "border": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Border"
+        },
+        "danger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Danger"
+        },
+        "dialogue_bg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dialogue Bg"
+        },
+        "info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Info"
+        },
+        "overlay": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "模态遮罩色",
+          "title": "Overlay"
+        },
+        "seal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "印章/朱砂强调色",
+          "title": "Seal"
+        },
+        "shadow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shadow"
+        },
+        "success": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Success"
+        },
+        "text_muted": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Muted"
+        },
+        "text_primary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Primary"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "title": "ThemeColors",
+      "type": "object"
+    },
+    "ThemeFonts": {
+      "additionalProperties": true,
+      "description": "角色→字体：``builtin:sans`` / ``builtin:serif`` 或主题目录内 ``.ttf``/``.otf`` 相对路径。",
+      "properties": {
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body"
+        },
+        "mono": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mono"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "title": "ThemeFonts",
+      "type": "object"
+    },
+    "ThemeLayout": {
+      "additionalProperties": true,
+      "description": "形态令牌：决定组件“长什么样”，而不只是“什么颜色”。",
+      "properties": {
+        "border_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "none",
+            "thin",
+            "double",
+            "ornate"
+          ],
+          "title": "Border Style"
+        },
+        "button_shape": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "rounded",
+            "square",
+            "pill"
+          ],
+          "title": "Button Shape"
+        },
+        "choice_layout": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "list",
+            "cards",
+            "bookmarks"
+          ],
+          "title": "Choice Layout"
+        },
+        "continue_indicator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "none",
+            "arrow",
+            "dot",
+            "seal"
+          ],
+          "title": "Continue Indicator"
+        },
+        "dialogue_align": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "left",
+            "center"
+          ],
+          "title": "Dialogue Align"
+        },
+        "dialogue_max_width": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 2400,
+          "minimum": 640,
+          "title": "Dialogue Max Width"
+        },
+        "grain": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Grain"
+        },
+        "hud_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "dock",
+            "text",
+            "icons"
+          ],
+          "title": "Hud Style"
+        },
+        "name_plate_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "side",
+            "attached",
+            "inline",
+            "floating",
+            "none"
+          ],
+          "title": "Name Plate Style"
+        },
+        "panel_texture": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "none",
+            "paper",
+            "glass"
+          ],
+          "title": "Panel Texture"
+        },
+        "typewriter_cps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 240,
+          "minimum": 0,
+          "title": "Typewriter Cps"
+        },
+        "vignette": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Vignette"
+        }
+      },
+      "title": "ThemeLayout",
+      "type": "object"
+    },
+    "ThemeMetrics": {
+      "additionalProperties": true,
+      "description": "度量令牌（像素按 1920×1080 设计分辨率计）。",
+      "properties": {
+        "border_width": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Border Width"
+        },
+        "corner_radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 32,
+          "minimum": 0,
+          "title": "Corner Radius"
+        },
+        "dialogue_opacity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 1.0,
+          "minimum": 0.3,
+          "title": "Dialogue Opacity"
+        },
+        "font_size_base": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size Base"
+        },
+        "font_size_choice": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size Choice"
+        },
+        "font_size_dialogue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size Dialogue"
+        },
+        "font_size_hud": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size Hud"
+        },
+        "font_size_name": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size Name"
+        },
+        "font_size_title": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size Title"
+        },
+        "icon_size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 48,
+          "minimum": 12,
+          "title": "Icon Size"
+        },
+        "shadow_size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 48,
+          "minimum": 0,
+          "title": "Shadow Size"
+        },
+        "spacing_unit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 8,
+          "minimum": 2,
+          "title": "Spacing Unit"
+        },
+        "ui_scale": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 1.5,
+          "minimum": 0.8,
+          "title": "Ui Scale"
+        }
+      },
+      "title": "ThemeMetrics",
+      "type": "object"
+    },
+    "ThemeMotion": {
+      "additionalProperties": true,
+      "description": "动效令牌（秒）；玩家开启“减弱动效”时客户端一律取 0。",
+      "properties": {
+        "duration_fast": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Duration Fast"
+        },
+        "duration_normal": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Duration Normal"
+        },
+        "duration_slow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Duration Slow"
+        },
+        "easing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "enum": [
+            "out",
+            "in_out",
+            "linear"
+          ],
+          "title": "Easing"
+        }
+      },
+      "title": "ThemeMotion",
+      "type": "object"
+    },
+    "ThemeRequires": {
+      "additionalProperties": true,
+      "properties": {
+        "ui_api": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "所需最低 UI API 版本",
+          "title": "Ui Api"
+        }
+      },
+      "title": "ThemeRequires",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/theme.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "``plugins/themes/<id>/theme.json`` 清单（协议 v2，兼容 v1）。",
+  "properties": {
+    "appearance": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "title": "Appearance"
+    },
+    "assets": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "九宫格贴图与音效：dialogue_box / name_plate / choice_button / title_button / title_bg / logo / preview / sfx_*",
+      "title": "Assets",
+      "type": "object"
+    },
+    "author": {
+      "default": "",
+      "title": "Author",
+      "type": "string"
+    },
+    "colors": {
+      "$ref": "#/$defs/ThemeColors"
+    },
+    "components": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ComponentStyle"
+      },
+      "description": "样式选择器 ``<component>.<variant>[:<state>]`` 覆盖",
+      "title": "Components",
+      "type": "object"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "extends": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extends"
+    },
+    "fonts": {
+      "$ref": "#/$defs/ThemeFonts"
+    },
+    "homepage": {
+      "default": "",
+      "title": "Homepage",
+      "type": "string"
+    },
+    "icons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "图标名→主题内 PNG 相对路径",
+      "title": "Icons",
+      "type": "object"
+    },
+    "id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "layout": {
+      "$ref": "#/$defs/ThemeLayout"
+    },
+    "license": {
+      "default": "",
+      "description": "SPDX 标识，如 CC0-1.0、CC-BY-4.0",
+      "title": "License",
+      "type": "string"
+    },
+    "metrics": {
+      "$ref": "#/$defs/ThemeMetrics"
+    },
+    "motion": {
+      "$ref": "#/$defs/ThemeMotion"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "requires": {
+      "$ref": "#/$defs/ThemeRequires"
+    },
+    "schema_version": {
+      "default": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "scope": {
+      "default": "both",
+      "enum": [
+        "both",
+        "studio",
+        "stage"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ],
+  "title": "ThemeSpec",
+  "type": "object"
+}

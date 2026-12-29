@@ -1,0 +1,153 @@
+{
+  "locations": [
+    {
+      "description": "公孙瓒大军路经之地，刘备在此迎候。",
+      "display_name": "德州平原县",
+      "extensions": {},
+      "id": "loc_dezhoupingyuanxian",
+      "tags": [
+        "县城",
+        "道路",
+        "桑树丛"
+      ]
+    },
+    {
+      "description": "董卓军把守的关隘，诸侯联军与华雄交战之处。",
+      "display_name": "汜水关",
+      "extensions": {
+        "map": {
+          "aliases": [
+            "关"
+          ],
+          "landmark": "",
+          "regions": []
+        }
+      },
+      "id": "loc_sishuiguan",
+      "tags": [
+        "关隘",
+        "战场"
+      ]
+    },
+    {
+      "description": "董卓专权后的居所，接收告急文书与捷报。",
+      "display_name": "洛阳丞相府",
+      "extensions": {
+        "map": {
+          "aliases": [
+            "相府"
+          ],
+          "landmark": "",
+          "regions": []
+        }
+      },
+      "id": "loc_luoyangchengxiangfu",
+      "tags": [
+        "府邸",
+        "室内"
+      ]
+    },
+    {
+      "description": "孙坚败退后屯兵之处。",
+      "display_name": "梁东",
+      "extensions": {},
+      "id": "loc_liangdong",
+      "tags": [
+        "营地"
+      ]
+    },
+    {
+      "description": "孙坚在梁东的营寨，遭华雄、李肃夜袭。",
+      "display_name": "孙坚寨",
+      "extensions": {
+        "map": {
+          "aliases": [
+            "坚寨"
+          ],
+          "landmark": "",
+          "regions": []
+        }
+      },
+      "id": "loc_sunjianzhai",
+      "tags": [
+        "营寨",
+        "战场"
+      ]
+    },
+    {
+      "description": "诸侯会盟议事、点将出战之处。",
+      "display_name": "诸侯大帐",
+      "extensions": {
+        "map": {
+          "aliases": [
+            "帐",
+            "中军"
+          ],
+          "landmark": "",
+          "regions": []
+        }
+      },
+      "id": "loc_zhuhoudazhang",
+      "tags": [
+        "军帐",
+        "室内"
+      ]
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "诸侯会合处",
+      "extensions": {},
+      "id": "loc_zhuhouhuihechu",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "关下",
+      "extensions": {},
+      "id": "loc_guanxia",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "关前",
+      "extensions": {},
+      "id": "loc_guanqian",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "关上",
+      "extensions": {},
+      "id": "loc_guanshang",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "孙坚寨外",
+      "extensions": {},
+      "id": "loc_sunjianzhaiwai",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "树林",
+      "extensions": {},
+      "id": "loc_shulin",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "袁绍帐中",
+      "extensions": {},
+      "id": "loc_yuanshaozhangzhong",
+      "tags": []
+    },
+    {
+      "description": "S3 新增场景地点",
+      "display_name": "袁绍帐外",
+      "extensions": {},
+      "id": "loc_yuanshaozhangwai",
+      "tags": []
+    }
+  ]
+}

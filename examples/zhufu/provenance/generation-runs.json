@@ -1,0 +1,1966 @@
+{
+  "runs": [
+    {
+      "finished_at": "2026-11-27T17:04:26.458916+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 47,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0001_20261127_170426_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 12,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 2075,
+          "cost_cny": 0.0,
+          "duration_ms": 27358,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 8459,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 65,
+          "cost_cny": 0.0,
+          "duration_ms": 2355,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 1081,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 1451,
+          "cost_cny": 0.0,
+          "duration_ms": 18827,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 6133,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 16669,
+          "cost_cny": 0.0,
+          "duration_ms": 68517,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 25722,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 1461,
+          "cost_cny": 0.0,
+          "duration_ms": 23116,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 16997,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 435,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-27T17:02:05.785985+00:00"
+    },
+    {
+      "finished_at": "2026-11-27T17:16:27.012608+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 35,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0002_20261127_171627_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 21,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 32,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 16711,
+          "cost_cny": 0.0,
+          "duration_ms": 65948,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 28010,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 12,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0769,
+          "completion_tokens": 1338,
+          "cost_cny": 0.0,
+          "duration_ms": 20741,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 15972,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 739,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-27T17:14:59.474826+00:00"
+    },
+    {
+      "finished_at": "2026-11-27T17:19:34.177751+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 35,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0003_20261127_171934_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 53,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 1762,
+          "cost_cny": 0.0,
+          "duration_ms": 23128,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 7083,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 365,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 1824,
+          "cost_cny": 0.0,
+          "duration_ms": 29358,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 20047,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 575,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-27T17:18:40.637156+00:00"
+    },
+    {
+      "finished_at": "2026-11-28T11:15:31.537111+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0004_20261128_111531_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 11,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 477,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-28T11:15:31.002088+00:00"
+    },
+    {
+      "finished_at": "2026-11-28T11:16:27.551055+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0005_20261128_111627_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 12,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 2,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 23,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 15,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 504,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-28T11:16:26.957864+00:00"
+    },
+    {
+      "finished_at": "2026-11-28T11:17:22.419926+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0006_20261128_111722_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 21,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 16,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 465,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-28T11:17:21.878906+00:00"
+    },
+    {
+      "finished_at": "2026-11-28T11:18:43.745764+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0007_20261128_111843_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 450,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-28T11:18:43.245707+00:00"
+    },
+    {
+      "finished_at": "2026-11-28T12:41:52.514383+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0008_20261128_124152_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 13,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 138,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 277,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-28T12:41:52.037884+00:00"
+    },
+    {
+      "finished_at": "2026-11-28T12:42:23.935238+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 35,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0009_20261128_124223_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 21,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 174,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.7857,
+          "completion_tokens": 366,
+          "cost_cny": 0.0,
+          "duration_ms": 9059,
+          "locality": "deterministic",
+          "model": "xiaomi/deepseek-v3.1",
+          "prompt_tokens": 4043,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": 0.0
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 711,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-28T12:42:13.939312+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T01:51:36.339144+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0010_20261129_015136_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 4,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 422,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T01:51:35.871212+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:02:32.740022+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0011_20261129_020232_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 416,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:02:32.276221+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T02:23:53.753596+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0012_20261129_022353_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 430,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T02:23:53.274260+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T10:31:06.836784+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0013_20261129_103106_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 515,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T10:31:06.274011+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T10:31:26.099500+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0014_20261129_103126_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 413,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T10:31:25.639254+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T14:51:16.169768+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0015_20261129_145116_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 363,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T14:51:15.758008+00:00"
+    },
+    {
+      "finished_at": "2026-11-29T15:54:12.912408+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0016_20261129_155412_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 1,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 10,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 358,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-29T15:54:12.505262+00:00"
+    },
+    {
+      "finished_at": "2026-11-30T06:41:39.636264+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0017_20261130_064139_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 5,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 8,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 369,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-30T06:41:39.223125+00:00"
+    },
+    {
+      "finished_at": "2026-11-30T06:52:04.656823+00:00",
+      "issues_summary": {
+        "error": 0,
+        "info": 0,
+        "warning": 0
+      },
+      "n2s_version": "0.1.0",
+      "run_id": "run_0018_20261130_065204_b900cc",
+      "stages": [
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 6,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s0_ingest",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s1_entities",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s2_merge",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s3_scenes",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 1.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 0,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v5",
+          "stage": "s4_annotate",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 7,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s5_staging",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 9,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": "v1",
+          "stage": "s6_direction",
+          "temperature": null
+        },
+        {
+          "cache_hit_rate": 0.0,
+          "completion_tokens": 0,
+          "cost_cny": 0.0,
+          "duration_ms": 400,
+          "locality": "deterministic",
+          "model": "deterministic",
+          "prompt_tokens": 0,
+          "prompt_version": null,
+          "stage": "s8_assemble",
+          "temperature": null
+        }
+      ],
+      "started_at": "2026-11-30T06:52:04.208291+00:00"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "guxiang": [
+    {
+      "segment_id": "p_000001.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "actor": "我",
+      "target": null,
+      "with_character": null,
+      "staging_events": [
+        {
+          "kind": "place",
+          "at_sentence": 0,
+          "evidence_text": "我冒了严寒，回到相隔二千余里，别了二十余年的故乡去。",
+          "subjects": [
+            "我"
+          ]
+        }
+      ],
+      "referred_as": null,
+      "expression": null,
+      "action": "none",
+      "presence": "on_stage",
+      "delivery": "normal",
+      "event_summary": null,
+      "self_confidence": 0.95
+    }
+  ],
+  "kongyiji": [
+    {
+      "segment_id": "p_000001.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "actor": "孔乙己",
+      "target": null,
+      "with_character": null,
+      "staging_events": [
+        {
+          "kind": "place",
+          "subjects": [
+            "孔乙己"
+          ],
+          "at_sentence": 0,
+          "evidence_text": "孔乙己"
+        }
+      ],
+      "referred_as": null,
+      "expression": null,
+      "action": "none",
+      "presence": "on_stage",
+      "delivery": "normal",
+      "event_summary": null,
+      "self_confidence": 1
+    },
+    {
+      "segment_id": "p_000002.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "actor": null,
+      "target": null,
+      "with_character": null,
+      "staging_events": [],
+      "referred_as": null,
+      "expression": null,
+      "action": "none",
+      "presence": "offscreen",
+      "delivery": "normal",
+      "event_summary": null,
+      "self_confidence": 1
+    },
+    {
+      "segment_id": "p_000003.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "actor": "孔乙己",
+      "target": null,
+      "with_character": null,
+      "staging_events": [
+        {
+          "kind": "place",
+          "subjects": [
+            "孔乙己"
+          ],
+          "at_sentence": 0,
+          "evidence_text": "孔乙己一到店"
+        }
+      ],
+      "referred_as": null,
+      "expression": null,
+      "action": "enter",
+      "presence": "on_stage",
+      "delivery": "normal",
+      "event_summary": "孔乙己进入酒店",
+      "self_confidence": 1
+    }
+  ],
+  "zhufu": [
+    {
+      "segment_id": "p_000001.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "actor": null,
+      "target": null,
+      "with_character": null,
+      "staging_events": [
+        {
+          "kind": "place",
+          "at_sentence": 2,
+          "evidence_text": "我是正在这一夜回到我的故乡鲁镇的。",
+          "subjects": [
+            "我"
+          ],
+          "anchors": [],
+          "relation": null
+        },
+        {
+          "kind": "enter",
+          "at_sentence": 4,
+          "evidence_text": "所以只得暂寓在鲁四老爷的宅子里。",
+          "subjects": [
+            "鲁四老爷"
+          ],
+          "anchors": [],
+          "relation": null
+        }
+      ],
+      "referred_as": null,
+      "expression": null,
+      "action": "none",
+      "presence": "on_stage",
+      "delivery": "normal",
+      "event_summary": null,
+      "self_confidence": 1
+    }
+  ]
+}

@@ -1,0 +1,715 @@
+{
+  "$defs": {
+    "DirectedDeparture": {
+      "properties": {
+        "arc": {
+          "default": false,
+          "title": "Arc",
+          "type": "boolean"
+        },
+        "destination": {
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Destination",
+          "type": "string"
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/$defs/TimedEntrancePhase"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Phases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "destination",
+        "phases"
+      ],
+      "title": "DirectedDeparture",
+      "type": "object"
+    },
+    "EntrancePhase": {
+      "description": "A physical change identified in the source, before assigning animation timing.",
+      "properties": {
+        "evidence_text": {
+          "minLength": 1,
+          "title": "Evidence Text",
+          "type": "string"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "toward_entry",
+                "toward_goal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facing"
+        },
+        "kind": {
+          "enum": [
+            "travel",
+            "hold"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "evidence_text"
+      ],
+      "title": "EntrancePhase",
+      "type": "object"
+    },
+    "SegmentAnnotation": {
+      "description": "S4 全片段多维语义标注条目（6.5.4 节）。",
+      "properties": {
+        "action": {
+          "default": "none",
+          "title": "Action",
+          "type": "string"
+        },
+        "action_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Evidence"
+        },
+        "action_intensity": {
+          "default": "normal",
+          "enum": [
+            "restrained",
+            "normal",
+            "strong"
+          ],
+          "title": "Action Intensity",
+          "type": "string"
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor"
+        },
+        "block_type": {
+          "default": "narration",
+          "enum": [
+            "dialogue",
+            "thought",
+            "narration",
+            "title"
+          ],
+          "title": "Block Type",
+          "type": "string"
+        },
+        "bond_change": {
+          "anyOf": [
+            {
+              "enum": [
+                "close",
+                "estranged",
+                "hostile"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bond Change"
+        },
+        "condensed_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condensed Text"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "delivery": {
+          "default": "normal",
+          "title": "Delivery",
+          "type": "string"
+        },
+        "display_name_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name Override"
+        },
+        "edited_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Edited Text"
+        },
+        "event_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Summary"
+        },
+        "evidence": {
+          "default": "deterministic",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "needs_review": {
+          "default": false,
+          "title": "Needs Review",
+          "type": "boolean"
+        },
+        "presence": {
+          "default": "on_stage",
+          "enum": [
+            "on_stage",
+            "silhouette",
+            "offscreen",
+            "exit"
+          ],
+          "title": "Presence",
+          "type": "string"
+        },
+        "presentation": {
+          "anyOf": [
+            {
+              "enum": [
+                "verbatim",
+                "excerpt",
+                "condensed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Presentation"
+        },
+        "referred_as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referred As"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker"
+        },
+        "speaker_anchor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Anchor"
+        },
+        "speaker_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Basis"
+        },
+        "speaker_can_anchor": {
+          "default": false,
+          "title": "Speaker Can Anchor",
+          "type": "boolean"
+        },
+        "speaker_members": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Speaker Members",
+          "type": "array"
+        },
+        "speaker_reviewed": {
+          "default": false,
+          "title": "Speaker Reviewed",
+          "type": "boolean"
+        },
+        "stage_from_events": {
+          "default": false,
+          "title": "Stage From Events",
+          "type": "boolean"
+        },
+        "staging_events": {
+          "items": {
+            "$ref": "#/$defs/StageEvent"
+          },
+          "title": "Staging Events",
+          "type": "array"
+        },
+        "stillness_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stillness Evidence"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "time_changes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Time Changes",
+          "type": "object"
+        },
+        "with_character": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "With Character"
+        }
+      },
+      "required": [
+        "segment_id"
+      ],
+      "title": "SegmentAnnotation",
+      "type": "object"
+    },
+    "StageEvent": {
+      "description": "A spatial cue anchored to its containing segment.",
+      "properties": {
+        "anchors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Anchors",
+          "type": "array"
+        },
+        "arc": {
+          "default": false,
+          "title": "Arc",
+          "type": "boolean"
+        },
+        "at_sentence": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Sentence"
+        },
+        "departure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DirectedDeparture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth"
+        },
+        "distance": {
+          "anyOf": [
+            {
+              "maximum": 0.9,
+              "minimum": 0.05,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "maximum": 3500,
+              "minimum": 60,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "entry_expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Expression"
+        },
+        "evidence_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Text"
+        },
+        "kind": {
+          "enum": [
+            "place",
+            "enter",
+            "move",
+            "swap",
+            "look",
+            "offscreen",
+            "exit"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/$defs/EntrancePhase"
+          },
+          "title": "Phases",
+          "type": "array"
+        },
+        "portal": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Portal"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "enum": [
+                "beside",
+                "across",
+                "apart",
+                "between",
+                "around",
+                "left_of",
+                "right_of"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relation"
+        },
+        "subjects": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Subjects",
+          "type": "array"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "maximum": 0.95,
+              "minimum": 0.05,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        }
+      },
+      "required": [
+        "kind",
+        "subjects"
+      ],
+      "title": "StageEvent",
+      "type": "object"
+    },
+    "TimedEntrancePhase": {
+      "properties": {
+        "arrival": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "slow",
+                "stop"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "本移动拍落点处的速度意图：通过、减速通过或停稳。",
+          "title": "Arrival"
+        },
+        "duration_ms": {
+          "maximum": 2000,
+          "minimum": 60,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "easing": {
+          "default": "ease_in_out",
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "title": "Easing",
+          "type": "string"
+        },
+        "evidence_text": {
+          "minLength": 1,
+          "title": "Evidence Text",
+          "type": "string"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "toward_entry",
+                "toward_goal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facing"
+        },
+        "kind": {
+          "enum": [
+            "travel",
+            "hold"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Progress"
+        }
+      },
+      "required": [
+        "kind",
+        "evidence_text",
+        "duration_ms"
+      ],
+      "title": "TimedEntrancePhase",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/internal/scene-annotations.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "S4 产物（artifacts/40_annotations.json）。",
+  "properties": {
+    "annotations": {
+      "items": {
+        "$ref": "#/$defs/SegmentAnnotation"
+      },
+      "title": "Annotations",
+      "type": "array"
+    }
+  },
+  "title": "SceneAnnotationsDocument",
+  "type": "object"
+}

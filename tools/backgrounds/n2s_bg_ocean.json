@@ -1,0 +1,946 @@
+{
+  "library": {
+    "id": "n2s_bg_ocean",
+    "name": "帆船与深海",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vgship": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/ghost-ship-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgwater": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/underwater-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vgship": {
+      "license_ref": "lic_bg_vgship",
+      "source_file": "https://vgdr.itch.io/ghost-ship-background-pack/file/7877853",
+      "source_sha256": "fa86901217be2d2f730973ed639a79e14b43af004e10f514c12eb02b90a9e00f"
+    },
+    "vgwater": {
+      "license_ref": "lic_bg_vgwater",
+      "source_file": "https://vgdr.itch.io/underwater-background-pack/file/7859917",
+      "source_sha256": "3b25a9ee4e5ddcaa7171ad39786371c8217466f24d4a2b5499ef46ff150863c4"
+    }
+  },
+  "output_width": 1472,
+  "assets": [
+    {
+      "file": "bg/ocean_ship_01.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 01",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Afternoon/Ghostship_Afternoon_1.jpg",
+      "source_sha256": "2edc889af08b82261b79657e80b1d0dfef8d585333cee97711f555755d5c87ae",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/ocean_ship_02.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 02",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Afternoon/Ghostship_Afternoon_2.jpg",
+      "source_sha256": "2a6655d524df52841ce344fa939025e8907e5c77a053d1bc76bf96b257bdf95b",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/ocean_ship_03.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 03",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Afternoon/Ghostship_Afternoon_3.jpg",
+      "source_sha256": "d5ed2da15ac7971c4e532727dc68e95a7e47bfddae036af819ad2f6b79fa5ae9",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/ocean_ship_04.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 04",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Afternoon/Ghostship_Afternoon_4.jpg",
+      "source_sha256": "22d6bd0e7a89ed40c371ae2edc1d266f085b00eaa53f3d5ea4b08338f5c228c1",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/ocean_ship_05.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 05",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Afternoon/Ghostship_Afternoon_5.jpg",
+      "source_sha256": "923b1adbcd5befbaa56b18b6d1e3049aa4a5612e008eb025e8c8dedafad8c0f7",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/ocean_ship_06.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 06",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Afternoon/Ghostship_Afternoon_6.jpg",
+      "source_sha256": "52f50c7e49ea4fd49749bff509cf64e6f7db58b676adda3a268ce0f72e82b0db",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/ocean_ship_17.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 17",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Morning/Ghostship_Morning_1.jpg",
+      "source_sha256": "a8d7a61cbe5b034111aa9b42e4eb02204feb791f9462e11bf78e0d3467d8fc64",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/ocean_ship_18.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 18",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Morning/Ghostship_Morning_2.jpg",
+      "source_sha256": "47bcce579833a6f887da09ae07cb7f1370d519a58c5b37b2f95c5d02dabde77e",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/ocean_ship_19.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 19",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Morning/Ghostship_Morning_3.jpg",
+      "source_sha256": "f701eedae0fc422ce86442dba3427289ca7e5e566693d6ebaa233cc870acda43",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/ocean_ship_20.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 20",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Morning/Ghostship_Morning_4.jpg",
+      "source_sha256": "eb3861e589e282b446991afc0b589dcf04cc49ffd8d0b4e2c22e91b7d117055e",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/ocean_ship_21.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 21",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Morning/Ghostship_Morning_5.jpg",
+      "source_sha256": "78a8880831c04237a62038185d95ca0fd0e778af6a1897e6b95ea6354bb00903",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/ocean_ship_22.webp",
+      "kind": "background",
+      "location": "ocean_ship",
+      "tags": [
+        "海上帆船 22",
+        "海上帆船",
+        "帆船",
+        "海盗船",
+        "大帆船",
+        "海上航船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Morning/Ghostship_Morning_6.jpg",
+      "source_sha256": "97c7487ed0659c4a81f97f2dde0832647fa6b3efecb21a79fd4812c69e27c66e",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/ship_cabin_07.webp",
+      "kind": "background",
+      "location": "ship_cabin",
+      "tags": [
+        "帆船船舱 07",
+        "帆船船舱",
+        "船舱",
+        "舱室",
+        "船长室"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Interior/Ghostship_Interior_1.jpg",
+      "source_sha256": "5b877b9baeee30e20099b30131e66ce5f6260ea4fd52b041a322b8fc1cae9fad"
+    },
+    {
+      "file": "bg/ship_cabin_08.webp",
+      "kind": "background",
+      "location": "ship_cabin",
+      "tags": [
+        "帆船船舱 08",
+        "帆船船舱",
+        "船舱",
+        "舱室",
+        "船长室"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Interior/Ghostship_Interior_2.jpg",
+      "source_sha256": "d40eb890a075883cc3acc9dee076aaef2e4ee68cfe713f38eee54629ae0c7f8c"
+    },
+    {
+      "file": "bg/ship_cabin_09.webp",
+      "kind": "background",
+      "location": "ship_cabin",
+      "tags": [
+        "帆船船舱 09",
+        "帆船船舱",
+        "船舱",
+        "舱室",
+        "船长室"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Interior/Ghostship_Interior_3.jpg",
+      "source_sha256": "6d63d7857dd3fac864854fd790ff7da176e4a11c522ac88c497d829bf690fea8"
+    },
+    {
+      "file": "bg/ship_cabin_10.webp",
+      "kind": "background",
+      "location": "ship_cabin",
+      "tags": [
+        "帆船船舱 10",
+        "帆船船舱",
+        "船舱",
+        "舱室",
+        "船长室"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Interior/Ghostship_Interior_4.jpg",
+      "source_sha256": "65d300920c4d01e1c28dbf232c0c579456526b9e70baf89946b1dab1f0aee413"
+    },
+    {
+      "file": "bg/ship_cabin_14.webp",
+      "kind": "background",
+      "location": "ship_cabin",
+      "tags": [
+        "帆船船舱 14",
+        "帆船船舱",
+        "船舱",
+        "舱室",
+        "船长室"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Interior/Ghostship_Interior_8.jpg",
+      "source_sha256": "6a4ecde88c3d3a0263de8ef854ea214573f4f23646738ac19ef1f482a8c6b524"
+    },
+    {
+      "file": "bg/ghost_ship_23.webp",
+      "kind": "background",
+      "location": "ghost_ship",
+      "tags": [
+        "幽灵船 23",
+        "幽灵船",
+        "鬼船",
+        "幽灵帆船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Night/Ghostship_Night_1.jpg",
+      "source_sha256": "d797c6f48b55b569c900ec294edff7d2cfd07d878076907b4a9097f62e8c0ec7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ghost_ship_24.webp",
+      "kind": "background",
+      "location": "ghost_ship",
+      "tags": [
+        "幽灵船 24",
+        "幽灵船",
+        "鬼船",
+        "幽灵帆船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Night/Ghostship_Night_2.jpg",
+      "source_sha256": "1926c634912092591718b3037b83c5dde3848528884b543d24c5a4c3a7dd58e5",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ghost_ship_25.webp",
+      "kind": "background",
+      "location": "ghost_ship",
+      "tags": [
+        "幽灵船 25",
+        "幽灵船",
+        "鬼船",
+        "幽灵帆船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Night/Ghostship_Night_3.jpg",
+      "source_sha256": "f224b010904efbc24302dde55ad7e7c8cc65a1cab5037544b2f8381fb93db695",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ghost_ship_26.webp",
+      "kind": "background",
+      "location": "ghost_ship",
+      "tags": [
+        "幽灵船 26",
+        "幽灵船",
+        "鬼船",
+        "幽灵帆船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Night/Ghostship_Night_4.jpg",
+      "source_sha256": "d834e47cbe34550c8188f1b775b13207b2d57d5f223d10cdfec8c127e1ea71d3",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ghost_ship_27.webp",
+      "kind": "background",
+      "location": "ghost_ship",
+      "tags": [
+        "幽灵船 27",
+        "幽灵船",
+        "鬼船",
+        "幽灵帆船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Night/Ghostship_Night_5.jpg",
+      "source_sha256": "0c89b7270560bd81e7001f280d84b56ea58e646e6f85df1ac0cb2e55f7569a73",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/ghost_ship_28.webp",
+      "kind": "background",
+      "location": "ghost_ship",
+      "tags": [
+        "幽灵船 28",
+        "幽灵船",
+        "鬼船",
+        "幽灵帆船"
+      ],
+      "license_ref": "lic_bg_vgship",
+      "archive": "vgship",
+      "member": "Ghostship Pack/Night/Ghostship_Night_6.jpg",
+      "source_sha256": "5ab1ced9a51c30e0abe78efb3c300769a107c3a46612b24d5a50a3cb2933c621",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/coral_reef_01.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 01",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_1.jpg",
+      "source_sha256": "4264f3344125fc833f155249a1184d25b3dd09f3204743845328b1e00b13ea8b",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_02.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 02",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_2.jpg",
+      "source_sha256": "c70f4df43f88357ba989157171d2afd39c0e57ce970c489e37ce159e9993cf66",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_03.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 03",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_3.jpg",
+      "source_sha256": "8f6571eeddf884b78a52bd66b0b45511d34c359cc4f711f584483e00fdc59db5",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_05.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 05",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_5.jpg",
+      "source_sha256": "d99b2d13d197a00a2a3a04c685942e54abc6f41efa30946c0c5a8a6615b3f1e2",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_06.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 06",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_6.jpg",
+      "source_sha256": "3fee8095c436a502e210a9c4a2dbe6151da5fdc9acf95d9005006c2163e3eabb",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_07.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 07",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_7.jpg",
+      "source_sha256": "ec0cb371a81287efa1fdca30d0a9e92000e2f9bbce8951fe8ccdf2e8a8270e60",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_08.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 08",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_8.jpg",
+      "source_sha256": "8ffc8a1482c121f1400cf3ddfbcca728c2cbed2d62c43feba4e79695b1f9bfed",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_09.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 09",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_9.jpg",
+      "source_sha256": "8df7fddfdbba95ac0e102410d28a900a520084fc497d55f705a6961b80e0a19e",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_10.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 10",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Afternoon/Underwater_Afternoon_10.jpg",
+      "source_sha256": "b86b2a7f08120165774e8e6fde2159ebe1bca226de62f4b5555a0c98277d85b0",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/coral_reef_11.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 11",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_1.jpg",
+      "source_sha256": "ee9b37c23239272298646e5797b6069e6c1f843ecfc0641168a4baf8a42f7639",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_12.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 12",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_2.jpg",
+      "source_sha256": "9d9a523fc58f09fb97fe081ad9e8c6456a4b2a62cae9d172fedb639087d89262",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_13.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 13",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_3.jpg",
+      "source_sha256": "96f1761c3e7328f3222b1a171c7b511953cd0c38eea0fcfec2f5bae3ff6cbdbf",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_14.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 14",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_4.jpg",
+      "source_sha256": "81702c955209c35980944ada027f03fcf84d1e9b56089f206c8d36cbb9879f5c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_15.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 15",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_5.jpg",
+      "source_sha256": "d886597e9debabfa9b1cd49b54b68bd40fc5a4b59cbbf4d62cff1844b58148f6",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_16.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 16",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_6.jpg",
+      "source_sha256": "a89a935a762d8097a6f4f92efe8bd4e30da1aca81f016f24181f2bcf581eb56a",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_17.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 17",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_7.jpg",
+      "source_sha256": "092e98d28e22a2c039827a5fb340efe27a0ff000a73d5c45df54c45e06a1acc3",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_18.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 18",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_8.jpg",
+      "source_sha256": "8d8f3ebb5ef3cf70dc47952c65dc86e8075758a3351d6ec08d826582126e4193",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_19.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 19",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_9.jpg",
+      "source_sha256": "48bbaa5a01000945ecc1eae29cce2091829eb645c99f53a1d473db165b4b388e",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/coral_reef_20.webp",
+      "kind": "background",
+      "location": "coral_reef",
+      "tags": [
+        "海底珊瑚 20",
+        "海底珊瑚",
+        "珊瑚礁",
+        "海底",
+        "水下",
+        "海底世界"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Morning/Underwater_Morning_10.jpg",
+      "source_sha256": "6f4e79958308b0c48a7b8acb10505134c47fca8402230652793cb6374eff034c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/deep_sea_21.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 21",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_1.jpg",
+      "source_sha256": "461bb20c3d337b6297759d7c20d4cbee9bd142cb9b002039e77ac0a01947985e",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_22.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 22",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_2.jpg",
+      "source_sha256": "2c3c0c2d6ee798c8da6164b97072f65d9264ed8527f82193c9429d8ebace0178",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_23.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 23",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_3.jpg",
+      "source_sha256": "c58a879cd251509dd569b21fdf0852e5982bc01955842543f110cc0e99e22fe3",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_24.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 24",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_4.jpg",
+      "source_sha256": "248ac5a57535f7799b7aac2e2974d768b8e7ae52945c6cbe615283006e6a31bd",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_25.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 25",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_5.jpg",
+      "source_sha256": "5828a6e45737ed7cd602929ca383610ca71e490f6bd117b52609c1499f1eca69",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_26.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 26",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_6.jpg",
+      "source_sha256": "c0c5c698954cb0854d9497c66401c941a83b9f3286c8afafa9819c32f76f8290",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_27.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 27",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_7.jpg",
+      "source_sha256": "d77ef78cd59ac6d0d289f7cceb94e7700e3f6f257eeca8dd3efd00f610c35972",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_28.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 28",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_8.jpg",
+      "source_sha256": "8e590ce4e974ef7d48438cf9dabd617bacb65a23dfb000b0a514c5c9715aa2ec",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_29.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 29",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_9.jpg",
+      "source_sha256": "4017b86db6609aab67a2c17982bcd5c5966a69d86c1249ad4e8274d598d0439b",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/deep_sea_30.webp",
+      "kind": "background",
+      "location": "deep_sea",
+      "tags": [
+        "深海洞穴 30",
+        "深海洞穴",
+        "海底洞窟",
+        "海沟",
+        "深海"
+      ],
+      "license_ref": "lic_bg_vgwater",
+      "archive": "vgwater",
+      "member": "Underwater Pack/Night/Underwater_Night_10.jpg",
+      "source_sha256": "b62d4c488cedef91b5e7b999c81ec5a26bd02f6d4c0c50a6d8c0fa474c0c10aa",
+      "time_of_day": "night"
+    }
+  ]
+}

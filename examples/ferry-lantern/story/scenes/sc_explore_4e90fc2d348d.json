@@ -1,0 +1,117 @@
+{
+  "blocks": [
+    {
+      "condition": null,
+      "extensions": {
+        "continue_option_id": "explore_4e90fc2d348d_continue",
+        "free_roam": true,
+        "presentation": "exploration_map"
+      },
+      "id": "b_386757de",
+      "options": [
+        {
+          "blocks": [],
+          "condition": null,
+          "disabled_hint": null,
+          "extensions": {},
+          "flags": [],
+          "id": "explore_4e90fc2d348d_continue",
+          "lineage": "canon",
+          "set": {
+            "visit_knot_story": false,
+            "visit_lamp_knot": false,
+            "visit_oar": false
+          },
+          "text": "结束探索",
+          "to": "sc_0002"
+        },
+        {
+          "blocks": [],
+          "condition": "!visit_lamp_knot",
+          "disabled_hint": null,
+          "extensions": {
+            "character_id": "char_ahe",
+            "completed_variable": "visit_lamp_knot",
+            "location_id": "loc_lamp"
+          },
+          "flags": [
+            "seen_visit_lamp_knot"
+          ],
+          "id": "visit_lamp_knot",
+          "lineage": "derived",
+          "set": {
+            "visit_lamp_knot": true
+          },
+          "text": "灯罩里的线结",
+          "to": "sc_explore_visit_lamp_knot"
+        },
+        {
+          "blocks": [],
+          "condition": "!visit_oar",
+          "disabled_hint": null,
+          "extensions": {
+            "character_id": "char_liushen",
+            "completed_variable": "visit_oar",
+            "location_id": "loc_pier"
+          },
+          "flags": [
+            "seen_visit_oar"
+          ],
+          "id": "visit_oar",
+          "lineage": "derived",
+          "set": {
+            "visit_oar": true
+          },
+          "text": "听桨",
+          "to": "sc_explore_visit_oar"
+        },
+        {
+          "blocks": [],
+          "condition": "!visit_knot_story && visit_lamp_knot",
+          "disabled_hint": null,
+          "extensions": {
+            "character_id": "char_liushen",
+            "completed_variable": "visit_knot_story",
+            "location_id": "loc_pier"
+          },
+          "flags": [
+            "seen_visit_knot_story"
+          ],
+          "id": "visit_knot_story",
+          "lineage": "derived",
+          "set": {
+            "visit_knot_story": true
+          },
+          "text": "问起那个线结",
+          "to": "sc_explore_visit_knot_story"
+        }
+      ],
+      "prompt": null,
+      "source_refs": [
+        {
+          "char_end": 42,
+          "char_start": 0,
+          "match": "derived",
+          "segment": "p_000001.s01"
+        }
+      ],
+      "type": "choice"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_explore_4e90fc2d348d",
+  "location_id": "loc_lamp",
+  "mood": [],
+  "next": [],
+  "source_span": {
+    "from": "p_000001",
+    "to": "p_000001"
+  },
+  "time_of_day": "afternoon",
+  "timeline": "present",
+  "title": "区域探索",
+  "type": "branching",
+  "weather": "clear"
+}

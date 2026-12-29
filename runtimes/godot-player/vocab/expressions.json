@@ -1,0 +1,21 @@
+{
+  "expressions": [
+    "neutral",
+    "happy",
+    "affection",
+    "sad",
+    "angry",
+    "surprised",
+    "afraid",
+    "shy",
+    "thinking",
+    "awkward",
+    "gloomy",
+    "serious",
+    "doubt",
+    "bitter",
+    "hurt",
+    "proud"
+  ],
+  "vocab_version": "0.1.0"
+}

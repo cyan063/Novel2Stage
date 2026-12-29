@@ -1,0 +1,391 @@
+{
+  "library": {
+    "id": "n2s_bg_winter_city",
+    "name": "冬夜街景与居室",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_city3": {
+      "author": "LazyNeonStudio",
+      "source_url": "https://lazyneonstudio.itch.io/winter-night-city-vol1",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。只取原版横图，不含工作室名称和标志。"
+    },
+    "lic_bg_city4": {
+      "author": "LazyNeonStudio",
+      "source_url": "https://lazyneonstudio.itch.io/lofi-room-backgrounds-vol1",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。只取原版横图，不含工作室名称和标志。"
+    }
+  },
+  "archives": {
+    "city3": {
+      "license_ref": "lic_bg_city3",
+      "source_file": "https://lazyneonstudio.itch.io/winter-night-city-vol1/file/20817709",
+      "source_sha256": "f3a10e3b62ad25c24e968ca4cc4143cd9d7c59264df1dbc60b9a44249de976cb"
+    },
+    "city4": {
+      "license_ref": "lic_bg_city4",
+      "source_file": "https://lazyneonstudio.itch.io/lofi-room-backgrounds-vol1/file/20740100",
+      "source_sha256": "347bcd56dac37a51f5c4c884ff123b3c90e2fbd2206db4ccbe8bc1a2f88cbe79"
+    }
+  },
+  "output_width": 1536,
+  "assets": [
+    {
+      "file": "bg/neon_frosted_cafe.webp",
+      "kind": "background",
+      "location": "neon_frosted_cafe",
+      "tags": [
+        "雪中咖啡馆",
+        "冬日咖啡厅"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-frosted-cafe.png",
+      "source_sha256": "a72981ed5b7111cb2811704c91c9d0cecb2c56aa9bd70bd22ed48c8f3a557a44",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_harbor_snowfall.webp",
+      "kind": "background",
+      "location": "neon_harbor_snowfall",
+      "tags": [
+        "雪夜港湾",
+        "飘雪港口"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-harbor-snowfall.png",
+      "source_sha256": "bd1297bd3b9edfd126fca676583446f88cf11b7747a6175fbfdb619f6aabb1ae",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_holiday_arcade.webp",
+      "kind": "background",
+      "location": "neon_holiday_arcade",
+      "tags": [
+        "节日长廊",
+        "商场长廊"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-holiday-arcade.png",
+      "source_sha256": "6418fc46f323759c7a1008ddbb9cd51debb15f4aeda4841eaca16abacb8bb9c8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_ice_rink.webp",
+      "kind": "background",
+      "location": "neon_ice_rink",
+      "tags": [
+        "溜冰场",
+        "滑冰场",
+        "冰场"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-ice-rink.png",
+      "source_sha256": "88fff0cb0f53dddd6fa52fab5c1f996e6bc3b792769e9abb2262755cee6d7163",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_konbini_snow.webp",
+      "kind": "background",
+      "location": "neon_konbini_snow",
+      "tags": [
+        "雪中便利店",
+        "冬日便利店"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-konbini-snow.png",
+      "source_sha256": "248a3ef5e63df8e715beecfb60b1c11fa5ae3468ff2250772548e439a4f2cdc5",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_snowy_alley.webp",
+      "kind": "background",
+      "location": "neon_snowy_alley",
+      "tags": [
+        "雪夜小巷",
+        "雪中小巷"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-snowy-alley.png",
+      "source_sha256": "10fe19cc937beca3959f2099818d3d3b752dd4c57349a41b898baacc22c7f2d1",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_snowy_crosswalk.webp",
+      "kind": "background",
+      "location": "neon_snowy_crosswalk",
+      "tags": [
+        "雪夜十字路口",
+        "雪中路口"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-snowy-crosswalk.png",
+      "source_sha256": "292d200f6bc1fee74821420ebd257e271394cad22213c8bcc9988b055c53e791",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_snowy_platform.webp",
+      "kind": "background",
+      "location": "neon_snowy_platform",
+      "tags": [
+        "雪夜站台",
+        "雪中车站"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-snowy-platform.png",
+      "source_sha256": "9c870c2e9d74ae8bef51733a39585ab7fe192e59c104857f12bd9d413dea52de",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_taxi_stand.webp",
+      "kind": "background",
+      "location": "neon_taxi_stand",
+      "tags": [
+        "出租车等候区",
+        "出租车站"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-taxi-stand.png",
+      "source_sha256": "2e970ca6a4b8936fd3f39ef910879e4f24ccd29f1c846a78152dba12b676c88b",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_tree_plaza.webp",
+      "kind": "background",
+      "location": "neon_tree_plaza",
+      "tags": [
+        "圣诞树广场",
+        "圣诞广场",
+        "市中心广场"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-tree-plaza.png",
+      "source_sha256": "274e997b8c65e757703e4529ffbf87fcb5056bf52c85aee8bb6bf8fb2573cdaa",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_winter_rooftop.webp",
+      "kind": "background",
+      "location": "neon_winter_rooftop",
+      "tags": [
+        "冬夜天台",
+        "雪中屋顶"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-winter-rooftop.png",
+      "source_sha256": "a90167a9df2d3088b868de84075d913f1ce2f1b50868789730c15c4968a5651c",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_winter_skyline.webp",
+      "kind": "background",
+      "location": "neon_winter_skyline",
+      "tags": [
+        "冬夜天际线",
+        "冬日城市"
+      ],
+      "license_ref": "lic_bg_city3",
+      "archive": "city3",
+      "member": "lazyneon-winter-night-city-vol1/16x9/ln-bg-winter-skyline.png",
+      "source_sha256": "a350cd750a8ec16c09ab79f3dd12f50d05a8dedb25af1711c312ca34b2554e13",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_art_studio.webp",
+      "kind": "background",
+      "location": "neon_art_studio",
+      "tags": [
+        "画室",
+        "美术室",
+        "绘画工作室"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-art-studio.png",
+      "source_sha256": "9c5d9d2dd70f18a53d0ed4b388e28c45c67ca0364c672e29582f4e3066b1fb63",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_attic_skylight.webp",
+      "kind": "background",
+      "location": "neon_attic_skylight",
+      "tags": [
+        "天窗阁楼",
+        "阁楼",
+        "阁楼房间"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-attic-skylight.png",
+      "source_sha256": "0dc7328b7f55d55e842a9eae57ecf114be601d60e9564db53610ed4139821163",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_balcony.webp",
+      "kind": "background",
+      "location": "neon_balcony",
+      "tags": [
+        "公寓阳台",
+        "阳台",
+        "露台"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-balcony.png",
+      "source_sha256": "d4ea671d13dc4ceb1fb4850de393f176565b5ec1b6f0cd5239e13844e42a3507",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_bedroom_rain.webp",
+      "kind": "background",
+      "location": "neon_bedroom_rain",
+      "tags": [
+        "雨夜卧室",
+        "雨中卧室"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-bedroom-rain.png",
+      "source_sha256": "951a0cae724a6324d61dec732295af0e1a45a30069a0dd5bdd2038453e3ec0d9",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_cafe_after_hours.webp",
+      "kind": "background",
+      "location": "neon_cafe_after_hours",
+      "tags": [
+        "深夜咖啡馆",
+        "咖啡馆",
+        "咖啡厅"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-cafe-after-hours.png",
+      "source_sha256": "146bcffff35597d964719025938628d5bf8b5a5f0b817db78792074fa05002cf",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_dawn_room.webp",
+      "kind": "background",
+      "location": "neon_dawn_room",
+      "tags": [
+        "清晨书桌",
+        "书桌前"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-dawn-room.png",
+      "source_sha256": "9c5c711e35d16573136eb50abbb3a1e0c456766eb18b31468ffa7da6fa37ca36",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/neon_desk_window.webp",
+      "kind": "background",
+      "location": "neon_desk_window",
+      "tags": [
+        "窗边书桌",
+        "窗前书桌",
+        "书房"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-desk-window.png",
+      "source_sha256": "6e6dbf8ef9cb3051bb6d5e05eab9f9b701d422baa36c9471d0e6824bec2c982c",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_gaming_setup.webp",
+      "kind": "background",
+      "location": "neon_gaming_setup",
+      "tags": [
+        "电竞房",
+        "电脑房",
+        "游戏房"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-gaming-setup.png",
+      "source_sha256": "1b651e3acc325d26526b941af44a37e8d2408f66d245d1788595f2add93479cb",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_kitchen_midnight.webp",
+      "kind": "background",
+      "location": "neon_kitchen_midnight",
+      "tags": [
+        "深夜厨房",
+        "厨房",
+        "灶台"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-kitchen-midnight.png",
+      "source_sha256": "e5f105d57758d8ec3b536d39ecfbce34c4aca05560fa3351858a0ad3a3e796b6",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_living_room_tv.webp",
+      "kind": "background",
+      "location": "neon_living_room_tv",
+      "tags": [
+        "电视客厅",
+        "客厅",
+        "起居室",
+        "沙发"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-living-room-tv.png",
+      "source_sha256": "c5de28c1ce3a185b5c7430a5ef3919e2be0ecf3a705d24780a5b0b7cfa7d11a7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_reading_nook.webp",
+      "kind": "background",
+      "location": "neon_reading_nook",
+      "tags": [
+        "阅读角",
+        "读书角",
+        "窗边座椅"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-reading-nook.png",
+      "source_sha256": "182251b82c355d6b215686262c3dfb58e65e6173a9db11ef7bfc6ec4056fb3e2",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/neon_record_corner.webp",
+      "kind": "background",
+      "location": "neon_record_corner",
+      "tags": [
+        "唱片角",
+        "唱片机",
+        "音乐角"
+      ],
+      "license_ref": "lic_bg_city4",
+      "archive": "city4",
+      "member": "lofi-room-backgrounds-vol1/16x9/ln-bg-record-corner.png",
+      "source_sha256": "af3e726f40dfbc57317291f6a6c38bdc5c17fbfd1d2c559ba3837da330eaadb7",
+      "time_of_day": "night"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {"id": "start", "type": "dialogue", "speaker": "char_shen", "text": "还来得及。"},
+  {
+    "id": "light", "type": "narration", "text": "光沿着拱顶流淌。",
+    "extensions": {
+      "n2s.verbatim_text": "光沿着拱顶流淌。",
+      "n2s.brief": {"kind": "setting", "text": "", "group": "light", "hold_ms": 850}
+    }
+  },
+  {
+    "id": "bridge", "type": "narration", "text": "一年后。",
+    "extensions": {
+      "n2s.verbatim_text": "一年后。",
+      "n2s.brief": {"kind": "summary", "text": "一年后。预算耗尽。", "group": "bridge"}
+    }
+  },
+  {
+    "id": "details", "type": "narration", "text": "账目密密麻麻。预算耗尽。",
+    "extensions": {
+      "n2s.verbatim_text": "账目密密麻麻。预算耗尽。",
+      "n2s.brief": {"kind": "summary", "text": "", "group": "bridge"}
+    }
+  },
+  {
+    "id": "spoken", "type": "dialogue", "speaker": "char_su", "text": "“我来。”",
+    "extensions": {
+      "n2s.verbatim_lead": "助手说：",
+      "n2s.direction": {"performances": [{"actor": "char_shen", "after_text": "我来", "steps": [{"expression": "happy"}]}]}
+    }
+  },
+  {
+    "id": "edit", "type": "narration", "text": "修订说明。",
+    "extensions": {
+      "n2s.verbatim_text": "旧说明。",
+      "n2s.brief": {"kind": "setting", "text": "", "group": "edit", "hold_ms": 850}
+    }
+  }
+]

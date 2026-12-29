@@ -1,0 +1,105 @@
+{
+  "normalized_sha256": "b61f14c0ccf3215938a70f9d2a9f2f3c4884889fb082db1963bc24b06a712565",
+  "characters": [
+    {
+      "id": "char_kongyiji",
+      "names": [
+        "孔乙己"
+      ]
+    },
+    {
+      "id": "char_crowd",
+      "names": [
+        "众人",
+        "他们",
+        "有的",
+        "大家"
+      ]
+    }
+  ],
+  "scene_starts": [
+    "p_000001"
+  ],
+  "segments": [
+    {
+      "segment_id": "p_000001.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000002.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s02",
+      "block_type": "dialogue",
+      "speaker": "char_crowd",
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000003.s03",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s04",
+      "block_type": "dialogue",
+      "speaker": "char_kongyiji",
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000003.s05",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s06",
+      "block_type": "dialogue",
+      "speaker": "char_crowd",
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000003.s07",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s08",
+      "block_type": "dialogue",
+      "speaker": "char_kongyiji",
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000003.s09",
+      "block_type": "dialogue",
+      "speaker": "char_crowd",
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000003.s10",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s11",
+      "block_type": "dialogue",
+      "speaker": "char_kongyiji",
+      "explicitness": "explicit"
+    }
+  ],
+  "annotator": "claude",
+  "guideline_version": "1"
+}

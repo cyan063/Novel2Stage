@@ -1,0 +1,49 @@
+作品名：{{ work_title }}
+场景标题：{{ scene_title }} (timeline={{ timeline }}, time_of_day={{ time_of_day }}, weather={{ weather }}, mood={{ mood | join(",") }})
+{% if scene_outline is defined and scene_outline -%}
+全幕共 {{ scene_length }} 个片段，本窗从第 {{ window_start }} 个开始。以下按时间顺序摘取全幕的开头、中段与结尾，仅供统筹节奏，执行位置仅能从本窗 source 中选择。
+<source>{% for excerpt in scene_outline %}{{ excerpt }}{% if not loop.last %} ／ {% endif %}{% endfor %}</source>
+{% endif -%}
+{% if previous_text|default('') or following_text|default('') -%}
+窗口外的相邻原文只供判断问答衔接和人物反应：
+{% if previous_text|default('') %}上窗结尾 <source>{{ previous_text }}</source>
+{% endif %}{% if following_text|default('') %}下窗开头 <source>{{ following_text }}</source>
+{% endif %}{% endif -%}
+{% if prior_beats|default([]) %}前窗已安排的阅读与镜头重音：{% for beat in prior_beats %}{{ beat.at_segment }} 第{{ beat.at_sentence + 1 }}句 {{ beat.kind }}{% if not loop.last %}、{% endif %}{% endfor %}。后文可以舒展，在新的关键转折处再安排重音。
+{% endif -%}
+{% if first_window -%}
+这是场景首个窗口，开场音乐候选为 {{ active_music }}。
+{% else -%}
+这是同一场景的后续窗口，当前音乐为 {{ active_music or "静音" }}。只在需要改变时添加换曲点。
+{% endif -%}
+可选 music_tags：{{ music_tags | join("、") }}
+可选 sfx_tags：{{ sfx_tags | join("、") }}
+可选 effects：{{ effect_names | join("、") }}
+可选表情：{{ expression_names | default([]) | join("、") }}
+{% if cast_ids|default([]) %}本场角色 ID：{{ cast_ids | join("、") }}
+{% if character_variants|default({}) %}本场造型：{% for cid, variant in character_variants.items() %}{{ cid }}={{ variant }} {% endfor %}
+{% endif -%}
+{% endif -%}
+可选句内动作：{{ gesture_names | default([]) | join("、") }}
+{% for actor, persona, habits in cast_traits|default([]) %}{{ actor }} 人物性格与习惯：{{ persona }} {{ habits }}
+{% endfor %}
+
+未标表情时按 neutral 处理。入场动作以对应编号的完整原句为准。
+返回一个 JSON 对象。prompt_hint 用字符串。sfx、effects、beats、music_cues、performances、entrances 都为数组，无内容用 []。每条编排须有 at_segment 字符串，at_sentence 为从 0 起的整数。performances 每项须有 actor、after_text 和非空 steps 数组。entrances 每项须有 actor、at_sentence 和 route 数组，单拍 duration_ms 为 60 到 2000 的整数，easing 仅用 linear、ease_in、ease_out、ease_in_out。
+item_popups 和 event_cgs 也各自返回数组。无可靠候选时明确返回 []。
+<source>
+{% for s in segments -%}
+[{{ s.id }}] ({{ s.block_type }}{% if s.speaker is defined and s.speaker %}, spk={{ s.speaker }}{% endif %}{% if s.target is defined and s.target %}, target={{ s.target }}{% endif %}{% if s.actor is defined and s.actor %}, act_by={{ s.actor }}{% endif %}{% if s.action is defined and s.action and s.action != "none" %}, action={{ s.action }}{% endif %}{% if s.presence is defined and s.presence and s.presence != "on_stage" %}, presence={{ s.presence }}{% endif %}{% if s.delivery is defined and s.delivery and s.delivery != "normal" %}, delivery={{ s.delivery }}{% endif %}{% if s.expression|default(none) and s.expression != "neutral" %}, expr={{ s.expression }}{% endif %}{% if s.event_summary is defined and s.event_summary %}, event={{ s.event_summary }}{% endif %}) {% if s.sentences | length <= 1 %}{{ s.summary }}{% endif %}
+{% if s.sentences | length > 1 -%}
+{% for sentence in s.sentences -%}
+  at_sentence={{ loop.index0 }} {{ sentence }}
+{% endfor -%}
+{% endif -%}
+{% if s.action_evidence|default(none) and not s.entries|default([]) %}在场动作证据：{{ s.action_evidence }}，标注力度 {{ s.action_intensity }}。
+{% endif -%}
+{% if s.stillness_evidence|default(none) and not s.entries|default([]) %}主要人物保持静止的原文：{{ s.stillness_evidence }}。此处保留静止。
+{% endif -%}
+{% for entry in s.entries|default([]) %}已确认入场：{{ entry.subjects | join("、") }}，第 {{ entry.at_sentence }} 句，入口 {{ entry.origin|default("未指定") }}{% if entry.entry_expression|default(none) %}，入场表情 {{ entry.entry_expression }}{% endif %}。{% if s.sentences | length > 1 %}本次 route 中每一拍的 evidence_text 只能从 at_sentence={{ entry.at_sentence }} 这一句按顺序摘取。该句没有停步依据时省略 hold，禁止把其他句的动作提前到入场。{% endif %}
+{% endfor -%}
+{% endfor -%}
+</source>

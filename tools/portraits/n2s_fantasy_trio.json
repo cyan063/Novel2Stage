@@ -1,0 +1,57 @@
+{
+  "library": {
+    "id": "n2s_fantasy_trio",
+    "name": "魔法学徒 · 奇幻童话"
+  },
+  "default_license": {
+    "spdx": "CC-BY-4.0",
+    "author": "Brett Post Script",
+    "source_url": "https://opengameart.org/content/visual-novel-character-trio",
+    "terms_note": "Visual Novel Character Trio · https://creativecommons.org/licenses/by/4.0/ · Novel2Stage 已按角色身高裁切、缩放并调整透明画布。 公开分享时请保留原作名、作者、来源、许可链接和修改说明。"
+  },
+  "archive": {
+    "source_file": "vn_characters.zip",
+    "source_sha256": "135d26a26de370a25bfb0c5751d5a55755b94c21be4803244ded839e2c308c67",
+    "download_url": "https://opengameart.org/sites/default/files/vn_characters.zip"
+  },
+  "assets": [
+    {
+      "bank_id": "alchemist",
+      "portrait_facing": "left",
+      "name": "粉帽炼金术士",
+      "height_cm": 148,
+      "tags": ["西幻", "奇幻", "女", "少女", "炼金术士", "魔法师", "法师", "长发", "帽子", "fantasy", "female", "youth", "mage", "long_hair", "hat"],
+      "images": {
+        "neutral": {
+          "source_file": "VN Characters/Alchemist.png",
+          "source_sha256": "c4227637f685946a2c6f4b6e72b14daa8a361dc69df4cdd6260e2e78fb9e6440"
+        }
+      }
+    },
+    {
+      "bank_id": "cleric",
+      "name": "金发白袍牧师",
+      "height_cm": 175,
+      "tags": ["西幻", "奇幻", "男", "青年", "牧师", "短发", "长袍", "fantasy", "male", "young_adult", "cleric", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "VN Characters/Cleric.png",
+          "source_sha256": "096c2f2ace73d0cb25bc10c9aa725465e205883479728517a35ded2fc629f880"
+        }
+      }
+    },
+    {
+      "bank_id": "huntress",
+      "portrait_facing": "left",
+      "name": "蓝衣女猎人",
+      "height_cm": 164,
+      "tags": ["西幻", "奇幻", "女", "青年", "猎人", "短发", "武者", "fantasy", "female", "young_adult", "hunter", "short_hair", "martial"],
+      "images": {
+        "neutral": {
+          "source_file": "VN Characters/Huntress.png",
+          "source_sha256": "5c3d7cf7138784ffc63d39832735c1fc6ea506b23cfaea34d196f551a2d5364b"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1785 @@
+{
+  "$defs": {
+    "ChoiceOption": {
+      "additionalProperties": false,
+      "description": "双模分支选项：支持场景内单层微分支汇合（blocks）与跨场景跳转（to）。",
+      "properties": {
+        "blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "command": "#/$defs/CommandBlock",
+                "dialogue": "#/$defs/DialogueBlock",
+                "effect": "#/$defs/EffectBlock",
+                "narration": "#/$defs/NarrationBlock",
+                "set": "#/$defs/SetBlock",
+                "thought": "#/$defs/ThoughtBlock"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/NarrationBlock"
+              },
+              {
+                "$ref": "#/$defs/DialogueBlock"
+              },
+              {
+                "$ref": "#/$defs/ThoughtBlock"
+              },
+              {
+                "$ref": "#/$defs/CommandBlock"
+              },
+              {
+                "$ref": "#/$defs/EffectBlock"
+              },
+              {
+                "$ref": "#/$defs/SetBlock"
+              }
+            ]
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "disabled_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disabled Hint"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "id": {
+          "default": "opt_01",
+          "title": "Id",
+          "type": "string"
+        },
+        "lineage": {
+          "default": "derived",
+          "enum": [
+            "canon",
+            "derived"
+          ],
+          "title": "Lineage",
+          "type": "string"
+        },
+        "set": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Set"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ChoiceOption",
+      "type": "object"
+    },
+    "CommandBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset"
+        },
+        "backstage": {
+          "default": false,
+          "title": "Backstage",
+          "type": "boolean"
+        },
+        "character": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character"
+        },
+        "command": {
+          "enum": [
+            "background",
+            "show",
+            "hide",
+            "expression",
+            "act",
+            "move",
+            "music",
+            "ambient",
+            "sfx",
+            "item_popup",
+            "wait"
+          ],
+          "title": "Command",
+          "type": "string"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facing"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fade"
+        },
+        "from_position": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Position"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "to_position": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Position"
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransitionSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "command",
+          "default": "command",
+          "title": "Type",
+          "type": "string"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        }
+      },
+      "required": [
+        "id",
+        "command"
+      ],
+      "title": "CommandBlock",
+      "type": "object"
+    },
+    "DialogueBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delivery"
+        },
+        "display_name_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name Override"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "presentation": {
+          "default": "verbatim",
+          "enum": [
+            "verbatim",
+            "excerpt",
+            "condensed"
+          ],
+          "title": "Presentation",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "speaker": {
+          "title": "Speaker",
+          "type": "string"
+        },
+        "speaker_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Evidence"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "const": "dialogue",
+          "default": "dialogue",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "speaker",
+        "text"
+      ],
+      "title": "DialogueBlock",
+      "type": "object"
+    },
+    "DirectedBeat": {
+      "description": "A source line that merits its own page or an on-stage listener reaction.",
+      "properties": {
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "at_sentence": {
+          "default": 0,
+          "minimum": 0,
+          "title": "At Sentence",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "accent",
+            "listener",
+            "center"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "pause_sec": {
+          "anyOf": [
+            {
+              "maximum": 2.5,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pause Sec"
+        }
+      },
+      "required": [
+        "at_segment",
+        "kind"
+      ],
+      "title": "DirectedBeat",
+      "type": "object"
+    },
+    "DirectedBrief": {
+      "description": "An extractive intertitle or an entirely stageable passage of narration.",
+      "properties": {
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "excerpts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excerpts",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "summary",
+            "setting",
+            "gesture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at_segment",
+        "kind",
+        "excerpts"
+      ],
+      "title": "DirectedBrief",
+      "type": "object"
+    },
+    "DirectedCgIntent": {
+      "description": "剧情 CG 的起点与对白轮数。",
+      "properties": {
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "cg_id": {
+          "title": "Cg Id",
+          "type": "string"
+        },
+        "characters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Characters",
+          "type": "array"
+        },
+        "prompt_hint": {
+          "default": "",
+          "title": "Prompt Hint",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "turns": {
+          "default": 2,
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Turns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "at_segment",
+        "cg_id"
+      ],
+      "title": "DirectedCgIntent",
+      "type": "object"
+    },
+    "DirectedChoiceIntent": {
+      "description": "S6/Overrides 挂载在指定片段上的双模分支意图。",
+      "properties": {
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "canon_option_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canon Option Text"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/ChoiceOption"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "position": {
+          "default": "after",
+          "enum": [
+            "before",
+            "after"
+          ],
+          "title": "Position",
+          "type": "string"
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt"
+        },
+        "replace_segment": {
+          "default": false,
+          "title": "Replace Segment",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "at_segment"
+      ],
+      "title": "DirectedChoiceIntent",
+      "type": "object"
+    },
+    "DirectedEffectIntent": {
+      "description": "S6 单个视觉特效意图（已通过词表校验与密度裁剪）。",
+      "properties": {
+        "action": {
+          "default": "trigger",
+          "enum": [
+            "start",
+            "stop",
+            "trigger"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "at_segment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Segment"
+        },
+        "at_sentence": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Sentence"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        },
+        "evidence_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Text"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "effect"
+      ],
+      "title": "DirectedEffectIntent",
+      "type": "object"
+    },
+    "DirectedEntrance": {
+      "properties": {
+        "actor": {
+          "title": "Actor",
+          "type": "string"
+        },
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "at_sentence": {
+          "minimum": 0,
+          "title": "At Sentence",
+          "type": "integer"
+        },
+        "route": {
+          "items": {
+            "$ref": "#/$defs/TimedEntrancePhase"
+          },
+          "title": "Route",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/EntranceStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "at_segment",
+        "at_sentence",
+        "actor"
+      ],
+      "title": "DirectedEntrance",
+      "type": "object"
+    },
+    "DirectedItemPopupIntent": {
+      "description": "S6 关键叙事信物/器物特写浮窗意图（密度严格受控）。",
+      "properties": {
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "prompt_hint": {
+          "default": "",
+          "title": "Prompt Hint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at_segment",
+        "item_id",
+        "label"
+      ],
+      "title": "DirectedItemPopupIntent",
+      "type": "object"
+    },
+    "DirectedMusicCue": {
+      "description": "Change the music before an existing source line.",
+      "properties": {
+        "action": {
+          "default": "play",
+          "enum": [
+            "play",
+            "stop"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "at_sentence": {
+          "default": 0,
+          "minimum": 0,
+          "title": "At Sentence",
+          "type": "integer"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tag"
+        }
+      },
+      "required": [
+        "at_segment"
+      ],
+      "title": "DirectedMusicCue",
+      "type": "object"
+    },
+    "DirectedPerformance": {
+      "description": "Start an actor's ordered steps when a literal source phrase has been revealed.",
+      "properties": {
+        "actor": {
+          "title": "Actor",
+          "type": "string"
+        },
+        "after_text": {
+          "minLength": 1,
+          "title": "After Text",
+          "type": "string"
+        },
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "occurrence": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occurrence"
+        },
+        "stage_only": {
+          "default": false,
+          "title": "Stage Only",
+          "type": "boolean"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/PerformanceStep"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "after_text",
+        "actor",
+        "steps",
+        "at_segment"
+      ],
+      "title": "DirectedPerformance",
+      "type": "object"
+    },
+    "DirectedSfxIntent": {
+      "description": "S6 单个即时音效意图。",
+      "properties": {
+        "at_segment": {
+          "title": "At Segment",
+          "type": "string"
+        },
+        "at_sentence": {
+          "default": 0,
+          "minimum": 0,
+          "title": "At Sentence",
+          "type": "integer"
+        },
+        "occurrence": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "tag": {
+          "title": "Tag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "at_segment"
+      ],
+      "title": "DirectedSfxIntent",
+      "type": "object"
+    },
+    "EffectBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "start",
+            "stop",
+            "trigger"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "type": {
+          "const": "effect",
+          "default": "effect",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "effect",
+        "action"
+      ],
+      "title": "EffectBlock",
+      "type": "object"
+    },
+    "EntranceStep": {
+      "properties": {
+        "arrival": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "slow",
+                "stop"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrival"
+        },
+        "duration_ms": {
+          "maximum": 2000,
+          "minimum": 60,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "easing": {
+          "default": "ease_in_out",
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "title": "Easing",
+          "type": "string"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facing"
+        },
+        "progress": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Progress",
+          "type": "number"
+        }
+      },
+      "required": [
+        "progress",
+        "duration_ms"
+      ],
+      "title": "EntranceStep",
+      "type": "object"
+    },
+    "NarrationBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "event_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Summary"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "layout": {
+          "default": "default",
+          "enum": [
+            "default",
+            "center"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "presentation": {
+          "default": "verbatim",
+          "enum": [
+            "verbatim",
+            "excerpt",
+            "condensed"
+          ],
+          "title": "Presentation",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "const": "narration",
+          "default": "narration",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "NarrationBlock",
+      "type": "object"
+    },
+    "PerformanceStep": {
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "hold_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Hold Ms",
+          "type": "integer"
+        },
+        "intensity": {
+          "default": "normal",
+          "enum": [
+            "restrained",
+            "normal",
+            "strong"
+          ],
+          "title": "Intensity",
+          "type": "string"
+        }
+      },
+      "title": "PerformanceStep",
+      "type": "object"
+    },
+    "SceneDirection": {
+      "description": "S6 单个场景演出编排产物（artifacts/60_direction/<scene_key>.json）。",
+      "properties": {
+        "ambient_tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ambient Tag"
+        },
+        "attribution_tails": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attribution Tails",
+          "type": "object"
+        },
+        "background_asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Background Asset"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/DirectedBeat"
+          },
+          "title": "Beats",
+          "type": "array"
+        },
+        "briefs": {
+          "items": {
+            "$ref": "#/$defs/DirectedBrief"
+          },
+          "title": "Briefs",
+          "type": "array"
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/DirectedChoiceIntent"
+          },
+          "title": "Choices",
+          "type": "array"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/DirectedEffectIntent"
+          },
+          "title": "Effects",
+          "type": "array"
+        },
+        "entrances": {
+          "items": {
+            "$ref": "#/$defs/DirectedEntrance"
+          },
+          "title": "Entrances",
+          "type": "array"
+        },
+        "event_cgs": {
+          "items": {
+            "$ref": "#/$defs/DirectedCgIntent"
+          },
+          "title": "Event Cgs",
+          "type": "array"
+        },
+        "item_popups": {
+          "items": {
+            "$ref": "#/$defs/DirectedItemPopupIntent"
+          },
+          "title": "Item Popups",
+          "type": "array"
+        },
+        "music_asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music Asset"
+        },
+        "music_cues": {
+          "items": {
+            "$ref": "#/$defs/DirectedMusicCue"
+          },
+          "title": "Music Cues",
+          "type": "array"
+        },
+        "music_tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music Tag"
+        },
+        "performances": {
+          "items": {
+            "$ref": "#/$defs/DirectedPerformance"
+          },
+          "title": "Performances",
+          "type": "array"
+        },
+        "prompt_hint": {
+          "default": "",
+          "title": "Prompt Hint",
+          "type": "string"
+        },
+        "scene_key": {
+          "title": "Scene Key",
+          "type": "string"
+        },
+        "sfx": {
+          "items": {
+            "$ref": "#/$defs/DirectedSfxIntent"
+          },
+          "title": "Sfx",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_key"
+      ],
+      "title": "SceneDirection",
+      "type": "object"
+    },
+    "SetBlock": {
+      "additionalProperties": false,
+      "description": "运行时标量状态变量修改块。",
+      "properties": {
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "default": "=",
+          "enum": [
+            "=",
+            "+=",
+            "-="
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "type": {
+          "const": "set",
+          "default": "set",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "variable": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+          "title": "Variable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "variable",
+        "value"
+      ],
+      "title": "SetBlock",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "char_end": {
+          "minimum": 0,
+          "title": "Char End",
+          "type": "integer"
+        },
+        "char_start": {
+          "minimum": 0,
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "match": {
+          "default": "exact",
+          "enum": [
+            "exact",
+            "derived",
+            "fuzzy",
+            "unaligned"
+          ],
+          "title": "Match",
+          "type": "string"
+        },
+        "segment": {
+          "title": "Segment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "segment",
+        "char_start",
+        "char_end"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "ThoughtBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delivery"
+        },
+        "display_name_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name Override"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "presentation": {
+          "default": "verbatim",
+          "enum": [
+            "verbatim",
+            "excerpt",
+            "condensed"
+          ],
+          "title": "Presentation",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "speaker": {
+          "title": "Speaker",
+          "type": "string"
+        },
+        "speaker_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Evidence"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "const": "thought",
+          "default": "thought",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "speaker",
+        "text"
+      ],
+      "title": "ThoughtBlock",
+      "type": "object"
+    },
+    "TimedEntrancePhase": {
+      "properties": {
+        "arrival": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "slow",
+                "stop"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "本移动拍落点处的速度意图：通过、减速通过或停稳。",
+          "title": "Arrival"
+        },
+        "duration_ms": {
+          "maximum": 2000,
+          "minimum": 60,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "easing": {
+          "default": "ease_in_out",
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "title": "Easing",
+          "type": "string"
+        },
+        "evidence_text": {
+          "minLength": 1,
+          "title": "Evidence Text",
+          "type": "string"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "toward_entry",
+                "toward_goal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facing"
+        },
+        "kind": {
+          "enum": [
+            "travel",
+            "hold"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Progress"
+        }
+      },
+      "required": [
+        "kind",
+        "evidence_text",
+        "duration_ms"
+      ],
+      "title": "TimedEntrancePhase",
+      "type": "object"
+    },
+    "TransitionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "default": 0.5,
+          "minimum": 0.0,
+          "title": "Duration",
+          "type": "number"
+        },
+        "type": {
+          "default": "fade",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "TransitionSpec",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/internal/scene-direction.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "S6 汇总产物（artifacts/60_direction.json）。",
+  "properties": {
+    "asset_overrides": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Asset Overrides",
+      "type": "object"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneDirection"
+      },
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "title": "SceneDirectionDocument",
+  "type": "object"
+}

@@ -1,0 +1,186 @@
+{
+  "id": "sc_0002",
+  "chapter_id": "ch_0001",
+  "title": "听桨",
+  "location_id": "loc_tower",
+  "time_of_day": "night",
+  "source_span": {
+    "from": "p_000006",
+    "to": "p_000011"
+  },
+  "blocks": [
+    {
+      "type": "command",
+      "command": "background",
+      "asset": "bg.lantern.tower",
+      "id": "b_02_001"
+    },
+    {
+      "type": "narration",
+      "text": "右廊的木板响了两下。隔着雾，分不清是第二只桨，还是第一声的回音。",
+      "source_refs": [
+        {
+          "segment": "p_000006.s01",
+          "char_start": 101,
+          "char_end": 133,
+          "match": "exact"
+        }
+      ],
+      "id": "b_02_002"
+    },
+    {
+      "type": "command",
+      "command": "show",
+      "character": "char_liushen",
+      "position": "M",
+      "expression": "neutral",
+      "facing": "left",
+      "extensions": {
+        "n2s.entrance": {
+          "steps": [
+            {
+              "progress": 0.5,
+              "duration_ms": 700,
+              "easing": "ease_in_out",
+              "facing": "left",
+              "arrival": "stop"
+            },
+            {
+              "progress": 0.5,
+              "duration_ms": 350,
+              "easing": "ease_in_out",
+              "facing": "right"
+            },
+            {
+              "progress": 0.5,
+              "duration_ms": 350,
+              "easing": "ease_in_out",
+              "facing": "left"
+            },
+            {
+              "progress": 1.0,
+              "duration_ms": 700,
+              "easing": "ease_in_out",
+              "facing": "left",
+              "arrival": "stop"
+            }
+          ],
+          "origin": "right",
+          "arc": false
+        }
+      },
+      "id": "b_02_003"
+    },
+    {
+      "type": "narration",
+      "text": "柳婶停在半道，回望渡船，又转向灯下。听清了，她才接着走。",
+      "source_refs": [
+        {
+          "segment": "p_000007.s01",
+          "char_start": 134,
+          "char_end": 162,
+          "match": "exact"
+        }
+      ],
+      "id": "b_02_004"
+    },
+    {
+      "type": "dialogue",
+      "text": "还有一只船。",
+      "source_refs": [
+        {
+          "segment": "p_000008.s01",
+          "char_start": 163,
+          "char_end": 169,
+          "match": "exact"
+        }
+      ],
+      "speaker": "char_liushen",
+      "id": "b_02_005"
+    },
+    {
+      "type": "command",
+      "command": "wait",
+      "duration": 0.95,
+      "id": "b_02_006"
+    },
+    {
+      "type": "narration",
+      "text": "她本想摇头，话到嘴边，硬是忍住了。",
+      "source_refs": [
+        {
+          "segment": "p_000009.s01",
+          "char_start": 170,
+          "char_end": 187,
+          "match": "exact"
+        }
+      ],
+      "id": "b_02_007"
+    },
+    {
+      "type": "narration",
+      "text": "柳婶出了左门，在门边停了停，回头看了一眼那点火。",
+      "source_refs": [
+        {
+          "segment": "p_000010.s01",
+          "char_start": 188,
+          "char_end": 212,
+          "match": "exact"
+        }
+      ],
+      "id": "b_02_008"
+    },
+    {
+      "type": "command",
+      "command": "hide",
+      "character": "char_liushen",
+      "extensions": {
+        "n2s.exit": {
+          "steps": [
+            {
+              "progress": 0.5,
+              "duration_ms": 700,
+              "easing": "ease_in_out",
+              "facing": "left",
+              "arrival": "stop"
+            },
+            {
+              "progress": 0.5,
+              "duration_ms": 400,
+              "easing": "ease_in_out",
+              "facing": "right"
+            },
+            {
+              "progress": 1.0,
+              "duration_ms": 700,
+              "easing": "ease_in_out",
+              "facing": "left",
+              "arrival": "stop"
+            }
+          ],
+          "destination": "left",
+          "arc": false
+        }
+      },
+      "id": "b_02_009"
+    },
+    {
+      "type": "narration",
+      "text": "她的脚步沿栈桥远去。那只船又敲了一次桨。",
+      "source_refs": [
+        {
+          "segment": "p_000011.s01",
+          "char_start": 213,
+          "char_end": 233,
+          "match": "exact"
+        }
+      ],
+      "id": "b_02_010"
+    }
+  ],
+  "next": [
+    {
+      "to": "sc_0003"
+    }
+  ]
+}

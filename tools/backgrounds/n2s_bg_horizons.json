@@ -1,0 +1,291 @@
+{
+  "library": {
+    "id": "n2s_bg_horizons",
+    "name": "奇境远景",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_obsydianx": {
+      "author": "ObsydianX",
+      "source_url": "https://obsydianx.itch.io/ai-generated-fantasy-landscapes",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "AI Generated Fantasy Landscapes。作者标注为 AI 生成并确认 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。居中裁切并转为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "legend": {
+      "license_ref": "lic_bg_obsydianx",
+      "source_file": "https://obsydianx.itch.io/ai-generated-fantasy-landscapes/file/5700575",
+      "source_sha256": "7d334c91c310f936bbe768637baf30fc854ff9bd8fc23eb7a3a982e35e7f7cc9"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/frost_arch_night.webp",
+      "kind": "background",
+      "location": "frost_arch",
+      "tags": [
+        "星夜冰门",
+        "冰岩拱门",
+        "冰窟入口",
+        "极夜冰原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/02.jpg",
+      "source_sha256": "a3521176aec8dfac8b767bdd8a8af46c524f228871b1fff102c824aee7c88a45",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/lakeside_castle.webp",
+      "kind": "background",
+      "location": "lakeside_castle",
+      "tags": [
+        "湖畔城堡",
+        "湖心城堡",
+        "湖对岸的城堡",
+        "王城远景"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/03.jpg",
+      "source_sha256": "032d94a5e7a2df419be4c531b63a071fc4f204798db2e54945084a8d7ea7d45e"
+    },
+    {
+      "file": "bg/twin_towers.webp",
+      "kind": "background",
+      "location": "twin_towers",
+      "tags": [
+        "双塔遗址",
+        "草原废墟",
+        "双塔城堡",
+        "古城废墟"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/23.jpg",
+      "source_sha256": "c0d0a901585f64f8c6e9c852bb323e418b6a86ce2847cbe352d23a3741d63e3e"
+    },
+    {
+      "file": "bg/glacier.webp",
+      "kind": "background",
+      "location": "glacier",
+      "tags": [
+        "冰川峡谷",
+        "冰川",
+        "冰川谷",
+        "冰雪峡谷"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/31.jpg",
+      "source_sha256": "bf062a7a5e99e79423f49d135ae4342115a2558e2acca068229b559c42f43f01"
+    },
+    {
+      "file": "bg/fire_keep_night.webp",
+      "kind": "background",
+      "location": "fire_keep",
+      "tags": [
+        "熔炉要塞",
+        "烈火城",
+        "矮人矿城",
+        "熔岩城"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/34.jpg",
+      "source_sha256": "1479f28101e87d11043ddb3ccbb1f62644089524cb7a53feff878f3448bf1cae",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/golden_city_dusk.webp",
+      "kind": "background",
+      "location": "golden_city",
+      "tags": [
+        "日落圣城",
+        "黄金城",
+        "圣城远景",
+        "圣城",
+        "暮光之城"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/36.jpg",
+      "source_sha256": "c06bf41c6b4a1a1fbad08a6107b24074328de94a087c0a85f2b483adc582d590",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/star_city_night.webp",
+      "kind": "background",
+      "location": "star_city",
+      "tags": [
+        "星辉之城",
+        "星辰之都",
+        "星月城",
+        "魔法都市"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/37.jpg",
+      "source_sha256": "2366c38de6874bae3734e9aee3eba80c9eb4fe9a54473aced8f1e86735a3652e",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/frost_keep.webp",
+      "kind": "background",
+      "location": "frost_keep",
+      "tags": [
+        "冰雪城堡",
+        "冰雪王国",
+        "冰封要塞",
+        "冰城",
+        "冰雪宫殿"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/45.jpg",
+      "source_sha256": "7a4073b11f0491dfe134e6b96c32ca9ad4664d85b83e836a768a408783b84725"
+    },
+    {
+      "file": "bg/stone_forest.webp",
+      "kind": "background",
+      "location": "stone_forest",
+      "tags": [
+        "河上石林",
+        "峡江石柱",
+        "巨石阵",
+        "石林"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/47.jpg",
+      "source_sha256": "afbf13592de134533461eb6af9dfd10e2d4bf8b32888e64f8effef48916d50b9"
+    },
+    {
+      "file": "bg/outpost.webp",
+      "kind": "background",
+      "location": "outpost",
+      "tags": [
+        "边境哨塔",
+        "边境哨所",
+        "草原哨塔",
+        "瞭望塔"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/49.jpg",
+      "source_sha256": "2b33e86293a2053082935c23352e19db062dce43f8992e07477904a6e6153981"
+    },
+    {
+      "file": "bg/stone_arch.webp",
+      "kind": "background",
+      "location": "stone_arch",
+      "tags": [
+        "弧形石门",
+        "异界裂谷",
+        "天然石拱",
+        "巨石拱门"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/62.jpg",
+      "source_sha256": "542ee0a71afd9f3ae9240a93cfc61fc7af7c6d9bd3e9b816920f952327f68042"
+    },
+    {
+      "file": "bg/moon_wastes_night.webp",
+      "kind": "background",
+      "location": "moon_wastes",
+      "tags": [
+        "月下荒原",
+        "月下废土",
+        "月下堡垒",
+        "幽蓝废墟"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/65.jpg",
+      "source_sha256": "f35d99921af404cbbeeb6006f127f8dd8976570360b7196203f53ccda8451310",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/water_temple.webp",
+      "kind": "background",
+      "location": "water_temple",
+      "tags": [
+        "水泽遗迹",
+        "水上神殿",
+        "沼泽遗迹",
+        "湿地遗址"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/72.jpg",
+      "source_sha256": "a19dea237f777a6df87147c78073850b84fddfeebc1cc86162d4db1163158068"
+    },
+    {
+      "file": "bg/shadow_vale.webp",
+      "kind": "background",
+      "location": "shadow_vale",
+      "tags": [
+        "幽暗峡谷",
+        "幽谷",
+        "暗谷",
+        "暗河谷"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/79.jpg",
+      "source_sha256": "ec9b1f4a12ce74c2263e9244ddd08a5c9eaa9a4b750b32f6c689020402fca051"
+    },
+    {
+      "file": "bg/desert_camp.webp",
+      "kind": "background",
+      "location": "desert_camp",
+      "tags": [
+        "大漠营地",
+        "荒漠营地",
+        "沙漠孤屋",
+        "戈壁小屋"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/88.jpg",
+      "source_sha256": "d710ccaf5784967154cec38c89adad85d8fbb06bcb0d7c506adb2ae46bea6412"
+    },
+    {
+      "file": "bg/sea_citadel.webp",
+      "kind": "background",
+      "location": "sea_citadel",
+      "tags": [
+        "海上孤堡",
+        "海岛城堡",
+        "海岛要塞",
+        "岛上古堡"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/93.jpg",
+      "source_sha256": "ca02ddb4dc75e6b73fc681b75dcd7d64709a9bd514ad1dde3dff72e3591e4109"
+    },
+    {
+      "file": "bg/black_keep.webp",
+      "kind": "background",
+      "location": "black_keep",
+      "tags": [
+        "黑岩堡",
+        "黑石城",
+        "荒芜城塞",
+        "黑暗城堡"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/97.jpg",
+      "source_sha256": "c9164788f675b6ba96690130edf72c43dc0099289048396f7882f2943c4c7b42"
+    }
+  ]
+}

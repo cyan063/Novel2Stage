@@ -1,0 +1,24 @@
+{
+  "title": "SpeakerReadings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segment_id", "role", "speaker_id", "unlisted_speaker", "evidence_paragraph", "evidence"],
+        "properties": {
+          "segment_id": {"type": "string"},
+          "role": {"enum": ["spoken", "inner", "mention", "unknown"]},
+          "speaker_id": {"type": ["string", "null"]},
+          "unlisted_speaker": {"type": ["string", "null"]},
+          "evidence_paragraph": {"type": ["string", "null"]},
+          "evidence": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 118,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": null,
+        "spdx": "LicenseRef-PublicDomain-CN"
+      },
+      "normalized_sha256": "33488cc3358109f6be5ffebc053f8da331e9d458d330f668cd921a17902f09d7",
+      "normalizer_version": "1",
+      "origin": "孔乙己",
+      "paragraph_count": 3,
+      "raw_sha256": "33488cc3358109f6be5ffebc053f8da331e9d458d330f668cd921a17902f09d7",
+      "source_id": "src_0001",
+      "title": "孔乙己 · 鲁镇酒店"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "default_ink_dark",
+  "name": "墨韵鎏金",
+  "version": "2.0.0",
+  "author": "Novel2Stage",
+  "license": "Apache-2.0",
+  "description": "深墨底色、鎏金细边，姓名以衬线字排在对话框左侧，适合古风武侠题材。",
+  "scope": "both",
+  "appearance": "dark",
+  "colors": {
+    "bg_primary": "#0D121B",
+    "bg_panel": "#151B27",
+    "bg_elevated": "#1E2636",
+    "text_primary": "#F1F5F9",
+    "text_muted": "#94A3B8",
+    "accent": "#E6B46A",
+    "accent_hover": "#F2CB8E",
+    "border": "#34405A",
+    "dialogue_bg": "#0B0F17E8",
+    "seal": "#B8453A"
+  },
+  "metrics": {
+    "corner_radius": 8,
+    "dialogue_opacity": 0.91,
+    "font_size_dialogue": 28
+  },
+  "layout": {
+    "name_plate_style": "side",
+    "choice_layout": "list",
+    "continue_indicator": "arrow",
+    "hud_style": "dock",
+    "border_style": "thin",
+    "vignette": 0.4
+  },
+  "assets": {
+    "preview": "preview.png"
+  },
+  "fonts": {
+    "body": "builtin:sans",
+    "title": "builtin:serif",
+    "name": "builtin:serif"
+  }
+}

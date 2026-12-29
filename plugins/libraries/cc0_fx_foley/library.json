@@ -1,0 +1,3651 @@
+{
+  "library": {
+    "id": "cc0_fx_foley",
+    "name": "通用剧情音效"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0"
+  },
+  "licenses": {
+    "foley_oga_37_hitspunches": {
+      "spdx": "CC0-1.0",
+      "author": "qubodup",
+      "source_url": "https://opengameart.org/content/37-hitspunches",
+      "terms_note": "37 hits/punches"
+    },
+    "foley_fs_704179": {
+      "spdx": "CC0-1.0",
+      "author": "magicjoshua",
+      "source_url": "https://freesound.org/people/magicjoshua/sounds/704179/",
+      "terms_note": "Face slap sound effect"
+    },
+    "foley_fs_539163": {
+      "spdx": "CC0-1.0",
+      "author": "khenshom",
+      "source_url": "https://freesound.org/people/khenshom/sounds/539163/",
+      "terms_note": "Slap hit on the face or shoulder"
+    },
+    "foley_fs_417994": {
+      "spdx": "CC0-1.0",
+      "author": "DylanTheFish",
+      "source_url": "https://freesound.org/people/DylanTheFish/sounds/417994/",
+      "terms_note": "Body fall.wav"
+    },
+    "foley_fs_119825": {
+      "spdx": "CC0-1.0",
+      "author": "kbnevel",
+      "source_url": "https://freesound.org/people/kbnevel/sounds/119825/",
+      "terms_note": "BodyFall_Carpet.aif"
+    },
+    "foley_oga_battle_sound_effects": {
+      "spdx": "CC0-1.0",
+      "author": "Ogrebane",
+      "source_url": "https://opengameart.org/content/battle-sound-effects",
+      "terms_note": "Battle Sound Effects"
+    },
+    "foley_artisticdude": {
+      "spdx": "CC0-1.0",
+      "author": "artisticdude",
+      "source_url": "https://opengameart.org/content/swishes-sound-pack",
+      "terms_note": "Swishes Sound Pack"
+    },
+    "foley_oga_75_cc0_breaking_falling_hit_sfx": {
+      "spdx": "CC0-1.0",
+      "author": "rubberduck",
+      "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+      "terms_note": "75 CC0 breaking / falling / hit sfx"
+    },
+    "foley_oga_rpg_sound_pack": {
+      "spdx": "CC0-1.0",
+      "author": "artisticdude",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "terms_note": "RPG Sound Pack"
+    },
+    "foley_fs_107590": {
+      "spdx": "CC0-1.0",
+      "author": "Qat",
+      "source_url": "https://freesound.org/people/Qat/sounds/107590/",
+      "terms_note": "sheath_sword.wav"
+    },
+    "foley_fs_56264": {
+      "spdx": "CC0-1.0",
+      "author": "Q.K.",
+      "source_url": "https://freesound.org/people/Q.K./sounds/56264/",
+      "terms_note": "Sword_Sheath.wav"
+    },
+    "foley_oga_20_sword_sound_effects_attacks_and_clashes": {
+      "spdx": "CC0-1.0",
+      "author": "StarNinjas",
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "terms_note": "20 Sword Sound Effects (Attacks and Clashes)"
+    },
+    "foley_oga_50_rpg_sound_effects": {
+      "spdx": "CC0-1.0",
+      "author": "Kenney",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "terms_note": "50 RPG sound effects"
+    },
+    "foley_fs_521552": {
+      "spdx": "CC0-1.0",
+      "author": "omerbhatti34",
+      "source_url": "https://freesound.org/people/omerbhatti34/sounds/521552/",
+      "terms_note": "Arrow Impact"
+    },
+    "foley_fs_205938": {
+      "spdx": "CC0-1.0",
+      "author": "Twisted_Euphoria",
+      "source_url": "https://freesound.org/people/Twisted_Euphoria/sounds/205938/",
+      "terms_note": "Arrow Impact"
+    },
+    "foley_kenney_impact": {
+      "spdx": "CC0-1.0",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "terms_note": "Impact Sounds via cc0-sounds.exi.software/collection/kenney_impactsounds/"
+    },
+    "foley_oga_gunshots": {
+      "spdx": "CC0-1.0",
+      "author": "kurt",
+      "source_url": "https://opengameart.org/content/gunshots",
+      "terms_note": "Gunshots"
+    },
+    "foley_oga_handgun_reload_sound_effect": {
+      "spdx": "CC0-1.0",
+      "author": "zer0_sol",
+      "source_url": "https://opengameart.org/content/handgun-reload-sound-effect",
+      "terms_note": "Handgun Reload Sound Effect"
+    },
+    "foley_oga_gun_reload_sounds": {
+      "spdx": "CC0-1.0",
+      "author": "SpringySpringo",
+      "source_url": "https://opengameart.org/content/gun-reload-sounds",
+      "terms_note": "Gun reload sounds"
+    },
+    "foley_fs_777923": {
+      "spdx": "CC0-1.0",
+      "author": "BlondPanda",
+      "source_url": "https://freesound.org/people/BlondPanda/sounds/777923/",
+      "terms_note": "Metal_Shell_Spin_10"
+    },
+    "foley_fs_778028": {
+      "spdx": "CC0-1.0",
+      "author": "BlondPanda",
+      "source_url": "https://freesound.org/people/BlondPanda/sounds/778028/",
+      "terms_note": "Small_Bullet_Very_Soft_Hit_07"
+    },
+    "foley_oga_100_cc0_sfx": {
+      "spdx": "CC0-1.0",
+      "author": "rubberduck",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx",
+      "terms_note": "100 CC0 SFX"
+    },
+    "foley_fs_553297": {
+      "spdx": "CC0-1.0",
+      "author": "sukondi",
+      "source_url": "https://freesound.org/people/sukondi/sounds/553297/",
+      "terms_note": "Knock on Door/Wood | Knocking 3 Times on Wood.mp3"
+    },
+    "foley_fs_584941": {
+      "spdx": "CC0-1.0",
+      "author": "Weak_Hero",
+      "source_url": "https://freesound.org/people/Weak_Hero/sounds/584941/",
+      "terms_note": "Knock_wood"
+    },
+    "foley_fs_406635": {
+      "spdx": "CC0-1.0",
+      "author": "tlcolbe",
+      "source_url": "https://freesound.org/people/tlcolbe/sounds/406635/",
+      "terms_note": "Bathroom door slam shut_more air.wav"
+    },
+    "foley_oga_doorbell_ring": {
+      "spdx": "CC0-1.0",
+      "author": "qubodup",
+      "source_url": "https://opengameart.org/content/doorbell-ring",
+      "terms_note": "Doorbell ring"
+    },
+    "foley_fs_365508": {
+      "spdx": "CC0-1.0",
+      "author": "Caitlin_100",
+      "source_url": "https://freesound.org/people/Caitlin_100/sounds/365508/",
+      "terms_note": "Opening a window.mp3"
+    },
+    "foley_fs_365483": {
+      "spdx": "CC0-1.0",
+      "author": "Caitlin_100",
+      "source_url": "https://freesound.org/people/Caitlin_100/sounds/365483/",
+      "terms_note": "Closing a window.mp3"
+    },
+    "foley_oga_100_cc0_sfx_2": {
+      "spdx": "CC0-1.0",
+      "author": "rubberduck",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+      "terms_note": "100 CC0 SFX #2"
+    },
+    "foley_oga_80_cc0_rpg_sfx": {
+      "spdx": "CC0-1.0",
+      "author": "rubberduck",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "terms_note": "80 CC0 RPG SFX"
+    },
+    "foley_fs_178611": {
+      "spdx": "CC0-1.0",
+      "author": "deleted_user_3280201",
+      "source_url": "https://freesound.org/people/deleted_user_3280201/sounds/178611/",
+      "terms_note": "Books Dropping"
+    },
+    "foley_fs_404922": {
+      "spdx": "CC0-1.0",
+      "author": "squidge316",
+      "source_url": "https://freesound.org/people/squidge316/sounds/404922/",
+      "terms_note": "putting down a mug on a table.wav"
+    },
+    "foley_fs_454222": {
+      "spdx": "CC0-1.0",
+      "author": "kyles",
+      "source_url": "https://freesound.org/people/kyles/sounds/454222/",
+      "terms_note": "thud pint glass beer down on table wood knock door Vows.flac"
+    },
+    "foley_fs_584996": {
+      "spdx": "CC0-1.0",
+      "author": "flamingostrich",
+      "source_url": "https://freesound.org/people/flamingostrich/sounds/584996/",
+      "terms_note": "Cup_Sit_1.wav"
+    },
+    "foley_fs_524999": {
+      "spdx": "CC0-1.0",
+      "author": "geraldfiebig",
+      "source_url": "https://freesound.org/people/geraldfiebig/sounds/524999/",
+      "terms_note": "ceramic cup shatters on tile floor"
+    },
+    "foley_fs_565642": {
+      "spdx": "CC0-1.0",
+      "author": "jc.sg",
+      "source_url": "https://freesound.org/people/jc.sg/sounds/565642/",
+      "terms_note": "Plate Break 1.wav"
+    },
+    "foley_oga_glass_break": {
+      "spdx": "CC0-1.0",
+      "author": "TinyWorlds",
+      "source_url": "https://opengameart.org/content/glass-break",
+      "terms_note": "Glass Break"
+    },
+    "foley_fs_142330": {
+      "spdx": "CC0-1.0",
+      "author": "fryzu82",
+      "source_url": "https://freesound.org/people/fryzu82/sounds/142330/",
+      "terms_note": "tea pour.wav"
+    },
+    "foley_fs_740167": {
+      "spdx": "CC0-1.0",
+      "author": "FOSSarts",
+      "source_url": "https://freesound.org/people/FOSSarts/sounds/740167/",
+      "terms_note": "Water boiling inside electric kettle 2"
+    },
+    "foley_fs_787456": {
+      "spdx": "CC0-1.0",
+      "author": "nottooloud_1",
+      "source_url": "https://freesound.org/people/nottooloud_1/sounds/787456/",
+      "terms_note": "hand_on_table"
+    },
+    "foley_fs_706380": {
+      "spdx": "CC0-1.0",
+      "author": "agglow",
+      "source_url": "https://freesound.org/people/agglow/sounds/706380/",
+      "terms_note": "shaking-hit-table-hard.wav"
+    },
+    "foley_fs_656682": {
+      "spdx": "CC0-1.0",
+      "author": "ME_Studios_Official",
+      "source_url": "https://freesound.org/people/ME_Studios_Official/sounds/656682/",
+      "terms_note": "Chair Scrape mp3"
+    },
+    "foley_oga_gold_coin_6": {
+      "spdx": "CC0-1.0",
+      "author": "Aeva",
+      "source_url": "https://opengameart.org/content/gold-coin-6",
+      "terms_note": "Gold Coin"
+    },
+    "foley_fs_788378": {
+      "spdx": "CC0-1.0",
+      "author": "Zeinel-2-and-Hope-sounds-3",
+      "source_url": "https://freesound.org/people/Zeinel-2-and-Hope-sounds-3/sounds/788378/",
+      "terms_note": "Brooming"
+    },
+    "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud": {
+      "spdx": "CC0-1.0",
+      "author": "TinyWorlds",
+      "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+      "terms_note": "Different steps on wood, stone, leaves, gravel and mud"
+    },
+    "foley_oga_horse_trotting": {
+      "spdx": "CC0-1.0",
+      "author": "EZduzziteh",
+      "source_url": "https://opengameart.org/content/horse-trotting",
+      "terms_note": "Horse Trotting"
+    },
+    "foley_fs_736458": {
+      "spdx": "CC0-1.0",
+      "author": "9voltfan",
+      "source_url": "https://freesound.org/people/9voltfan/sounds/736458/",
+      "terms_note": "Gasping"
+    },
+    "foley_fs_253773": {
+      "spdx": "CC0-1.0",
+      "author": "Reitanna",
+      "source_url": "https://freesound.org/people/Reitanna/sounds/253773/",
+      "terms_note": "close call gasp.wav"
+    },
+    "foley_fs_635110": {
+      "spdx": "CC0-1.0",
+      "author": "RadioCounseling",
+      "source_url": "https://freesound.org/people/RadioCounseling/sounds/635110/",
+      "terms_note": "Crowd gasp.wav"
+    },
+    "foley_oga_group_giggling": {
+      "spdx": "CC0-1.0",
+      "author": "Nocturnal_Vanguard",
+      "source_url": "https://opengameart.org/content/group-giggling",
+      "terms_note": "Group giggling"
+    },
+    "foley_oga_crowd_shoutingspeaking_ambience": {
+      "spdx": "CC0-1.0",
+      "author": "StarNinjas",
+      "source_url": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+      "terms_note": "Crowd Shouting/Speaking Ambience"
+    },
+    "foley_oga_applause_in_a_large_hall_or_church": {
+      "spdx": "CC0-1.0",
+      "author": "eXpl0it3r",
+      "source_url": "https://opengameart.org/content/applause-in-a-large-hall-or-church",
+      "terms_note": "Applause in a large hall or church"
+    },
+    "foley_oga_heartbeat_sounds": {
+      "spdx": "CC0-1.0",
+      "author": "bart",
+      "source_url": "https://opengameart.org/content/heartbeat-sounds",
+      "terms_note": "Heartbeat sounds"
+    },
+    "foley_fs_449449": {
+      "spdx": "CC0-1.0",
+      "author": "12064988",
+      "source_url": "https://freesound.org/people/12064988/sounds/449449/",
+      "terms_note": "Guy Sighing"
+    },
+    "foley_fs_687027": {
+      "spdx": "CC0-1.0",
+      "author": "metricator",
+      "source_url": "https://freesound.org/people/metricator/sounds/687027/",
+      "terms_note": "Sigh_FFS.wav"
+    },
+    "foley_fs_319019": {
+      "spdx": "CC0-1.0",
+      "author": "galora",
+      "source_url": "https://freesound.org/people/galora/sounds/319019/",
+      "terms_note": "cry.wav"
+    },
+    "foley_fs_643669": {
+      "spdx": "CC0-1.0",
+      "author": "SnowFightStudios",
+      "source_url": "https://freesound.org/people/SnowFightStudios/sounds/643669/",
+      "terms_note": "Man sobbing, crying, or whimpering.mp3"
+    },
+    "foley_oga_horror_scream1": {
+      "spdx": "CC0-1.0",
+      "author": "Vinrax",
+      "source_url": "https://opengameart.org/content/horror-scream1",
+      "terms_note": "Horror scream1"
+    },
+    "foley_fs_151217": {
+      "spdx": "CC0-1.0",
+      "author": "OwlStorm",
+      "source_url": "https://freesound.org/people/OwlStorm/sounds/151217/",
+      "terms_note": "Cough (3)"
+    },
+    "foley_fs_743360": {
+      "spdx": "CC0-1.0",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/743360/",
+      "terms_note": "Strong Double Cough"
+    },
+    "foley_fs_547209": {
+      "spdx": "CC0-1.0",
+      "author": "MrFossy",
+      "source_url": "https://freesound.org/people/MrFossy/sounds/547209/",
+      "terms_note": "Voice_AdultMale_PainGrunts_09.wav"
+    },
+    "foley_fs_545203": {
+      "spdx": "CC0-1.0",
+      "author": "zeteny_zpx",
+      "source_url": "https://freesound.org/people/zeteny_zpx/sounds/545203/",
+      "terms_note": "Disapproving male grunt"
+    },
+    "foley_fs_151682": {
+      "spdx": "CC0-1.0",
+      "author": "BenDicks",
+      "source_url": "https://freesound.org/people/BenDicks/sounds/151682/",
+      "terms_note": "drinking/glugging drink with gasp"
+    },
+    "foley_oga_short_wind_sound": {
+      "spdx": "CC0-1.0",
+      "author": "remaxim",
+      "source_url": "https://opengameart.org/content/short-wind-sound",
+      "terms_note": "Short wind sound"
+    },
+    "foley_oga_40_cc0_water_splash_slime_sfx": {
+      "spdx": "CC0-1.0",
+      "author": "rubberduck",
+      "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "terms_note": "40 CC0 water / splash / slime SFX"
+    },
+    "foley_fs_650574": {
+      "spdx": "CC0-1.0",
+      "author": "soundofsong",
+      "source_url": "https://freesound.org/people/soundofsong/sounds/650574/",
+      "terms_note": "fire crackling loop.wav"
+    },
+    "foley_oga_bird_chirping_sounds": {
+      "spdx": "CC0-1.0",
+      "author": "syncopika",
+      "source_url": "https://opengameart.org/content/bird-chirping-sounds",
+      "terms_note": "Bird chirping sounds"
+    },
+    "foley_fs_822935": {
+      "spdx": "CC0-1.0",
+      "author": "_sinny_",
+      "source_url": "https://freesound.org/people/_sinny_/sounds/822935/",
+      "terms_note": "cricket chirping (slow)"
+    },
+    "foley_fs_110011": {
+      "spdx": "CC0-1.0",
+      "author": "tuberatanka",
+      "source_url": "https://freesound.org/people/tuberatanka/sounds/110011/",
+      "terms_note": "cat meow"
+    },
+    "foley_fs_436542": {
+      "spdx": "CC0-1.0",
+      "author": "Mafon2",
+      "source_url": "https://freesound.org/people/Mafon2/sounds/436542/",
+      "terms_note": "Cat short purr"
+    },
+    "foley_fs_429109": {
+      "spdx": "CC0-1.0",
+      "author": "cazadordoblekatana",
+      "source_url": "https://freesound.org/people/cazadordoblekatana/sounds/429109/",
+      "terms_note": "15-WolfCrying.wav"
+    },
+    "foley_fs_429123": {
+      "spdx": "CC0-1.0",
+      "author": "cazadordoblekatana",
+      "source_url": "https://freesound.org/people/cazadordoblekatana/sounds/429123/",
+      "terms_note": "30-wolfGrowling.wav"
+    },
+    "foley_oga_car_engine_start_01": {
+      "spdx": "CC0-1.0",
+      "author": "looneybits",
+      "source_url": "https://opengameart.org/content/car-engine-start-01",
+      "terms_note": "Car engine start 01"
+    },
+    "foley_oga_cardoorsfx": {
+      "spdx": "CC0-1.0",
+      "author": "looneybits",
+      "source_url": "https://opengameart.org/content/cardoorsfx",
+      "terms_note": "Car_door_SFX"
+    },
+    "foley_fs_456764": {
+      "spdx": "CC0-1.0",
+      "author": "WavJunction.com",
+      "source_url": "https://freesound.org/people/WavJunction.com/sounds/456764/",
+      "terms_note": "Car Brakes sqeak screech squeal stop.wav"
+    },
+    "foley_fs_383631": {
+      "spdx": "CC0-1.0",
+      "author": "newagesoup",
+      "source_url": "https://freesound.org/people/newagesoup/sounds/383631/",
+      "terms_note": "bicycle-bell_19.wav"
+    },
+    "foley_fs_530296": {
+      "spdx": "CC0-1.0",
+      "author": "Sandermotions",
+      "source_url": "https://freesound.org/people/Sandermotions/sounds/530296/",
+      "terms_note": "Train passing at high speed"
+    },
+    "foley_fs_819894": {
+      "spdx": "CC0-1.0",
+      "author": "chungus43A",
+      "source_url": "https://freesound.org/people/chungus43A/sounds/819894/",
+      "terms_note": "European Police siren 1"
+    },
+    "foley_fs_528111": {
+      "spdx": "CC0-1.0",
+      "author": "fspera",
+      "source_url": "https://freesound.org/people/fspera/sounds/528111/",
+      "terms_note": "Phone Ringing Sound.wav"
+    },
+    "foley_fs_380482": {
+      "spdx": "CC0-1.0",
+      "author": "Jofae",
+      "source_url": "https://freesound.org/people/Jofae/sounds/380482/",
+      "terms_note": "Chime Notification"
+    },
+    "foley_fs_324120": {
+      "spdx": "CC0-1.0",
+      "author": "mariamdm8",
+      "source_url": "https://freesound.org/people/mariamdm8/sounds/324120/",
+      "terms_note": " smartphone typing .wav"
+    },
+    "foley_fs_644842": {
+      "spdx": "CC0-1.0",
+      "author": "KittyKatHunter",
+      "source_url": "https://freesound.org/people/KittyKatHunter/sounds/644842/",
+      "terms_note": "Old Keyboard Typing 8.wav"
+    },
+    "foley_fs_271010": {
+      "spdx": "CC0-1.0",
+      "author": "Kodack",
+      "source_url": "https://freesound.org/people/Kodack/sounds/271010/",
+      "terms_note": "Camera Shutter Click"
+    },
+    "foley_oga_magic_spell_sfx": {
+      "spdx": "CC0-1.0",
+      "author": "JaggedStone",
+      "source_url": "https://opengameart.org/content/magic-spell-sfx",
+      "terms_note": "Magic Spell SFX"
+    },
+    "foley_oga_freeze_spell_0": {
+      "spdx": "CC0-1.0",
+      "author": "artisticdude",
+      "source_url": "https://opengameart.org/content/freeze-spell-0",
+      "terms_note": "Freeze Spell"
+    },
+    "foley_oga_teleport_spell": {
+      "spdx": "CC0-1.0",
+      "author": "Ogrebane",
+      "source_url": "https://opengameart.org/content/teleport-spell",
+      "terms_note": "Teleport Spell"
+    }
+  },
+  "assets": [
+    {
+      "file": "sfx/impact.ogg",
+      "kind": "sfx",
+      "tag": "impact",
+      "tags": [
+        "撞击",
+        "打斗",
+        "击打",
+        "时长:0.46s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit15.mp3.flac",
+      "sha256": "54ae47b3e6f125a2e652641e34ec0452d9ab57fe5ecd8fa5d2cc948e8ce94fb9"
+    },
+    {
+      "file": "sfx/impact_02.ogg",
+      "kind": "sfx",
+      "tag": "impact",
+      "tags": [
+        "撞击",
+        "打斗",
+        "击打",
+        "时长:0.58s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit17.mp3.flac",
+      "sha256": "6c50f94a9e4d256bc1c406fa4c311d47b97770db4b9ddb99963a0c04530ef1ca"
+    },
+    {
+      "file": "sfx/impact_03.ogg",
+      "kind": "sfx",
+      "tag": "impact",
+      "tags": [
+        "撞击",
+        "打斗",
+        "击打",
+        "时长:0.42s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit31.mp3.flac",
+      "sha256": "9090f061803ec9a2448a39a12a5889b27ab42fbba55b50cd892f78d9d98eacd7"
+    },
+    {
+      "file": "sfx/impact_04.ogg",
+      "kind": "sfx",
+      "tag": "impact",
+      "tags": [
+        "撞击",
+        "打斗",
+        "击打",
+        "时长:0.48s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit25.mp3.flac",
+      "sha256": "c4a84b52cec3f281d0f0549829d15786e57d32f7a67f13e0dfabd62ac3d90092"
+    },
+    {
+      "file": "sfx/punch.ogg",
+      "kind": "sfx",
+      "tag": "punch",
+      "tags": [
+        "拳击",
+        "打斗",
+        "拳头",
+        "时长:0.48s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit22.mp3.flac",
+      "sha256": "cb7844581ad8db75616600944ba78de9cdafa01eaa13ea1e12f3aa0af34b582b"
+    },
+    {
+      "file": "sfx/punch_02.ogg",
+      "kind": "sfx",
+      "tag": "punch",
+      "tags": [
+        "拳击",
+        "打斗",
+        "拳头",
+        "时长:0.42s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit23.mp3.flac",
+      "sha256": "a2d255d92a7708d3eea2c7f108e98a990dcbdb315dd1f6d9d0995382098d4bf2"
+    },
+    {
+      "file": "sfx/punch_03.ogg",
+      "kind": "sfx",
+      "tag": "punch",
+      "tags": [
+        "拳击",
+        "打斗",
+        "拳头",
+        "时长:0.35s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit27.mp3.flac",
+      "sha256": "2ba143294a3a0ed6fa86fd9a2aa9e522fe1070d0368213188d7abb0637d09a05"
+    },
+    {
+      "file": "sfx/kick.ogg",
+      "kind": "sfx",
+      "tag": "kick",
+      "tags": [
+        "踢击",
+        "打斗",
+        "腿脚",
+        "时长:0.75s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit07.mp3.flac",
+      "sha256": "3b97833ca2bd9fb40a6b844db8fb5027ca445254b020ca5b11a78c31fd00c105"
+    },
+    {
+      "file": "sfx/kick_02.ogg",
+      "kind": "sfx",
+      "tag": "kick",
+      "tags": [
+        "踢击",
+        "打斗",
+        "腿脚",
+        "时长:0.46s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit21.mp3.flac",
+      "sha256": "8e43940cc89e31f1667b7b4782ff0d75dd5006c642e98817ef3f684eb403441d"
+    },
+    {
+      "file": "sfx/kick_03.ogg",
+      "kind": "sfx",
+      "tag": "kick",
+      "tags": [
+        "踢击",
+        "打斗",
+        "腿脚",
+        "时长:0.61s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit33.mp3.flac",
+      "sha256": "d6551e9d7d55ad724c1781208b092f2f361e2ff3ac78c0bf96765a45373a4a6a"
+    },
+    {
+      "file": "sfx/slap.ogg",
+      "kind": "sfx",
+      "tag": "slap",
+      "tags": [
+        "耳光",
+        "打斗",
+        "巴掌",
+        "时长:0.21s"
+      ],
+      "license_ref": "foley_fs_704179",
+      "source_file": "704179_6893335-lq.ogg",
+      "sha256": "555002e53776b344870c8dee29f508e10b97b7330f393b6d542ea34dcdae95fd"
+    },
+    {
+      "file": "sfx/slap_02.ogg",
+      "kind": "sfx",
+      "tag": "slap",
+      "tags": [
+        "耳光",
+        "打斗",
+        "巴掌",
+        "时长:0.30s"
+      ],
+      "license_ref": "foley_fs_539163",
+      "source_file": "539163_6652872-lq.ogg",
+      "sha256": "6d942dcbea604a97254dde848c2937a259789d7b9e26768972a6707cd39f7ea6"
+    },
+    {
+      "file": "sfx/heavy_fall.ogg",
+      "kind": "sfx",
+      "tag": "heavy_fall",
+      "tags": [
+        "重摔",
+        "打斗",
+        "倒地",
+        "时长:1.05s"
+      ],
+      "license_ref": "foley_fs_417994",
+      "source_file": "417994_7482766-lq.ogg",
+      "sha256": "0de8a75d4a3dd3a05c1750bb7cac893b4ce675d62d15645e9f11904e8d7bb34b"
+    },
+    {
+      "file": "sfx/heavy_fall_02.ogg",
+      "kind": "sfx",
+      "tag": "heavy_fall",
+      "tags": [
+        "重摔",
+        "打斗",
+        "倒地",
+        "时长:1.39s"
+      ],
+      "license_ref": "foley_fs_119825",
+      "source_file": "119825_1990690-lq.ogg @1.05:2.55s",
+      "sha256": "ea75c788f9d2a548a2245c91e88eefa319352224bef9c0480446a3c5e78a5fe1"
+    },
+    {
+      "file": "sfx/block.ogg",
+      "kind": "sfx",
+      "tag": "block",
+      "tags": [
+        "格挡",
+        "打斗",
+        "硬接",
+        "时长:0.47s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit14.mp3.flac",
+      "sha256": "fb5fac3a7d53df8acfa4b1f8cd6a0b6aabc8d85353fd5485678fa097cb9475ba"
+    },
+    {
+      "file": "sfx/block_02.ogg",
+      "kind": "sfx",
+      "tag": "block",
+      "tags": [
+        "格挡",
+        "打斗",
+        "硬接",
+        "时长:0.39s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit26.mp3.flac",
+      "sha256": "6fdfdb08fa3e357b8c5ac6513cc6db13ce06f418e47906a6dd8d1966783105b5"
+    },
+    {
+      "file": "sfx/body_hit.ogg",
+      "kind": "sfx",
+      "tag": "body_hit",
+      "tags": [
+        "闷击",
+        "打斗",
+        "肉搏",
+        "时长:0.60s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit04.mp3.flac",
+      "sha256": "cfa46acfb709f6a316659a0138184213c80e972745d9fadc9a15227bfa9ff42e"
+    },
+    {
+      "file": "sfx/body_hit_02.ogg",
+      "kind": "sfx",
+      "tag": "body_hit",
+      "tags": [
+        "闷击",
+        "打斗",
+        "肉搏",
+        "时长:0.47s"
+      ],
+      "license_ref": "foley_oga_37_hitspunches",
+      "source_file": "hits/hit09.mp3.flac",
+      "sha256": "6f098bb51ce5aff83b65070d15f7d10f57c5dcea9e8fb77d394529682eeb2883"
+    },
+    {
+      "file": "sfx/whoosh.wav",
+      "kind": "sfx",
+      "tag": "whoosh",
+      "tags": [
+        "破空",
+        "打斗",
+        "挥动",
+        "时长:0.26s"
+      ],
+      "license_ref": "foley_oga_battle_sound_effects",
+      "source_file": "battle_sound_effects/swish_2.wav",
+      "sha256": "0fc6b20754be528431a0d79042a4bf70f4490e6f9680f698ecff09221771ab1f"
+    },
+    {
+      "file": "sfx/whoosh_02.ogg",
+      "kind": "sfx",
+      "tag": "whoosh",
+      "tags": [
+        "破空",
+        "打斗",
+        "挥动",
+        "时长:0.12s"
+      ],
+      "license_ref": "foley_artisticdude",
+      "source_file": "swishes/swish-3.wav",
+      "sha256": "d20dc801177678449e82ea56caaf32d9cff0c8d75cc103145fc027182286fbf5"
+    },
+    {
+      "file": "sfx/whoosh_03.ogg",
+      "kind": "sfx",
+      "tag": "whoosh",
+      "tags": [
+        "破空",
+        "打斗",
+        "挥动",
+        "时长:0.30s"
+      ],
+      "license_ref": "foley_oga_battle_sound_effects",
+      "source_file": "battle_sound_effects/swish_4.wav",
+      "sha256": "0dfbf12a71ca0aa0076e6cae151adfa0bff51b6426ce97370dc8d676566eea18"
+    },
+    {
+      "file": "sfx/whoosh_04.ogg",
+      "kind": "sfx",
+      "tag": "whoosh",
+      "tags": [
+        "破空",
+        "打斗",
+        "挥动",
+        "时长:0.12s"
+      ],
+      "license_ref": "foley_artisticdude",
+      "source_file": "swishes/swish-10.wav",
+      "sha256": "8413e3905fd994faf05aaf3f365a4a138218ccaedfaf9de7bdf4558d76a17ccd"
+    },
+    {
+      "file": "sfx/wood_hit.ogg",
+      "kind": "sfx",
+      "tag": "wood_hit",
+      "tags": [
+        "木头撞击",
+        "打斗",
+        "木棍",
+        "时长:0.18s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_wood_hit_01.ogg",
+      "sha256": "e3649da67e52ff2f36a798432d5c24533b5c33abbfa045fd2dad972d532e12da"
+    },
+    {
+      "file": "sfx/wood_hit_02.ogg",
+      "kind": "sfx",
+      "tag": "wood_hit",
+      "tags": [
+        "木头撞击",
+        "打斗",
+        "木棍",
+        "时长:0.27s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_wood_hit_02.ogg",
+      "sha256": "aba509ace04051e3c84b144c2b0a3bc1e07cfae1e372f2bf91010791bbdc0988"
+    },
+    {
+      "file": "sfx/metal_hit.ogg",
+      "kind": "sfx",
+      "tag": "metal_hit",
+      "tags": [
+        "金属撞击",
+        "打斗",
+        "铁器",
+        "时长:0.35s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_metal_hit_02.ogg",
+      "sha256": "ee809b66e19e29a452e2bc8be00d01d52a4a0ea4990f82f5a1287273c659e059"
+    },
+    {
+      "file": "sfx/metal_hit_02.ogg",
+      "kind": "sfx",
+      "tag": "metal_hit",
+      "tags": [
+        "金属撞击",
+        "打斗",
+        "铁器",
+        "时长:0.29s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_metal_hit_05.ogg",
+      "sha256": "fa996319867e569cacf52cacfd54c6026dd996ea395b46f5d4d9e9343fc6bcde"
+    },
+    {
+      "file": "sfx/wood_break.ogg",
+      "kind": "sfx",
+      "tag": "wood_break",
+      "tags": [
+        "木头断裂",
+        "打斗",
+        "折断",
+        "时长:0.14s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_wood_breaking_02.ogg",
+      "sha256": "5ec00ad60c36cca87937480ca7452e14f748e4828536ea888ccd3c75d017b23a"
+    },
+    {
+      "file": "sfx/wood_break_02.ogg",
+      "kind": "sfx",
+      "tag": "wood_break",
+      "tags": [
+        "木头断裂",
+        "打斗",
+        "折断",
+        "时长:0.28s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_wood_breaking_04.ogg",
+      "sha256": "30492c687f995683c7973655cc055c34cf442b083960963219ac8835ee14da38"
+    },
+    {
+      "file": "sfx/sword_draw.ogg",
+      "kind": "sfx",
+      "tag": "sword_draw",
+      "tags": [
+        "拔剑",
+        "兵器",
+        "出鞘",
+        "时长:0.41s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/sword-unsheathe.wav",
+      "sha256": "b9a66bddd28f63ec629605e36d85e25596ed5eabc5155708fb3c621b1eeee0d0"
+    },
+    {
+      "file": "sfx/sword_draw_02.ogg",
+      "kind": "sfx",
+      "tag": "sword_draw",
+      "tags": [
+        "拔剑",
+        "兵器",
+        "出鞘",
+        "时长:0.35s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/sword-unsheathe2.wav",
+      "sha256": "1875ed2a92c736f1bd59fdb21b50c4be8d5d22108e4d84720a7c1279fbc7ab4e"
+    },
+    {
+      "file": "sfx/sword_draw_03.ogg",
+      "kind": "sfx",
+      "tag": "sword_draw",
+      "tags": [
+        "拔剑",
+        "兵器",
+        "出鞘",
+        "时长:0.34s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/sword-unsheathe4.wav",
+      "sha256": "0eac4cd0c59d8efb3c27172a27902caaf32ec42b65597275502a0863cd696882"
+    },
+    {
+      "file": "sfx/sword_sheathe.ogg",
+      "kind": "sfx",
+      "tag": "sword_sheathe",
+      "tags": [
+        "收剑",
+        "兵器",
+        "入鞘",
+        "时长:0.58s"
+      ],
+      "license_ref": "foley_fs_107590",
+      "source_file": "107590_1855536-lq.ogg",
+      "sha256": "c5f6a46a56535b17bb152a25842e0d1194c903ea869daa694d6ca4ba02c18da7"
+    },
+    {
+      "file": "sfx/sword_sheathe_02.ogg",
+      "kind": "sfx",
+      "tag": "sword_sheathe",
+      "tags": [
+        "收剑",
+        "兵器",
+        "入鞘",
+        "时长:0.66s"
+      ],
+      "license_ref": "foley_fs_56264",
+      "source_file": "56264_91374-lq.ogg",
+      "sha256": "c318c58dab42b87ccce1a84918c818eb138f5df2755ee33bb70e4e6885f44ab7"
+    },
+    {
+      "file": "sfx/sword_swing.ogg",
+      "kind": "sfx",
+      "tag": "sword_swing",
+      "tags": [
+        "挥剑",
+        "兵器",
+        "挥刀",
+        "时长:0.17s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/swing.wav",
+      "sha256": "6e303ae45d901aca1da75a6d43a1936d3fbe2efa7291b16e59b0384c398443e3"
+    },
+    {
+      "file": "sfx/sword_swing_02.ogg",
+      "kind": "sfx",
+      "tag": "sword_swing",
+      "tags": [
+        "挥剑",
+        "兵器",
+        "挥刀",
+        "时长:0.14s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/swing2.wav",
+      "sha256": "2ecbf215c8029b0bdac5f5d57b2f16a5ce0d15692fa62c312e9b9603f74634f4"
+    },
+    {
+      "file": "sfx/sword_swing_03.ogg",
+      "kind": "sfx",
+      "tag": "sword_swing",
+      "tags": [
+        "挥剑",
+        "兵器",
+        "挥刀",
+        "时长:0.12s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/swing3.wav",
+      "sha256": "cee311fb37db45b2b4faf31f16e79c584984a8e6eee297ce26129ee4856ba661"
+    },
+    {
+      "file": "sfx/sword_clash.ogg",
+      "kind": "sfx",
+      "tag": "sword_clash",
+      "tags": [
+        "刀剑相交",
+        "兵器",
+        "金铁交鸣",
+        "时长:0.38s"
+      ],
+      "license_ref": "foley_oga_20_sword_sound_effects_attacks_and_clashes",
+      "source_file": "sword_clash.5.ogg",
+      "sha256": "f8779ad6b0f81e7c234f40f108248b9c9891a139f8ea76f5414eedd33152023b"
+    },
+    {
+      "file": "sfx/sword_clash_02.ogg",
+      "kind": "sfx",
+      "tag": "sword_clash",
+      "tags": [
+        "刀剑相交",
+        "兵器",
+        "金铁交鸣",
+        "时长:0.61s"
+      ],
+      "license_ref": "foley_oga_20_sword_sound_effects_attacks_and_clashes",
+      "source_file": "sword_clash.1.ogg",
+      "sha256": "3160e7caf3142dc10e630581b409145d497eb66a4b6a72863708dbb245bf7971"
+    },
+    {
+      "file": "sfx/sword_clash_03.ogg",
+      "kind": "sfx",
+      "tag": "sword_clash",
+      "tags": [
+        "刀剑相交",
+        "兵器",
+        "金铁交鸣",
+        "时长:0.47s"
+      ],
+      "license_ref": "foley_oga_20_sword_sound_effects_attacks_and_clashes",
+      "source_file": "sword_clash.7.ogg",
+      "sha256": "aad5ba08dddedc963d7fcf6716bbef075f78a5dd4dd4248ebaae312d9bc19fa6"
+    },
+    {
+      "file": "sfx/sword_slash.ogg",
+      "kind": "sfx",
+      "tag": "sword_slash",
+      "tags": [
+        "剑斩",
+        "兵器",
+        "劈砍",
+        "时长:0.54s"
+      ],
+      "license_ref": "foley_oga_20_sword_sound_effects_attacks_and_clashes",
+      "source_file": "sword - StarNinjas/sword.4.ogg",
+      "sha256": "881f3b9bf4d59a4b65fee288533e97af6f74821f969c558c77482b8cf7aa81ff"
+    },
+    {
+      "file": "sfx/sword_slash_02.ogg",
+      "kind": "sfx",
+      "tag": "sword_slash",
+      "tags": [
+        "剑斩",
+        "兵器",
+        "劈砍",
+        "时长:0.54s"
+      ],
+      "license_ref": "foley_oga_20_sword_sound_effects_attacks_and_clashes",
+      "source_file": "sword - StarNinjas/sword.2.ogg",
+      "sha256": "c70881a345e8cdbf6b6e50656a0a66e6947f6f1f3cdc7722679d8ecb6b8b2cdf"
+    },
+    {
+      "file": "sfx/sword_slash_03.ogg",
+      "kind": "sfx",
+      "tag": "sword_slash",
+      "tags": [
+        "剑斩",
+        "兵器",
+        "劈砍",
+        "时长:0.70s"
+      ],
+      "license_ref": "foley_oga_20_sword_sound_effects_attacks_and_clashes",
+      "source_file": "sword - StarNinjas/sword.9.ogg",
+      "sha256": "9b9330ae23784180c308dbb225d0dd08aa1ac5dd746d1194d8aed624727f2dc8"
+    },
+    {
+      "file": "sfx/knife_draw.ogg",
+      "kind": "sfx",
+      "tag": "knife_draw",
+      "tags": [
+        "拔匕首",
+        "兵器",
+        "抽刀",
+        "时长:0.33s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/drawKnife1.ogg",
+      "sha256": "f7bd3935477df75b432d0b969412dcbc70be307d6fd28feb4245c958e1e1f424"
+    },
+    {
+      "file": "sfx/knife_draw_02.ogg",
+      "kind": "sfx",
+      "tag": "knife_draw",
+      "tags": [
+        "拔匕首",
+        "兵器",
+        "抽刀",
+        "时长:0.42s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/drawKnife2.ogg",
+      "sha256": "f8f00dda3b09ce1a928d8077ded949f8c41e51676b4a5f71817fc92509754b84"
+    },
+    {
+      "file": "sfx/knife_slice.ogg",
+      "kind": "sfx",
+      "tag": "knife_slice",
+      "tags": [
+        "刀刃划过",
+        "兵器",
+        "切割",
+        "时长:0.42s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/knifeSlice.ogg",
+      "sha256": "aa0ad09aeb831c196a6cbc4907943a31f7d77be8404f5bf0c8885f5db8ed0626"
+    },
+    {
+      "file": "sfx/knife_slice_02.ogg",
+      "kind": "sfx",
+      "tag": "knife_slice",
+      "tags": [
+        "刀刃划过",
+        "兵器",
+        "切割",
+        "时长:0.49s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/knifeSlice2.ogg",
+      "sha256": "f3aa0d4e4b8682aa751854484465244e253c3727311ea2373452750d701de68f"
+    },
+    {
+      "file": "sfx/chop.ogg",
+      "kind": "sfx",
+      "tag": "chop",
+      "tags": [
+        "砍击",
+        "兵器",
+        "斧头",
+        "时长:0.20s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/chop.ogg",
+      "sha256": "3eb351a723ac8edda8af612b87663d47e0917244d7efe004831811476c14373f"
+    },
+    {
+      "file": "sfx/arrow_shot.ogg",
+      "kind": "sfx",
+      "tag": "arrow_shot",
+      "tags": [
+        "射箭",
+        "兵器",
+        "离弦",
+        "时长:0.36s"
+      ],
+      "license_ref": "foley_oga_battle_sound_effects",
+      "source_file": "battle_sound_effects/Bow.wav",
+      "sha256": "225b81cbf8e3b522dd4a3d989e63163d1bc16a83663f14535a95636556f7adb8"
+    },
+    {
+      "file": "sfx/arrow_hit.ogg",
+      "kind": "sfx",
+      "tag": "arrow_hit",
+      "tags": [
+        "中箭",
+        "兵器",
+        "破甲",
+        "时长:0.23s"
+      ],
+      "license_ref": "foley_fs_521552",
+      "source_file": "521552_11543986-lq.ogg",
+      "sha256": "d271c4b037996cb577acbbd9d9189bcb48f82c95e9a40c4f79dff00f1c315714"
+    },
+    {
+      "file": "sfx/arrow_hit_02.ogg",
+      "kind": "sfx",
+      "tag": "arrow_hit",
+      "tags": [
+        "中箭",
+        "兵器",
+        "破甲",
+        "时长:0.57s"
+      ],
+      "license_ref": "foley_fs_205938",
+      "source_file": "205938_3842302-lq.ogg",
+      "sha256": "90acb1fe9721b4408474c18908a5814606a796d8256ccfc7c0bbd7fa9849cc8d"
+    },
+    {
+      "file": "sfx/armor.ogg",
+      "kind": "sfx",
+      "tag": "armor",
+      "tags": [
+        "盔甲",
+        "兵器",
+        "甲胄",
+        "时长:0.41s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/armor-light.wav",
+      "sha256": "100a7bcbb1eebdca2115daa7318ed9fa36d1df5235ece1227d5a5dd7243022e8"
+    },
+    {
+      "file": "sfx/chainmail.ogg",
+      "kind": "sfx",
+      "tag": "chainmail",
+      "tags": [
+        "锁子甲",
+        "兵器",
+        "铁甲",
+        "时长:0.43s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/chainmail1.wav",
+      "sha256": "e17f06c72ebffee607ce73512743013d622410bf3cffb42dac82bb133d0ea0af"
+    },
+    {
+      "file": "sfx/chainmail_02.ogg",
+      "kind": "sfx",
+      "tag": "chainmail",
+      "tags": [
+        "锁子甲",
+        "兵器",
+        "铁甲",
+        "时长:0.48s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/chainmail2.wav",
+      "sha256": "70aacca6d28c1c6dd9fe383394e414a64616d9c5c02ad75967f7dfcf06ce04fb"
+    },
+    {
+      "file": "sfx/metal_ring.ogg",
+      "kind": "sfx",
+      "tag": "metal_ring",
+      "tags": [
+        "金属余响",
+        "兵器",
+        "剑鸣",
+        "时长:0.52s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/metal-ringing.wav",
+      "sha256": "c1c5ead1051f5fc55b9d8570b624268f57dcab4a6c5d37ddffae6627c7526600"
+    },
+    {
+      "file": "sfx/weapon_drop.ogg",
+      "kind": "sfx",
+      "tag": "weapon_drop",
+      "tags": [
+        "兵器落地",
+        "兵器",
+        "金属落地",
+        "时长:0.80s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_metal_falling_01.ogg",
+      "sha256": "a7cf2af9c5f69bf494a14e4635d6bec9acd571ac76b1c7329306b5ffbdc60f94"
+    },
+    {
+      "file": "sfx/weapon_drop_02.ogg",
+      "kind": "sfx",
+      "tag": "weapon_drop",
+      "tags": [
+        "兵器落地",
+        "兵器",
+        "金属落地",
+        "时长:0.33s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_metal_falling_04.ogg",
+      "sha256": "22d33c9344a0ebed473af6813212e367607958dbf845c8b58e51e30f54b84259"
+    },
+    {
+      "file": "sfx/shield_hit.ogg",
+      "kind": "sfx",
+      "tag": "shield_hit",
+      "tags": [
+        "盾牌",
+        "兵器",
+        "防御",
+        "时长:0.16s"
+      ],
+      "license_ref": "foley_kenney_impact",
+      "source_file": "Audio/impactMetal_heavy_000.ogg",
+      "sha256": "c0cef6e5d87483c43dc55d8fa6e40948f0d61c0b08156b5f68d42645ccee933a"
+    },
+    {
+      "file": "sfx/gunshot.ogg",
+      "kind": "sfx",
+      "tag": "gunshot",
+      "tags": [
+        "枪响",
+        "枪战",
+        "开枪",
+        "时长:0.30s"
+      ],
+      "license_ref": "foley_oga_gunshots",
+      "source_file": "22%20Pistol.wav @0.06:0.47s",
+      "sha256": "4bcad9fc75ef87d1b847e7546a5db652000d476b0461955032c38ac79d04cf99"
+    },
+    {
+      "file": "sfx/gunshot_02.ogg",
+      "kind": "sfx",
+      "tag": "gunshot",
+      "tags": [
+        "枪响",
+        "枪战",
+        "开枪",
+        "时长:0.37s"
+      ],
+      "license_ref": "foley_oga_gunshots",
+      "source_file": "22%20Magnum.wav @0.12:0.79s",
+      "sha256": "2402c8682e78faf9990e3fdb451492e4bf480285a8415444c346e605ee07539b"
+    },
+    {
+      "file": "sfx/gun_burst.ogg",
+      "kind": "sfx",
+      "tag": "gun_burst",
+      "tags": [
+        "连续枪声",
+        "枪战",
+        "射击",
+        "时长:1.47s"
+      ],
+      "license_ref": "foley_oga_gunshots",
+      "source_file": "22%20Pistol.wav @0.45:2.1s",
+      "sha256": "981ca149b846bf0ba6b6b1c03d054a5dc408d7b51f2a1429763f64f4ea459933"
+    },
+    {
+      "file": "sfx/gun_reload.ogg",
+      "kind": "sfx",
+      "tag": "gun_reload",
+      "tags": [
+        "换弹",
+        "枪战",
+        "装弹",
+        "时长:1.33s"
+      ],
+      "license_ref": "foley_oga_handgun_reload_sound_effect",
+      "source_file": "reload.wav",
+      "sha256": "b4d343895fe75ee44bf6fc7862b15f408366355361b5fac756a185793ea998ea"
+    },
+    {
+      "file": "sfx/gun_reload_02.ogg",
+      "kind": "sfx",
+      "tag": "gun_reload",
+      "tags": [
+        "换弹",
+        "枪战",
+        "装弹",
+        "时长:1.51s"
+      ],
+      "license_ref": "foley_oga_gun_reload_sounds",
+      "source_file": "gunreload1.wav",
+      "sha256": "9cf852fb88b550c0c85024bd476d6a3095bd83ce9aed0cf1a44cbe51142e58b0"
+    },
+    {
+      "file": "sfx/gun_cock.ogg",
+      "kind": "sfx",
+      "tag": "gun_cock",
+      "tags": [
+        "上膛",
+        "枪战",
+        "拉栓",
+        "时长:0.43s"
+      ],
+      "license_ref": "foley_oga_gun_reload_sounds",
+      "source_file": "shotguncock_0.wav",
+      "sha256": "049f65f271ffc2f7721f5fc283aa9fa760b50fc3cd457ed50a276bc774f67a12"
+    },
+    {
+      "file": "sfx/shell_drop.ogg",
+      "kind": "sfx",
+      "tag": "shell_drop",
+      "tags": [
+        "弹壳落地",
+        "枪战",
+        "弹壳",
+        "时长:0.31s"
+      ],
+      "license_ref": "foley_fs_777923",
+      "source_file": "777923_8927049-lq.ogg",
+      "sha256": "0b81213152aaccdfbaf13efb1df1c9ce45b6685699e91aacdb7224a33f2d5162"
+    },
+    {
+      "file": "sfx/bullet_hit.ogg",
+      "kind": "sfx",
+      "tag": "bullet_hit",
+      "tags": [
+        "子弹命中",
+        "枪战",
+        "金属弹击",
+        "时长:0.18s"
+      ],
+      "license_ref": "foley_fs_778028",
+      "source_file": "778028_8927049-lq.ogg",
+      "sha256": "144ed705565ee02aad561b792b3945d5c8ca36195190988bffa74bff5e28510c"
+    },
+    {
+      "file": "sfx/explosion.ogg",
+      "kind": "sfx",
+      "tag": "explosion",
+      "tags": [
+        "爆炸",
+        "枪战",
+        "爆破",
+        "时长:0.34s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "explosion.ogg",
+      "sha256": "266c9323bb771d4f9e8220e132e2f9184a417a66bd0f160c7465738bbc5fa7eb"
+    },
+    {
+      "file": "sfx/debris.ogg",
+      "kind": "sfx",
+      "tag": "debris",
+      "tags": [
+        "碎石飞溅",
+        "枪战",
+        "瓦砾",
+        "时长:0.56s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_rock_breaking_01.ogg",
+      "sha256": "f8baa520f522a682947c36def2a6102e1daba6935dbb1aded86e9fef3bd51b59"
+    },
+    {
+      "file": "sfx/debris_02.ogg",
+      "kind": "sfx",
+      "tag": "debris",
+      "tags": [
+        "碎石飞溅",
+        "枪战",
+        "瓦砾",
+        "时长:0.86s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_rock_breaking_02.ogg",
+      "sha256": "eb56226d078227311b5594981b334a92907b3f98e0deb761040625e278feeb37"
+    },
+    {
+      "file": "sfx/door_knock.ogg",
+      "kind": "sfx",
+      "tag": "door_knock",
+      "tags": [
+        "敲门",
+        "日常",
+        "叩门",
+        "时长:0.66s"
+      ],
+      "license_ref": "foley_fs_553297",
+      "source_file": "553297_12361046-lq.ogg",
+      "sha256": "d9f9b07d58f9ae8817f699aacba009bbea117fc9a83df3f8a8909deff75ebf3f"
+    },
+    {
+      "file": "sfx/door_knock_02.ogg",
+      "kind": "sfx",
+      "tag": "door_knock",
+      "tags": [
+        "敲门",
+        "日常",
+        "叩门",
+        "时长:0.38s"
+      ],
+      "license_ref": "foley_fs_584941",
+      "source_file": "584941_13194336-lq.ogg @0.91:1.6s",
+      "sha256": "60a7fd72c01c615154bca3bbce93833557d98ced098c48d21c1f8a75d2ef2a89"
+    },
+    {
+      "file": "sfx/door_open.ogg",
+      "kind": "sfx",
+      "tag": "door_open",
+      "tags": [
+        "开门",
+        "日常",
+        "推门",
+        "时长:0.88s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/doorOpen_1.ogg",
+      "sha256": "2313488fd60469057523f4f0972c9a87faa646e361b1a091000006bc924816d3"
+    },
+    {
+      "file": "sfx/door_open_02.ogg",
+      "kind": "sfx",
+      "tag": "door_open",
+      "tags": [
+        "开门",
+        "日常",
+        "推门",
+        "时长:1.06s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/doorOpen_2.ogg",
+      "sha256": "8655eea5f9e0aa73a135ca720733d1ad6d1936f09d995bcb933cded3f457dab0"
+    },
+    {
+      "file": "sfx/door_close.ogg",
+      "kind": "sfx",
+      "tag": "door_close",
+      "tags": [
+        "关门",
+        "日常",
+        "合门",
+        "时长:0.50s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/doorClose_1.ogg",
+      "sha256": "f4ef080f0c59ca2b4b57bfea4f9f1ed71781bfd60c0ef2fcfdf4d4ea8ec93a67"
+    },
+    {
+      "file": "sfx/door_close_02.ogg",
+      "kind": "sfx",
+      "tag": "door_close",
+      "tags": [
+        "关门",
+        "日常",
+        "合门",
+        "时长:0.70s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/doorClose_3.ogg",
+      "sha256": "d6ddd8ea0a18ff3422227d7f87a748b73fff7bdb540fb3b90573dadde91c8079"
+    },
+    {
+      "file": "sfx/door_slam.ogg",
+      "kind": "sfx",
+      "tag": "door_slam",
+      "tags": [
+        "摔门",
+        "日常",
+        "砰然关门",
+        "时长:0.42s"
+      ],
+      "license_ref": "foley_fs_406635",
+      "source_file": "406635_6660506-lq.ogg",
+      "sha256": "dd4ce1e4cf56f7a461925c87a4fa5015c7aed51ed6b116ce790950675925b319"
+    },
+    {
+      "file": "sfx/door_creak.ogg",
+      "kind": "sfx",
+      "tag": "door_creak",
+      "tags": [
+        "门轴吱呀",
+        "日常",
+        "木门",
+        "时长:0.77s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/world/door.wav",
+      "sha256": "feb8de609260adbd300bcd73cf127089cf342cd41142a744efd5aa407815ed17"
+    },
+    {
+      "file": "sfx/door_creak_02.ogg",
+      "kind": "sfx",
+      "tag": "door_creak",
+      "tags": [
+        "门轴吱呀",
+        "日常",
+        "木门",
+        "时长:0.80s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/creak2.ogg",
+      "sha256": "57ef0581e1d828e56dda03b8ab7df5842996e0b94b317d3271d3d90424630c36"
+    },
+    {
+      "file": "sfx/doorbell.ogg",
+      "kind": "sfx",
+      "tag": "doorbell",
+      "tags": [
+        "门铃",
+        "日常",
+        "访客",
+        "时长:2.57s"
+      ],
+      "license_ref": "foley_oga_doorbell_ring",
+      "source_file": "doorbell-old-tring.ogg",
+      "sha256": "f55fe9264c27213597adb44265780863081f23216a30f7bbad5def5633924317"
+    },
+    {
+      "file": "sfx/window_open.ogg",
+      "kind": "sfx",
+      "tag": "window_open",
+      "tags": [
+        "开窗",
+        "日常",
+        "窗户",
+        "时长:2.16s"
+      ],
+      "license_ref": "foley_fs_365508",
+      "source_file": "365508_5407590-lq.ogg",
+      "sha256": "c196da013507aa9e72f149ba02d71090d19f1da1af8ffb2883b383ccbbb12615"
+    },
+    {
+      "file": "sfx/window_close.ogg",
+      "kind": "sfx",
+      "tag": "window_close",
+      "tags": [
+        "关窗",
+        "日常",
+        "窗户",
+        "时长:2.25s"
+      ],
+      "license_ref": "foley_fs_365483",
+      "source_file": "365483_5407590-lq.ogg",
+      "sha256": "2d73d67f3947215a7e47395def88031a7b81e8077d252e1d46b482dad8bbdf81"
+    },
+    {
+      "file": "sfx/key_turn.ogg",
+      "kind": "sfx",
+      "tag": "key_turn",
+      "tags": [
+        "钥匙转动",
+        "日常",
+        "开锁",
+        "时长:0.38s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "key_open_01.ogg",
+      "sha256": "b75735ed924e6286b48f546d1053e204efda1ea916e031124799e8a4297bfeb8"
+    },
+    {
+      "file": "sfx/key_turn_02.ogg",
+      "kind": "sfx",
+      "tag": "key_turn",
+      "tags": [
+        "钥匙转动",
+        "日常",
+        "开锁",
+        "时长:0.26s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "key_open_02.ogg",
+      "sha256": "d6594f4ccf74b133a704717c875f449aa9d57059cf521e19e11c63d5af49a2d8"
+    },
+    {
+      "file": "sfx/lock_open.ogg",
+      "kind": "sfx",
+      "tag": "lock_open",
+      "tags": [
+        "开锁",
+        "日常",
+        "锁扣",
+        "时长:0.54s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx_2",
+      "source_file": "sfx100v2_lock_open_01.ogg",
+      "sha256": "0fb34d0a74e6acbe3c716b2d8fc440b52a05cb9e31a167e3d8c29dcc6df113b1"
+    },
+    {
+      "file": "sfx/latch.ogg",
+      "kind": "sfx",
+      "tag": "latch",
+      "tags": [
+        "插销",
+        "日常",
+        "门闩",
+        "时长:0.22s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/metalLatch.ogg",
+      "sha256": "5fa8456e9f260d9d8dd0c3d6817d315c79085f797c89bdcc79915ff7a97c7d75"
+    },
+    {
+      "file": "sfx/chest_open.ogg",
+      "kind": "sfx",
+      "tag": "chest_open",
+      "tags": [
+        "开木箱",
+        "日常",
+        "箱盖",
+        "时长:0.35s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "wooded_box_open.ogg",
+      "sha256": "750a8283b908356aa7fea6f8a615c0c1e611c06478fe532312e55cb0428ef884"
+    },
+    {
+      "file": "sfx/chain.ogg",
+      "kind": "sfx",
+      "tag": "chain",
+      "tags": [
+        "铁链",
+        "日常",
+        "锁链",
+        "时长:0.45s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "chain_01.ogg",
+      "sha256": "bfffcbc92cbd544d10fce1c8959072a086e5dfe27beaa4f953a757494c87ad22"
+    },
+    {
+      "file": "sfx/chain_02.ogg",
+      "kind": "sfx",
+      "tag": "chain",
+      "tags": [
+        "铁链",
+        "日常",
+        "锁链",
+        "时长:0.41s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "chain_02.ogg",
+      "sha256": "6f90223dcf5c95e7626815f7ff1ce40709bd28c316bae6be70b973601a010139"
+    },
+    {
+      "file": "sfx/book_flip.ogg",
+      "kind": "sfx",
+      "tag": "book_flip",
+      "tags": [
+        "翻书",
+        "日常",
+        "翻页",
+        "时长:0.17s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookFlip1.ogg",
+      "sha256": "caac7ad195d17962850ebecae39d5108dbf6219c79cc3bf3db8e88caa887629b"
+    },
+    {
+      "file": "sfx/book_flip_02.ogg",
+      "kind": "sfx",
+      "tag": "book_flip",
+      "tags": [
+        "翻书",
+        "日常",
+        "翻页",
+        "时长:0.41s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookFlip2.ogg",
+      "sha256": "fc3ebaaea32aa1a5044dd414b3385951e43f214a5c8fea09bacf9f21a64616ad"
+    },
+    {
+      "file": "sfx/book_flip_03.ogg",
+      "kind": "sfx",
+      "tag": "book_flip",
+      "tags": [
+        "翻书",
+        "日常",
+        "翻页",
+        "时长:0.21s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookFlip3.ogg",
+      "sha256": "8d9f551c772a6d9997cdefb67ca2a58080e5bd96a56321849f18eb820ec16d58"
+    },
+    {
+      "file": "sfx/book_open.ogg",
+      "kind": "sfx",
+      "tag": "book_open",
+      "tags": [
+        "打开书本",
+        "日常",
+        "翻开",
+        "时长:0.15s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookOpen.ogg",
+      "sha256": "0395be2862ebe8ca1758c7ce92d9eb8463eb41372c34e029853b4bbeedd026cc"
+    },
+    {
+      "file": "sfx/book_close.ogg",
+      "kind": "sfx",
+      "tag": "book_close",
+      "tags": [
+        "合书",
+        "日常",
+        "书本",
+        "时长:0.17s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookClose.ogg",
+      "sha256": "4fc4b2af0cca8cc19ddda6bb18267015f762bf4c9991920eb4a52e62e9e8b62b"
+    },
+    {
+      "file": "sfx/book_place.ogg",
+      "kind": "sfx",
+      "tag": "book_place",
+      "tags": [
+        "放下书本",
+        "日常",
+        "桌面",
+        "时长:0.25s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookPlace1.ogg",
+      "sha256": "24d56858e9fd483e1f0ab9576df973a97cbcda54d0b732007ea48165a2b971e0"
+    },
+    {
+      "file": "sfx/book_place_02.ogg",
+      "kind": "sfx",
+      "tag": "book_place",
+      "tags": [
+        "放下书本",
+        "日常",
+        "桌面",
+        "时长:0.26s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/bookPlace3.ogg",
+      "sha256": "e5502151e4c02abef3ff9fa9a2bd8516072356be3988681b0ca72f1034bb1be7"
+    },
+    {
+      "file": "sfx/book_drop.ogg",
+      "kind": "sfx",
+      "tag": "book_drop",
+      "tags": [
+        "书本落地",
+        "日常",
+        "掉书",
+        "时长:0.35s"
+      ],
+      "license_ref": "foley_fs_178611",
+      "source_file": "178611_3280201-lq.ogg",
+      "sha256": "db5411aaa1aeeb4ed91ee0e109665c52d20ea63573aa010be79810939b44b687"
+    },
+    {
+      "file": "sfx/paper.ogg",
+      "kind": "sfx",
+      "tag": "paper",
+      "tags": [
+        "纸张",
+        "日常",
+        "纸页",
+        "时长:0.37s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "paper_01.ogg",
+      "sha256": "37f664ddacf834a8311d8421161baeb9f5486be7a920f4a75f5933ef324bc178"
+    },
+    {
+      "file": "sfx/paper_02.ogg",
+      "kind": "sfx",
+      "tag": "paper",
+      "tags": [
+        "纸张",
+        "日常",
+        "纸页",
+        "时长:0.52s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "paper_03.ogg",
+      "sha256": "8fce98223a1e64871f996038b0ab9ff831f2586ebec091cc10fab1f391971165"
+    },
+    {
+      "file": "sfx/cup_place.ogg",
+      "kind": "sfx",
+      "tag": "cup_place",
+      "tags": [
+        "放杯",
+        "日常",
+        "茶碗",
+        "时长:0.53s"
+      ],
+      "license_ref": "foley_fs_404922",
+      "source_file": "404922_1079491-lq.ogg",
+      "sha256": "aa1782a9f714609eed3b26cd82d3b2946445b85ad846ba64a618e04ffdedadf9"
+    },
+    {
+      "file": "sfx/cup_place_02.ogg",
+      "kind": "sfx",
+      "tag": "cup_place",
+      "tags": [
+        "放杯",
+        "日常",
+        "茶碗",
+        "时长:0.39s"
+      ],
+      "license_ref": "foley_fs_454222",
+      "source_file": "454222_612689-lq.ogg",
+      "sha256": "747b3f5989966a5f1942ce305e76592fa0618c6dc991933b7d9b87d427a04bf1"
+    },
+    {
+      "file": "sfx/cup_place_03.ogg",
+      "kind": "sfx",
+      "tag": "cup_place",
+      "tags": [
+        "放杯",
+        "日常",
+        "茶碗",
+        "时长:0.36s"
+      ],
+      "license_ref": "foley_fs_584996",
+      "source_file": "584996_11194966-lq.ogg",
+      "sha256": "e5c1e3e2cca17fdd0c010a11b0d0f891958925e5e95ac48db11f679f02d52c18"
+    },
+    {
+      "file": "sfx/cup_clink.ogg",
+      "kind": "sfx",
+      "tag": "cup_clink",
+      "tags": [
+        "碰杯",
+        "日常",
+        "玻璃杯",
+        "时长:0.23s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_glass_hit_01.ogg",
+      "sha256": "8e37f4aed58d46ca66fff2c06e5f3251feb6e5f4180f570ed6208eb46588a851"
+    },
+    {
+      "file": "sfx/cup_clink_02.ogg",
+      "kind": "sfx",
+      "tag": "cup_clink",
+      "tags": [
+        "碰杯",
+        "日常",
+        "玻璃杯",
+        "时长:0.29s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_glass_hit_02.ogg",
+      "sha256": "48506bb20e9bc13788d9507d32cb010222f2f000c20ea503f8c7ae41d45e79ba"
+    },
+    {
+      "file": "sfx/dishes.ogg",
+      "kind": "sfx",
+      "tag": "dishes",
+      "tags": [
+        "碗碟碰撞",
+        "日常",
+        "餐具",
+        "时长:0.76s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "dishes_01.ogg",
+      "sha256": "7f3119514ccb422256a235fdbe1d96475db3ecada5708177c01d4c4d31dacb2b"
+    },
+    {
+      "file": "sfx/dishes_02.ogg",
+      "kind": "sfx",
+      "tag": "dishes",
+      "tags": [
+        "碗碟碰撞",
+        "日常",
+        "餐具",
+        "时长:0.68s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "dishes_03.ogg",
+      "sha256": "fbea2ca801de43fce470190efe6a82ebb4ebbc4205cd932a3f4ad21ff3c05b9e"
+    },
+    {
+      "file": "sfx/bowl_break.ogg",
+      "kind": "sfx",
+      "tag": "bowl_break",
+      "tags": [
+        "碎碗",
+        "日常",
+        "瓷器",
+        "时长:1.37s"
+      ],
+      "license_ref": "foley_fs_524999",
+      "source_file": "524999_4438201-lq.ogg",
+      "sha256": "1eeba2052da767392738bfa38641f550a5e7c5e7c5981984047b1fe910b5a10f"
+    },
+    {
+      "file": "sfx/bowl_break_02.ogg",
+      "kind": "sfx",
+      "tag": "bowl_break",
+      "tags": [
+        "碎碗",
+        "日常",
+        "瓷器",
+        "时长:1.08s"
+      ],
+      "license_ref": "foley_fs_565642",
+      "source_file": "565642_12718478-lq.ogg",
+      "sha256": "4098c0b6aa8672a4a8ec479a7562f91ac9900ee7bb4e0b73f6a14b7227562243"
+    },
+    {
+      "file": "sfx/glass_break.ogg",
+      "kind": "sfx",
+      "tag": "glass_break",
+      "tags": [
+        "玻璃碎裂",
+        "日常",
+        "碎窗",
+        "时长:1.16s"
+      ],
+      "license_ref": "foley_oga_glass_break",
+      "source_file": "glass_breaking.wav",
+      "sha256": "c46d4306710719f5c74eef3a9f35e60d5e86cf2c73a2478d8252fcc04789cbe9"
+    },
+    {
+      "file": "sfx/glass_break_02.ogg",
+      "kind": "sfx",
+      "tag": "glass_break",
+      "tags": [
+        "玻璃碎裂",
+        "日常",
+        "碎窗",
+        "时长:0.82s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_glass_breaking_06.ogg",
+      "sha256": "fd2b122888ade728fd7cb49ae51564c21d77576918547ded31856e9d93236553"
+    },
+    {
+      "file": "sfx/bottle.ogg",
+      "kind": "sfx",
+      "tag": "bottle",
+      "tags": [
+        "瓶子",
+        "日常",
+        "玻璃瓶",
+        "时长:0.42s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/bottle.wav",
+      "sha256": "ba799f7ad41241e82e0a7c637b9bbe956a683ae26760b91f45714d235f0fc598"
+    },
+    {
+      "file": "sfx/pot.ogg",
+      "kind": "sfx",
+      "tag": "pot",
+      "tags": [
+        "锅具",
+        "日常",
+        "铁锅",
+        "时长:1.24s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/metalPot1.ogg",
+      "sha256": "71e3b6f87c9915f508d13b58707d4bb8f652bd8dbc3c53e8c5c400744ca63370"
+    },
+    {
+      "file": "sfx/pot_02.ogg",
+      "kind": "sfx",
+      "tag": "pot",
+      "tags": [
+        "锅具",
+        "日常",
+        "铁锅",
+        "时长:0.83s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/metalPot2.ogg",
+      "sha256": "e24559a2851701ced143c846117e49eaa95d63c342e8906d9d36994a41a451ed"
+    },
+    {
+      "file": "sfx/pour_water.ogg",
+      "kind": "sfx",
+      "tag": "pour_water",
+      "tags": [
+        "倒水",
+        "日常",
+        "斟茶",
+        "时长:3.20s"
+      ],
+      "license_ref": "foley_fs_142330",
+      "source_file": "142330_2557292-lq.ogg @0.35:3.55s",
+      "sha256": "593c6a3349557c64fcbcd7d59bb7848016265c5cf89178672f083b9a585dd7d9"
+    },
+    {
+      "file": "sfx/boil.ogg",
+      "kind": "sfx",
+      "tag": "boil",
+      "tags": [
+        "烧水",
+        "日常",
+        "沸腾",
+        "时长:2.50s"
+      ],
+      "license_ref": "foley_fs_740167",
+      "source_file": "740167_14631530-lq.ogg @2:4.5s",
+      "sha256": "a901d03e0c02518e4a340a803bc6f2565e169c33b2538ff6379dbbf05909e057"
+    },
+    {
+      "file": "sfx/table_slam.ogg",
+      "kind": "sfx",
+      "tag": "table_slam",
+      "tags": [
+        "拍桌",
+        "日常",
+        "拍案",
+        "时长:0.56s"
+      ],
+      "license_ref": "foley_fs_787456",
+      "source_file": "787456_15709975-lq.ogg",
+      "sha256": "9b698d69ddaac66d4143a8801b4ca5bccd3fb29b7878f95e4f290588b8ea5bd5"
+    },
+    {
+      "file": "sfx/table_slam_02.ogg",
+      "kind": "sfx",
+      "tag": "table_slam",
+      "tags": [
+        "拍桌",
+        "日常",
+        "拍案",
+        "时长:0.51s"
+      ],
+      "license_ref": "foley_fs_706380",
+      "source_file": "706380_15160553-lq.ogg",
+      "sha256": "5164b14b0cc1e0c9548b04d480e2df13b4624f0c8c60a6477ffe3c87bb458d2b"
+    },
+    {
+      "file": "sfx/chair_scrape.ogg",
+      "kind": "sfx",
+      "tag": "chair_scrape",
+      "tags": [
+        "拖椅子",
+        "日常",
+        "挪椅",
+        "时长:1.13s"
+      ],
+      "license_ref": "foley_fs_656682",
+      "source_file": "656682_9454816-lq.ogg @1.16:2.54s",
+      "sha256": "5ddb1d838e7f12245eda452256fb9b5764bdd9d37ad721f519fa8021911e3174"
+    },
+    {
+      "file": "sfx/coin_drop.ogg",
+      "kind": "sfx",
+      "tag": "coin_drop",
+      "tags": [
+        "落钱",
+        "日常",
+        "铜钱",
+        "时长:0.60s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/coin.wav",
+      "sha256": "cd9e685e0f92e1dabf90b65f15502bb3f0aa97e854f1a9a82ab84a80cfce4e8d"
+    },
+    {
+      "file": "sfx/coin_drop_02.ogg",
+      "kind": "sfx",
+      "tag": "coin_drop",
+      "tags": [
+        "落钱",
+        "日常",
+        "铜钱",
+        "时长:0.91s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/coin2.wav",
+      "sha256": "2f021f21ef8ab8b47fc795d8343be88b94904883f5010ec1359309fe6585d3b9"
+    },
+    {
+      "file": "sfx/coin_drop_03.ogg",
+      "kind": "sfx",
+      "tag": "coin_drop",
+      "tags": [
+        "落钱",
+        "日常",
+        "铜钱",
+        "时长:0.98s"
+      ],
+      "license_ref": "foley_oga_gold_coin_6",
+      "source_file": "coin.flac",
+      "sha256": "c85bca6567791c34c2a5fb2de561fb75e0ebebcaa5d3819f9cd2ae432363a470"
+    },
+    {
+      "file": "sfx/coin_count.ogg",
+      "kind": "sfx",
+      "tag": "coin_count",
+      "tags": [
+        "数钱",
+        "日常",
+        "钱袋",
+        "时长:0.76s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/handleCoins.ogg",
+      "sha256": "bc00605002bc067677024c25c38d4d479b526653b211d821869be5999fb30905"
+    },
+    {
+      "file": "sfx/coin_count_02.ogg",
+      "kind": "sfx",
+      "tag": "coin_count",
+      "tags": [
+        "数钱",
+        "日常",
+        "钱袋",
+        "时长:0.30s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/handleCoins2.ogg",
+      "sha256": "a6349b337b5723ac84edcdd76a2efeefe3583655e02ba20d2688772e9638e357"
+    },
+    {
+      "file": "sfx/sweep.ogg",
+      "kind": "sfx",
+      "tag": "sweep",
+      "tags": [
+        "扫地",
+        "日常",
+        "扫帚",
+        "时长:1.94s"
+      ],
+      "license_ref": "foley_fs_788378",
+      "source_file": "788378_16746666-lq.ogg @0:1.94s",
+      "sha256": "529eee719e584e94435ab30bf4ae3452365305527295e394b4956d0ff6696bcb"
+    },
+    {
+      "file": "sfx/sweep_02.ogg",
+      "kind": "sfx",
+      "tag": "sweep",
+      "tags": [
+        "扫地",
+        "日常",
+        "扫帚",
+        "时长:2.07s"
+      ],
+      "license_ref": "foley_fs_788378",
+      "source_file": "788378_16746666-lq.ogg @2:4.07s",
+      "sha256": "d1ad9b1581aa833927cdfa05a17813e39d1845ecd8a48f62c082ba09aecc8037"
+    },
+    {
+      "file": "sfx/switch.ogg",
+      "kind": "sfx",
+      "tag": "switch",
+      "tags": [
+        "开关",
+        "日常",
+        "按键",
+        "时长:0.18s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "switch_01.ogg",
+      "sha256": "47020525fa60d2ccc4c4e5f53a5656483c9bd00bd12955a476a6e51103174141"
+    },
+    {
+      "file": "sfx/switch_02.ogg",
+      "kind": "sfx",
+      "tag": "switch",
+      "tags": [
+        "开关",
+        "日常",
+        "按键",
+        "时长:0.25s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "switch_02.ogg",
+      "sha256": "8c95c91f7322513920e654035145aa108a62a174a45107665ac58bb1bc562e8c"
+    },
+    {
+      "file": "sfx/bell.ogg",
+      "kind": "sfx",
+      "tag": "bell",
+      "tags": [
+        "铃声",
+        "日常",
+        "铃铛",
+        "时长:0.90s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "bell_01.ogg",
+      "sha256": "4914fe00bbb94e2633ae785d0838c70e80ad147468d7b8a7866a8cc2024416ff"
+    },
+    {
+      "file": "sfx/bell_02.ogg",
+      "kind": "sfx",
+      "tag": "bell",
+      "tags": [
+        "铃声",
+        "日常",
+        "铃铛",
+        "时长:0.44s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "bell_02.ogg",
+      "sha256": "d8109cb56dd96fe57eb233074a047ae75f30677fb99867df4b4af921a5bd61a5"
+    },
+    {
+      "file": "sfx/gong.ogg",
+      "kind": "sfx",
+      "tag": "gong",
+      "tags": [
+        "锣声",
+        "日常",
+        "敲锣",
+        "时长:1.34s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "gong_01.ogg",
+      "sha256": "fb07b939e812ba29570ca0adf6773a79c485c60994f2a6be23c5c0cf26459a67"
+    },
+    {
+      "file": "sfx/gong_02.ogg",
+      "kind": "sfx",
+      "tag": "gong",
+      "tags": [
+        "锣声",
+        "日常",
+        "敲锣",
+        "时长:0.84s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "gong_02.ogg",
+      "sha256": "21b71647d844ca4e2677c57f7edc900098af8b4d5a1be05d0dc646c6aa16517c"
+    },
+    {
+      "file": "sfx/footsteps.ogg",
+      "kind": "sfx",
+      "tag": "footsteps",
+      "tags": [
+        "脚步",
+        "行动",
+        "走路",
+        "时长:1.08s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/footstep01.ogg + OGG/footstep03.ogg + OGG/footstep04.ogg",
+      "sha256": "6bf294c6ed792e0bcad995a3100e758f68eccab6ff8ebdf0cd34442ca269cdc7"
+    },
+    {
+      "file": "sfx/footsteps_02.ogg",
+      "kind": "sfx",
+      "tag": "footsteps",
+      "tags": [
+        "脚步",
+        "行动",
+        "走路",
+        "时长:0.65s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/footstep00.ogg + OGG/footstep03.ogg",
+      "sha256": "b781381a5334567cad387864b2b9118287fbe026729d10dc9804ee894ee507a5"
+    },
+    {
+      "file": "sfx/footsteps_03.ogg",
+      "kind": "sfx",
+      "tag": "footsteps",
+      "tags": [
+        "脚步",
+        "行动",
+        "走路",
+        "时长:0.63s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/footstep06.ogg + OGG/footstep07.ogg",
+      "sha256": "c0ae7454fb6e48543b34fef014ef7ed2e65e387f2e47fda1126d1d152f8ea964"
+    },
+    {
+      "file": "sfx/run.ogg",
+      "kind": "sfx",
+      "tag": "run",
+      "tags": [
+        "跑步",
+        "行动",
+        "奔跑",
+        "时长:0.79s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/footstep01.ogg + OGG/footstep02.ogg + OGG/footstep04.ogg + OGG/footstep05.ogg",
+      "sha256": "8f063d05013d87c7b8d1669c4106031073293cab618e690add02c6479ce05a75"
+    },
+    {
+      "file": "sfx/step_wood.ogg",
+      "kind": "sfx",
+      "tag": "step_wood",
+      "tags": [
+        "木地板",
+        "行动",
+        "脚步",
+        "时长:0.24s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "wood01.ogg",
+      "sha256": "869ace037d627b79ea04a22f4615b278f893fc72e1e3366fc2e9d9f09d54f7b5"
+    },
+    {
+      "file": "sfx/step_wood_02.ogg",
+      "kind": "sfx",
+      "tag": "step_wood",
+      "tags": [
+        "木地板",
+        "行动",
+        "脚步",
+        "时长:0.23s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "wood02.ogg",
+      "sha256": "0ec862d58d579f4d21ed057f9a6682cc6fd8ce9a85ee05b353d24d9252ca4370"
+    },
+    {
+      "file": "sfx/step_wood_03.ogg",
+      "kind": "sfx",
+      "tag": "step_wood",
+      "tags": [
+        "木地板",
+        "行动",
+        "脚步",
+        "时长:0.30s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "wood03.ogg",
+      "sha256": "9d5839ae58129afedf827ffe1e94e8bd2895d8a645bedb2449579e0fa1d8c0f1"
+    },
+    {
+      "file": "sfx/step_stone.ogg",
+      "kind": "sfx",
+      "tag": "step_stone",
+      "tags": [
+        "石板",
+        "行动",
+        "脚步",
+        "时长:0.26s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "stone01.ogg",
+      "sha256": "d91ccf48f5ef7dec20315076228772d2c54b723c66037d09cb9858b6c6a33a7c"
+    },
+    {
+      "file": "sfx/step_mud.ogg",
+      "kind": "sfx",
+      "tag": "step_mud",
+      "tags": [
+        "泥地",
+        "行动",
+        "脚步",
+        "时长:0.26s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "mud02.ogg",
+      "sha256": "acb7d2d57cba607900828c1a19c04b311f65f277c9798bd0146577888ef74e21"
+    },
+    {
+      "file": "sfx/step_gravel.ogg",
+      "kind": "sfx",
+      "tag": "step_gravel",
+      "tags": [
+        "砂砾",
+        "行动",
+        "脚步",
+        "时长:0.70s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "gravel.ogg",
+      "sha256": "46138557884cc9440cf13863906d9d7cafb0a72ca6908d042c951e53dfc7e45c"
+    },
+    {
+      "file": "sfx/step_leaves.ogg",
+      "kind": "sfx",
+      "tag": "step_leaves",
+      "tags": [
+        "落叶",
+        "行动",
+        "脚步",
+        "时长:0.39s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "leaves01.ogg",
+      "sha256": "e96a7b3b5a699dcecd17f5195519912bc4abcb56e7017e26b76fa67b445ab3a3"
+    },
+    {
+      "file": "sfx/step_leaves_02.ogg",
+      "kind": "sfx",
+      "tag": "step_leaves",
+      "tags": [
+        "落叶",
+        "行动",
+        "脚步",
+        "时长:0.47s"
+      ],
+      "license_ref": "foley_oga_different_steps_on_wood_stone_leaves_gravel_and_mud",
+      "source_file": "leaves02.ogg",
+      "sha256": "0854dfad144ee6a13161eabf43f7c2447208b2644ca7a9e5ad4ae116d8586f21"
+    },
+    {
+      "file": "sfx/step_wet.ogg",
+      "kind": "sfx",
+      "tag": "step_wet",
+      "tags": [
+        "踩水",
+        "行动",
+        "脚步",
+        "时长:0.28s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx_2",
+      "source_file": "sfx100v2_footstep_wet_01.ogg",
+      "sha256": "640ff24d6eb8f8a75f3f2fe7d6fd1da4ddab5dd249723271f4a42361d75ecb99"
+    },
+    {
+      "file": "sfx/step_wet_02.ogg",
+      "kind": "sfx",
+      "tag": "step_wet",
+      "tags": [
+        "踩水",
+        "行动",
+        "脚步",
+        "时长:0.40s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx_2",
+      "source_file": "sfx100v2_footstep_wet_02.ogg",
+      "sha256": "44621b0b5e291ee72cf8af562119e205b8367381ae94691407de125eb588215f"
+    },
+    {
+      "file": "sfx/horse_trot.ogg",
+      "kind": "sfx",
+      "tag": "horse_trot",
+      "tags": [
+        "马蹄",
+        "行动",
+        "骑马",
+        "时长:4.00s"
+      ],
+      "license_ref": "foley_oga_horse_trotting",
+      "source_file": "Trot.ogg",
+      "sha256": "bae1813bbf3d63064b6f074bfa9a32874eea7e6e6d75d06df17a4b2b52c0678b"
+    },
+    {
+      "file": "sfx/cloth.ogg",
+      "kind": "sfx",
+      "tag": "cloth",
+      "tags": [
+        "衣物摩擦",
+        "行动",
+        "衣袖",
+        "时长:0.57s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/cloth1.ogg",
+      "sha256": "b0d6fed807c7f611e3620b0dd93f047206ec962226f49a36ce3b9a3d159df753"
+    },
+    {
+      "file": "sfx/cloth_02.ogg",
+      "kind": "sfx",
+      "tag": "cloth",
+      "tags": [
+        "衣物摩擦",
+        "行动",
+        "衣袖",
+        "时长:0.35s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/cloth2.ogg",
+      "sha256": "4a8672980d0e53f4e39ae27a734e9df4f39240f7293025e54e8ad4daaad436b8"
+    },
+    {
+      "file": "sfx/cloth_03.ogg",
+      "kind": "sfx",
+      "tag": "cloth",
+      "tags": [
+        "衣物摩擦",
+        "行动",
+        "衣袖",
+        "时长:0.46s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/cloth3.ogg",
+      "sha256": "e72b573e922806eb49a18c910dca08b0865eaf80b53cd2776a55aeef20f221f8"
+    },
+    {
+      "file": "sfx/cloak.ogg",
+      "kind": "sfx",
+      "tag": "cloak",
+      "tags": [
+        "斗篷",
+        "行动",
+        "披风",
+        "时长:0.33s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/inventory/cloth-heavy.wav",
+      "sha256": "9512a77a7581998edd7672296ee7dc17834b34fd4ff60af3f5f5e6215d003434"
+    },
+    {
+      "file": "sfx/belt.ogg",
+      "kind": "sfx",
+      "tag": "belt",
+      "tags": [
+        "腰带",
+        "行动",
+        "解带",
+        "时长:0.27s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/beltHandle1.ogg",
+      "sha256": "caf8a95cf9edefa573969612e41a061203e762f3ca9ff1d0db307f0076eb116d"
+    },
+    {
+      "file": "sfx/belt_02.ogg",
+      "kind": "sfx",
+      "tag": "belt",
+      "tags": [
+        "腰带",
+        "行动",
+        "解带",
+        "时长:0.36s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/beltHandle2.ogg",
+      "sha256": "6e2c3d154487e1868ff616521f1e54c1d4bc53efa15c8d0b817ac72296234881"
+    },
+    {
+      "file": "sfx/bag.ogg",
+      "kind": "sfx",
+      "tag": "bag",
+      "tags": [
+        "皮袋",
+        "行动",
+        "行囊",
+        "时长:0.24s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/handleSmallLeather.ogg",
+      "sha256": "57d2b7e100efb6531e81e642f3e929ee902b9223dda6e5e7c6b524bc2684f1c9"
+    },
+    {
+      "file": "sfx/bag_02.ogg",
+      "kind": "sfx",
+      "tag": "bag",
+      "tags": [
+        "皮袋",
+        "行动",
+        "行囊",
+        "时长:0.23s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/handleSmallLeather2.ogg",
+      "sha256": "49d6738ac1037553d09543e2b023d88a9467c8f402afb1873e42ac5f93d51979"
+    },
+    {
+      "file": "sfx/bag_drop.ogg",
+      "kind": "sfx",
+      "tag": "bag_drop",
+      "tags": [
+        "丢下皮包",
+        "行动",
+        "行囊落地",
+        "时长:0.36s"
+      ],
+      "license_ref": "foley_oga_50_rpg_sound_effects",
+      "source_file": "OGG/dropLeather.ogg",
+      "sha256": "efb16ebbf360437546272e8e8e9c7310e26297b6df10d1d448e8c3d84e75d1b6"
+    },
+    {
+      "file": "sfx/gasp_surprised.ogg",
+      "kind": "sfx",
+      "tag": "gasp_surprised",
+      "tags": [
+        "惊呼",
+        "人物",
+        "倒吸一口气",
+        "时长:0.48s"
+      ],
+      "license_ref": "foley_fs_736458",
+      "source_file": "736458_13922306-lq.ogg",
+      "sha256": "c6bee629871e546c8040eb2396587eec11791a7a10260108daa00ff56600a13b"
+    },
+    {
+      "file": "sfx/gasp_surprised_02.ogg",
+      "kind": "sfx",
+      "tag": "gasp_surprised",
+      "tags": [
+        "惊呼",
+        "人物",
+        "倒吸一口气",
+        "时长:0.58s"
+      ],
+      "license_ref": "foley_fs_253773",
+      "source_file": "253773_950925-lq.ogg",
+      "sha256": "6eaf2205d2ca1b41c57a8b5b7ab836eb931e6dec1a11abf16a233bd80742694a"
+    },
+    {
+      "file": "sfx/crowd_gasp.ogg",
+      "kind": "sfx",
+      "tag": "crowd_gasp",
+      "tags": [
+        "众人惊呼",
+        "人物",
+        "惊讶",
+        "时长:1.26s"
+      ],
+      "license_ref": "foley_fs_635110",
+      "source_file": "635110_13862996-lq.ogg",
+      "sha256": "829f652c385ed3fc1c856d482ddc000333bf856aeef2c4ea411689bbf25833f6"
+    },
+    {
+      "file": "sfx/crowd_laugh.ogg",
+      "kind": "sfx",
+      "tag": "crowd_laugh",
+      "tags": [
+        "哄笑",
+        "人物",
+        "笑声",
+        "时长:2.30s"
+      ],
+      "license_ref": "foley_oga_group_giggling",
+      "source_file": "group_giggling.ogg @0:2.4s",
+      "sha256": "8d9171ff633dfb088a42af3e3ed639d1465b75e7580a0e1bf048781fbb1346de"
+    },
+    {
+      "file": "sfx/crowd_noise.ogg",
+      "kind": "sfx",
+      "tag": "crowd_noise",
+      "tags": [
+        "人群喧哗",
+        "人物",
+        "嘈杂",
+        "时长:2.50s"
+      ],
+      "license_ref": "foley_oga_crowd_shoutingspeaking_ambience",
+      "source_file": "crowd_shouting_0.ogg @1:3.5s",
+      "sha256": "4ff9e882685e7d285032924907429c356e96d000ec8ad38c679030bf2e3a6654"
+    },
+    {
+      "file": "sfx/applause.ogg",
+      "kind": "sfx",
+      "tag": "applause",
+      "tags": [
+        "鼓掌",
+        "人物",
+        "掌声",
+        "时长:2.70s"
+      ],
+      "license_ref": "foley_oga_applause_in_a_large_hall_or_church",
+      "source_file": "applause-clapping-church-crowd-immersive.wav @0:2.7s",
+      "sha256": "e7e9e06a2e3f084a0f7278014c9813f2fba79b221a48fa02b28ef5da790331fc"
+    },
+    {
+      "file": "sfx/heartbeat.ogg",
+      "kind": "sfx",
+      "tag": "heartbeat",
+      "tags": [
+        "心跳",
+        "人物",
+        "紧张",
+        "时长:1.45s"
+      ],
+      "license_ref": "foley_oga_heartbeat_sounds",
+      "source_file": "heartbeat_slow_0.wav",
+      "sha256": "6206da09f982a90ed2b0e18589e34ac99439e02c3ab123a4bcb7a6d821f5fbc4"
+    },
+    {
+      "file": "sfx/sigh.ogg",
+      "kind": "sfx",
+      "tag": "sigh",
+      "tags": [
+        "叹息",
+        "人物",
+        "叹气",
+        "时长:1.04s"
+      ],
+      "license_ref": "foley_fs_449449",
+      "source_file": "449449_9288533-lq.ogg",
+      "sha256": "ec4b5bec96d7acc3bb17aedbd20204943bfad7d0a1c0b6f5ebdccc70141ee3c8"
+    },
+    {
+      "file": "sfx/sigh_02.ogg",
+      "kind": "sfx",
+      "tag": "sigh",
+      "tags": [
+        "叹息",
+        "人物",
+        "叹气",
+        "时长:0.91s"
+      ],
+      "license_ref": "foley_fs_687027",
+      "source_file": "687027_3625707-lq.ogg",
+      "sha256": "eb9af702b3c4d4675f49a1497cad4e508ead80e85aba7cf3497f1ff31e8f7a25"
+    },
+    {
+      "file": "sfx/cry.ogg",
+      "kind": "sfx",
+      "tag": "cry",
+      "tags": [
+        "哭泣",
+        "人物",
+        "抽泣",
+        "时长:1.60s"
+      ],
+      "license_ref": "foley_fs_319019",
+      "source_file": "319019_3992660-lq.ogg @1.1:3.1s",
+      "sha256": "d1c3bdbc0bc28f9db14c1bc4b627143f6188d0de229c015dd4c56cec47c61cc1"
+    },
+    {
+      "file": "sfx/sob.ogg",
+      "kind": "sfx",
+      "tag": "sob",
+      "tags": [
+        "啜泣",
+        "人物",
+        "哽咽",
+        "时长:2.41s"
+      ],
+      "license_ref": "foley_fs_643669",
+      "source_file": "643669_12064174-lq.ogg @0.3:2.76s",
+      "sha256": "b9885ae95bbe7232403c9310d8421eef38fdfd2d0890cd5e26f75e0781ab6c79"
+    },
+    {
+      "file": "sfx/scream.ogg",
+      "kind": "sfx",
+      "tag": "scream",
+      "tags": [
+        "尖叫",
+        "人物",
+        "惊叫",
+        "时长:1.95s"
+      ],
+      "license_ref": "foley_oga_horror_scream1",
+      "source_file": "scream_horror1_0.mp3 @0.42:2.52s",
+      "sha256": "313208c2d9d62c962b268df49f002c19cf7b8832e349f445df12c3695a54ae1f"
+    },
+    {
+      "file": "sfx/cough.ogg",
+      "kind": "sfx",
+      "tag": "cough",
+      "tags": [
+        "咳嗽",
+        "人物",
+        "轻咳",
+        "时长:0.82s"
+      ],
+      "license_ref": "foley_fs_151217",
+      "source_file": "151217_140737-lq.ogg",
+      "sha256": "3946aa5948fbde492d05e341d0c37b2232d4173bce406966db34473c2d8475fc"
+    },
+    {
+      "file": "sfx/cough_02.ogg",
+      "kind": "sfx",
+      "tag": "cough",
+      "tags": [
+        "咳嗽",
+        "人物",
+        "轻咳",
+        "时长:0.96s"
+      ],
+      "license_ref": "foley_fs_743360",
+      "source_file": "743360_71257-lq.ogg",
+      "sha256": "5b37c2aec355ecba69fb0e67c27b5439f1de2b98f95b5ba2230defa4646649f8"
+    },
+    {
+      "file": "sfx/grunt.ogg",
+      "kind": "sfx",
+      "tag": "grunt",
+      "tags": [
+        "闷哼",
+        "人物",
+        "受伤",
+        "时长:0.31s"
+      ],
+      "license_ref": "foley_fs_547209",
+      "source_file": "547209_129727-lq.ogg",
+      "sha256": "6fa4e6f2ece251c8684ced4d1ffa7640ca573ee6f25d05380b8c48fee6c051c9"
+    },
+    {
+      "file": "sfx/snort.ogg",
+      "kind": "sfx",
+      "tag": "snort",
+      "tags": [
+        "哼声",
+        "人物",
+        "不屑",
+        "时长:0.49s"
+      ],
+      "license_ref": "foley_fs_545203",
+      "source_file": "545203_3036029-lq.ogg",
+      "sha256": "ebc9b7fc2a67dfac5503e85e167fac754b0563765f26d5715f82381f56408c8f"
+    },
+    {
+      "file": "sfx/drink.ogg",
+      "kind": "sfx",
+      "tag": "drink",
+      "tags": [
+        "喝水",
+        "人物",
+        "吞咽",
+        "时长:1.80s"
+      ],
+      "license_ref": "foley_fs_151682",
+      "source_file": "151682_2397943-lq.ogg @1.25:3.18s",
+      "sha256": "8fe4cf48cfd921964dc48755408fbf02203d069672e63c774cc2dcf8f50caee1"
+    },
+    {
+      "file": "sfx/wind.ogg",
+      "kind": "sfx",
+      "tag": "wind",
+      "tags": [
+        "风声",
+        "自然",
+        "刮风",
+        "时长:2.17s"
+      ],
+      "license_ref": "foley_oga_short_wind_sound",
+      "source_file": "short%20wind%20sound.wav",
+      "sha256": "5460de537cd5110366e4e9533e6dac7635e58f2664584c0b4da4790e3a77114e"
+    },
+    {
+      "file": "sfx/thunder.ogg",
+      "kind": "sfx",
+      "tag": "thunder",
+      "tags": [
+        "雷声",
+        "自然",
+        "打雷",
+        "时长:3.47s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx_2",
+      "source_file": "sfx100v2_thunder_01.ogg @0.53:4.18s",
+      "sha256": "8454915e42283db23e7ab16e289ea4ca2d19ff18dbd2f04f561235ca5277d4a8"
+    },
+    {
+      "file": "sfx/rain.ogg",
+      "kind": "sfx",
+      "tag": "rain",
+      "tags": [
+        "雨声",
+        "自然",
+        "下雨",
+        "时长:4.00s"
+      ],
+      "license_ref": "foley_oga_40_cc0_water_splash_slime_sfx",
+      "source_file": "loop_rain.ogg",
+      "sha256": "f829bb274be290178dd254da1273f515fd3276f6db1d3f67d4253386af0cf59f"
+    },
+    {
+      "file": "sfx/stream.ogg",
+      "kind": "sfx",
+      "tag": "stream",
+      "tags": [
+        "流水",
+        "自然",
+        "溪水",
+        "时长:3.38s"
+      ],
+      "license_ref": "foley_oga_40_cc0_water_splash_slime_sfx",
+      "source_file": "loop_water_01.ogg",
+      "sha256": "24d4f004f746fc25ebc0379436f087dafa80f722d76f71d236791fae1fec21e1"
+    },
+    {
+      "file": "sfx/splash.ogg",
+      "kind": "sfx",
+      "tag": "splash",
+      "tags": [
+        "水花",
+        "自然",
+        "落水",
+        "时长:0.65s"
+      ],
+      "license_ref": "foley_oga_40_cc0_water_splash_slime_sfx",
+      "source_file": "splash_02.ogg",
+      "sha256": "500dc425536eaed4320ad6bb86a1713c9998e6ce8af5f32fd642935e99746fb9"
+    },
+    {
+      "file": "sfx/splash_02.ogg",
+      "kind": "sfx",
+      "tag": "splash",
+      "tags": [
+        "水花",
+        "自然",
+        "落水",
+        "时长:0.43s"
+      ],
+      "license_ref": "foley_oga_40_cc0_water_splash_slime_sfx",
+      "source_file": "splash_06.ogg",
+      "sha256": "607538f5196eb200f20c35d4e23797f7fb158a48863b07b93809dccf284c0b42"
+    },
+    {
+      "file": "sfx/water_drop.ogg",
+      "kind": "sfx",
+      "tag": "water_drop",
+      "tags": [
+        "水滴",
+        "自然",
+        "滴水",
+        "时长:0.15s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "plop_01.ogg",
+      "sha256": "ea949d6b92d7b56267ca14408f54e76f561827ced24f38cc27ba2aa23c00ea75"
+    },
+    {
+      "file": "sfx/water_drop_02.ogg",
+      "kind": "sfx",
+      "tag": "water_drop",
+      "tags": [
+        "水滴",
+        "自然",
+        "滴水",
+        "时长:0.19s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx",
+      "source_file": "plop_02.ogg",
+      "sha256": "79d9ac0da952e847487b0771aedaf038b7049eb93de00bea77efd4b0719a4b84"
+    },
+    {
+      "file": "sfx/bubbles.ogg",
+      "kind": "sfx",
+      "tag": "bubbles",
+      "tags": [
+        "气泡",
+        "自然",
+        "冒泡",
+        "时长:0.60s"
+      ],
+      "license_ref": "foley_oga_40_cc0_water_splash_slime_sfx",
+      "source_file": "bubble_01.ogg",
+      "sha256": "56c54394848c23fad419ffa26c56270df31f72fd5ae8da3b00fe1b28cc86d791"
+    },
+    {
+      "file": "sfx/bubbles_02.ogg",
+      "kind": "sfx",
+      "tag": "bubbles",
+      "tags": [
+        "气泡",
+        "自然",
+        "冒泡",
+        "时长:0.29s"
+      ],
+      "license_ref": "foley_oga_40_cc0_water_splash_slime_sfx",
+      "source_file": "bubble_02.ogg",
+      "sha256": "0181e4ccb3803dc0aa2b3e6fe81cb163d73bdccaddc735244b9278dfcd4efacb"
+    },
+    {
+      "file": "sfx/fire.ogg",
+      "kind": "sfx",
+      "tag": "fire",
+      "tags": [
+        "火焰噼啪",
+        "自然",
+        "柴火",
+        "时长:4.00s"
+      ],
+      "license_ref": "foley_fs_650574",
+      "source_file": "650574_9782868-lq.ogg",
+      "sha256": "8a0d6dd8954e322781328277c167e69bafa704d74da2a424c67bcd2d3aab3074"
+    },
+    {
+      "file": "sfx/rock_fall.ogg",
+      "kind": "sfx",
+      "tag": "rock_fall",
+      "tags": [
+        "落石",
+        "自然",
+        "坍塌",
+        "时长:0.68s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_rock_falling_03.ogg",
+      "sha256": "e361387d43c196db9a56b991c1f61efe027f469eb17a12f05d9268aa42de9c63"
+    },
+    {
+      "file": "sfx/rock_fall_02.ogg",
+      "kind": "sfx",
+      "tag": "rock_fall",
+      "tags": [
+        "落石",
+        "自然",
+        "坍塌",
+        "时长:0.33s"
+      ],
+      "license_ref": "foley_oga_75_cc0_breaking_falling_hit_sfx",
+      "source_file": "bfh1_rock_falling_08.ogg",
+      "sha256": "4cebdab598981bc1fda08c1ebc1598e69cc5b1d6cc112aeb05859dd653d156dc"
+    },
+    {
+      "file": "sfx/birds.ogg",
+      "kind": "sfx",
+      "tag": "birds",
+      "tags": [
+        "鸟鸣",
+        "自然",
+        "鸟叫",
+        "时长:2.67s"
+      ],
+      "license_ref": "foley_oga_bird_chirping_sounds",
+      "source_file": "birdchirping071414_0.mp3",
+      "sha256": "12aba9b74df7d6ee28fd2b498374d992d19f262d675d97fbf6b592ad15f83bfa"
+    },
+    {
+      "file": "sfx/crickets.ogg",
+      "kind": "sfx",
+      "tag": "crickets",
+      "tags": [
+        "虫鸣",
+        "自然",
+        "蟋蟀",
+        "时长:2.46s"
+      ],
+      "license_ref": "foley_fs_822935",
+      "source_file": "822935_14007850-lq.ogg",
+      "sha256": "30b3ccb1d4dafa3db8137457926cbe95edcc6880729030fbc2c21a0b3bd30887"
+    },
+    {
+      "file": "sfx/cat_meow.ogg",
+      "kind": "sfx",
+      "tag": "cat_meow",
+      "tags": [
+        "猫叫",
+        "自然",
+        "喵",
+        "时长:1.49s"
+      ],
+      "license_ref": "foley_fs_110011",
+      "source_file": "110011_1537422-lq.ogg",
+      "sha256": "9358e652a9ba8524a5afb56b4acec42ca6ee251bea7b8f75e720284d91ab9b72"
+    },
+    {
+      "file": "sfx/cat_purr.ogg",
+      "kind": "sfx",
+      "tag": "cat_purr",
+      "tags": [
+        "猫呼噜",
+        "自然",
+        "呼噜",
+        "时长:1.26s"
+      ],
+      "license_ref": "foley_fs_436542",
+      "source_file": "436542_1196472-lq.ogg",
+      "sha256": "4ff83b785f6eb0feae3b48f73800b9779fbe1a6d627bed9d9cdb5c379bd8de9f"
+    },
+    {
+      "file": "sfx/wolf_howl.ogg",
+      "kind": "sfx",
+      "tag": "wolf_howl",
+      "tags": [
+        "狼嚎",
+        "自然",
+        "嚎叫",
+        "时长:3.11s"
+      ],
+      "license_ref": "foley_fs_429109",
+      "source_file": "429109_7312716-lq.ogg",
+      "sha256": "47986a7e1a8afe4068f217cd383f292b5e7dc759e3ceba8425c0b00b3ea629a4"
+    },
+    {
+      "file": "sfx/wolf_growl.ogg",
+      "kind": "sfx",
+      "tag": "wolf_growl",
+      "tags": [
+        "狼低吼",
+        "自然",
+        "咆哮",
+        "时长:1.04s"
+      ],
+      "license_ref": "foley_fs_429123",
+      "source_file": "429123_7312716-lq.ogg",
+      "sha256": "68cbcba956309a99db66f024737f332ab3ff329dad41fa8e0438f21e2dbedda0"
+    },
+    {
+      "file": "sfx/car_start.ogg",
+      "kind": "sfx",
+      "tag": "car_start",
+      "tags": [
+        "发动汽车",
+        "现代",
+        "引擎",
+        "时长:1.63s"
+      ],
+      "license_ref": "foley_oga_car_engine_start_01",
+      "source_file": "generic_car_startengine.wav",
+      "sha256": "b1ca08861aa5cbd13d67342a20120ee8e42c3e264a5e35cf942feb278444a89c"
+    },
+    {
+      "file": "sfx/car_door_open.ogg",
+      "kind": "sfx",
+      "tag": "car_door_open",
+      "tags": [
+        "打开车门",
+        "现代",
+        "汽车",
+        "时长:0.97s"
+      ],
+      "license_ref": "foley_oga_cardoorsfx",
+      "source_file": "door_opening.wav",
+      "sha256": "c1e6ee73aaf6d3fa388e95e61db07dfebb3e198d67e73df407a107930ccdacbd"
+    },
+    {
+      "file": "sfx/car_door_close.ogg",
+      "kind": "sfx",
+      "tag": "car_door_close",
+      "tags": [
+        "关车门",
+        "现代",
+        "汽车",
+        "时长:0.43s"
+      ],
+      "license_ref": "foley_oga_cardoorsfx",
+      "source_file": "door_closing.wav",
+      "sha256": "7f092a6cc6426b7e4232c9c774c4da265462044cfba769f175402fb755902c0f"
+    },
+    {
+      "file": "sfx/brake.ogg",
+      "kind": "sfx",
+      "tag": "brake",
+      "tags": [
+        "急刹车",
+        "现代",
+        "刹车",
+        "时长:2.10s"
+      ],
+      "license_ref": "foley_fs_456764",
+      "source_file": "456764_9514571-lq.ogg @0.5:2.64s",
+      "sha256": "39c2d1497fd2e9f9f9d247def910e1a9bfc8a7ecf76926c69071fff8d218070f"
+    },
+    {
+      "file": "sfx/traffic.ogg",
+      "kind": "sfx",
+      "tag": "traffic",
+      "tags": [
+        "车流",
+        "现代",
+        "公路",
+        "时长:4.00s"
+      ],
+      "license_ref": "foley_oga_100_cc0_sfx_2",
+      "source_file": "sfx100v2_loop_highway.ogg",
+      "sha256": "638c9318daf1377065f2fba376630b24422cce38d360ede7743e677ddf9bc4a6"
+    },
+    {
+      "file": "sfx/bicycle_bell.ogg",
+      "kind": "sfx",
+      "tag": "bicycle_bell",
+      "tags": [
+        "自行车铃",
+        "现代",
+        "车铃",
+        "时长:1.16s"
+      ],
+      "license_ref": "foley_fs_383631",
+      "source_file": "383631_4067257-lq.ogg",
+      "sha256": "f757bc05c5700e1529cc43cd5b0ddeeafdadd5297044320495c9e345a698d613"
+    },
+    {
+      "file": "sfx/train.ogg",
+      "kind": "sfx",
+      "tag": "train",
+      "tags": [
+        "列车经过",
+        "现代",
+        "火车",
+        "时长:3.30s"
+      ],
+      "license_ref": "foley_fs_530296",
+      "source_file": "530296_1402315-lq.ogg @1.2:4.5s",
+      "sha256": "94603fde344617bd8eb6e552860cdb907249d55c094713fd83e99cd1921fa671"
+    },
+    {
+      "file": "sfx/siren.ogg",
+      "kind": "sfx",
+      "tag": "siren",
+      "tags": [
+        "警笛",
+        "现代",
+        "警车",
+        "时长:3.02s"
+      ],
+      "license_ref": "foley_fs_819894",
+      "source_file": "819894_12024110-lq.ogg",
+      "sha256": "68e6290ea7a94870238a30dfbaf64bead32952a010a05e07e1d4a7612c5d70a6"
+    },
+    {
+      "file": "sfx/phone_ring.ogg",
+      "kind": "sfx",
+      "tag": "phone_ring",
+      "tags": [
+        "电话铃",
+        "现代",
+        "来电",
+        "时长:1.26s"
+      ],
+      "license_ref": "foley_fs_528111",
+      "source_file": "528111_11684955-lq.ogg @0:1.65s",
+      "sha256": "a474c7c83ca99d59e253d4385d0e611ceafd3a1c2ca2782074d12ec84480605c"
+    },
+    {
+      "file": "sfx/notification.ogg",
+      "kind": "sfx",
+      "tag": "notification",
+      "tags": [
+        "消息提示音",
+        "现代",
+        "短信",
+        "时长:0.32s"
+      ],
+      "license_ref": "foley_fs_380482",
+      "source_file": "380482_6512973-lq.ogg",
+      "sha256": "8c899e4a240ff00f124758d3e5fd4ebde1c9def3dc05a0adef2d11fc9b62620d"
+    },
+    {
+      "file": "sfx/phone_typing.ogg",
+      "kind": "sfx",
+      "tag": "phone_typing",
+      "tags": [
+        "手机打字",
+        "现代",
+        "输入",
+        "时长:1.41s"
+      ],
+      "license_ref": "foley_fs_324120",
+      "source_file": "324120_5530262-lq.ogg @0.3:1.71s",
+      "sha256": "439b403036d8db12cedf1ae1c6e8a8e2cc911d458419a489499ab4a01b49817e"
+    },
+    {
+      "file": "sfx/keyboard.ogg",
+      "kind": "sfx",
+      "tag": "keyboard",
+      "tags": [
+        "键盘",
+        "现代",
+        "打字",
+        "时长:1.92s"
+      ],
+      "license_ref": "foley_fs_644842",
+      "source_file": "644842_13824440-lq.ogg @0:1.92s",
+      "sha256": "42cf46fbe595aa400b1b9ccbad98b843090f517973368e07aa096baee1c4e581"
+    },
+    {
+      "file": "sfx/camera_flash.ogg",
+      "kind": "sfx",
+      "tag": "camera_flash",
+      "tags": [
+        "拍照",
+        "现代",
+        "快门",
+        "时长:0.62s"
+      ],
+      "license_ref": "foley_fs_271010",
+      "source_file": "271010_2276808-lq.ogg @0.62:1.46s",
+      "sha256": "0ff5eb2b136d7e579445b082b6e995c9c96087b4424e9fe2165dc7949bc42b84"
+    },
+    {
+      "file": "sfx/sword_wave.ogg",
+      "kind": "sfx",
+      "tag": "sword_wave",
+      "tags": [
+        "剑气",
+        "奇幻",
+        "气刃",
+        "时长:0.12s"
+      ],
+      "license_ref": "foley_artisticdude",
+      "source_file": "swishes/swish-6.wav",
+      "sha256": "dbf09dce2f06a463c1d04da07fd872179b8f2eda5447d1102aa3560b5318da4c"
+    },
+    {
+      "file": "sfx/magic_circle.ogg",
+      "kind": "sfx",
+      "tag": "magic_circle",
+      "tags": [
+        "法阵",
+        "奇幻",
+        "阵法",
+        "时长:1.60s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_1_0.ogg",
+      "sha256": "98763c5ab1883d3be717c889bcc2793a2fe2ef876615345b7a1431268003f394"
+    },
+    {
+      "file": "sfx/gather.ogg",
+      "kind": "sfx",
+      "tag": "gather",
+      "tags": [
+        "聚气",
+        "奇幻",
+        "汇聚魔力",
+        "时长:1.38s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_2.ogg",
+      "sha256": "25d69351c2f6a426aa12ca26b8da4bacf45cd07a38734f0cf2e5813a14b5b0f0"
+    },
+    {
+      "file": "sfx/spell.ogg",
+      "kind": "sfx",
+      "tag": "spell",
+      "tags": [
+        "施法",
+        "奇幻",
+        "法术",
+        "时长:2.31s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/spell.wav",
+      "sha256": "c303f82a8dc7cb8adaeaa9fad12395629305461f251dc7c4abec7310c0e5f684"
+    },
+    {
+      "file": "sfx/spell_02.ogg",
+      "kind": "sfx",
+      "tag": "spell",
+      "tags": [
+        "施法",
+        "奇幻",
+        "法术",
+        "时长:0.67s"
+      ],
+      "license_ref": "foley_oga_rpg_sound_pack",
+      "source_file": "RPG Sound Pack/battle/magic1.wav",
+      "sha256": "54edb5931fb9067697528adc7e1abd6180b8eccd93ab2903d1f91d70af3f152f"
+    },
+    {
+      "file": "sfx/fireball.ogg",
+      "kind": "sfx",
+      "tag": "fireball",
+      "tags": [
+        "火球",
+        "奇幻",
+        "火焰法术",
+        "时长:0.89s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "spell_fire_01.ogg",
+      "sha256": "00a1324021068070157d92ec1394d27b25968bbde3a97b850325c68189b892e8"
+    },
+    {
+      "file": "sfx/fireball_02.ogg",
+      "kind": "sfx",
+      "tag": "fireball",
+      "tags": [
+        "火球",
+        "奇幻",
+        "火焰法术",
+        "时长:0.76s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "spell_fire_02.ogg",
+      "sha256": "59c3faef48a194584ea0a712ed0e82770456d358760f8bf136e4c746e108d22a"
+    },
+    {
+      "file": "sfx/fire_pillar.ogg",
+      "kind": "sfx",
+      "tag": "fire_pillar",
+      "tags": [
+        "火柱",
+        "奇幻",
+        "烈焰",
+        "时长:0.90s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "spell_fire_06.ogg",
+      "sha256": "77d55f448c18a3802282edacbe598bb9df87f4575e47089ba1639041852ff15c"
+    },
+    {
+      "file": "sfx/frost.ogg",
+      "kind": "sfx",
+      "tag": "frost",
+      "tags": [
+        "冰封",
+        "奇幻",
+        "寒冰",
+        "时长:1.96s"
+      ],
+      "license_ref": "foley_oga_freeze_spell_0",
+      "source_file": "freeze.wav",
+      "sha256": "fff01699120bbb931eb76924c6485dc9f2d3e936496fb19b98e81913813734af"
+    },
+    {
+      "file": "sfx/heal.ogg",
+      "kind": "sfx",
+      "tag": "heal",
+      "tags": [
+        "治疗",
+        "奇幻",
+        "治愈",
+        "时长:1.82s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_3.ogg",
+      "sha256": "9840a34334951e9d36550431233b2a1cce88cab31c0448f9d5052a29634f4258"
+    },
+    {
+      "file": "sfx/shield.ogg",
+      "kind": "sfx",
+      "tag": "shield",
+      "tags": [
+        "护盾",
+        "奇幻",
+        "屏障",
+        "时长:1.77s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_4.ogg",
+      "sha256": "a2b47564f8e5bbb66039c9d92651d7937c0d77120772e8aa86f2a7237fdabd79"
+    },
+    {
+      "file": "sfx/summon.ogg",
+      "kind": "sfx",
+      "tag": "summon",
+      "tags": [
+        "召唤",
+        "奇幻",
+        "召唤阵",
+        "时长:1.44s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_5.ogg",
+      "sha256": "1a664c0fcc15a58436671ee4523e7eff595370d2c8b293282adc92c25fb1febf"
+    },
+    {
+      "file": "sfx/portal.ogg",
+      "kind": "sfx",
+      "tag": "portal",
+      "tags": [
+        "传送",
+        "奇幻",
+        "空间传送",
+        "时长:1.43s"
+      ],
+      "license_ref": "foley_oga_teleport_spell",
+      "source_file": "teleport.wav",
+      "sha256": "b928090de0d9739e7c1ace7ca1bbfcab6dc06009667eb23a890696a7ca806268"
+    },
+    {
+      "file": "sfx/curse.ogg",
+      "kind": "sfx",
+      "tag": "curse",
+      "tags": [
+        "诅咒",
+        "奇幻",
+        "黑魔法",
+        "时长:1.11s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_6_0.ogg",
+      "sha256": "adfb2df7f04ae3a216b6edef5e28b47402eaccbcdd4afe4fe02d143d608f0193"
+    },
+    {
+      "file": "sfx/breakthrough.ogg",
+      "kind": "sfx",
+      "tag": "breakthrough",
+      "tags": [
+        "突破",
+        "奇幻",
+        "升级",
+        "时长:1.54s"
+      ],
+      "license_ref": "foley_oga_magic_spell_sfx",
+      "source_file": "magical_7_0.ogg",
+      "sha256": "38c008b98c5a6bb4618fa75c21e18bc8adff7d5c3c4775fa50dfe3349e5e1a96"
+    },
+    {
+      "file": "sfx/gem.ogg",
+      "kind": "sfx",
+      "tag": "gem",
+      "tags": [
+        "宝石",
+        "奇幻",
+        "晶石",
+        "时长:0.25s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "item_gem_01.ogg",
+      "sha256": "ab22cebd67c271e2ebfdcc5d9fc29b961e6e2094dfbcf227b1f31bc3cf7b3769"
+    },
+    {
+      "file": "sfx/gem_02.ogg",
+      "kind": "sfx",
+      "tag": "gem",
+      "tags": [
+        "宝石",
+        "奇幻",
+        "晶石",
+        "时长:0.16s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "item_gem_02.ogg",
+      "sha256": "0ff17d6b90acdfc8d67f38db849f78e3bdb1389a86dda4689ccc43843610d986"
+    },
+    {
+      "file": "sfx/monster_roar.ogg",
+      "kind": "sfx",
+      "tag": "monster_roar",
+      "tags": [
+        "怪物吼叫",
+        "奇幻",
+        "兽吼",
+        "时长:0.59s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "creature_roar_01.ogg",
+      "sha256": "52c73c3b2b80394e83df60a38bcda4dc6197b93e2a95d74781e54bcd5fe7893f"
+    },
+    {
+      "file": "sfx/monster_roar_02.ogg",
+      "kind": "sfx",
+      "tag": "monster_roar",
+      "tags": [
+        "怪物吼叫",
+        "奇幻",
+        "兽吼",
+        "时长:0.84s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "creature_roar_02.ogg",
+      "sha256": "17bd9890fa07b94627344d1a4d30e1d9e53ffdf6ac3a67b5f204b0370f35c8bd"
+    },
+    {
+      "file": "sfx/monster_hurt.ogg",
+      "kind": "sfx",
+      "tag": "monster_hurt",
+      "tags": [
+        "怪物受伤",
+        "奇幻",
+        "兽鸣",
+        "时长:0.52s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "creature_hurt_01.ogg",
+      "sha256": "078d53e9b22d811f1f5bda9f9ed26e09962488dfcb4d5861927dc7b9bae2efa2"
+    },
+    {
+      "file": "sfx/monster_hurt_02.ogg",
+      "kind": "sfx",
+      "tag": "monster_hurt",
+      "tags": [
+        "怪物受伤",
+        "奇幻",
+        "兽鸣",
+        "时长:0.50s"
+      ],
+      "license_ref": "foley_oga_80_cc0_rpg_sfx",
+      "source_file": "creature_hurt_02.ogg",
+      "sha256": "01a65c57dc653476a9c022a38b46b010a35b1c8d18a66d93803678856e41fd19"
+    }
+  ]
+}

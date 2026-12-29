@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N2S 标注</title>
+<style>
+  :root {
+    --bg: #14161a; --panel: #1c1f26; --line: #2b303a; --text: #dfe3ea;
+    --muted: #8b93a1; --quote: #f0c674; --todo: #e06c75; --ok: #7ec699;
+    --thought: #9a8cf0; --sel: #3a4252;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.9 "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header {
+    display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 10px 20px;
+    border-bottom: 1px solid var(--line); background: var(--panel);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header strong { font-size: 15px; overflow-wrap: anywhere; }
+  header .grow { flex: 1; }
+  header a { color: #7aa2f7; text-decoration: none; }
+  #status { color: var(--muted); min-width: 64px; text-align: right; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: calc(100vh - 49px); }
+  #text { overflow-y: auto; padding: 24px 32px 40vh; }
+  #text p { margin: 0 0 1.1em; text-indent: 2em; }
+  .n { color: var(--muted); }
+  .q { cursor: pointer; border-radius: 3px; padding: 1px 2px; color: var(--quote); }
+  .q.todo { text-decoration: underline wavy var(--todo); text-underline-offset: 4px; }
+  .q.thought { color: var(--thought); }
+  .q.sel { background: var(--sel); outline: 2px solid #6b83b8; border-radius: 4px; }
+  aside {
+    border-left: 1px solid var(--line); background: var(--panel);
+    padding: 18px; overflow-y: auto;
+  }
+  #empty { color: var(--muted); }
+  blockquote { margin: 0 0 10px; padding: 10px 12px; background: #232732; border-radius: 6px; }
+  #hint { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  label.field { display: block; font-size: 13px; color: var(--muted); }
+  input[type=text] {
+    width: 100%; margin-top: 4px; padding: 7px 9px; border-radius: 5px;
+    border: 1px solid var(--line); background: #12151a; color: var(--text); font-size: 15px;
+  }
+  #chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  #chips button {
+    background: #262b36; border: 1px solid var(--line); color: var(--text);
+    border-radius: 999px; padding: 3px 11px; font-size: 13px; cursor: pointer;
+  }
+  #chips button:hover { border-color: #5a6b8c; }
+  #chips button .key { color: var(--muted); margin-right: 4px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 10px 0; }
+  .row .label { color: var(--muted); font-size: 13px; width: 46px; }
+  .row button {
+    flex: 1; padding: 6px 8px; border-radius: 5px; cursor: pointer; font-size: 13px;
+    border: 1px solid var(--line); background: #1f242e; color: var(--text);
+  }
+  .row button.on { background: #33405c; border-color: #5a6b8c; }
+  .row.nav button { padding: 8px; }
+  .auto { display: block; font-size: 13px; color: var(--muted); margin-top: 14px; }
+  kbd {
+    background: #262b36; border: 1px solid var(--line); border-radius: 3px;
+    padding: 0 4px; font-size: 12px; font-family: inherit;
+  }
+  /* 窄窗口（例如侧边栏里的预览）改成上下堆叠，避免正文被挤成一字一行。 */
+  @media (max-width: 900px) {
+    header { position: static; }
+    main { grid-template-columns: minmax(0, 1fr); height: auto; }
+    #text { max-height: 55vh; padding: 16px 18px; }
+    aside { border-left: none; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <strong id="workId">…</strong>
+  <span id="progress"></span>
+  <span class="grow"></span>
+  <a href="/api/gold" download>下载 gold.json</a>
+  <span id="status"></span>
+</header>
+<main>
+  <section id="text"></section>
+  <aside>
+    <div id="empty">点击左侧引号片段开始标注。灰色文字是叙述，不参与说话人标注。</div>
+    <div id="editor" hidden>
+      <blockquote id="current"></blockquote>
+      <div id="hint"></div>
+      <label class="field">说话人（留空表示群体/无明确说话人）
+        <input type="text" id="speaker" list="charOptions" autocomplete="off">
+      </label>
+      <datalist id="charOptions"></datalist>
+      <div id="chips"></div>
+      <div class="row">
+        <span class="label">类型</span>
+        <button data-block="dialogue">对白</button>
+        <button data-block="thought">心理/引用</button>
+      </div>
+      <div class="row">
+        <span class="label">显式性</span>
+        <button data-exp="explicit">显式</button>
+        <button data-exp="implicit">隐式</button>
+      </div>
+      <div class="row nav">
+        <button id="prev">← 上一句</button>
+        <button id="next">下一句 →</button>
+      </div>
+      <label class="auto"><input type="checkbox" id="auto" checked> 选择说话人后自动跳到下一句</label>
+      <p class="auto">
+        <kbd>1</kbd>–<kbd>9</kbd> 选择角色 · <kbd>0</kbd> 清空 · <kbd>d</kbd>/<kbd>t</kbd> 对白/心理 ·
+        <kbd>e</kbd>/<kbd>i</kbd> 显式/隐式 · <kbd>←</kbd>/<kbd>→</kbd> 切换
+      </p>
+    </div>
+  </aside>
+</main>
+<script type="module">
+const el = (id) => document.getElementById(id);
+let state = null;
+let current = null;
+
+const quotes = () => state.segments.filter((segment) => segment.kind === "quote");
+const labelOf = (id) => state.labels[id] || { block_type: "dialogue", speaker: null, speaker_name: "", explicitness: null };
+
+async function load() {
+  state = await (await fetch("/api/state")).json();
+  el("workId").textContent = state.work_id;
+  renderText();
+  renderCharacters();
+  updateProgress();
+  const firstTodo = quotes().find((segment) => !labelOf(segment.id).speaker);
+  const target = firstTodo || quotes()[0];
+  if (target) select(target.id);
+}
+
+function labelClass(id) {
+  const label = labelOf(id);
+  if (label.block_type === "thought") return "thought";
+  return label.speaker ? "ok" : "todo";
+}
+
+function renderText() {
+  const container = el("text");
+  container.textContent = "";
+  let paragraph = null;
+  for (const segment of state.segments) {
+    if (!paragraph || paragraph.dataset.pid !== segment.paragraph_id) {
+      paragraph = document.createElement("p");
+      paragraph.dataset.pid = segment.paragraph_id;
+      container.appendChild(paragraph);
+    }
+    const span = document.createElement("span");
+    span.textContent = segment.text;
+    span.dataset.id = segment.id;
+    if (segment.kind === "quote") {
+      span.className = "q " + labelClass(segment.id);
+      span.addEventListener("click", () => select(segment.id));
+    } else {
+      span.className = "n";
+    }
+    paragraph.appendChild(span);
+  }
+  markSelected();
+}
+
+function markSelected() {
+  for (const node of document.querySelectorAll("#text .q.sel")) node.classList.remove("sel");
+  if (!current) return;
+  const node = el("text").querySelector(`[data-id="${current}"]`);
+  if (node) node.classList.add("sel");
+}
+
+function renderCharacters() {
+  const options = el("charOptions");
+  const chips = el("chips");
+  options.textContent = "";
+  chips.textContent = "";
+  state.characters.forEach((character, index) => {
+    const name = character.names[0] || character.id;
+    const option = document.createElement("option");
+    option.value = name;
+    options.appendChild(option);
+    const button = document.createElement("button");
+    if (index < 9) {
+      const key = document.createElement("span");
+      key.className = "key";
+      key.textContent = String(index + 1);
+      button.appendChild(key);
+    }
+    button.appendChild(document.createTextNode(name));
+    button.addEventListener("click", () => {
+      el("speaker").value = name;
+      save({ speaker_name: name }, el("auto").checked);
+    });
+    chips.appendChild(button);
+  });
+}
+
+function select(id) {
+  current = id;
+  const segment = state.segments.find((item) => item.id === id);
+  const label = labelOf(id);
+  el("empty").hidden = true;
+  el("editor").hidden = false;
+  el("current").textContent = segment.text;
+  el("speaker").value = label.speaker_name || "";
+  const hint = state.hints[id];
+  el("hint").textContent = hint
+    ? `规则线索：${hint.name}（${hint.source}）`
+    : "规则线索：无";
+  updateToggles();
+  markSelected();
+  updateProgress();
+  const node = el("text").querySelector(`[data-id="${id}"]`);
+  if (node) node.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+function updateToggles() {
+  if (!current) return;
+  const label = labelOf(current);
+  for (const button of document.querySelectorAll("[data-block]")) {
+    button.classList.toggle("on", button.dataset.block === label.block_type);
+  }
+  for (const button of document.querySelectorAll("[data-exp]")) {
+    button.classList.toggle("on", button.dataset.exp === label.explicitness);
+  }
+}
+
+function updateProgress() {
+  const total = state.counts.quotes;
+  const done = state.counts.labelled;
+  const missing = total - done;
+  el("progress").textContent = missing
+    ? `已定说话人 ${done} / ${total}（还有 ${missing} 句待定）`
+    : `已定说话人 ${done} / ${total}`;
+}
+
+function setStatus(text) {
+  el("status").textContent = text;
+  if (text === "已保存") setTimeout(() => { if (el("status").textContent === "已保存") el("status").textContent = ""; }, 1500);
+}
+
+async function save(patch, advance = false) {
+  // 记住发起保存时的片段：请求返回前用户可能已经切到别的句子。
+  const id = current;
+  if (!id) return;
+  const label = labelOf(id);
+  const body = {
+    segment_id: id,
+    block_type: "block_type" in patch ? patch.block_type : label.block_type,
+    speaker_name: "speaker_name" in patch ? patch.speaker_name : label.speaker_name,
+    explicitness: "explicitness" in patch ? patch.explicitness : label.explicitness,
+  };
+  setStatus("保存中…");
+  const response = await fetch("/api/segment", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) { setStatus("保存失败"); return; }
+  const data = await response.json();
+  state.characters = data.characters;
+  state.labels[id] = data.segment;
+  state.counts = data.counts;
+  setStatus("已保存");
+  renderCharacters();
+  updateProgress();
+  const node = el("text").querySelector(`[data-id="${id}"]`);
+  if (node) node.className = "q " + labelClass(id);
+  if (id !== current) return;
+  updateToggles();
+  if (advance) move(1);
+}
+
+function move(step) {
+  const ids = quotes().map((segment) => segment.id);
+  const index = ids.indexOf(current);
+  const next = ids[index + step];
+  if (next) select(next);
+}
+
+for (const button of document.querySelectorAll("[data-block]")) {
+  button.addEventListener("click", () => save({ block_type: button.dataset.block }));
+}
+for (const button of document.querySelectorAll("[data-exp]")) {
+  button.addEventListener("click", () => save({ explicitness: button.dataset.exp }));
+}
+el("prev").addEventListener("click", () => move(-1));
+el("next").addEventListener("click", () => move(1));
+
+let typingTimer = null;
+el("speaker").addEventListener("input", () => {
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => save({ speaker_name: el("speaker").value.trim() }), 500);
+});
+el("speaker").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  clearTimeout(typingTimer);
+  save({ speaker_name: el("speaker").value.trim() }, el("auto").checked);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!current) return;
+  if (event.target instanceof HTMLInputElement) return;
+  if (event.key === "ArrowRight") { event.preventDefault(); move(1); return; }
+  if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); return; }
+  if (event.key === "Enter") { event.preventDefault(); move(1); return; }
+  if (/^[1-9]$/.test(event.key)) {
+    const character = state.characters[Number(event.key) - 1];
+    if (character) {
+      el("speaker").value = character.names[0] || character.id;
+      save({ speaker_name: character.names[0] || character.id }, el("auto").checked);
+    }
+    return;
+  }
+  if (event.key === "0") { el("speaker").value = ""; save({ speaker_name: "" }, el("auto").checked); return; }
+  if (event.key === "d") { save({ block_type: "dialogue" }); return; }
+  if (event.key === "t") { save({ block_type: "thought" }); return; }
+  if (event.key === "e") { save({ explicitness: "explicit" }); return; }
+  if (event.key === "i") { save({ explicitness: "implicit" }); return; }
+});
+
+load().catch((error) => { document.body.textContent = "加载失败：" + error; });
+</script>
+</body>
+</html>

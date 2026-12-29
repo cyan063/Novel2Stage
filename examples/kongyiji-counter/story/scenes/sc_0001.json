@@ -1,0 +1,261 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_luzhenjiudian.unknown",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_8848bb71",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.melancholy_slow",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_7bcfe035",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_2c2f891f",
+      "layout": "center",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3,
+          "char_start": 0,
+          "match": "exact",
+          "segment": "p_000001.s01"
+        }
+      ],
+      "target": null,
+      "text": "孔乙己",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_46f7c21c",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 51,
+          "char_start": 4,
+          "match": "exact",
+          "segment": "p_000002.s01"
+        }
+      ],
+      "target": null,
+      "text": "鲁镇的酒店的格局，是和别处不同的：都是当街一个曲尺形的大柜台，柜里面预备着热水，可以随时温酒。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_kongyiji",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "awkward",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_dfe618b2",
+      "position": "M",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_kongyiji",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_ea336c73",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "enter",
+      "actor": "char_kongyiji",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "孔乙己进入酒店",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_d11acce1",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 77,
+          "char_start": 52,
+          "match": "exact",
+          "segment": "p_000003.s01"
+        }
+      ],
+      "target": null,
+      "text": "孔乙己一到店，所有喝酒的人便都看着他笑，有的叫道，",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "shout",
+      "display_name_override": null,
+      "expression": "happy",
+      "extensions": {
+        "n2s.direction": {
+          "focus": "char_kongyiji"
+        }
+      },
+      "id": "b_3ef43071",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 94,
+          "char_start": 77,
+          "match": "exact",
+          "segment": "p_000003.s02"
+        }
+      ],
+      "speaker": "char_crowd",
+      "speaker_evidence": "implicit",
+      "target": "char_kongyiji",
+      "text": "“孔乙己，你脸上又添上新伤疤了！”",
+      "type": "dialogue"
+    },
+    {
+      "action": "turn_away",
+      "asset": null,
+      "backstage": false,
+      "character": "char_kongyiji",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {
+        "n2s.stage_pause": 0.7
+      },
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_efd5990f",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "awkward",
+      "extensions": {
+        "n2s.absorbed_refs": [
+          {
+            "char_end": 104,
+            "char_start": 94,
+            "segment": "p_000003.s03"
+          }
+        ],
+        "n2s.verbatim_lead": "他不回答，对柜里说，"
+      },
+      "id": "b_71fbecd9",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 118,
+          "char_start": 104,
+          "match": "exact",
+          "segment": "p_000003.s04"
+        }
+      ],
+      "speaker": "char_kongyiji",
+      "speaker_evidence": "implicit",
+      "target": null,
+      "text": "“温两碗酒，要一碟茴香豆。”",
+      "type": "dialogue"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_0001",
+  "location_id": "loc_luzhenjiudian",
+  "mood": [
+    "melancholy",
+    "tense"
+  ],
+  "next": [],
+  "source_span": {
+    "from": "p_000001",
+    "to": "p_000003"
+  },
+  "time_of_day": "unknown",
+  "timeline": "present",
+  "title": "孔乙己初入鲁镇酒店",
+  "type": "linear",
+  "weather": "unknown"
+}

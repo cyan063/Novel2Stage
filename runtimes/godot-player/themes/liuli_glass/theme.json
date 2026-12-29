@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "liuli_glass",
+  "name": "琉璃",
+  "version": "1.0.0",
+  "author": "Novel2Stage",
+  "license": "Apache-2.0",
+  "description": "现代半透明琉璃质感：大圆角、无衬线、无描边，适合都市、校园与科幻题材。",
+  "scope": "both",
+  "appearance": "dark",
+  "extends": "default_ink_dark",
+  "colors": {
+    "bg_primary": "#0B1020",
+    "bg_panel": "#141B33",
+    "bg_elevated": "#1D2745",
+    "text_primary": "#EEF2FF",
+    "text_muted": "#9AA6C7",
+    "accent": "#7DD3FC",
+    "accent_hover": "#A5E3FF",
+    "border": "#2C3A66",
+    "dialogue_bg": "#10172EDD",
+    "seal": "#F472B6"
+  },
+  "metrics": {
+    "corner_radius": 18,
+    "dialogue_opacity": 0.82,
+    "shadow_size": 26
+  },
+  "layout": {
+    "name_plate_style": "side",
+    "choice_layout": "cards",
+    "continue_indicator": "dot",
+    "hud_style": "icons",
+    "button_shape": "pill",
+    "border_style": "none",
+    "panel_texture": "glass",
+    "vignette": 0.25
+  },
+  "assets": {
+    "preview": "preview.png"
+  },
+  "fonts": {
+    "body": "builtin:sans",
+    "title": "builtin:sans",
+    "name": "builtin:sans"
+  },
+  "components": {
+    "panel.card": {
+      "border_width": 1,
+      "border": "#FFFFFF1F"
+    },
+    "modal": {
+      "border": "#7DD3FC66",
+      "radius": 24
+    }
+  }
+}

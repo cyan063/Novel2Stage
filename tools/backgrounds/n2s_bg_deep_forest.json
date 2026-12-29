@@ -1,0 +1,1018 @@
+{
+  "library": {
+    "id": "n2s_bg_deep_forest",
+    "name": "密林与山野",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vgdark": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/dark-forest-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgjungle": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/jungle-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgfarm1": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/farm-field-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vgdark": {
+      "license_ref": "lic_bg_vgdark",
+      "source_file": "https://vgdr.itch.io/dark-forest-backgrounds/file/7810183",
+      "source_sha256": "6ad03aeeb10a185556f3eab07fbce0013431416bb993bc6484f79e35a3b201e8"
+    },
+    "vgjungle": {
+      "license_ref": "lic_bg_vgjungle",
+      "source_file": "https://vgdr.itch.io/jungle-background-pack/file/7959387",
+      "source_sha256": "43f772906b26013710c871b15e63b994f5600bcb6b06ffb9172588873dfb040b"
+    },
+    "vgfarm1": {
+      "license_ref": "lic_bg_vgfarm1",
+      "source_file": "https://vgdr.itch.io/farm-field-background-pack/file/7818788",
+      "source_sha256": "e648b9952cfecf72596551625b9eb401f267be580a5a586d4c5ed34e34204410"
+    }
+  },
+  "output_width": 1472,
+  "assets": [
+    {
+      "file": "bg/twilight_woods_01.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 01",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_1.jpg",
+      "source_sha256": "9b5e8f9a7d4849f6dc1b4235dbc02deda0827d09a5d6d9dce699022482a3e4fd",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/twilight_woods_02.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 02",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_2.jpg",
+      "source_sha256": "c856ce4230399a8e3eca427833c6b47411bd4771e20e16f10802eb4e6552a9de",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/twilight_woods_03.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 03",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_3.jpg",
+      "source_sha256": "9db8c4b0b6f5987774d7cd8bcc067b1d225a696b1199deb20daae24da2072a47",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/twilight_woods_04.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 04",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_4.jpg",
+      "source_sha256": "990f0d3fc73e2db2351a05fc2c9cb8b86c3284a9531fdf64f3841980992519a0",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/twilight_woods_05.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 05",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_5.jpg",
+      "source_sha256": "77e5cf3e25b6d688c7d0daad2d50d33f60ae2c92ec3ecbd89f653a744cd88bf8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/twilight_woods_06.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 06",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_6.jpg",
+      "source_sha256": "7e775355f295a7bb8679f0d38b4dca7b0aadd919e25ce862a69014d7ff0a04e3",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/twilight_woods_07.webp",
+      "kind": "background",
+      "location": "twilight_woods",
+      "tags": [
+        "幽暗树林 07",
+        "幽暗树林",
+        "深林",
+        "幽林",
+        "暗森林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 1/Dark_Forest_7.jpg",
+      "source_sha256": "9e99be34f70462a0ed0505c19dcc765b40f4a002103c530056df49b6d9eb1d63",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/golden_woods_09.webp",
+      "kind": "background",
+      "location": "golden_woods",
+      "tags": [
+        "林中斜阳 09",
+        "林中斜阳",
+        "杉树林",
+        "黄昏树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 2/Dark_Forest_9.jpg",
+      "source_sha256": "14bd84f793ebeffb85384969e7369f23770ac2f71082a6f4ea920a8f1f821399",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/golden_woods_10.webp",
+      "kind": "background",
+      "location": "golden_woods",
+      "tags": [
+        "林中斜阳 10",
+        "林中斜阳",
+        "杉树林",
+        "黄昏树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 2/Dark_Forest_10.jpg",
+      "source_sha256": "ffc45b787d8745841e165d8c46df6806a95c8c6e93106fdc34182c30dd97bf2c",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/golden_woods_11.webp",
+      "kind": "background",
+      "location": "golden_woods",
+      "tags": [
+        "林中斜阳 11",
+        "林中斜阳",
+        "杉树林",
+        "黄昏树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 2/Dark_Forest_11.jpg",
+      "source_sha256": "c2a7abe814c30229feacb8a7dc8de62b60f3ad31be1fa8bc735cf9eb9cf04b00",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/golden_woods_12.webp",
+      "kind": "background",
+      "location": "golden_woods",
+      "tags": [
+        "林中斜阳 12",
+        "林中斜阳",
+        "杉树林",
+        "黄昏树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 2/Dark_Forest_12.jpg",
+      "source_sha256": "187d79a6d4e095dbf8b9b2f01597d89fe029a5a040feaf9a5668de6af499ce7d",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/golden_woods_13.webp",
+      "kind": "background",
+      "location": "golden_woods",
+      "tags": [
+        "林中斜阳 13",
+        "林中斜阳",
+        "杉树林",
+        "黄昏树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 2/Dark_Forest_13.jpg",
+      "source_sha256": "227dc7a451e347f20460605cb3693829f2c1faea40949297e772484899736d90",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/golden_woods_14.webp",
+      "kind": "background",
+      "location": "golden_woods",
+      "tags": [
+        "林中斜阳 14",
+        "林中斜阳",
+        "杉树林",
+        "黄昏树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 2/Dark_Forest_14.jpg",
+      "source_sha256": "de6623b6df3a2caf0ebdf51153b606ed5cbfd60617e3add723c6f28ca2cd1fa0",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/moon_woods_15.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 15",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_15.jpg",
+      "source_sha256": "47c51afcbdf45eb9ac08a98b90d62a6593865adfc20f1ef72b9043046dd330a7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moon_woods_16.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 16",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_16.jpg",
+      "source_sha256": "dbb9b3553aeef3a49a952ffcf815d0dcf2c4b71476d192173fec32bd0845ac66",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moon_woods_17.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 17",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_17.jpg",
+      "source_sha256": "98f2a49b0857302106f6e15152e04978f9f1c664c340db3aa6bbf49c6b04fa1f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moon_woods_18.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 18",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_18.jpg",
+      "source_sha256": "3fb2d3b0164adc324d00b15d0fd7cea3a79101fd4fd1c5adf37bdf333a4c3bf8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moon_woods_19.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 19",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_19.jpg",
+      "source_sha256": "2245287f8cbfa69c8cc6729e4db4fe0fc3342235fe74548e28e50903760877cc",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moon_woods_20.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 20",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_20.jpg",
+      "source_sha256": "dacf780beb0ce715ce007db6a4d9ef344600c11a15e6bc524b84a6cb90552f29",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moon_woods_21.webp",
+      "kind": "background",
+      "location": "moon_woods",
+      "tags": [
+        "月下密林 21",
+        "月下密林",
+        "月夜森林",
+        "深夜树林"
+      ],
+      "license_ref": "lic_bg_vgdark",
+      "archive": "vgdark",
+      "member": "Pack 3/Dark_Forest_21.jpg",
+      "source_sha256": "9c4ddfa69b9a7836a9bcc6fd97ad5a57d4906f1874c1da5a2efea8118558c5a7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_01.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 01",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_1.jpg",
+      "source_sha256": "d43e5a16334585034d842df657469bd87c8e44a5c8c4b1e7a151f92571d685ca",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_02.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 02",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_2.jpg",
+      "source_sha256": "120cd147ce1a3ab172237b0be592f45e40d771d0c422f57910ba9ccc240b967b",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_03.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 03",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_3.jpg",
+      "source_sha256": "3568c041187268cf5fb51d73473040410b6dc50c24e09d3a0819964d9f12acf1",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_04.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 04",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_4.jpg",
+      "source_sha256": "77a121bfd7a0ebcb58f890d80df3076bef21310bed2ff0ab694eebe4879b2f75",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_05.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 05",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_5.jpg",
+      "source_sha256": "27f9e55f79475fd5f3f66a78a9b0d838ae955ddb324800fbd0c41acd9e89a67a",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_06.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 06",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_6.jpg",
+      "source_sha256": "a5c0b8dbeef29ef2d00a878a7eac4139e29ca0522f4d86071de7bc9911ab3537",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_07.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 07",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_7.jpg",
+      "source_sha256": "c0d5a03c16521721d12d6935a4c5af718042fd62e3cdf74226ba7d08413788fd",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_08.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 08",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_8.jpg",
+      "source_sha256": "85419770121017da708fb3aeefa489c93997e2ee4acf1ad3c602ed6784a25c97",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_09.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 09",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_9.jpg",
+      "source_sha256": "61927947469728b89481bd3f1571151402768a453d3700f694287a6439871cfc",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_10.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 10",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Afternoon/Jungle_Afternoon_10.jpg",
+      "source_sha256": "8c9927a2206e77983e537e5ad8c7108a27ef5a725e2e3f5eb6a893face553af4",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/jungle_path_11.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 11",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_1.jpg",
+      "source_sha256": "f65c47e0612fd2c20657e1c32d4ed13a83d48351ef38f578d9fd0465f4e0f491",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_12.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 12",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_2.jpg",
+      "source_sha256": "70e61d3ba888006e08742f58801149c8d939f5f1d8499c893075b1b905f33030",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_13.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 13",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_3.jpg",
+      "source_sha256": "bc7d9bb40e8f4de86cebbe0cd314753bdf596d787b9ef1c01bedc96774856811",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_14.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 14",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_4.jpg",
+      "source_sha256": "d3f980f14bd3b0a4a07bc8e7e4e9d1917f74daccdfe62ed5005957c21539fac1",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_15.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 15",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_5.jpg",
+      "source_sha256": "f2c12307b361453395dd6b8cf537921b45553cbef68618d17b32f1b12ad64985",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_16.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 16",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_6.jpg",
+      "source_sha256": "035933d7daaec0da555a95492aa31a7bc5fc7cb6cf266b8aab448f9369bead0e",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_17.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 17",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_7.jpg",
+      "source_sha256": "09553328c8d160f8ab05231f6113c4aebb8d4c4f1575fbf2911458b0487fb9da",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_18.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 18",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_8.jpg",
+      "source_sha256": "a9517087fd4352f49737a2f913af4e95d808dba88cdebb754b878402eaad5c72",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_19.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 19",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_9.jpg",
+      "source_sha256": "782f99e15c5c5ee4d1105969cfc14f6ff15546bca349f96236e37e80cbd9f183",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_20.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 20",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Morning/Jungle_Morning_10.jpg",
+      "source_sha256": "d67234175fb0f1fdc16190f595f033bb67d7fdd8d98aa41c46d7030c9dc5a6de",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/jungle_path_21.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 21",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_1.jpg",
+      "source_sha256": "110523c2d5638b26470fe63bd0c4c4db3330ba096aa430089d5b75fda9a7eba0",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_22.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 22",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_2.jpg",
+      "source_sha256": "f99b81a7961e536a602d11cf4851899616aa423beba3c26aa108083bbe749a14",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_23.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 23",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_3.jpg",
+      "source_sha256": "ea3ecf3561923d6ffe33ed41db92731e99a6d518f796e4980cba6df6e92eefbf",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_25.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 25",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_5.jpg",
+      "source_sha256": "86785f513864df08e9a1a1705cedd503efca6912aa3a10e1899ece2ab3a91a72",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_26.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 26",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_6.jpg",
+      "source_sha256": "5bbe56c006890387e033a33cd96b2fa4b86d77c82bdcd412e2c86e4658e9d0e4",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_27.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 27",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_7.jpg",
+      "source_sha256": "780ee90170220426facd3594d9bdf3bc9e71e14aba5072810561032ced82564d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_28.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 28",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_8.jpg",
+      "source_sha256": "63a97aa083a5289e04736f824f370079e13cf0484995e516561f389d922a907f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_29.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 29",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_9.jpg",
+      "source_sha256": "08049495f0ce7a46232bd3b4e5c517ce960b49cd5cca6fa52cc430aead190c99",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/jungle_path_30.webp",
+      "kind": "background",
+      "location": "jungle_path",
+      "tags": [
+        "雨林小径 30",
+        "雨林小径",
+        "热带雨林",
+        "丛林深处",
+        "雨林深处"
+      ],
+      "license_ref": "lic_bg_vgjungle",
+      "archive": "vgjungle",
+      "member": "Jungle Pack/Night/Jungle_Night_10.jpg",
+      "source_sha256": "333d09e75ccd2362ea3dd9f202505f1dd5c19db9c0e9234fe5f0df721e227080",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/wheat_field_01.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 01",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_1.jpg",
+      "source_sha256": "5890d28ccbc676372417771d4267d838344d78585a69723b66b220e8cc464282",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/wheat_field_02.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 02",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_2.jpg",
+      "source_sha256": "6aee1b6e69be77ddc30a849ec9134e8d0069ef40471a3254e4bbcf7630059702",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/wheat_field_03.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 03",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_3.jpg",
+      "source_sha256": "2b9acb9653f972f1ea0fa09f73197565d9bac1072ac3f367a910b8b2b22c919c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/wheat_field_04.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 04",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_4.jpg",
+      "source_sha256": "6700e04beab524cbe04aaf0522d592bb90bb14f800c6004c9b5fe09cb335595f",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/wheat_field_06.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 06",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_6.jpg",
+      "source_sha256": "366c69798f7b0a30c7b19fa8d8fa3d19c54527350331515ba039d9185019cafb",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/wheat_field_07.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 07",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_7.jpg",
+      "source_sha256": "ce060774eff3ca78afbb5ac0bb5643bd44ff84d4a90ef10244478f7a186c1a32",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/wheat_field_08.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 08",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_8.jpg",
+      "source_sha256": "84554c04bed0cf5f0a6b3363ec16b449dfbb28f025d904340b3242d4d88c2567",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/wheat_field_10.webp",
+      "kind": "background",
+      "location": "wheat_field",
+      "tags": [
+        "麦田 10",
+        "麦田",
+        "麦地",
+        "农田",
+        "庄稼地",
+        "田野"
+      ],
+      "license_ref": "lic_bg_vgfarm1",
+      "archive": "vgfarm1",
+      "member": "Fields/Field_10.jpg",
+      "source_sha256": "a9b1002c1830e10074c1e0caf0e57285019d54e31ad6965b859011e57cb38aa2",
+      "time_of_day": "night"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "work_id": "zhufu",
+  "endpoint": "v0.5.1-pipeline:xiaomi/deepseek-v3.1",
+  "generated_at": "2026-11-29T10:31:43+00:00",
+  "alignment": {
+    "source_sha256_matches": true,
+    "gold_segments": 187,
+    "predicted_segments": 187,
+    "missing_segments": [],
+    "unexpected_segments": []
+  },
+  "speaker": {
+    "all": {
+      "correct": 70,
+      "total": 70,
+      "accuracy": 1.0
+    },
+    "explicit": {
+      "correct": 48,
+      "total": 48,
+      "accuracy": 1.0
+    },
+    "implicit": {
+      "correct": 22,
+      "total": 22,
+      "accuracy": 1.0
+    }
+  },
+  "block_type": {
+    "correct": 186,
+    "total": 187,
+    "accuracy": 0.9946524064171123,
+    "missing": 0,
+    "confusion": {
+      "dialogue->dialogue": 68,
+      "dialogue->thought": 1,
+      "narration->narration": 117,
+      "thought->thought": 1
+    }
+  },
+  "boundaries": {
+    "k=0": {
+      "evaluated": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matched_gold": 7,
+      "matched_predicted": 7,
+      "gold": 7,
+      "predicted": 7
+    },
+    "k=1": {
+      "evaluated": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matched_gold": 7,
+      "matched_predicted": 7,
+      "gold": 7,
+      "predicted": 7
+    }
+  },
+  "entity_clustering": {
+    "evaluated": true,
+    "precision": 0.88,
+    "recall": 0.9,
+    "f1": 0.8898876404494382,
+    "gold_clusters": 8,
+    "predicted_clusters": 13,
+    "mentions_count": 25
+  },
+  "character_matches": [
+    {
+      "predicted": "char_narrator_self",
+      "gold": "char_narrator",
+      "names": [
+        "我"
+      ]
+    },
+    {
+      "predicted": "char_sishu",
+      "gold": "char_liuye",
+      "names": [
+        "四叔",
+        "鲁四老爷",
+        "四老爷"
+      ]
+    },
+    {
+      "predicted": "char_xianglinsao",
+      "gold": "char_xianglin",
+      "names": [
+        "祥林嫂"
+      ]
+    },
+    {
+      "predicted": "char_weilaopozi",
+      "gold": "char_wei",
+      "names": [
+        "卫老婆子",
+        "卫婆子"
+      ]
+    },
+    {
+      "predicted": "char_duangong",
+      "gold": "char_shortworker",
+      "names": [
+        "短工"
+      ]
+    },
+    {
+      "predicted": "char_sishen",
+      "gold": "char_aishen",
+      "names": [
+        "四婶",
+        "四太太",
+        "四嫂"
+      ]
+    },
+    {
+      "predicted": "char_xianglinsaodepopo",
+      "gold": null,
+      "names": [
+        "祥林嫂的婆婆"
+      ]
+    },
+    {
+      "predicted": "char_aniu",
+      "gold": null,
+      "names": [
+        "阿牛"
+      ]
+    },
+    {
+      "predicted": "char_helaoliu",
+      "gold": null,
+      "names": [
+        "贺老六"
+      ]
+    },
+    {
+      "predicted": "char_amao",
+      "gold": null,
+      "names": [
+        "阿毛"
+      ]
+    },
+    {
+      "predicted": "char_liuma",
+      "gold": "char_liuma",
+      "names": [
+        "柳妈"
+      ]
+    },
+    {
+      "predicted": "char_crowd",
+      "gold": "char_crowd",
+      "names": [
+        "众人",
+        "大家",
+        "人们",
+        "他们",
+        "有的",
+        "一个"
+      ]
+    },
+    {
+      "predicted": "char_unknown",
+      "gold": null,
+      "names": [
+        "？？？"
+      ]
+    }
+  ],
+  "cost": null
+}

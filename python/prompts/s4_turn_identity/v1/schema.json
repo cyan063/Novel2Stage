@@ -1,0 +1,11 @@
+{
+  "title": "TurnIdentity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["role", "speaker_id", "supporting_lines"],
+  "properties": {
+    "role": {"enum": ["spoken", "inner", "mention", "unknown"]},
+    "speaker_id": {"type": ["string", "null"]},
+    "supporting_lines": {"type": "array", "items": {"type": "integer"}}
+  }
+}

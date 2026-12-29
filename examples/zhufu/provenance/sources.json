@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 9389,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": null,
+        "spdx": "LicenseRef-PublicDomain-CN"
+      },
+      "normalized_sha256": "b900cc76dcff2f1f9e30f0b0424e619d87850410a91f88543395c239db4e68c8",
+      "normalizer_version": "1",
+      "origin": "source.txt",
+      "paragraph_count": 109,
+      "raw_sha256": "b900cc76dcff2f1f9e30f0b0424e619d87850410a91f88543395c239db4e68c8",
+      "source_id": "src_0001",
+      "title": "祝福"
+    }
+  ]
+}

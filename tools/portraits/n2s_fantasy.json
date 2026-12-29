@@ -1,0 +1,169 @@
+{
+  "library": {
+    "id": "n2s_fantasy",
+    "name": "远行者 · 西幻水彩"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "author": "kaedeasset",
+    "source_url": "https://github.com/kaedeasset/kaedevn/blob/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/LICENSE-ASSETS.md",
+    "terms_note": "KaedeVN sample character sprites · 原作者使用 Midjourney 生成，按其持有的权利范围开放 · https://creativecommons.org/publicdomain/zero/1.0/ · Novel2Stage 已按角色身高裁切、缩放并调整透明画布。",
+    "generator": {
+      "model": "Midjourney"
+    }
+  },
+  "crop": 0.75,
+  "assets": [
+    {
+      "bank_id": "prince",
+      "portrait_facing": "left",
+      "name": "白发蓝袍贵公子",
+      "height_cm": 178,
+      "tags": ["西幻", "奇幻", "男", "青年", "贵族", "王子", "长袍", "白发", "短发", "fantasy", "male", "young_adult", "gentry", "white_hair", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "b68feccf58876ab0.png",
+          "source_sha256": "7548b6a9bba7e3e14bf2bc33ade8ecec6dcd477b122a934fa406792d610f37b3",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/ch/b68feccf58876ab0.png"
+        }
+      }
+    },
+    {
+      "bank_id": "ranger",
+      "portrait_facing": "left",
+      "name": "棕发背箭的猎人",
+      "height_cm": 174,
+      "tags": ["西幻", "奇幻", "男", "青年", "猎人", "弓箭", "游侠", "短发", "fantasy", "male", "young_adult", "hunter", "bow", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "a57a3b59bfe52dd1.png",
+          "source_sha256": "15c718710632ed259cc39f650c84c258de4b3d0458dc6477c6c209152ec7a9ea",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/ch/a57a3b59bfe52dd1.png"
+        }
+      }
+    },
+    {
+      "bank_id": "healer",
+      "name": "戴眼镜的白袍医师",
+      "height_cm": 173,
+      "tags": ["西幻", "奇幻", "男", "青年", "眼镜", "短发", "医师", "草药", "长袍", "fantasy", "male", "young_adult", "glasses", "short_hair", "healer"],
+      "images": {
+        "neutral": {
+          "source_file": "abdb41bdc4c11fa7.png",
+          "source_sha256": "7cf2821ecd618f440baaca12fc57683e619ed4968d876c7989f5c1b3d3c75072",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/ch/abdb41bdc4c11fa7.png"
+        }
+      }
+    },
+    {
+      "bank_id": "merchant",
+      "name": "背挎布包的小商贩",
+      "height_cm": 165,
+      "tags": ["西幻", "奇幻", "男", "少年", "商人", "货郎", "短发", "背包", "fantasy", "male", "youth", "merchant", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "e8bcf81015cf7d6c.png",
+          "source_sha256": "ac774c8de404f63eec2b3f68222443ec6ca455f6e2b2c5ffacdf503d51e283ab",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/ch/e8bcf81015cf7d6c.png"
+        }
+      }
+    },
+    {
+      "bank_id": "sage",
+      "name": "白袍持杖长者",
+      "height_cm": 170,
+      "tags": ["西幻", "奇幻", "男", "老年", "老人", "白发", "长袍", "拐杖", "长老", "fantasy", "male", "elder", "white_hair", "staff"],
+      "images": {
+        "neutral": {
+          "source_file": "ea3bdd76769cc046.png",
+          "source_sha256": "824d0e0599ea2ae2bc8ae1fabc7f2747b70754d3a87b93df853d362205541455",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/ch/ea3bdd76769cc046.png"
+        }
+      }
+    },
+    {
+      "bank_id": "knight",
+      "name": "银甲蓝披风骑士",
+      "height_cm": 185,
+      "crop": 0.8,
+      "tags": ["西幻", "奇幻", "男", "青年", "骑士", "铠甲", "盔甲", "披风", "剑", "卫兵", "fantasy", "male", "young_adult", "knight", "armor", "sword"],
+      "images": {
+        "neutral": {
+          "source_file": "ef47ef3a7a707541.png",
+          "source_sha256": "8eedf32a3fea911660efd0bf93cf8748293d96dc948ddafcb8fc98a5a1d8fb54",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/ch/ef47ef3a7a707541.png"
+        }
+      }
+    },
+    {
+      "bank_id": "bandit",
+      "portrait_facing": "left",
+      "name": "黑披风盗贼首领",
+      "height_cm": 179,
+      "crop": 0.84,
+      "tags": ["西幻", "奇幻", "男", "青年", "盗贼", "黑衣", "披风", "剑", "短发", "fantasy", "male", "young_adult", "bandit", "black_garb", "sword", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "bandit_leader.png",
+          "source_sha256": "de55f23ce9f2245ced8d98edc99b2919ea1d2cd457ec98ea70a5e3183069dc35",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/generated/fantasy_generated/ch/bandit_leader.png"
+        }
+      }
+    },
+    {
+      "bank_id": "wizard",
+      "name": "褐袍白须法师",
+      "height_cm": 168,
+      "tags": ["西幻", "奇幻", "男", "老年", "老人", "胡子", "法师", "拐杖", "长袍", "fantasy", "male", "elder", "beard", "mage", "staff"],
+      "images": {
+        "neutral": {
+          "source_file": "elder.png",
+          "source_sha256": "552a4916903f969f0b980123d71a7847657662ba9b33b168a098333038beea49",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/generated/fantasy_generated/ch/elder.png"
+        }
+      }
+    },
+    {
+      "bank_id": "swordsman",
+      "name": "背负重剑的佣兵",
+      "height_cm": 186,
+      "crop": 0.8,
+      "tags": ["西幻", "奇幻", "男", "中年", "铠甲", "佣兵", "战士", "剑", "短发", "fantasy", "male", "middle_aged", "armor", "sword", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "garud.png",
+          "source_sha256": "cbf787460e69b1853781897be2cf0ecb3541d2b5d2128790715d7475fcd390a6",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/generated/fantasy_generated/ch/garud.png"
+        }
+      }
+    },
+    {
+      "bank_id": "courier",
+      "name": "挎包采药少年",
+      "height_cm": 162,
+      "tags": ["西幻", "奇幻", "男", "少年", "学徒", "草药", "信使", "背包", "短发", "fantasy", "male", "youth", "apprentice", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "luca.png",
+          "source_sha256": "c688bceabdd1ed1675adea77c9cd2a8308176c84d4dcd7896fa429ebd06a09e2",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/generated/fantasy_generated/ch/luca.png"
+        }
+      }
+    },
+    {
+      "bank_id": "archer",
+      "portrait_facing": "left",
+      "name": "绿斗篷女弓手",
+      "height_cm": 168,
+      "crop": 0.81,
+      "tags": ["西幻", "奇幻", "女", "青年", "猎人", "弓箭", "斗篷", "游侠", "短发", "fantasy", "female", "young_adult", "hunter", "bow", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "mira.png",
+          "source_sha256": "0a6a545a888a4ff1da45148b441ffc66768a7f433221ee34ecf58d1863c462e3",
+          "download_url": "https://raw.githubusercontent.com/kaedeasset/kaedevn/79db34f3765eed16ff2c90802235ac7a1552ce99/Game/assets/generated/fantasy_generated/ch/mira.png"
+        }
+      }
+    }
+  ]
+}

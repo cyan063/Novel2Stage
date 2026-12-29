@@ -1,0 +1,15 @@
+{
+  "moods": [
+    "calm",
+    "warm",
+    "melancholy",
+    "tense",
+    "fearful",
+    "joyful",
+    "mysterious",
+    "solemn",
+    "comic",
+    "despair"
+  ],
+  "vocab_version": "0.1.0"
+}

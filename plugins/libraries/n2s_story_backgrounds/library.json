@@ -1,0 +1,430 @@
+{
+  "library": {
+    "id": "n2s_story_backgrounds",
+    "name": "通用剧情背景",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_willyee_fantasy": {
+      "author": "willYEE",
+      "source_url": "https://willyee.itch.io/fantasy-visual-novel-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "奇幻场景，作者披露使用 Krea 2 生成及 Real-ESRGAN 放大。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    },
+    "lic_bg_willyee_xuanhuan": {
+      "author": "willYEE",
+      "source_url": "https://willyee.itch.io/xuanhuan-mood-art",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "东方玄幻，作者披露使用 Krea 2 生成及 Real-ESRGAN 放大。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "day": {
+      "license_ref": "lic_bg_willyee_fantasy",
+      "source_file": "https://willyee.itch.io/fantasy-visual-novel-backgrounds/file/19552403",
+      "source_sha256": "7a75ba3c4b3b0c8969f3cf929ad4256e90cc76d85a486ef015801fd97d67e47a"
+    },
+    "night": {
+      "license_ref": "lic_bg_willyee_fantasy",
+      "source_file": "https://willyee.itch.io/fantasy-visual-novel-backgrounds/file/19552407",
+      "source_sha256": "3e3f4906aba7644020b7f9db2bec271fd5bf3771ae39f11183d2581b7f0fda62"
+    },
+    "east": {
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "source_file": "https://willyee.itch.io/xuanhuan-mood-art/file/19556222",
+      "source_sha256": "84b9d41e46c202fa0a4e34464e8ec9141244fa699a01575c7c0bad9d83e20bb2"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/forest_path.webp",
+      "kind": "background",
+      "location": "forest_path",
+      "tags": [
+        "林间小径",
+        "森林",
+        "树林",
+        "密林",
+        "林中小路",
+        "林间小路",
+        "林间小道",
+        "林地",
+        "山林",
+        "林道"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/03_forest_path_day.jpg",
+      "source_sha256": "498e7bd8d7ab28f7b2deb93619573d00f7260bae2495347be78cafa71c606c4e",
+      "sha256": "ee4cd92ef6917af5e6e1c7c1e9fc2ad02aa8b13c1f33e2a9c227abd8d22471a6"
+    },
+    {
+      "file": "bg/forest_path_night.webp",
+      "kind": "background",
+      "location": "forest_path",
+      "tags": [
+        "林间小径",
+        "森林",
+        "树林",
+        "密林",
+        "林中小路",
+        "林间小路",
+        "林间小道",
+        "林地",
+        "山林",
+        "林道"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/03_forest_path_night.jpg",
+      "source_sha256": "ff5973e9c3d3252dc1a89c4fff431dd13293998b7198106fd29d2edc21b0d751",
+      "time_of_day": "night",
+      "sha256": "df07f5b2025d14bbd0bbc5fb27bed2c4b1a0bfeb09918f62d9df3eab6871c367"
+    },
+    {
+      "file": "bg/dungeon_corridor.webp",
+      "kind": "background",
+      "location": "dungeon_corridor",
+      "tags": [
+        "地牢走廊",
+        "地牢",
+        "石牢",
+        "地下牢房"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/07_dungeon_corridor_day.jpg",
+      "source_sha256": "6dbfff3f8dbd6be6e4e7b3275bc507bffb4955b151017032bd6d0a91511e74dd",
+      "sha256": "0f53f7bf3155a54df31163270de398a949afd37e6d50a88e2990cb1cb9521136"
+    },
+    {
+      "file": "bg/dungeon_corridor_night.webp",
+      "kind": "background",
+      "location": "dungeon_corridor",
+      "tags": [
+        "地牢走廊",
+        "地牢",
+        "石牢",
+        "地下牢房"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/07_dungeon_corridor_night.jpg",
+      "source_sha256": "d7dfde2c116dda88b2e24021a7c4424a8f6cf805469bf1460c8fcfbefceb22e1",
+      "time_of_day": "night",
+      "sha256": "4b71746833460a27cd9bdc31f43da818cda0c865a20cbde5fe5f544248e7c661"
+    },
+    {
+      "file": "bg/crystal_cave.webp",
+      "kind": "background",
+      "location": "crystal_cave",
+      "tags": [
+        "水晶洞穴",
+        "水晶洞",
+        "晶石洞窟",
+        "水晶矿洞"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/08_crystal_cave_day.jpg",
+      "source_sha256": "d1e65e38443f4f4be6826fb0b2c61d6e68c6b6836a8473472638ce36a51ba168",
+      "sha256": "f1196968448d963c41d8ef1a469e16020fffc8d5498fea7571121b6214f2e46b"
+    },
+    {
+      "file": "bg/crystal_cave_night.webp",
+      "kind": "background",
+      "location": "crystal_cave",
+      "tags": [
+        "水晶洞穴",
+        "水晶洞",
+        "晶石洞窟",
+        "水晶矿洞"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/08_crystal_cave_night.jpg",
+      "source_sha256": "ea2883449048bd11d8b6b2729abe0df12ba5440fc2b34b9f4df681506e896e86",
+      "time_of_day": "night",
+      "sha256": "29989e188f06c2b248b7e2f283b01d9cbe44d89455643cd7d3a3b90d843f1d46"
+    },
+    {
+      "file": "bg/mountain_pass.webp",
+      "kind": "background",
+      "location": "mountain_pass",
+      "tags": [
+        "山间小路",
+        "山道",
+        "山路",
+        "山口",
+        "山间小径",
+        "山间小道",
+        "山岭",
+        "山谷",
+        "峡谷",
+        "山隘"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/09_mountain_pass_day.jpg",
+      "source_sha256": "f938bdd5b2c766d44d130a11d3e47dfae4c01b0fec1ffe60ac23b2a629afccc0",
+      "sha256": "1679187baebd9ff7d8c2da01b7ebab35ae54e2abd25b5012d76daf32a76acc99"
+    },
+    {
+      "file": "bg/mountain_pass_night.webp",
+      "kind": "background",
+      "location": "mountain_pass",
+      "tags": [
+        "山间小路",
+        "山道",
+        "山路",
+        "山口",
+        "山间小径",
+        "山间小道",
+        "山岭",
+        "山谷",
+        "峡谷",
+        "山隘"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/09_mountain_pass_night.jpg",
+      "source_sha256": "6ad72ac351dedf275baf36646118ac78be6704ecdf51caf7341caf3c4d5b211f",
+      "time_of_day": "night",
+      "sha256": "e2225ea51b92e447cf40dd8674ffdc01a8164e2b1977753d3d2e4a5d85835624"
+    },
+    {
+      "file": "bg/market_street.webp",
+      "kind": "background",
+      "location": "market_street",
+      "tags": [
+        "露天市集",
+        "集市",
+        "市集",
+        "露天市场",
+        "集市街道"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/11_market_street_day.jpg",
+      "source_sha256": "960f3fa28f290793b6c65d67cd4b9c1169de253345c03a20b692c76f9bcaf978",
+      "sha256": "c02819b6bf368780b87982cedbed61716cbe11422d1aacc0cdc2f7f4658ff107"
+    },
+    {
+      "file": "bg/market_street_night.webp",
+      "kind": "background",
+      "location": "market_street",
+      "tags": [
+        "露天市集",
+        "集市",
+        "市集",
+        "露天市场",
+        "集市街道"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/11_market_street_night.jpg",
+      "source_sha256": "1029bab0518bfb9d34b8c561d049de9a68f9a22d7dca6eff8d3a73058e6ad93b",
+      "time_of_day": "night",
+      "sha256": "4e8dd8b0ee3e93c0d5396f31faefbdf3ff37477c3155d1c892a6c5cc00672281"
+    },
+    {
+      "file": "bg/blacksmith.webp",
+      "kind": "background",
+      "location": "blacksmith",
+      "tags": [
+        "铁匠铺",
+        "打铁铺",
+        "锻造坊",
+        "铸剑坊",
+        "铁匠作坊"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/14_blacksmith_day.jpg",
+      "source_sha256": "91e25a04bdd11e9c1f0fc24a185ccafabb682d49c70c507d9e659b861cef655f",
+      "sha256": "4a55ee7cf082f29b9e283e8228ac439f5e67b7f25c69f9e7b09602d60ed211fa"
+    },
+    {
+      "file": "bg/blacksmith_night.webp",
+      "kind": "background",
+      "location": "blacksmith",
+      "tags": [
+        "铁匠铺",
+        "打铁铺",
+        "锻造坊",
+        "铸剑坊",
+        "铁匠作坊"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/14_blacksmith_night.jpg",
+      "source_sha256": "0190b6a2e38689ae6ca28a10fb1bef4f20f7f29886f6e794e2aa8e3df4437311",
+      "time_of_day": "night",
+      "sha256": "3601f92fb842187f26f3fbd9c39b3ed8ddb8c5b5d835f01a1ed9b8235b26034e"
+    },
+    {
+      "file": "bg/swamp.webp",
+      "kind": "background",
+      "location": "swamp",
+      "tags": [
+        "林中沼泽",
+        "沼泽",
+        "沼泽地",
+        "湿地",
+        "沼泽林"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/16_swamp_day.jpg",
+      "source_sha256": "994bf39eacef7fb8fa314470a46bcc57d8813c3d41ca6641621e3e70d82ff48f",
+      "sha256": "e87b2b27df48c04cd76850f7e66fd63a9b70d409a7ad67aa353079dec227cc04"
+    },
+    {
+      "file": "bg/swamp_night.webp",
+      "kind": "background",
+      "location": "swamp",
+      "tags": [
+        "林中沼泽",
+        "沼泽",
+        "沼泽地",
+        "湿地",
+        "沼泽林"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/16_swamp_night.jpg",
+      "source_sha256": "277682bdbf582425b5fc1e851c5aacd159d146b43f7c1672b2c5b792d834cbf0",
+      "time_of_day": "night",
+      "sha256": "1ecff947fba4e90f08d68c99bef67b20949c53914fcb194f4eb6813f59b631f1"
+    },
+    {
+      "file": "bg/floating_islands.webp",
+      "kind": "background",
+      "location": "floating_islands",
+      "tags": [
+        "浮空群岛",
+        "浮空岛",
+        "悬浮岛",
+        "空中岛屿",
+        "浮岛"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/19_floating_islands_day.jpg",
+      "source_sha256": "b2a4d62ff01d55d1e1c978e2aaa59e65db5277c442b5a875a330a9434576c3b8",
+      "sha256": "9737c75dbdcd6595342f2278d1b9bcd62564a5cdd4b84369e446a0e7e23edf65"
+    },
+    {
+      "file": "bg/floating_islands_night.webp",
+      "kind": "background",
+      "location": "floating_islands",
+      "tags": [
+        "浮空群岛",
+        "浮空岛",
+        "悬浮岛",
+        "空中岛屿",
+        "浮岛"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/19_floating_islands_night.jpg",
+      "source_sha256": "0024f7b9c3acecbd6ca227f3f6a3e4cccf3593c5347a87b74b38463a910a4480",
+      "time_of_day": "night",
+      "sha256": "aeaf584998bbe3866a4e0a624f4f2e9cb8c349312ba396e889bac5b4f9777e25"
+    },
+    {
+      "file": "bg/ship_deck.webp",
+      "kind": "background",
+      "location": "ship_deck",
+      "tags": [
+        "帆船甲板",
+        "海船甲板",
+        "海盗船甲板",
+        "远洋帆船",
+        "帆船上"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/22_ship_deck_day.jpg",
+      "source_sha256": "d01e94ced857dddf40e7ac3a0c70501e0af2af1322cb8a204db186374e3adb2f",
+      "sha256": "150999d91a22f387816108d58fdcc4752c98fdb11130edc9f75e8eb5cb2ef39f"
+    },
+    {
+      "file": "bg/ship_deck_night.webp",
+      "kind": "background",
+      "location": "ship_deck",
+      "tags": [
+        "帆船甲板",
+        "海船甲板",
+        "海盗船甲板",
+        "远洋帆船",
+        "帆船上"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/22_ship_deck_night.jpg",
+      "source_sha256": "4a596801153ee71a631459e529fd21081838b51c555ad0d2436c76502e8724d3",
+      "time_of_day": "night",
+      "sha256": "918f9879f0314c6dea5c0e87f2de2dbf160b5d04105d58f9528dea3837c0e9a5"
+    },
+    {
+      "file": "bg/moonlit_bamboo_night.webp",
+      "kind": "background",
+      "location": "moonlit_bamboo",
+      "tags": [
+        "月下竹林",
+        "竹林夜色",
+        "竹林小径",
+        "竹林"
+      ],
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "archive": "east",
+      "member": "Xuanhuan_Mood_Art/12_moonlit_bamboo.jpg",
+      "source_sha256": "f84494cc8e8db523877db6c973ff51dae170b9d8906641a9dfdbc985d6d16359",
+      "time_of_day": "night",
+      "sha256": "e710af87e7d37e4f1de539097c4ade506bf071a5041cd7cd39b87020719c8686"
+    },
+    {
+      "file": "bg/go_board_under_the_pine.webp",
+      "kind": "background",
+      "location": "go_board_under_the_pine",
+      "tags": [
+        "松下棋台",
+        "山巅棋局",
+        "山顶棋台",
+        "松下棋局",
+        "云海棋台"
+      ],
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "archive": "east",
+      "member": "Xuanhuan_Mood_Art/18_go_board_under_the_pine.jpg",
+      "source_sha256": "7284bb9b7a66324d6df8bb04678e4ddf0acc526c680f170aea09dd81cf6e55a3",
+      "sha256": "8cb8c6db02c907226d0332c6593f000e938854a2c2aacf6cd73f4af48a940cd0"
+    },
+    {
+      "file": "bg/peach_blossom_stream.webp",
+      "kind": "background",
+      "location": "peach_blossom_stream",
+      "tags": [
+        "桃花溪畔",
+        "桃花溪",
+        "桃花谷",
+        "桃花源",
+        "桃林",
+        "桃花林",
+        "石拱桥"
+      ],
+      "license_ref": "lic_bg_willyee_xuanhuan",
+      "archive": "east",
+      "member": "Xuanhuan_Mood_Art/22_peach_blossom_stream.jpg",
+      "source_sha256": "c64ec04ff1c6184dc9cc3739537dcfd69838b613aae54f08fa89673928d7ddf1",
+      "sha256": "76f76569c8b8615feef80aa77ebd4d12f816ac00a7e3845121684c27409930ac"
+    }
+  ]
+}

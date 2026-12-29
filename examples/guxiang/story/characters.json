@@ -1,0 +1,261 @@
+{
+  "characters": [
+    {
+      "aliases": [
+        "我"
+      ],
+      "asset_ids": {
+        "awkward": "ch.char_narrator_self.awkward",
+        "doubt": "ch.char_narrator_self.doubt",
+        "gloomy": "ch.char_narrator_self.gloomy",
+        "happy": "ch.char_narrator_self.happy",
+        "hurt": "ch.char_narrator_self.hurt",
+        "neutral": "ch.char_narrator_self.neutral",
+        "sad": "ch.char_narrator_self.sad",
+        "surprised": "ch.char_narrator_self.surprised",
+        "thinking": "ch.char_narrator_self.thinking"
+      },
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "第一人称亲历主角与叙述者",
+      "display_name": "我",
+      "expressions": [
+        "neutral",
+        "sad",
+        "thinking",
+        "surprised",
+        "awkward",
+        "gloomy",
+        "bitter",
+        "doubt",
+        "happy",
+        "serious",
+        "hurt"
+      ],
+      "extensions": {},
+      "first_named_segment_id": null,
+      "id": "char_narrator_self",
+      "is_narrator": true,
+      "name_color": "#5B7083",
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [
+        "老太太"
+      ],
+      "asset_ids": {
+        "gloomy": "ch.char_muqin.gloomy",
+        "happy": "ch.char_muqin.happy",
+        "neutral": "ch.char_muqin.neutral",
+        "serious": "ch.char_muqin.serious"
+      },
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "叙述者的母亲，主持家务，待人温和。",
+      "display_name": "母亲",
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised",
+        "awkward",
+        "bitter",
+        "serious",
+        "gloomy"
+      ],
+      "extensions": {},
+      "first_named_segment_id": "p_000006.s01",
+      "id": "char_muqin",
+      "is_narrator": false,
+      "name_color": "#C0803A",
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [
+        "大伯"
+      ],
+      "asset_ids": {
+        "neutral": "ch.char_honger.neutral",
+        "thinking": "ch.char_honger.thinking"
+      },
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "叙述者的侄儿，对水生的新生活充满好奇的孩童。",
+      "display_name": "宏儿",
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised",
+        "awkward",
+        "bitter",
+        "thinking"
+      ],
+      "extensions": {},
+      "first_named_segment_id": "p_000006.s01",
+      "id": "char_honger",
+      "is_narrator": false,
+      "name_color": "#4A7C59",
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [
+        "闰土哥",
+        "老爷"
+      ],
+      "asset_ids": {
+        "awkward": "ch.char_runtu.middle_aged.awkward",
+        "middle_aged.awkward": "ch.char_runtu.middle_aged.awkward",
+        "middle_aged.gloomy": "ch.char_runtu.middle_aged.gloomy",
+        "middle_aged.happy": "ch.char_runtu.middle_aged.happy",
+        "middle_aged.hurt": "ch.char_runtu.middle_aged.hurt",
+        "middle_aged.neutral": "ch.char_runtu.middle_aged.neutral",
+        "middle_aged.sad": "ch.char_runtu.middle_aged.sad",
+        "middle_aged.serious": "ch.char_runtu.middle_aged.serious",
+        "youth.happy": "ch.char_runtu.youth.happy",
+        "youth.neutral": "ch.char_runtu.youth.neutral",
+        "youth.sad": "ch.char_runtu.youth.sad"
+      },
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "叙述儿时玩伴，中年沦为贫苦农民，麻木恭敬。",
+      "display_name": "闰土",
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised",
+        "awkward",
+        "bitter",
+        "hurt",
+        "gloomy",
+        "serious"
+      ],
+      "extensions": {},
+      "first_named_segment_id": "p_000011.s01",
+      "id": "char_runtu",
+      "is_narrator": false,
+      "name_color": "#5B7FA4",
+      "variants": [
+        "default",
+        "youth",
+        "middle_aged"
+      ]
+    },
+    {
+      "aliases": [
+        "豆腐西施",
+        "圆规"
+      ],
+      "asset_ids": {
+        "angry": "ch.char_yangersao.angry",
+        "bitter": "ch.char_yangersao.bitter",
+        "happy": "ch.char_yangersao.happy",
+        "serious": "ch.char_yangersao.serious",
+        "surprised": "ch.char_yangersao.surprised"
+      },
+      "default_anonymous_label": "凸颧骨薄嘴唇的女人",
+      "default_expression": "neutral",
+      "description": "势利精明的邻家妇人，曾被称为豆腐西施。",
+      "display_name": "杨二嫂",
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised",
+        "awkward",
+        "bitter",
+        "serious"
+      ],
+      "extensions": {},
+      "first_named_segment_id": "p_000044.s03",
+      "id": "char_yangersao",
+      "is_narrator": false,
+      "name_color": "#A45B73",
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [],
+      "asset_ids": {
+        "neutral": "ch.char_shuisheng.neutral"
+      },
+      "default_anonymous_label": "躲在背后的孩子",
+      "default_expression": "neutral",
+      "description": "闰土的第五个孩子，害羞怕生。",
+      "display_name": "水生",
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised",
+        "awkward",
+        "bitter"
+      ],
+      "extensions": {},
+      "first_named_segment_id": "p_000062.s02",
+      "id": "char_shuisheng",
+      "is_narrator": false,
+      "name_color": "#8C6D46",
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [
+        "大家",
+        "旁人",
+        "他们",
+        "有的",
+        "一个"
+      ],
+      "asset_ids": {},
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "群体或围观众人",
+      "display_name": "众人",
+      "expressions": [
+        "neutral"
+      ],
+      "extensions": {},
+      "first_named_segment_id": null,
+      "id": "char_crowd",
+      "is_narrator": false,
+      "name_color": "#888888",
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [],
+      "asset_ids": {},
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "未识别或未指明身份的说话人",
+      "display_name": "？？？",
+      "expressions": [
+        "neutral"
+      ],
+      "extensions": {},
+      "first_named_segment_id": null,
+      "id": "char_unknown",
+      "is_narrator": false,
+      "name_color": "#666666",
+      "variants": [
+        "default"
+      ]
+    }
+  ]
+}

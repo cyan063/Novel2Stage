@@ -1,0 +1,202 @@
+{
+  "library": {
+    "id": "n2s_bg_vaults",
+    "name": "地下通道与秘门",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_dungeons": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/16-free-dungeon-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "dungeons": {
+      "license_ref": "lic_bg_dungeons",
+      "source_file": "https://the-outlander.itch.io/16-free-dungeon-backgrounds/file/7441809",
+      "source_sha256": "80c91b94682d33671353ef27ea339bfdd7f1917aa308f21d5e473b1ae55229c1"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/red_tunnel.webp",
+      "kind": "background",
+      "location": "red_tunnel",
+      "tags": [
+        "红灯地道",
+        "地道",
+        "地下通道"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "Generate an image of a dimly-lit (1).jpg",
+      "source_sha256": "b309c9fe63b207318842c89ff6297fda5fff6c797c36d973dbd5e8cf2fd0ce69"
+    },
+    {
+      "file": "bg/pillar_hall.webp",
+      "kind": "background",
+      "location": "pillar_hall",
+      "tags": [
+        "石柱厅",
+        "地下大厅"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "Generate an image of a dimly-lit (2).jpg",
+      "source_sha256": "989bcf3203066a2407860edc28626b737a4855cb52e9ee2ea21c048bf64e9424"
+    },
+    {
+      "file": "bg/torch_arcade.webp",
+      "kind": "background",
+      "location": "torch_arcade",
+      "tags": [
+        "火炬拱廊",
+        "地下拱廊"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "Generate an image of a dimly-lit.jpg",
+      "source_sha256": "7e60e581d906e1c1e2f75f5d8b48af8a28d2f2ff6a8a134ec40a8a67236e5fd1"
+    },
+    {
+      "file": "bg/mist_chamber.webp",
+      "kind": "background",
+      "location": "mist_chamber",
+      "tags": [
+        "雾中密室",
+        "密室"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "_Generate an image of a dark (1).jpg",
+      "source_sha256": "18f672ee01a373823b95c9a1f026175886fc656dc1834dc8293aab91016447e7"
+    },
+    {
+      "file": "bg/fort_wall.webp",
+      "kind": "background",
+      "location": "fort_wall",
+      "tags": [
+        "古堡外墙",
+        "古堡外"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "_Generate an image of a dark (3).jpg",
+      "source_sha256": "5f8f2d5d6a303f5d6bc7f85dfcf14106691326a9655ce93c91ba70d86eed571c"
+    },
+    {
+      "file": "bg/blue_vault.webp",
+      "kind": "background",
+      "location": "blue_vault",
+      "tags": [
+        "蓝顶长廊",
+        "石拱长廊"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "_Generate an image of a dark (4).jpg",
+      "source_sha256": "cf310a8addbcd70bd20c19e82e5882791d582860561be47042ce431d3e0eb455"
+    },
+    {
+      "file": "bg/red_passage.webp",
+      "kind": "background",
+      "location": "red_passage",
+      "tags": [
+        "红灯石廊",
+        "地下石廊"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "_Generate an image of a dark.jpg",
+      "source_sha256": "c1fd3712301005fd2ecc9784072f8767f8e311dbf7b957321366a6d1b93831cc"
+    },
+    {
+      "file": "bg/cavern_gate.webp",
+      "kind": "background",
+      "location": "cavern_gate",
+      "tags": [
+        "岩洞入口",
+        "山洞入口",
+        "洞口"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "cave entrance (1).jpg",
+      "source_sha256": "b9d7138f959b619ead0b288b2e1c85d0ec7957823d832bbd3eaf0d95cea16c67"
+    },
+    {
+      "file": "bg/cavern_exit.webp",
+      "kind": "background",
+      "location": "cavern_exit",
+      "tags": [
+        "石窟出口",
+        "山洞出口"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "cave entrance.jpg",
+      "source_sha256": "237b1780c8a552ceb2048244aca511a6f149d2cefd4a8e09da0b6e997970bd79"
+    },
+    {
+      "file": "bg/azure_gate.webp",
+      "kind": "background",
+      "location": "azure_gate",
+      "tags": [
+        "冰蓝之门",
+        "魔法之门"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "epic  cell shaded illustration  of a Dungeon dim l (1).jpg",
+      "source_sha256": "c32c12994c0660c190564c0add22fdd680c22b7d11c5ecf2ca5fa86b06505356"
+    },
+    {
+      "file": "bg/shrine_pass.webp",
+      "kind": "background",
+      "location": "shrine_pass",
+      "tags": [
+        "山间小庙",
+        "山庙",
+        "山神庙"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "epic  cell shaded illustration  of a Dungeon dim l (2).jpg",
+      "source_sha256": "2c8f01b41fab5a9fd407c782cf20436190b3bd0dd6e99c72513a73a1a9d2ed11"
+    },
+    {
+      "file": "bg/azure_hall.webp",
+      "kind": "background",
+      "location": "azure_hall",
+      "tags": [
+        "蓝光回廊",
+        "魔法回廊"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "epic  cell shaded illustration  of a Dungeon dim l (3).jpg",
+      "source_sha256": "5c268bb17d69110baecc9bd215a8f28c01c3cc0d0eeba37aaa54988a4d350727"
+    },
+    {
+      "file": "bg/sky_portal.webp",
+      "kind": "background",
+      "location": "sky_portal",
+      "tags": [
+        "云端传送门",
+        "传送门",
+        "异界之门"
+      ],
+      "license_ref": "lic_bg_dungeons",
+      "archive": "dungeons",
+      "member": "epic  cell shaded illustration  of a Dungeon dim l.jpg",
+      "source_sha256": "812d4cdb5562297f616d4b18620bd25fecaa27dadd9deed62d5a6fae5836ff6f"
+    }
+  ]
+}

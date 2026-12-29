@@ -1,0 +1,12 @@
+作品名：{{ work_title }}
+{% if signatures | default([]) %}前文署名线索：{{ signatures | join("、") }}。这些称谓在本段重现，须按本段证据核对，不能凭同称谓认定同一人。只标注下方原文。
+{% endif %}
+<source>
+{% for p in paragraphs -%}
+[{{ p.id }}] {{ p.text }}
+{% endfor -%}
+</source>
+
+只输出一个 JSON 对象，顶层为 {"characters":[...],"locations":[...],"memories":[]}。人物与地点两个数组即使为空也要保留。每个人物各占 characters 中的一项，name、aliases、description、variants 必填。variants 仅含字符串。固定外貌原文摘录放在 appearance_anchors，不同年龄或服装的说明分开放在 variant_prompts，无依据各用 {}。人物身份不确定时保留原称谓，避免把同一个人在一段内的长短称呼重复列为两人。地点的环境标签放在 tags。
+
+优先完成人物与地点。memories 可留空，最多选六句后续仍有用的明确叙述。paragraph_id 填方括号内的段落编号，evidence 逐字复制含标点的完整原句（至多96字），subject 填句中原样出现的专名或规则主题。kind 取 world 世界规则、organization 势力、location 地点现状、character 人物状态、goal 未完成目标、event 关键事件或 vacancy 已经生效的离任。vacancy 的 subject 须为原句中明确离任的人名。仅当同一原句明确确认唯一的现任者时，用 organization，subject 填组织，title 填职务，holder 填人名，三项均照录原文。其他情况省略后两项。排除对白、传闻、猜测、假设、回忆和秘密，禁止改写、归纳或补全。

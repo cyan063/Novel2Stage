@@ -1,0 +1,136 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_imperial_city.night.fog",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_5e0996b4",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "dissolve"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.mysterious_slow",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_83b776cb",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "serious",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_d857d4c9",
+      "position": "M",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_narrator_self",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": "serious",
+      "extensions": {},
+      "id": "b_24e76d6d",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1024,
+          "char_start": 991,
+          "match": "exact",
+          "segment": "p_000036.s01"
+        }
+      ],
+      "target": null,
+      "text": "夜色深沉，我的脑海中忽然浮现出明日与沈青崖并肩踏入皇城幻境的画面。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 1.0,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "serious",
+      "extensions": {},
+      "id": "b_44503e56",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1049,
+          "char_start": 1026,
+          "match": "exact",
+          "segment": "p_000037.s01"
+        }
+      ],
+      "speaker": "char_narrator_self",
+      "speaker_evidence": "deterministic",
+      "target": null,
+      "text": "“无论前路如何凶险，这一局，终究要有个了断。”",
+      "type": "thought"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_0004",
+  "location_id": "loc_imperial_city",
+  "mood": [
+    "mysterious",
+    "solemn"
+  ],
+  "next": [],
+  "source_span": {
+    "from": "p_000036",
+    "to": "p_000037"
+  },
+  "time_of_day": "night",
+  "timeline": "imagined",
+  "title": "皇城幻境终章",
+  "type": "linear",
+  "weather": "fog"
+}

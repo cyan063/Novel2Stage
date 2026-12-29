@@ -1,0 +1,18 @@
+{
+  "locations": [
+    {
+      "description": "",
+      "display_name": "灯铺",
+      "extensions": {},
+      "id": "loc_lamp",
+      "tags": []
+    },
+    {
+      "description": "",
+      "display_name": "栈桥",
+      "extensions": {},
+      "id": "loc_pier",
+      "tags": []
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "library": {
+    "id": "n2s_bg_storybook_village",
+    "name": "童话村庄与森林",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_village": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-cc0-village-backgrounds-pack-24-05-24-09-49-07",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。原图居中裁切并转为 16:9 WebP。"
+    },
+    "lic_bg_woods": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。原图居中裁切并转为 16:9 WebP。"
+    }
+  },
+  "archives": {
+    "village0": {
+      "license_ref": "lic_bg_village",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-village-backgrounds-pack-24-05-24-09-49-07/file/10502238",
+      "source_sha256": "4482a1fdfbba5e754bf6a94e1ffd3aa7f47c2f1888efc955dc8fe29061cdcc61"
+    },
+    "village2": {
+      "license_ref": "lic_bg_village",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-village-backgrounds-pack-24-05-24-09-49-07/file/10502240",
+      "source_sha256": "00aa183d0123003c4ccc0e651bc651bce6f9d5954c6e9e7edbd8bb1221afac97"
+    },
+    "village3": {
+      "license_ref": "lic_bg_village",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-village-backgrounds-pack-24-05-24-09-49-07/file/10502241",
+      "source_sha256": "e70cb2730eb1c0418c1b97cbe2727850cd211ab594a52c356f79faaf70ca9463"
+    },
+    "village4": {
+      "license_ref": "lic_bg_village",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-village-backgrounds-pack-24-05-24-09-49-07/file/10502242",
+      "source_sha256": "99a16001af135566f929c957263aeedf4bd4e3d721d913b74944aa7dc817b078"
+    },
+    "village6": {
+      "license_ref": "lic_bg_village",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-village-backgrounds-pack-24-05-24-09-49-07/file/10502245",
+      "source_sha256": "5a43b4c09ce8045ed0004c455731ad51dd3594f6b44c56b5292ee7e0704016e6"
+    },
+    "woods0": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494279",
+      "source_sha256": "79cdbb63e0324d0ff8e3d81776d5c4f5878e1fc550be0885fcda330f19f460a4"
+    },
+    "woods1": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494280",
+      "source_sha256": "1cd90fc3911c7e11bdabd4869a5d82d9cfdca71b522890d817345dd17bd9c6f4"
+    },
+    "woods2": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494282",
+      "source_sha256": "370afd5aa3a2bac8c24bba4998af5723e750926182ac71980f86310f20937bfb"
+    },
+    "woods4": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494286",
+      "source_sha256": "a7b708ab2f70f84ec5ac04415c40273c2d9290c35c8bf266f2a0e3cb480e063d"
+    },
+    "woods5": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494283",
+      "source_sha256": "6f4d919edf0e7356f04b496c89fbabb83c8eb9244b1def38ca4a78785f0aa495"
+    },
+    "woods6": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494284",
+      "source_sha256": "fc762e73a18f03b7d1fcaa80d4217ed6c7bc6f59af0e566cc21564b4e5ccf3b9"
+    },
+    "woods7": {
+      "license_ref": "lic_bg_woods",
+      "format": "jpg",
+      "source_file": "https://the-outlander.itch.io/free-cc0-forest-backgrounds-pack-23-05-24-10-30-06/file/10494285",
+      "source_sha256": "e873dd8daa189f89492d2019353f52e6377c15f47b307a3e8b9be2323e93e189"
+    }
+  },
+  "output_width": 1536,
+  "assets": [
+    {
+      "file": "bg/creek_cottages.webp",
+      "kind": "background",
+      "location": "creek_cottages",
+      "tags": [
+        "溪畔茅屋",
+        "茅草屋",
+        "水边木屋"
+      ],
+      "license_ref": "lic_bg_village",
+      "archive": "village0",
+      "source_sha256": "4482a1fdfbba5e754bf6a94e1ffd3aa7f47c2f1888efc955dc8fe29061cdcc61"
+    },
+    {
+      "file": "bg/fruit_house.webp",
+      "kind": "background",
+      "location": "fruit_house",
+      "tags": [
+        "乡间水果店",
+        "水果摊",
+        "果铺"
+      ],
+      "license_ref": "lic_bg_village",
+      "archive": "village2",
+      "source_sha256": "00aa183d0123003c4ccc0e651bc651bce6f9d5954c6e9e7edbd8bb1221afac97"
+    },
+    {
+      "file": "bg/pastoral_mill.webp",
+      "kind": "background",
+      "location": "pastoral_mill",
+      "tags": [
+        "丘陵风车",
+        "风车",
+        "乡间风车"
+      ],
+      "license_ref": "lic_bg_village",
+      "archive": "village3",
+      "source_sha256": "e70cb2730eb1c0418c1b97cbe2727850cd211ab594a52c356f79faaf70ca9463"
+    },
+    {
+      "file": "bg/wooden_shed.webp",
+      "kind": "background",
+      "location": "wooden_shed",
+      "tags": [
+        "旧木棚",
+        "木棚",
+        "柴房"
+      ],
+      "license_ref": "lic_bg_village",
+      "archive": "village4",
+      "source_sha256": "99a16001af135566f929c957263aeedf4bd4e3d721d913b74944aa7dc817b078"
+    },
+    {
+      "file": "bg/market_house.webp",
+      "kind": "background",
+      "location": "market_house",
+      "tags": [
+        "花藤小店",
+        "村中商店",
+        "乡间杂货店"
+      ],
+      "license_ref": "lic_bg_village",
+      "archive": "village6",
+      "source_sha256": "5a43b4c09ce8045ed0004c455731ad51dd3594f6b44c56b5292ee7e0704016e6"
+    },
+    {
+      "file": "bg/sunny_trunks.webp",
+      "kind": "background",
+      "location": "sunny_trunks",
+      "tags": [
+        "林中树根",
+        "古树下",
+        "树根"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods0",
+      "source_sha256": "79cdbb63e0324d0ff8e3d81776d5c4f5878e1fc550be0885fcda330f19f460a4"
+    },
+    {
+      "file": "bg/woodland_trail.webp",
+      "kind": "background",
+      "location": "woodland_trail",
+      "tags": [
+        "晴日林道",
+        "森林小道",
+        "林荫道"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods1",
+      "source_sha256": "1cd90fc3911c7e11bdabd4869a5d82d9cfdca71b522890d817345dd17bd9c6f4"
+    },
+    {
+      "file": "bg/toadstool_brook.webp",
+      "kind": "background",
+      "location": "toadstool_brook",
+      "tags": [
+        "蘑菇溪谷",
+        "蘑菇小溪"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods2",
+      "source_sha256": "370afd5aa3a2bac8c24bba4998af5723e750926182ac71980f86310f20937bfb"
+    },
+    {
+      "file": "bg/bent_pine.webp",
+      "kind": "background",
+      "location": "bent_pine",
+      "tags": [
+        "盘曲古松",
+        "老松树",
+        "古松"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods4",
+      "source_sha256": "a7b708ab2f70f84ec5ac04415c40273c2d9290c35c8bf266f2a0e3cb480e063d"
+    },
+    {
+      "file": "bg/rosy_trail.webp",
+      "kind": "background",
+      "location": "rosy_trail",
+      "tags": [
+        "花丛小道",
+        "花径"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods5",
+      "source_sha256": "6f4d919edf0e7356f04b496c89fbabb83c8eb9244b1def38ca4a78785f0aa495"
+    },
+    {
+      "file": "bg/fern_falls.webp",
+      "kind": "background",
+      "location": "fern_falls",
+      "tags": [
+        "蕨林飞瀑",
+        "林间瀑布"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods6",
+      "source_sha256": "fc762e73a18f03b7d1fcaa80d4217ed6c7bc6f59af0e566cc21564b4e5ccf3b9"
+    },
+    {
+      "file": "bg/forest_flowers.webp",
+      "kind": "background",
+      "location": "forest_flowers",
+      "tags": [
+        "巨花丛林",
+        "巨花林"
+      ],
+      "license_ref": "lic_bg_woods",
+      "archive": "woods7",
+      "source_sha256": "e873dd8daa189f89492d2019353f52e6377c15f47b307a3e8b9be2323e93e189"
+    }
+  ]
+}

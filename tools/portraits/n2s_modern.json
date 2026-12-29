@@ -1,0 +1,210 @@
+{
+  "library": {
+    "id": "n2s_modern",
+    "name": "街角人物 · 现代黑白手绘"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "author": "Pablo Stanley",
+    "source_url": "https://openpeeps.com/",
+    "terms_note": "Open Peeps · Standing · https://creativecommons.org/publicdomain/zero/1.0/ · Novel2Stage 已按角色身高裁切、缩放并调整透明画布。"
+  },
+  "crop": 0.72,
+  "assets": [
+    {
+      "bank_id": "curly",
+      "name": "白衬衫卷发女生",
+      "height_cm": 164,
+      "tags": ["现代", "校园", "女", "青年", "学生", "眼镜", "卷发", "衬衫", "modern", "female", "young_adult", "student", "glasses", "curly_hair", "shirt"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-1.png",
+          "source_sha256": "f454a5ea41852d7065634974a20c7a1803b35ee3fc4177b7772d3d6e1493f4b7",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5360659b55b08bef5766f6_peep-standing-1.png"
+        }
+      }
+    },
+    {
+      "bank_id": "scarf",
+      "name": "戴头巾的女青年",
+      "height_cm": 163,
+      "tags": ["现代", "日常", "女", "青年", "头巾", "毛衣", "modern", "female", "young_adult", "headscarf"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-5.png",
+          "source_sha256": "6313544eddcafb8f3809ed473773096f54f700acd395eeded39ef795526a7d5a",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5360d7e35d3804bf6ab0cc_peep-standing-5.png"
+        }
+      }
+    },
+    {
+      "bank_id": "glasses",
+      "name": "眼镜黑毛衣女教师",
+      "height_cm": 165,
+      "tags": ["现代", "职场", "女", "青年", "教师", "眼镜", "毛衣", "modern", "female", "young_adult", "teacher", "glasses"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-6.png",
+          "source_sha256": "5c55c9e8d9403573e6606ed76f9afa81d4b71a0fc5ad9f13202bb1ebcf0991da",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5360f1c67e798fef9a241c_peep-standing-6.png"
+        }
+      }
+    },
+    {
+      "bank_id": "manager",
+      "name": "白西装长发女经理",
+      "height_cm": 172,
+      "tags": ["现代", "职场", "女", "青年", "经理", "西装", "长发", "modern", "female", "young_adult", "manager", "suit", "long_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-9.png",
+          "source_sha256": "3ded59f3005cec0ea4fb6ccdabcf0a04c2f93901fe5d6397ddda7cfa7d55d110",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5361509588e07866833c9b_peep-standing-9.png"
+        }
+      }
+    },
+    {
+      "bank_id": "cap",
+      "name": "戴毛线帽的路人",
+      "height_cm": 166,
+      "tags": ["现代", "日常", "女", "青年", "路人", "帽子", "抱臂", "modern", "female", "young_adult", "hat"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-11.png",
+          "source_sha256": "a31234cd4778001c0f7e6c23225edb0b66ffc4a5f07413ede7951769b412f9f8",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5361939b55b0fd0757e47d_peep-standing-11.png"
+        }
+      }
+    },
+    {
+      "bank_id": "bald",
+      "name": "卷袖光头大叔",
+      "height_cm": 174,
+      "tags": ["现代", "日常", "男", "中年", "光头", "衬衫", "店主", "modern", "male", "middle_aged", "bald", "shirt", "shopkeeper"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-13.png",
+          "source_sha256": "85ef3c457f50519b6294439cf43c9d59d5533f159c749594b180b859482a359f",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5361ced399237000595b44_peep-standing-13.png"
+        }
+      }
+    },
+    {
+      "bank_id": "shades",
+      "name": "戴墨镜的短发青年",
+      "height_cm": 179,
+      "tags": ["现代", "日常", "男", "青年", "墨镜", "短发", "衬衫", "modern", "male", "young_adult", "glasses", "short_hair", "shirt"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-15.png",
+          "source_sha256": "6761ea90a7bd7d10dee36fddd3bb256d875cec1c6006f43eac6d6eb17caaa01b",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e536212c992501801ce9608_peep-standing-15.png"
+        }
+      }
+    },
+    {
+      "bank_id": "lecturer",
+      "name": "高马尾女讲师",
+      "height_cm": 167,
+      "tags": ["现代", "职场", "女", "青年", "马尾", "教师", "长袖", "modern", "female", "young_adult", "teacher", "ponytail"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-16.png",
+          "source_sha256": "279cc4dc77816a1336cff6b4cc10afd43efcdf5badc7b36868be126669f843f7",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e53623064109d70f206393f_peep-standing-16.png"
+        }
+      }
+    },
+    {
+      "bank_id": "jacket",
+      "name": "白西装眼镜男",
+      "height_cm": 178,
+      "tags": ["现代", "职场", "男", "青年", "经理", "西装", "眼镜", "短发", "modern", "male", "young_adult", "manager", "suit", "glasses", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-18.png",
+          "source_sha256": "da7ba25725eeacac089ffb3fc573c28e38fbbebb4fbe25bbbefdb20010f9a5c9",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5362699b55b0dd645865f7_peep-standing-18.png"
+        }
+      }
+    },
+    {
+      "bank_id": "beanie",
+      "name": "墨镜针织帽大叔",
+      "height_cm": 172,
+      "tags": ["现代", "日常", "男", "中年", "墨镜", "胡子", "帽子", "圆点", "modern", "male", "middle_aged", "glasses", "beard", "hat"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-19.png",
+          "source_sha256": "8f1eef13cdb03afc46f0e2f946025a7b8c4657eee9870f4b4d60128288b545de",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5362865197057c53a9ad2a_peep-standing-19.png"
+        }
+      }
+    },
+    {
+      "bank_id": "student",
+      "name": "黑衬衫平头男生",
+      "height_cm": 175,
+      "tags": ["现代", "校园", "男", "青年", "学生", "短发", "衬衫", "modern", "male", "young_adult", "student", "short_hair", "shirt"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-20.png",
+          "source_sha256": "19a668a160d1dd394b21537095604c9780df8ae6ac04945148b720f42698f062",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5362a57371bb2be5a47814_peep-standing-20.png"
+        }
+      }
+    },
+    {
+      "bank_id": "beard",
+      "name": "圆点上衣络腮胡",
+      "height_cm": 173,
+      "tags": ["现代", "日常", "男", "中年", "胡子", "短发", "店主", "modern", "male", "middle_aged", "beard", "short_hair", "shopkeeper"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-21.png",
+          "source_sha256": "4bac7a096cb7533188cbbebc51ecb130cf2a7ac7b294145ac0d76747341d79c4",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e5362c77371bbd5aba489c6_peep-standing-21.png"
+        }
+      }
+    },
+    {
+      "bank_id": "tee",
+      "name": "黑短袖卷发青年",
+      "height_cm": 169,
+      "tags": ["现代", "日常", "青年", "卷发", "短袖", "路人", "modern", "young_adult", "curly_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-25.png",
+          "source_sha256": "18bf8c222b36aa8621557245ba5cc466d0d372b42e11730dd5361e8ecfb6545e",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e53633f51970514f3a9eefc_peep-standing-25.png"
+        }
+      }
+    },
+    {
+      "bank_id": "reporter",
+      "name": "黑衬衫圆眼镜青年",
+      "height_cm": 176,
+      "tags": ["现代", "职场", "男", "青年", "眼镜", "短发", "衬衫", "记者", "modern", "male", "young_adult", "glasses", "short_hair", "shirt", "reporter"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-29.png",
+          "source_sha256": "5625271c8ecb4eaeaf3db5fdd145175958f68bbb0f53cb2c5a8687f9d1982f3d",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e536645c6b249acd6319ea6_peep-standing-29.png"
+        }
+      }
+    },
+    {
+      "bank_id": "veteran",
+      "name": "白发八字胡老先生",
+      "height_cm": 172,
+      "tags": ["现代", "男", "老年", "老人", "白发", "胡子", "衬衫", "modern", "male", "elder", "white_hair", "beard", "shirt"],
+      "images": {
+        "neutral": {
+          "source_file": "peep-standing-30.png",
+          "source_sha256": "7122a4eca359bdf10c2ffb01a1667ef2ab012a1c69e8af301dff6cf41a52a0a6",
+          "download_url": "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e536660f5fa1a469401f151_peep-standing-30.png"
+        }
+      }
+    }
+  ]
+}

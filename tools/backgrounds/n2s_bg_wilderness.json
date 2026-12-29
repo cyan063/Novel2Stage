@@ -1,0 +1,506 @@
+{
+  "library": {
+    "id": "n2s_bg_wilderness",
+    "name": "荒野与山城远景",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_obsydianx": {
+      "author": "ObsydianX",
+      "source_url": "https://obsydianx.itch.io/ai-generated-fantasy-landscapes",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "AI Generated Fantasy Landscapes。作者标注为 AI 生成并确认 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。居中裁切并转为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "legend": {
+      "license_ref": "lic_bg_obsydianx",
+      "source_file": "https://obsydianx.itch.io/ai-generated-fantasy-landscapes/file/5700575",
+      "source_sha256": "7d334c91c310f936bbe768637baf30fc854ff9bd8fc23eb7a3a982e35e7f7cc9"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/storm_peak.webp",
+      "kind": "background",
+      "location": "storm_peak",
+      "tags": [
+        "雷云山顶",
+        "风暴之巅"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/11.jpg",
+      "source_sha256": "1d09d96817b27b8ab40cab27c8d5f2b34f25a60a3eabb962c3146a62000a72b5",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/cliff_shore.webp",
+      "kind": "background",
+      "location": "cliff_shore",
+      "tags": [
+        "断崖浅岸",
+        "河边断崖"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/13.jpg",
+      "source_sha256": "b524be95c5ba412b2b77747339eefd5e571ebd0343bb96b8bbd9916c2cffe8f9"
+    },
+    {
+      "file": "bg/storm_peak_blue.webp",
+      "kind": "background",
+      "location": "storm_peak_blue",
+      "tags": [
+        "暗夜峰峦",
+        "月下山峰"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/14.jpg",
+      "source_sha256": "17f5eb245bcd827898a044414b122d58ba93b646c88c6c368609cdc77b2c2601",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/storm_lake.webp",
+      "kind": "background",
+      "location": "storm_lake",
+      "tags": [
+        "暮云湖面",
+        "暮色湖岸"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/20.jpg",
+      "source_sha256": "045ee498fe15a0dc3ce356c4f28d0bf14e0230d3bad77ffc5117a248a1c35bee",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/hill_town.webp",
+      "kind": "background",
+      "location": "hill_town",
+      "tags": [
+        "高台古城",
+        "山城",
+        "古城远景"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/21.jpg",
+      "source_sha256": "0262e2ff1f9c6849923e9f69e8d3c950b386af6e17651b8dcbea4b829e9eb281"
+    },
+    {
+      "file": "bg/twin_cities.webp",
+      "kind": "background",
+      "location": "twin_cities",
+      "tags": [
+        "山间双城",
+        "双城"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/25.jpg",
+      "source_sha256": "31f3b12b51e8bb1397853675fb1d469880c39650662fe295a424b3abf577deb7"
+    },
+    {
+      "file": "bg/cliff_palace.webp",
+      "kind": "background",
+      "location": "cliff_palace",
+      "tags": [
+        "崖上宫殿",
+        "山中城堡"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/30.jpg",
+      "source_sha256": "3fcd142efc7f5a530975006429640451b53311159daabfa7406de6468f2bda5b"
+    },
+    {
+      "file": "bg/twilight_peaks.webp",
+      "kind": "background",
+      "location": "twilight_peaks",
+      "tags": [
+        "霞光山岭",
+        "晚霞群山"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/38.jpg",
+      "source_sha256": "295ed0b85efe411e41e0e7add073b94e6d132ba431fbd19e1966697610977ec5",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/ruined_tower.webp",
+      "kind": "background",
+      "location": "ruined_tower",
+      "tags": [
+        "荒塔遗迹",
+        "倒塌的高塔"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/39.jpg",
+      "source_sha256": "4580c4228190a31f53bc0488db9923eff90ebbbea3e62ab454358b917351b29e"
+    },
+    {
+      "file": "bg/red_plateau.webp",
+      "kind": "background",
+      "location": "red_plateau",
+      "tags": [
+        "紫霞高原",
+        "夕照高原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/40.jpg",
+      "source_sha256": "9e73439985d5127495b20ac477a940205eff0a578bece6c2d353b8ec5d296c4a",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/coastal_village.webp",
+      "kind": "background",
+      "location": "coastal_village",
+      "tags": [
+        "海湾村落",
+        "海边小村",
+        "渔村"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/48.jpg",
+      "source_sha256": "92571ce0aa58709e3e41a8dddea4c6710efb2058a4900cea09d52db21768c4bb"
+    },
+    {
+      "file": "bg/golden_marsh.webp",
+      "kind": "background",
+      "location": "golden_marsh",
+      "tags": [
+        "夕照水泽",
+        "落日湖面"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/52.jpg",
+      "source_sha256": "203e12de8f948ff62b9e6a4028c50b65a618383c8d068e42aac05f31dad8d202",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/meadow_ruins.webp",
+      "kind": "background",
+      "location": "meadow_ruins",
+      "tags": [
+        "绿野古堡",
+        "绿野遗迹"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/54.jpg",
+      "source_sha256": "78187726b29809142c60d0b66584e21b0393504d34749bafb6dc3edfd2ae3ecf"
+    },
+    {
+      "file": "bg/valley_water.webp",
+      "kind": "background",
+      "location": "valley_water",
+      "tags": [
+        "湖谷远景",
+        "山谷远景"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/55.jpg",
+      "source_sha256": "85c57149c2a115ed8fc4dec160691dc5f2609be155fe74699bf38effa2bd432c"
+    },
+    {
+      "file": "bg/dark_wetland.webp",
+      "kind": "background",
+      "location": "dark_wetland",
+      "tags": [
+        "阴云湿地",
+        "沼地",
+        "暮色水潭"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/57.jpg",
+      "source_sha256": "dbbe2a32b3ad3e89cffe47618598d842572c49999482c58ecbb5aa8d1890c92d",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/basin_meadow.webp",
+      "kind": "background",
+      "location": "basin_meadow",
+      "tags": [
+        "盆地草场",
+        "草场",
+        "山地草原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/61.jpg",
+      "source_sha256": "06925ca6a69d309ac48e6d7cda9187ee9538d322b17b15c3b0fb65a2d2521b62"
+    },
+    {
+      "file": "bg/salt_flat.webp",
+      "kind": "background",
+      "location": "salt_flat",
+      "tags": [
+        "岩漠盐滩",
+        "盐滩",
+        "盐碱地"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/63.jpg",
+      "source_sha256": "d3df37415f471662626544cc41d4894823779648425ab6391f1aef33fed0bd46"
+    },
+    {
+      "file": "bg/rose_plain.webp",
+      "kind": "background",
+      "location": "rose_plain",
+      "tags": [
+        "晨雾平原",
+        "山间平原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/67.jpg",
+      "source_sha256": "093977ca5356db0e47d32c6a2d6488edfb126712ad803d891a0feb9ce054bd28",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/riverside_mountain.webp",
+      "kind": "background",
+      "location": "riverside_mountain",
+      "tags": [
+        "临江峭壁",
+        "江边山崖"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/74.jpg",
+      "source_sha256": "3288d70dda2adf0afdd0045d17c6e7b2115072e4f27b95140a353806e10f7276"
+    },
+    {
+      "file": "bg/shadow_lake.webp",
+      "kind": "background",
+      "location": "shadow_lake",
+      "tags": [
+        "暴雨前的湖面",
+        "阴天湖边"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/75.jpg",
+      "source_sha256": "536c8d27e0214adc7e2812e794e8c5b96f59af2db20d768f9b85ecb2038f27b0"
+    },
+    {
+      "file": "bg/sunset_island.webp",
+      "kind": "background",
+      "location": "sunset_island",
+      "tags": [
+        "夕阳孤峰",
+        "夕阳山顶"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/76.jpg",
+      "source_sha256": "11f028feae638748f8f4d5daa2026c42359949e5a0d10b768cbae3d3d544aefc",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/twilight_bay.webp",
+      "kind": "background",
+      "location": "twilight_bay",
+      "tags": [
+        "薄暮湖湾",
+        "黄昏湖畔"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/77.jpg",
+      "source_sha256": "07ecad61426fff32f3d6e4d2699f87591d1918d44223e484558811ea406659ef",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/river_valley.webp",
+      "kind": "background",
+      "location": "river_valley",
+      "tags": [
+        "山谷河滩",
+        "河床",
+        "谷地"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/80.jpg",
+      "source_sha256": "6b840d4b375ec96ed455752198712aa824090e458e40b1211b5cf8bb56e00b13"
+    },
+    {
+      "file": "bg/stone_valley.webp",
+      "kind": "background",
+      "location": "stone_valley",
+      "tags": [
+        "石谷溪水",
+        "山间浅溪"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/81.jpg",
+      "source_sha256": "75be277feeeece740cddaa9527b93764ea2d01f23e81c7b36d1cb681f49784fd"
+    },
+    {
+      "file": "bg/blue_lake.webp",
+      "kind": "background",
+      "location": "blue_lake",
+      "tags": [
+        "碧水山湾",
+        "山间湖湾"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/82.jpg",
+      "source_sha256": "4e2c483a0db181371816723db1ac16501b4ceecb2588b3fb25308fd7b6a41cb7"
+    },
+    {
+      "file": "bg/sunny_forest.webp",
+      "kind": "background",
+      "location": "sunny_forest",
+      "tags": [
+        "林间草场",
+        "林间空地",
+        "绿草地"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/83.jpg",
+      "source_sha256": "cdd192e3e833ad6cc538acc04b251385868ed5588e585dd03e65cd3e651ed9ef"
+    },
+    {
+      "file": "bg/sunny_valley.webp",
+      "kind": "background",
+      "location": "sunny_valley",
+      "tags": [
+        "青山谷地",
+        "山谷草地"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/86.jpg",
+      "source_sha256": "181c71618611e9e1a42196bc9c263579dcdc8e04f97599f6d151674b8f2ba160"
+    },
+    {
+      "file": "bg/blue_mist.webp",
+      "kind": "background",
+      "location": "blue_mist",
+      "tags": [
+        "雾中湖岸",
+        "湖上薄雾",
+        "湖面浓雾"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/89.jpg",
+      "source_sha256": "408b775fbf9ff2ae3698c6cb905c997dc52a8b874b0ea321ca307c3ae89a4539"
+    },
+    {
+      "file": "bg/dusty_road.webp",
+      "kind": "background",
+      "location": "dusty_road",
+      "tags": [
+        "黄土山路",
+        "荒山土路",
+        "黄土坡"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/90.jpg",
+      "source_sha256": "75de127f91d19be3420a6010691e26c4b46bb241dd6081222b6f2cb534ef1521"
+    },
+    {
+      "file": "bg/cliff_island.webp",
+      "kind": "background",
+      "location": "cliff_island",
+      "tags": [
+        "临水山堡",
+        "海崖古堡"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/92.jpg",
+      "source_sha256": "c08648fb90a3b0cde8c54b4fd5c7a52c71714f044bdabf069474a45d838d81d9"
+    },
+    {
+      "file": "bg/moss_valley.webp",
+      "kind": "background",
+      "location": "moss_valley",
+      "tags": [
+        "青苔山谷",
+        "山谷湿地"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/94.jpg",
+      "source_sha256": "fad95da77de1f639af09d685e6fe2f62242bc25a5bb14383c8892504d2ebf621"
+    },
+    {
+      "file": "bg/open_prairie.webp",
+      "kind": "background",
+      "location": "open_prairie",
+      "tags": [
+        "山麓草原",
+        "山间草地",
+        "牧草地"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/96.jpg",
+      "source_sha256": "57f96905bdd5841d964783c65536ddd79362d10d979efdafd699768ada6d818c"
+    },
+    {
+      "file": "bg/barren_towers.webp",
+      "kind": "background",
+      "location": "barren_towers",
+      "tags": [
+        "荒凉古堡",
+        "荒漠古堡"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/98.jpg",
+      "source_sha256": "d3b71b3ff3329465a2c2232df3659bae83cd1152617129eea8588def362937a0"
+    },
+    {
+      "file": "bg/barren_plains.webp",
+      "kind": "background",
+      "location": "barren_plains",
+      "tags": [
+        "暮色荒野",
+        "暮色荒原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/99.jpg",
+      "source_sha256": "8b0874975f72e7f077a86b7def9eb6b363a8ecec09bdc6f50aadf69496e857d4",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/quiet_lake.webp",
+      "kind": "background",
+      "location": "quiet_lake",
+      "tags": [
+        "山间静湖",
+        "山间湖泊",
+        "阴天湖畔"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/100.jpg",
+      "source_sha256": "09503a027030ac1c8b5f5ffc8714cffda411ad768bc3424d4682522e81ec27f8"
+    }
+  ]
+}

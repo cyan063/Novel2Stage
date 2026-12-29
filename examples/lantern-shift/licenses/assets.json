@@ -1,0 +1,36 @@
+{
+  "licenses": {
+    "portrait_ahe": {
+      "author": null,
+      "confirmed_by_user": false,
+      "generator": {
+        "model": "OpenAI ImageGen",
+        "seed": null,
+        "workflow": "原创视觉小说《渡口留灯》人物立绘，年轻成年江南灯匠阿禾。深棕色挽髻，素青布对襟衫，米白色围裙，手指搭着一小段红棉线。自然站姿，看向读者，安静专注的神情。温润纸本淡彩、细墨勾线的写实插画，肤色自然，柔和日光。单人全身，从头顶到鞋底完整居中，上下留少量余量。仅人物，真正透明的背景，没有任何字或底座。"
+      },
+      "source_url": null,
+      "spdx": "LicenseRef-N2S-Generated",
+      "terms_note": "为《渡口留灯》示例生成的原创画面。"
+    },
+    "portrait_liushen": {
+      "author": null,
+      "confirmed_by_user": false,
+      "generator": {
+        "model": "OpenAI ImageGen",
+        "seed": null,
+        "workflow": "原创视觉小说《渡口留灯》人物立绘，六十岁左右的江南船娘柳婶。银灰短发在脑后束起，靛蓝短褂、灰褐布裤与布鞋，手里松松盘着一截棉缆绳。自然站姿，看向读者，眼角有笑纹，神情从容。温润纸本淡彩、细墨勾线的写实插画，肤色自然，柔和日光。单人全身，从头顶到鞋底完整居中，上下留少量余量。仅人物，真正透明的背景，没有任何字或底座。"
+      },
+      "source_url": null,
+      "spdx": "LicenseRef-N2S-Generated",
+      "terms_note": "为《渡口留灯》示例生成的原创画面。"
+    },
+    "tower": {
+      "generator": {
+        "model": "OpenAI ImageGen",
+        "workflow": "横幅 16:9 视觉小说背景插画《灯楼交班》，从平视的舞台机位看江南老渡口灯楼内部。左侧木门通往雾中的河岸，右侧窄廊，房顶可见木梁和绳梯，地板右侧有开着的舱口。画面中央留出人物走位的木地面。窗外是蓝灰夜雾与远山，窗内一盏油灯映出暖金光。中国水墨淡彩、手绘细线和纸纹，层次清楚，安静而有生活痕迹。无人、无字、无界面。"
+      },
+      "spdx": "LicenseRef-N2S-Generated",
+      "terms_note": "为《灯楼交班》生成的原创背景。"
+    }
+  }
+}

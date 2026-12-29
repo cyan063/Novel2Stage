@@ -1,0 +1,14 @@
+{
+  "id": "preset_literary",
+  "name": "经典白描（文学预设）",
+  "version": "1.0.0",
+  "author": "Novel2Stage",
+  "license": "CC0-1.0",
+  "description": "用长镜头与留白表现日常群像，适合近现代文学和抒情叙事。",
+  "visual_style": "近现代文学插画，棕灰铅笔细线，纸白、赭石与雾蓝的透明水彩，柔和漫射光，阴影薄而通透。人物与器物保留朴素的生活质感。",
+  "fx_genre": "",
+  "music_preference": "文学、钢琴",
+  "fx": [],
+  "style": "classic_narrative",
+  "libraries": []
+}

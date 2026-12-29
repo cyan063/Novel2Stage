@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 32,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": null,
+        "spdx": "CC0-1.0"
+      },
+      "normalized_sha256": "fccf3e29a6a379cd4895d56069d239f818b365732b6f854d7750eb1e4f5563be",
+      "normalizer_version": "0.1.0",
+      "origin": "local",
+      "paragraph_count": 2,
+      "raw_sha256": "fccf3e29a6a379cd4895d56069d239f818b365732b6f854d7750eb1e4f5563be",
+      "source_id": "src_0001",
+      "title": "特效演示"
+    }
+  ]
+}

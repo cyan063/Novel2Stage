@@ -1,0 +1,67 @@
+{
+  "properties": {
+    "canonical_name": {
+      "default": "",
+      "title": "Canonical Name",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "corroborating_quote": {
+      "anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ],
+      "default": null,
+      "title": "Corroborating Quote"
+    },
+    "default_anonymous_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Default Anonymous Label"
+    },
+    "first_named_quote": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "First Named Quote"
+    },
+    "same_entity": {
+      "default": false,
+      "title": "Same Entity",
+      "type": "boolean"
+    },
+    "variant_tag": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant Tag"
+    }
+  },
+  "required": ["confidence"],
+  "title": "S2MergeJudgeResponse",
+  "type": "object"
+}

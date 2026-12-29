@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 100,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": null,
+        "spdx": "LicenseRef-PublicDomain-CN"
+      },
+      "normalized_sha256": "23205ab2eccce47cc3162348bd83eacd9318f48bd7efe8279f50444fd79b117e",
+      "normalizer_version": "0.1.0",
+      "origin": "wikisource",
+      "paragraph_count": 3,
+      "raw_sha256": "23205ab2eccce47cc3162348bd83eacd9318f48bd7efe8279f50444fd79b117e",
+      "source_id": "src_0001",
+      "title": "故乡"
+    }
+  ]
+}

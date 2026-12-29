@@ -1,0 +1,172 @@
+{
+  "title": "S1EntitiesResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "characters",
+    "locations"
+  ],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "aliases",
+          "variants",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "appearance_anchors": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hair_color": {"type": "string", "maxLength": 32},
+              "eye_color": {"type": "string", "maxLength": 32},
+              "age_group": {"type": "string", "maxLength": 32},
+              "signature": {"type": "string", "maxLength": 32}
+            },
+            "default": {}
+          },
+          "variant_prompts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          },
+          "default_anonymous_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "first_named_quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "角色所属阵营、家庭或同伴分组标签（如 host、enemy、runtu_family），不确定填 null"
+          },
+          "default_expression": {
+            "type": "string",
+            "default": "neutral"
+          },
+          "description": {
+            "type": "string"
+          },
+          "persona": {
+            "type": "string",
+            "default": ""
+          },
+          "catchphrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "habits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "gender": {
+            "type": ["string", "null"],
+            "enum": ["男", "女", null],
+            "default": null
+          },
+          "height_cm": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      }
+    },
+    "memories": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["paragraph_id", "kind", "subject", "evidence"],
+        "properties": {
+          "paragraph_id": {"type": "string"},
+          "kind": {"type": "string", "enum": ["world", "organization", "location", "character", "goal", "event", "vacancy"]},
+          "subject": {"type": "string", "minLength": 1, "maxLength": 24},
+          "title": {"type": ["string", "null"]},
+          "holder": {"type": ["string", "null"]},
+          "evidence": {"type": "string", "minLength": 3, "maxLength": 96}
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "aliases",
+          "description",
+          "tags"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

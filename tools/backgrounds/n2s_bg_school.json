@@ -1,0 +1,105 @@
+{
+  "library": {
+    "id": "n2s_bg_school",
+    "name": "校园走廊与社团",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_iletora_club": {
+      "author": "Iletora",
+      "source_url": "https://iletora.itch.io/club-room",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "社团活动室。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    },
+    "lic_bg_iletora_hallway": {
+      "author": "Iletora",
+      "source_url": "https://iletora.itch.io/school-hallway",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "学校走廊。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "club": {
+      "license_ref": "lic_bg_iletora_club",
+      "source_file": "https://iletora.itch.io/club-room/file/5471259",
+      "source_sha256": "dffdaa9f0494e477b10e9a65d46b143276f8da7c8d74eea9c7a2c099cc8b5162"
+    },
+    "school": {
+      "license_ref": "lic_bg_iletora_hallway",
+      "source_file": "https://iletora.itch.io/school-hallway/file/5632493",
+      "source_sha256": "bc35b4e87154050aeabd16dda631382d64c07a816d817eb52cfed523d3f08efb"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/school_hallway.webp",
+      "kind": "background",
+      "location": "school_hallway",
+      "tags": [
+        "教学楼走廊",
+        "学校走廊",
+        "校园走廊",
+        "教学楼过道",
+        "教室外走廊"
+      ],
+      "license_ref": "lic_bg_iletora_hallway",
+      "archive": "school",
+      "member": "Visible2.PNG",
+      "source_sha256": "a3d18835bc8c0f90c360526c73459559671bbb0f6fc690684d4bde9bf580a8d8"
+    },
+    {
+      "file": "bg/school_hallway_dusk.webp",
+      "kind": "background",
+      "location": "school_hallway",
+      "tags": [
+        "教学楼走廊",
+        "学校走廊",
+        "校园走廊",
+        "教学楼过道",
+        "教室外走廊"
+      ],
+      "license_ref": "lic_bg_iletora_hallway",
+      "archive": "school",
+      "member": "Visible.PNG",
+      "source_sha256": "dc33b8dd24cfdc87ad748b50790150cb800668b5f8b7ef3930e90a76739cafa3",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/club_room.webp",
+      "kind": "background",
+      "location": "club_room",
+      "tags": [
+        "社团活动室",
+        "社团教室",
+        "社团室",
+        "社团教室内"
+      ],
+      "license_ref": "lic_bg_iletora_club",
+      "archive": "club",
+      "member": "morning.PNG",
+      "source_sha256": "9ade3a217b1f1f0b7af351259f01940b070a2a079f7b5485ff7a455cddc5ffb1"
+    },
+    {
+      "file": "bg/club_room_night.webp",
+      "kind": "background",
+      "location": "club_room",
+      "tags": [
+        "社团活动室",
+        "社团教室",
+        "社团室",
+        "社团教室内"
+      ],
+      "license_ref": "lic_bg_iletora_club",
+      "archive": "club",
+      "member": "night.PNG",
+      "source_sha256": "064eac15beb2ec23da085db415d36f39205e3b284101ef28b8c3ca00b1b0cf3e",
+      "time_of_day": "night"
+    }
+  ]
+}

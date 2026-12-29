@@ -1,0 +1,116 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.n2s.exploration_map",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_c90115c5",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_liushen",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_b8ae41db",
+      "position": "M",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 1.0,
+      "delivery": null,
+      "display_name_override": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_a19d2ea7",
+      "presentation": "condensed",
+      "source_refs": [
+        {
+          "char_end": 42,
+          "char_start": 0,
+          "match": "derived",
+          "segment": "p_000001.s01"
+        }
+      ],
+      "speaker": "char_liushen",
+      "speaker_evidence": null,
+      "target": null,
+      "text": "那是我打的。早些年手冷，连个活结都打不利索。",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 1.0,
+      "delivery": null,
+      "display_name_override": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_594960fb",
+      "presentation": "condensed",
+      "source_refs": [
+        {
+          "char_end": 42,
+          "char_start": 0,
+          "match": "derived",
+          "segment": "p_000001.s01"
+        }
+      ],
+      "speaker": "char_liushen",
+      "speaker_evidence": null,
+      "target": null,
+      "text": "你师父说，留着吧，往后摸一下，就知道灯罩哪一面朝河。",
+      "type": "dialogue"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_explore_visit_knot_story",
+  "location_id": "loc_pier",
+  "mood": [],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_explore_4e90fc2d348d"
+    }
+  ],
+  "source_span": {
+    "from": "p_000001",
+    "to": "p_000001"
+  },
+  "time_of_day": "afternoon",
+  "timeline": "present",
+  "title": "问起那个线结",
+  "type": "linear",
+  "weather": "clear"
+}

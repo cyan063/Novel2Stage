@@ -1,0 +1,6 @@
+{
+  "title":"QuotationRoles","type":"object","additionalProperties":false,"required":["items"],
+  "properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":false,
+    "required":["index","text","role"],"properties":{"index":{"type":"integer"},
+    "text":{"type":"string"},"role":{"enum":["mention","spoken","inner"]}}}}}
+}

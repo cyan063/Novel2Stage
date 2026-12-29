@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "CharacterSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "appearance_anchors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "hair_color",
+              "eye_color",
+              "age_group",
+              "signature"
+            ]
+          },
+          "title": "Appearance Anchors",
+          "type": "object"
+        },
+        "asset_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Asset Ids",
+          "type": "object"
+        },
+        "catchphrases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Catchphrases",
+          "type": "array"
+        },
+        "default_anonymous_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Anonymous Label"
+        },
+        "default_expression": {
+          "default": "neutral",
+          "title": "Default Expression",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "expressions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expressions",
+          "type": "array"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        },
+        "first_named_segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Named Segment Id"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "habits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Habits",
+          "type": "array"
+        },
+        "height_cm": {
+          "anyOf": [
+            {
+              "maximum": 230,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Cm"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "is_narrator": {
+          "default": false,
+          "title": "Is Narrator",
+          "type": "boolean"
+        },
+        "name_color": {
+          "default": "#CCCCCC",
+          "title": "Name Color",
+          "type": "string"
+        },
+        "persona": {
+          "default": "",
+          "title": "Persona",
+          "type": "string"
+        },
+        "style_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Style Tags",
+          "type": "array"
+        },
+        "variant_prompts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Variant Prompts",
+          "type": "object"
+        },
+        "variants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "display_name"
+      ],
+      "title": "CharacterSpec",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/characters.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/CharacterSpec"
+      },
+      "title": "Characters",
+      "type": "array"
+    }
+  },
+  "title": "CharactersFile",
+  "type": "object"
+}

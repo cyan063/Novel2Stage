@@ -1,0 +1,60 @@
+{
+  "characters": [
+    {
+      "aliases": [],
+      "asset_ids": {
+        "neutral": "ch.char_ahe.neutral"
+      },
+      "catchphrases": [],
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "在渡口修纸灯的年轻灯匠。",
+      "display_name": "阿禾",
+      "expressions": [
+        "neutral"
+      ],
+      "extensions": {},
+      "first_named_segment_id": null,
+      "group": null,
+      "habits": [],
+      "height_cm": null,
+      "id": "char_ahe",
+      "is_narrator": false,
+      "name_color": "#B67C3F",
+      "persona": "",
+      "style_tags": [],
+      "variant_prompts": {},
+      "variants": [
+        "default"
+      ]
+    },
+    {
+      "aliases": [],
+      "asset_ids": {
+        "neutral": "ch.char_liushen.neutral"
+      },
+      "catchphrases": [],
+      "default_anonymous_label": null,
+      "default_expression": "neutral",
+      "description": "在东埠撑渡船的船娘。",
+      "display_name": "柳婶",
+      "expressions": [
+        "neutral"
+      ],
+      "extensions": {},
+      "first_named_segment_id": null,
+      "group": null,
+      "habits": [],
+      "height_cm": null,
+      "id": "char_liushen",
+      "is_narrator": false,
+      "name_color": "#548F8A",
+      "persona": "",
+      "style_tags": [],
+      "variant_prompts": {},
+      "variants": [
+        "default"
+      ]
+    }
+  ]
+}

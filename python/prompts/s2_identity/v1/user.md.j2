@@ -1,0 +1,17 @@
+{% if verify %}从已具名人物的经历出发，寻找能排除或确认早先身份的事实。特别注意同称不同人、人物之间的互动以及叙事视角变化。只保留排除了其他合理解释的关系。
+{% else %}从每个匿名称呼出发追踪其行为和谈话对象，核对原文中对应的人物。
+{% endif %}
+匿名候选 alias
+{{ labels | join("、") }}
+正式称呼候选 name
+{{ names | join("、") }}
+{% if facts %}原文已明确揭示的身份
+{{ facts | join("；") }}
+{% endif %}
+请沿着人物独有的经历、关系或言行找到第三段关键证据。support 逐字摘取能串起两个称呼的关键细节，普通对白、泛指和仅仅同场都不能作为依据。即使称呼在揭名之后才出现，也要核对它指的是谁。返回前检查三个段号两两不同。
+<source>
+{% for pid, text in source.items() -%}
+[{{ pid }}] {{ text }}
+{% endfor -%}
+</source>
+只返回 {"links":[{"alias":"…","name":"…","alias_ref":"段号","name_ref":"段号","support_ref":"段号","support":"原文摘录","confidence":0.0}]} 或 {"links":[]}。

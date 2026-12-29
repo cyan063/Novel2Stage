@@ -1,0 +1,146 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_zhuhoudazhang.morning",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_c348a61e",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "dissolve"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.legend",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_9b5cf2d4",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "sfx.cup_clink",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_10fa7b1d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_162391c5",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2979,
+          "char_start": 2955,
+          "match": "exact",
+          "segment": "p_000094.s01"
+        }
+      ],
+      "target": null,
+      "text": "后人有诗赞之曰：威镇乾坤第一功，辕门画鼓响咚咚。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.direction": {
+          "join_previous": "b_162391c5"
+        }
+      },
+      "id": "b_27486f4f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2995,
+          "char_start": 2979,
+          "match": "exact",
+          "segment": "p_000094.s01"
+        }
+      ],
+      "target": null,
+      "text": "云长停盏施英勇，酒当温时斩华雄。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {
+    "n2s.shot": {
+      "evidence": "后人有诗赞之曰"
+    }
+  },
+  "id": "sc_0023",
+  "location_id": "loc_zhuhoudazhang",
+  "mood": [
+    "solemn"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0024"
+    }
+  ],
+  "source_span": {
+    "from": "p_000094",
+    "to": "p_000094"
+  },
+  "time_of_day": "morning",
+  "timeline": "present",
+  "title": "酒尚温",
+  "type": "linear",
+  "weather": "unknown"
+}

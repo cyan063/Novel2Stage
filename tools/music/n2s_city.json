@@ -1,0 +1,845 @@
+{
+  "assets": [
+    {
+      "file": "bgm/a-day-in-night-out.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_a_day_in_night_out",
+      "sha256": "de1c6d9caa69a5c15ddd4a04837127af0566b42be814b8e4024e2af340ff9301",
+      "source_file": "https://opengameart.org/sites/default/files/a_day_in_night_out_loop.flac",
+      "source_sha256": "15799fd64a877481489b0f3855ff32f8848e0845ce4782ebe0688c6416e5716c",
+      "tag": "warm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "日常",
+        "午后",
+        "循环版",
+        "bpm:100",
+        "曲名:A Day In, Night Out",
+        "时长:1:17"
+      ]
+    },
+    {
+      "file": "bgm/acid-detective.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_acid_detective",
+      "sha256": "3d3183d399fa697894f88fa4549b6693dadafb8f5ce9dab56547315edbf54c9f",
+      "source_file": "https://opengameart.org/sites/default/files/l_0.mp3",
+      "source_sha256": "27ff490a1d902384dced4b12f57e065158d7365d2020879049a0b048cadcd217",
+      "tag": "mysterious_slow",
+      "tags": [
+        "现代",
+        "嘻哈",
+        "慢速",
+        "侦探",
+        "夜行",
+        "估算 BPM:67",
+        "曲名:Acid Detective",
+        "时长:2:56"
+      ]
+    },
+    {
+      "file": "bgm/barriers.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_barriers",
+      "sha256": "9087f1a857ac6069664632da486a74d92d2168faac090f6b402dd78f9a073e07",
+      "source_file": "https://opengameart.org/sites/default/files/barriers_0.mp3",
+      "source_sha256": "b31722165f6e9461da157bfaefa37fd64db0ec0fe853470dff481b5db5ac964a",
+      "tag": "joyful_mid",
+      "tags": [
+        "现代",
+        "爵士",
+        "中速",
+        "公路",
+        "出游",
+        "估算 BPM:103",
+        "曲名:Barriers",
+        "时长:2:57"
+      ]
+    },
+    {
+      "file": "bgm/bossa-nova.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_bossa_nova",
+      "sha256": "72a5b0b7618ee8a24f117dabeeda6cb803f14516c07be0ee499c6b3f28f842dd",
+      "source_file": "https://opengameart.org/sites/default/files/8bit%20Bossa.mp3",
+      "source_sha256": "0ee835fd279ac5fa15f9346744cbafc2ba800c1c0671b78ca9abe2b4353402f7",
+      "tag": "quirky_mid",
+      "tags": [
+        "现代",
+        "爵士",
+        "中速",
+        "波萨诺瓦",
+        "俏皮",
+        "循环版",
+        "bpm:129",
+        "曲名:Bossa Nova",
+        "时长:1:00"
+      ]
+    },
+    {
+      "file": "bgm/four-sequence.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_four_sequence",
+      "sha256": "88878790c718bae416428b6322b453d84fe77c61ac15fcaeab93fb134e7e8b21",
+      "source_file": "https://opengameart.org/sites/default/files/Four%20Sequence.mp3",
+      "source_sha256": "2539462a30163c27063f2d47e0f5db19cde9fa69533c79b068d1bacfbe510942",
+      "tag": "joyful_fast",
+      "tags": [
+        "现代",
+        "电子",
+        "快速",
+        "都市",
+        "霓虹",
+        "估算 BPM:60",
+        "曲名:Four Sequence",
+        "时长:2:36"
+      ]
+    },
+    {
+      "file": "bgm/happy-lofi-day.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_happy_lofi_day",
+      "sha256": "0849070b7245682d552c82871581e0063de5fead6611e36ddda568f115d173ff",
+      "source_file": "https://opengameart.org/sites/default/files/rhodes.mp3",
+      "source_sha256": "50e70d0b7b7a2df31c6b6e900f66d77dee3302a0e631849edcc78fe628cf4c3a",
+      "tag": "joyful_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "校园",
+        "放学",
+        "估算 BPM:98",
+        "曲名:happy lofi day",
+        "时长:1:56"
+      ]
+    },
+    {
+      "file": "bgm/lofi-again.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_lofi_again",
+      "sha256": "64db06f5d5647a3fa05f16effd650199f46a90df79a399c699dfd2f5df9351eb",
+      "source_file": "https://opengameart.org/sites/default/files/lofiagain.ogg",
+      "source_sha256": "d3b3410a186d45dadbcf87a8072b5a7f3b3f5a11fe38d9a7e9bdb3f66d5d86fa",
+      "tag": "calm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "日常",
+        "休息",
+        "循环版",
+        "曲名:Lofi again",
+        "时长:1:28"
+      ]
+    },
+    {
+      "file": "bgm/a-cup-of-tea.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_a_cup_of_tea",
+      "sha256": "68dd3f67795522610663ec5a87d9ac577a70702f24c09cbdf7f74029b765d15d",
+      "source_file": "https://opengameart.org/sites/default/files/A%20cup%20of%20tea_0.mp3",
+      "source_sha256": "03f8128bfa193e9fee5f0647f189baeb7adbf2a1f7b0fecf849ad57e6355091c",
+      "tag": "warm_slow",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "慢速",
+        "日常",
+        "茶歇",
+        "估算 BPM:70",
+        "曲名:A Cup of Tea",
+        "时长:2:49"
+      ]
+    },
+    {
+      "file": "bgm/cue.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_cue",
+      "sha256": "441b9775108693ed56018c650b80d2aa279edf70f2e993432112a38bdb897d8b",
+      "source_file": "https://opengameart.org/sites/default/files/Cue_0.mp3",
+      "source_sha256": "c97929e1a7b209d0ce24445d33396e3272b4675f50c3d72dbaa315c0152372a4",
+      "tag": "serious_slow",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "慢速",
+        "夜晚",
+        "沉思",
+        "曲名:Cue",
+        "时长:2:27"
+      ]
+    },
+    {
+      "file": "bgm/bartender.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_bartender",
+      "sha256": "f795f60b19750980a2f89f8bb89fdd953e7bd08fc87166d1410229a17acddc86",
+      "source_file": "https://opengameart.org/sites/default/files/Bartender_0.mp3",
+      "source_sha256": "5cbbbe5058ed31d5a9288529ac7b4c3e16a440aad5a4b603bb8bc90df54708d4",
+      "tag": "calm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "酒吧",
+        "夜晚",
+        "估算 BPM:90",
+        "曲名:Bartender",
+        "时长:4:07"
+      ]
+    },
+    {
+      "file": "bgm/cat-caffe.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_cat_caffe",
+      "sha256": "d2abd6fee51f2554941989c395ab2278a6ffa30368a6745b5685a9fde046dc55",
+      "source_file": "https://opengameart.org/sites/default/files/Cat%20caffe_0.mp3",
+      "source_sha256": "896b036154c439e0790fa821bf4a5a1d208d17954c8db1b10c72a6d053c7d3d9",
+      "tag": "warm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "咖啡厅",
+        "校园",
+        "估算 BPM:95",
+        "曲名:Cat Caffe",
+        "时长:2:13"
+      ]
+    },
+    {
+      "file": "bgm/rainy-forest.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_rainy_forest",
+      "sha256": "196bd63255c7adc8f3757b6ba2a99f001bcffdb2daa720d5402a8982d32d6084",
+      "source_file": "https://opengameart.org/sites/default/files/Rainy%20Forest_0.mp3",
+      "source_sha256": "36dcdeb142c22b691eb8a487520da2d49149e2df4430f65c2f8a44df6d7d2e1a",
+      "tag": "melancholy_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "雨天",
+        "回忆",
+        "估算 BPM:100",
+        "曲名:Rainy Forest",
+        "时长:1:40"
+      ]
+    },
+    {
+      "file": "bgm/countryside.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_countryside",
+      "sha256": "a5c1152ca9636c1ed6e4403cad3aac4c96c650b486115abbbe64d743ce049afb",
+      "source_file": "https://opengameart.org/sites/default/files/Countryside_0.mp3",
+      "source_sha256": "db4ecc6a540b08cfb8cc95c0703ee8616801db9d588f33686f9743f50955e442",
+      "tag": "warm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "郊外",
+        "出游",
+        "估算 BPM:85",
+        "曲名:Countryside",
+        "时长:1:32"
+      ]
+    },
+    {
+      "file": "bgm/oceanside.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_oceanside",
+      "sha256": "2968678cb0a925ee3b5f1e5f4f0577fa98190a599b155d805eeed6ce27af2369",
+      "source_file": "https://opengameart.org/sites/default/files/Oceanside_0.mp3",
+      "source_sha256": "deff92ce46a101ee4ded838de9afcfcb99d6d8f4d227a483a5000d91684d69f6",
+      "tag": "calm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "海边",
+        "假日",
+        "估算 BPM:85",
+        "曲名:Oceanside",
+        "时长:1:43"
+      ]
+    },
+    {
+      "file": "bgm/florist.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_florist",
+      "sha256": "cfa1400920cba3c4b3c678a4e42f4ea6555ef740c05943705cd688f22f030b37",
+      "source_file": "https://opengameart.org/sites/default/files/Florist_0.mp3",
+      "source_sha256": "c68ac934076d05883376badb440d945738b9e075d493e03d4d00e05354945738",
+      "tag": "joyful_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "花店",
+        "日常",
+        "估算 BPM:130",
+        "曲名:Florist",
+        "时长:1:53"
+      ]
+    },
+    {
+      "file": "bgm/morning-rain.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_morning_rain",
+      "sha256": "a1c9eae4668419a75461f04ea489cd139d6ee00a18d8568bcd6c241f211c522c",
+      "source_file": "https://opengameart.org/sites/default/files/Morning%20rain_0.mp3",
+      "source_sha256": "11c9c43be5d3baf5892cd59034ba3c1b690db9a4b986070530597d0afaa12306",
+      "tag": "calm_slow",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "慢速",
+        "雨天",
+        "清晨",
+        "曲名:Morning Rain",
+        "时长:1:04"
+      ]
+    },
+    {
+      "file": "bgm/lofi-hip-hop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_lofi_hip_hop",
+      "sha256": "358823acb5587c82071c3fd665945e3ad5d6c098ae03f492f9bb040089e61ce9",
+      "source_file": "https://opengameart.org/sites/default/files/lofihiphop.ogg",
+      "source_sha256": "8641e8203d0e7dc06db0276b69fc15f59e9f45faf76d2d647bc076a3339c1ef1",
+      "tag": "calm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "嘻哈",
+        "日常",
+        "曲名:lofi hip hop",
+        "时长:2:30"
+      ]
+    },
+    {
+      "file": "bgm/midnight-cruiser.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_midnight_cruiser",
+      "sha256": "f13f726209ff29198d84e4ceecd874967788ce2009b5b9908ce87c40b01521f2",
+      "source_file": "https://opengameart.org/sites/default/files/midnight_cruiser_0.mp3",
+      "source_sha256": "be0285ba239d85c47c6a0de6466123e3fe8dbc4ad4d9419ccd224ab8ea2b54fc",
+      "tag": "tense_mid",
+      "tags": [
+        "现代",
+        "爵士",
+        "中速",
+        "开车",
+        "夜行",
+        "估算 BPM:100",
+        "曲名:Midnight Cruiser",
+        "时长:2:24"
+      ]
+    },
+    {
+      "file": "bgm/mirror-lake.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_mirror_lake",
+      "sha256": "9ec51ace83575655bf413e0e950a674856985b360599fa327319bb2e7493c74f",
+      "source_file": "https://opengameart.org/sites/default/files/Mirror%20Lake.mp3",
+      "source_sha256": "ade18ce500c29cf7f29e64aaf45b7d786b2486c6d8dfd08c4f04bd1f00036f19",
+      "tag": "melancholy_slow",
+      "tags": [
+        "现代",
+        "爵士",
+        "慢速",
+        "怀旧",
+        "失落",
+        "循环版",
+        "曲名:Mirror Lake",
+        "时长:0:49"
+      ]
+    },
+    {
+      "file": "bgm/ooame.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_ooame",
+      "sha256": "c24994d2325c470443f63904b5eaf478441f4cde2f7263f9adff1dea99d26911",
+      "source_file": "https://opengameart.org/sites/default/files/8_bit_ooame_lofi_0.mp3",
+      "source_sha256": "8e3833051c6998c34267d640c035e8de5a58d4a79d2748984b1907fe691c9fc6",
+      "tag": "melancholy_slow",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "慢速",
+        "复古",
+        "雨天",
+        "估算 BPM:85",
+        "曲名:Ooame",
+        "时长:4:14"
+      ]
+    },
+    {
+      "file": "bgm/school-day-rain-sun-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_school_day_rain_sun_loop",
+      "sha256": "0bffbf641871975f1e787330a12e721547d6b167c46c3fd0208fe3d139385b1a",
+      "source_file": "https://opengameart.org/sites/default/files/SchoolDay_0.ogg",
+      "source_sha256": "e74585ec19c97f5eb65ef97e456f1506ea5bfb5892496d29949efc441ed65aac",
+      "tag": "warm_mid",
+      "tags": [
+        "现代",
+        "钢琴",
+        "中速",
+        "校园",
+        "日常",
+        "循环版",
+        "曲名:School Day",
+        "时长:1:25"
+      ]
+    },
+    {
+      "file": "bgm/shinsei.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_shinsei",
+      "sha256": "708189e28b198e2488d910ef3ea160b90b16648031bb15310baba712213e04dd",
+      "source_file": "https://opengameart.org/sites/default/files/cda98e895139.mp3",
+      "source_sha256": "93284bb752103af3d132e6ac213295f09b0869eeaaa543e6f37c9604e6a33f38",
+      "tag": "dawn_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "清晨",
+        "校园",
+        "曲名:Shinsei",
+        "时长:2:14"
+      ]
+    },
+    {
+      "file": "bgm/since-2-am.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_since_2_am",
+      "sha256": "0f71667d3634df7bdffc0255d92f5ca4fcfc0b1055980e56daaa1a1435e5ce35",
+      "source_file": "https://opengameart.org/sites/default/files/since_2_a.m_0.mp3",
+      "source_sha256": "6c7e41041669391c46efa0a7f1f834581d27234ce2f0cb8cb5cb38df6bc3ac1a",
+      "tag": "melancholy_slow",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "慢速",
+        "复古",
+        "深夜",
+        "估算 BPM:80",
+        "曲名:Since 2 A.M.",
+        "时长:4:17"
+      ]
+    },
+    {
+      "file": "bgm/bird-in-hand-night.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_bird_in_hand_night",
+      "sha256": "47d91a97d8e3ab58168e02c0becfa0018bb9167eb7c95f3f2017bb8df474fb9d",
+      "source_file": "https://opengameart.org/sites/default/files/bird_in_hand_night_0.ogg",
+      "source_sha256": "f68ec680f599b340c27a8c96aeed40266e350d9f3150ce511c1a2104dc5b579d",
+      "tag": "warm_slow",
+      "tags": [
+        "现代",
+        "爵士",
+        "慢速",
+        "夜景",
+        "交谈",
+        "曲名:Bird in Hand Night",
+        "时长:3:12"
+      ]
+    },
+    {
+      "file": "bgm/chills.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_chills",
+      "sha256": "98e2afcf606c4c90156cff2b4b613f36e22684b68af5908ef981f967ff5046c4",
+      "source_file": "https://opengameart.org/sites/default/files/01_holiznacc0_-_chills.ogg",
+      "source_sha256": "703501819bf90f1432d64ea7f0c20243fa899c4030b682a420923c112498494a",
+      "tag": "calm_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "都市",
+        "休闲",
+        "曲名:Chills",
+        "时长:2:55"
+      ]
+    },
+    {
+      "file": "bgm/dark-city-0.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_dark_city_0",
+      "sha256": "57ff69ee99ba7f7e5a7b864690df10ae3195e03b6e415fed8321d61467d19020",
+      "source_file": "https://opengameart.org/sites/default/files/darkcity_1.mp3",
+      "source_sha256": "bdc353f5f9961fb499fce07c0d30ae8ea746d74a78e860a500cf2e4d38b60694",
+      "tag": "tense_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "夜晚",
+        "都市",
+        "循环版",
+        "估算 BPM:128",
+        "曲名:Dark City",
+        "时长:2:00"
+      ]
+    },
+    {
+      "file": "bgm/dreaming-of-you.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_dreaming_of_you",
+      "sha256": "b2718bbf5927b5d32d80ac6b622fc2320f419f49ac69641a03360b9cc4a664f1",
+      "source_file": "https://opengameart.org/sites/default/files/Komiku%20-%20It%27s%20time%20for%20adventure%20vol%202%20-%2008%20Dreaming%20of%20you_0.mp3",
+      "source_sha256": "133baafcafbb27768524d852d825144a65c390903f8e56ec86ebd48d0362ae6f",
+      "tag": "melancholy_mid",
+      "tags": [
+        "现代",
+        "抒情",
+        "中速",
+        "怀念",
+        "独白",
+        "曲名:Dreaming of you",
+        "时长:2:51"
+      ]
+    },
+    {
+      "file": "bgm/lofi-hip-hop-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_lofi_hip_hop_loop",
+      "sha256": "c0f05e356721521f315717b41d61dae315c762474f852965ee17fb0ee3514ba9",
+      "source_file": "https://opengameart.org/sites/default/files/LofiLoop_2.ogg",
+      "source_sha256": "e57ba821d4db8d66783ca984a2778ec68d1439e862239ec36407344ef3bd1eab",
+      "tag": "joyful_mid",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "中速",
+        "嘻哈",
+        "放学",
+        "循环版",
+        "曲名:Lofi Hip Hop Loop",
+        "时长:2:08"
+      ]
+    },
+    {
+      "file": "bgm/mixed-feelings.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_mixed_feelings",
+      "sha256": "4b133362a9b2aadedc9b83667f469e91d9c9f7f08e7f541d75bbe8e1eaaacfb0",
+      "source_file": "https://opengameart.org/sites/default/files/mixfeelings.wav",
+      "source_sha256": "837491da8df51bfd1a528d4a3be62ab179b12125445147aaa06c37685c8e73ae",
+      "tag": "warm_slow",
+      "tags": [
+        "现代",
+        "Lo-fi",
+        "慢速",
+        "独白",
+        "交谈",
+        "循环版",
+        "估算 BPM:82",
+        "曲名:Mixed Feelings",
+        "时长:0:46"
+      ]
+    },
+    {
+      "file": "bgm/summer-walk.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_summer_walk",
+      "sha256": "870802f500e73047df382e62589ce20f04f9051c4b8fe1d4143579626d03a720",
+      "source_file": "https://opengameart.org/sites/default/files/lisa.mp3",
+      "source_sha256": "acc352ff7ffdb4abab86e918c87451e5edc4e1ad255f42e626f4d1126c835269",
+      "tag": "joyful_mid",
+      "tags": [
+        "现代",
+        "笛子",
+        "中速",
+        "校园",
+        "散步",
+        "循环版",
+        "估算 BPM:67",
+        "曲名:Summer Walk",
+        "时长:1:54"
+      ]
+    },
+    {
+      "file": "bgm/another-august.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_another_august",
+      "sha256": "7aa40a5b0373c4cb5589d1adcb22e07f5d186b9eccc862c6421c38fd429b6ebb",
+      "source_file": "https://opengameart.org/sites/default/files/013_Another_August_0.mp3",
+      "source_sha256": "6de6e4f770cda4d34db433e4df982deccb6877a8fcc5e32b48eeb57f770dec3b",
+      "tag": "calm_slow",
+      "tags": [
+        "现代",
+        "钢琴",
+        "慢速",
+        "日常",
+        "森林",
+        "估算 BPM:100",
+        "曲名:Another August",
+        "时长:3:27"
+      ]
+    },
+    {
+      "file": "bgm/long-winter.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_city_long_winter",
+      "sha256": "a98fe4a82129e5a9d3ec43aaeef218782b20c9960deec8d63f7afaae57a32e0b",
+      "source_file": "https://opengameart.org/sites/default/files/Long%20Winter_0.mp3",
+      "source_sha256": "b705511637f64263903a4c5124a1161b7fccff4143b89558a1eb902d328f056c",
+      "tag": "melancholy_slow",
+      "tags": [
+        "现代",
+        "氛围",
+        "慢速",
+        "冬日",
+        "孤独",
+        "曲名:Long Winter",
+        "时长:3:57"
+      ]
+    }
+  ],
+  "default_license": {
+    "confirmed_by_user": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "spdx": "CC0-1.0",
+    "terms_note": "Per-track authors and source releases are recorded in licenses."
+  },
+  "library": {
+    "id": "n2s_city",
+    "name": "现代都市与校园"
+  },
+  "licenses": {
+    "n2s_city_a_cup_of_tea": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "A Cup of Tea. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_a_day_in_night_out": {
+      "author": "Tsorthan Grove",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/a-day-in-night-out",
+      "spdx": "CC0-1.0",
+      "terms_note": "A Day In, Night Out. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_acid_detective": {
+      "author": "obscure music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/acid-detective",
+      "spdx": "CC0-1.0",
+      "terms_note": "Acid Detective. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_another_august": {
+      "author": "cynicmusic",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/another-august",
+      "spdx": "CC0-1.0",
+      "terms_note": "Another August. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_barriers": {
+      "author": "Zane Little Music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/barriers",
+      "spdx": "CC0-1.0",
+      "terms_note": "Barriers. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_bartender": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Bartender. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_bird_in_hand_night": {
+      "author": "Fupi",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/bird-in-hand-night",
+      "spdx": "CC0-1.0",
+      "terms_note": "Bird in Hand Night. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_bossa_nova": {
+      "author": "Joth",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/bossa-nova",
+      "spdx": "CC0-1.0",
+      "terms_note": "Bossa Nova. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_cat_caffe": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Cat Caffe. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_chills": {
+      "author": "Holizna",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/chills",
+      "spdx": "CC0-1.0",
+      "terms_note": "Chills. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_countryside": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Countryside. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_cue": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Cue. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_dark_city_0": {
+      "author": "cinameng",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-city-0",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dark City. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_dreaming_of_you": {
+      "author": "Loyalty Freak Music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dreaming-of-you",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dreaming of you. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_florist": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Florist. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_four_sequence": {
+      "author": "Indieteur",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/four-sequence",
+      "spdx": "CC0-1.0",
+      "terms_note": "Four Sequence. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_happy_lofi_day": {
+      "author": "Tarush Singhal",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/happy-lofi-day",
+      "spdx": "CC0-1.0",
+      "terms_note": "happy lofi day. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_lofi_again": {
+      "author": "omfgdude",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-again",
+      "spdx": "CC0-1.0",
+      "terms_note": "Lofi again. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_lofi_hip_hop": {
+      "author": "omfgdude",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-hip-hop",
+      "spdx": "CC0-1.0",
+      "terms_note": "lofi hip hop. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_lofi_hip_hop_loop": {
+      "author": "omfgdude",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-hip-hop-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Lofi Hip Hop Loop. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_long_winter": {
+      "author": "Indieteur",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/long-winter",
+      "spdx": "CC0-1.0",
+      "terms_note": "Long Winter. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_midnight_cruiser": {
+      "author": "Zane Little Music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/midnight-cruiser",
+      "spdx": "CC0-1.0",
+      "terms_note": "Midnight Cruiser. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_mirror_lake": {
+      "author": "Joth",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/mirror-lake",
+      "spdx": "CC0-1.0",
+      "terms_note": "Mirror Lake. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_mixed_feelings": {
+      "author": "StumpyStrust",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/mixed-feelings",
+      "spdx": "CC0-1.0",
+      "terms_note": "Mixed Feelings. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_morning_rain": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Morning Rain. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_oceanside": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Oceanside. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_ooame": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/ooame",
+      "spdx": "CC0-1.0",
+      "terms_note": "Ooame. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_rainy_forest": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/lofi-compilation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Rainy Forest. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_school_day_rain_sun_loop": {
+      "author": "KiluaBoy",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/school-day-rain-sun-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "School Day. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_shinsei": {
+      "author": "obscure music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/shinsei",
+      "spdx": "CC0-1.0",
+      "terms_note": "Shinsei. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_since_2_am": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/since-2-am",
+      "spdx": "CC0-1.0",
+      "terms_note": "Since 2 A.M.. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_city_summer_walk": {
+      "author": "Tarush Singhal",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/summer-walk",
+      "spdx": "CC0-1.0",
+      "terms_note": "Summer Walk. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "locations": [
+    {
+      "description": "当街曲尺形大柜台，备有热水温酒，酒客聚集的公共场所。",
+      "display_name": "鲁镇的酒店",
+      "extensions": {},
+      "id": "loc_luzhendejiudian",
+      "tags": [
+        "indoor"
+      ]
+    }
+  ]
+}

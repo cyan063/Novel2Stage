@@ -1,0 +1,33 @@
+{
+  "positions": [
+    "L3",
+    "L2",
+    "L1",
+    "M",
+    "R1",
+    "R2",
+    "R3",
+    "SL",
+    "SR",
+    "left",
+    "center",
+    "right",
+    "far_left",
+    "far_right",
+    "offscreen_left",
+    "offscreen_right"
+  ],
+  "transitions": [
+    "instant",
+    "slide",
+    "drop",
+    "cut",
+    "fade",
+    "fade_black",
+    "fade_white",
+    "dissolve",
+    "wipe_lr",
+    "wipe_rl"
+  ],
+  "vocab_version": "0.1.0"
+}

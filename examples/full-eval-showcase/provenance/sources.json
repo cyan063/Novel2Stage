@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 1049,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": null,
+        "spdx": "LicenseRef-PublicDomain-CN"
+      },
+      "normalized_sha256": "f7bdf4721c65e69aab3ec1d8d4a3784ca17cc775ccbb501495117e45097a0ead",
+      "normalizer_version": "1",
+      "origin": "full_eval.txt",
+      "paragraph_count": 37,
+      "raw_sha256": "f7bdf4721c65e69aab3ec1d8d4a3784ca17cc775ccbb501495117e45097a0ead",
+      "source_id": "src_0001",
+      "title": "风雪断剑录（全特性评估案例）"
+    }
+  ]
+}

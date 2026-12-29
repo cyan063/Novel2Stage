@@ -1,0 +1,31 @@
+; Engine configuration file.
+; Godot 4.7.2: use D3D12 on Windows after device loss during long Vulkan UI sessions.
+
+config_version=5
+
+[application]
+
+config/name="Novel2Stage Reference Player"
+config/version="0.1.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="disabled"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://ui/native_theme.tres"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.windows="mobile"
+rendering_device/driver.windows="d3d12"
+rendering_device/fallback_to_vulkan.windows=false
+rendering_device/fallback_to_opengl3=true

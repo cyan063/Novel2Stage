@@ -1,0 +1,22 @@
+{
+  "title": "S4Annotations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["segments"],
+  "properties": {
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segment_id", "block_type", "speaker", "self_confidence"],
+        "properties": {
+          "segment_id": {"type": "string"},
+          "block_type": {"enum": ["dialogue", "thought", "narration"]},
+          "speaker": {"type": ["string", "null"]},
+          "self_confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}

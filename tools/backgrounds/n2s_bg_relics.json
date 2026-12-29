@@ -1,0 +1,199 @@
+{
+  "library": {
+    "id": "n2s_bg_relics",
+    "name": "遗迹与战场",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_willyee_fantasy": {
+      "author": "willYEE",
+      "source_url": "https://willyee.itch.io/fantasy-visual-novel-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "奇幻场景，作者披露使用 Krea 2 生成及 Real-ESRGAN 放大。CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · 转码为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "day": {
+      "license_ref": "lic_bg_willyee_fantasy",
+      "source_file": "https://willyee.itch.io/fantasy-visual-novel-backgrounds/file/19552403",
+      "source_sha256": "7a75ba3c4b3b0c8969f3cf929ad4256e90cc76d85a486ef015801fd97d67e47a"
+    },
+    "night": {
+      "license_ref": "lic_bg_willyee_fantasy",
+      "source_file": "https://willyee.itch.io/fantasy-visual-novel-backgrounds/file/19552407",
+      "source_sha256": "3e3f4906aba7644020b7f9db2bec271fd5bf3771ae39f11183d2581b7f0fda62"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/battlefield_aftermath.webp",
+      "kind": "background",
+      "location": "battlefield_aftermath",
+      "tags": [
+        "古战场",
+        "战场",
+        "战场遗址",
+        "战后废墟",
+        "战场废墟"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/21_battlefield_aftermath_day.jpg",
+      "source_sha256": "df4ce49166bc635bdb430f3b315d347405f9ba1c4555b6f5d89aeea4581c8582"
+    },
+    {
+      "file": "bg/battlefield_aftermath_night.webp",
+      "kind": "background",
+      "location": "battlefield_aftermath",
+      "tags": [
+        "古战场",
+        "战场",
+        "战场遗址",
+        "战后废墟",
+        "战场废墟"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/21_battlefield_aftermath_night.jpg",
+      "source_sha256": "e31eea97acdadcfccd2bff02fdf9e6fe57395816a8643715f362dc06a721218c",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/desert_ruins.webp",
+      "kind": "background",
+      "location": "desert_ruins",
+      "tags": [
+        "沙漠遗迹",
+        "沙漠神庙",
+        "沙漠废墟",
+        "大漠遗址",
+        "古代石柱"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/17_desert_ruins_day.jpg",
+      "source_sha256": "aa7ee464e869a340c1ef08bb7c67c5f343da52fca974eb5a1f5bfc3ed4087d63"
+    },
+    {
+      "file": "bg/desert_ruins_night.webp",
+      "kind": "background",
+      "location": "desert_ruins",
+      "tags": [
+        "沙漠遗迹",
+        "沙漠神庙",
+        "沙漠废墟",
+        "大漠遗址",
+        "古代石柱"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/17_desert_ruins_night.jpg",
+      "source_sha256": "479b8f6e3db9a2713a9838182ead9691f0b91c3ed61790116cfe6fa9e74a6e32",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/elven_treehouse_village.webp",
+      "kind": "background",
+      "location": "elven_treehouse_village",
+      "tags": [
+        "精灵树屋",
+        "精灵村",
+        "树屋村落",
+        "树屋",
+        "森林村落"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/24_elven_treehouse_village_day.jpg",
+      "source_sha256": "ffad33a37a2045a9a1002a965a94b95bbd987ce0f62c8b8da779b8af1397e0a6"
+    },
+    {
+      "file": "bg/elven_treehouse_village_night.webp",
+      "kind": "background",
+      "location": "elven_treehouse_village",
+      "tags": [
+        "精灵树屋",
+        "精灵村",
+        "树屋村落",
+        "树屋",
+        "森林村落"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/24_elven_treehouse_village_night.jpg",
+      "source_sha256": "cffda867e9c4c70f6e89166ba7b996bbd1c128775463f1bb93d5e9f66ed054be",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/misty_graveyard.webp",
+      "kind": "background",
+      "location": "misty_graveyard",
+      "tags": [
+        "迷雾墓园",
+        "墓园",
+        "公墓",
+        "墓地",
+        "坟场",
+        "教堂墓地"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/15_misty_graveyard_day.jpg",
+      "source_sha256": "a2a7e0a6a2e195d32eb1730db6e0203f0e896dd58aac8c75464871e8b3f26111"
+    },
+    {
+      "file": "bg/misty_graveyard_night.webp",
+      "kind": "background",
+      "location": "misty_graveyard",
+      "tags": [
+        "迷雾墓园",
+        "墓园",
+        "公墓",
+        "墓地",
+        "坟场",
+        "教堂墓地"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/15_misty_graveyard_night.jpg",
+      "source_sha256": "74ebbc36fd11e84cb08c49303b75e9141ee7ce411f79f4ee322166d983183c35",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/mountain_temple.webp",
+      "kind": "background",
+      "location": "mountain_temple",
+      "tags": [
+        "山巅神殿",
+        "山顶神殿",
+        "云端神殿",
+        "山顶祭坛"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "day",
+      "member": "Fantasy_VN_Backgrounds/12_mountain_temple_day.jpg",
+      "source_sha256": "92ee0759378faeeb9eca52f28a279c5d1dfa07e19527ffaf1ce99b27e1746a59"
+    },
+    {
+      "file": "bg/mountain_temple_night.webp",
+      "kind": "background",
+      "location": "mountain_temple",
+      "tags": [
+        "山巅神殿",
+        "山顶神殿",
+        "云端神殿",
+        "山顶祭坛"
+      ],
+      "license_ref": "lic_bg_willyee_fantasy",
+      "archive": "night",
+      "member": "Fantasy_VN_Backgrounds/12_mountain_temple_night.jpg",
+      "source_sha256": "8fd459b4f8bd6ed10aea52f5fb4253a54b7801c2aed7d43abf5454f42d8a0f7a",
+      "time_of_day": "night"
+    }
+  ]
+}

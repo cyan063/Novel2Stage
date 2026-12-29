@@ -1,0 +1,58 @@
+{
+  "adapters": [
+    {
+      "name": "毛纶、毛宗岗",
+      "role": "adapter"
+    },
+    {
+      "name": "Novel2Stage",
+      "role": "adapter"
+    }
+  ],
+  "authors": [
+    {
+      "name": "罗贯中",
+      "role": "original_author"
+    }
+  ],
+  "created_at": "2026-12-28T09:52:18.366404+00:00",
+  "entry_scene": "sc_0001",
+  "extensions": {
+    "n2s.adaptation_mode": "stage_condensed"
+  },
+  "files": {
+    "assets": "story/assets.json",
+    "chapters": "story/chapters.json",
+    "characters": "story/characters.json",
+    "locations": "story/locations.json",
+    "scenes": "story/scenes/"
+  },
+  "generator": {
+    "name": "n2s",
+    "version": "0.1.0"
+  },
+  "language": "zh-Hans",
+  "package_id": "urn:n2s:b03dae4f-1cf6-5cf0-8268-cc6066a07760",
+  "parent": null,
+  "runtime_requirements": {
+    "reference_player": ">=0.1.0"
+  },
+  "source_license": {
+    "note": "《三国演义》第五回连续节选。公版原作。据 Project Gutenberg #23950 转简，参校维基文库毛本第005回（oldid 7910939），分段、标点与演出编排为本版所作。",
+    "spdx": "LicenseRef-PublicDomain-CN"
+  },
+  "spec_version": "0.1.0",
+  "title": "三国演义 · 温酒斩华雄",
+  "visibility": "public",
+  "vocab_versions": {
+    "actions": "0.1.0",
+    "deliveries": "0.1.0",
+    "effects": "0.1.0",
+    "expressions": "0.1.0",
+    "moods": "0.1.0",
+    "music_tags": "0.1.0",
+    "sfx_tags": "0.1.0",
+    "timelines": "0.1.0",
+    "transitions": "0.1.0"
+  }
+}

@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://n2s_main_scene"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Shader" path="res://shaders/transitions.gdshader" id="2_trans_shader"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="CameraRig" type="Camera2D" parent="Stage"]
+position = Vector2(960, 540)
+
+[node name="BackgroundLayer" type="Node2D" parent="Stage"]
+
+[node name="CharacterLayer" type="Node2D" parent="Stage"]
+
+[node name="ThinkMask" type="ColorRect" parent="Stage"]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.45)
+
+[node name="WeatherLayer" type="Node2D" parent="Stage"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="Panel" parent="UI"]
+offset_left = 48.0
+offset_top = 800.0
+offset_right = 1872.0
+offset_bottom = 1044.0
+
+[node name="CenterTextOverlay" type="Label" parent="UI"]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Backlog" type="Panel" parent="UI"]
+visible = false
+offset_left = 200.0
+offset_top = 100.0
+offset_right = 1720.0
+offset_bottom = 980.0
+
+[node name="OverlayFX" type="ColorRect" parent="UI"]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(1, 1, 1, 0)

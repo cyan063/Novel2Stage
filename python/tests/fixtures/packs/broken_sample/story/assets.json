@@ -1,0 +1,23 @@
+{
+  "assets": [
+    {
+      "file": "assets/missing.png",
+      "id": "bg.missing",
+      "kind": "background",
+      "license_ref": "lic_missing",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

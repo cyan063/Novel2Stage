@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "xuanzhi_light",
+  "name": "宣纸朱砂",
+  "version": "2.0.0",
+  "author": "Novel2Stage",
+  "license": "Apache-2.0",
+  "description": "宣纸浅色、朱砂强调、印章式继续提示与书签式选项，适合文人、古典题材。",
+  "scope": "both",
+  "appearance": "light",
+  "colors": {
+    "bg_primary": "#F4EFE6",
+    "bg_panel": "#FAF7F0",
+    "bg_elevated": "#EAE2D3",
+    "text_primary": "#2B2623",
+    "text_muted": "#60574F",
+    "accent": "#8C3A2B",
+    "accent_hover": "#A84A38",
+    "border": "#CFC4B0",
+    "dialogue_bg": "#FAF6EDEE",
+    "seal": "#B8322A",
+    "overlay": "#2B262399",
+    "shadow": "#2B262333",
+    "success": "#3C674B",
+    "warning": "#79521F",
+    "danger": "#A43028",
+    "info": "#345E79"
+  },
+  "metrics": {
+    "corner_radius": 4,
+    "shadow_size": 8,
+    "dialogue_opacity": 0.94,
+    "font_size_dialogue": 28
+  },
+  "layout": {
+    "name_plate_style": "side",
+    "choice_layout": "bookmarks",
+    "continue_indicator": "seal",
+    "hud_style": "text",
+    "border_style": "double",
+    "panel_texture": "paper",
+    "vignette": 0.18,
+    "grain": 0.06
+  },
+  "assets": {
+    "preview": "preview.png"
+  },
+  "fonts": {
+    "body": "builtin:serif",
+    "title": "builtin:serif",
+    "name": "builtin:serif"
+  },
+  "components": {
+    "button.primary": {
+      "radius": 2
+    },
+    "chip": {
+      "radius": 3
+    },
+    "modal": {
+      "radius": 6,
+      "shadow_size": 10
+    }
+  }
+}

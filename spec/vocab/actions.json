@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "none",
+    "nod",
+    "shake_head",
+    "bow",
+    "step_forward",
+    "step_back",
+    "turn_away",
+    "tremble",
+    "jump",
+    "fall",
+    "give",
+    "take",
+    "sit",
+    "stand",
+    "look",
+    "enter",
+    "rush_in",
+    "leave",
+    "flee"
+  ],
+  "vocab_version": "0.1.0"
+}

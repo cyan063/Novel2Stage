@@ -1,0 +1,1230 @@
+{
+  "assets": [
+    {
+      "file": "bgm/forget-me-not.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_forget_me_not",
+      "sha256": "d4bf8e9eaf7e209d8fc61174c668f05fd74af313c405ea7e7cc9dfdd11d81bac",
+      "source_file": "https://opengameart.org/sites/default/files/forget_me_not_in_f_major_looped.ogg",
+      "tag": "calm_slow",
+      "tags": [
+        "钢琴",
+        "日常",
+        "慢速",
+        "文学",
+        "回忆",
+        "循环版",
+        "warm",
+        "曲名:Forget Me Not",
+        "时长:2:04"
+      ]
+    },
+    {
+      "file": "bgm/chill-lofi.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_chill_lofi",
+      "sha256": "50e6240ba9dbf67314124e10441f3850bf93324406b5f0ae252d408fbaf5f54e",
+      "source_file": "https://opengameart.org/sites/default/files/chilllofir-loop.ogg",
+      "tag": "calm_mid",
+      "tags": [
+        "Lo-fi",
+        "现代",
+        "中速",
+        "日常",
+        "校园",
+        "循环版",
+        "估算 BPM:105",
+        "曲名:Chill lofi inspired (loop edit)",
+        "时长:1:37"
+      ]
+    },
+    {
+      "file": "bgm/bards-tale.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_bards_tale",
+      "sha256": "9124782f5b1a73d847e3ff508a0d2f8f8a9252c35c1e816262f571f84f100dec",
+      "source_file": "https://opengameart.org/sites/default/files/Loop_The_Bards_Tale.wav",
+      "tag": "warm_slow",
+      "tags": [
+        "民谣",
+        "奇幻",
+        "慢速",
+        "叙旧",
+        "中世纪",
+        "循环版",
+        "估算 BPM:109",
+        "曲名:The Bard's Tale",
+        "时长:0:58"
+      ]
+    },
+    {
+      "file": "bgm/old-tower-inn.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_old_tower_inn",
+      "sha256": "2aa54230dc382bc354d95b2f4148335d0485d9a62739102f3dcce21bd071d82f",
+      "source_file": "https://opengameart.org/sites/default/files/Loop_The_Old_Tower_Inn.wav",
+      "tag": "warm_mid",
+      "tags": [
+        "民谣",
+        "奇幻",
+        "中速",
+        "客栈",
+        "中世纪",
+        "循环版",
+        "估算 BPM:86",
+        "曲名:The Old Tower Inn",
+        "时长:0:50"
+      ]
+    },
+    {
+      "file": "bgm/medieval-defeat.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_medieval_defeat",
+      "sha256": "2053d6840174b1bf12a7c849006fcd1e35c3aa1ac645c0109e29187d59d03fa1",
+      "source_file": "https://opengameart.org/sites/default/files/defeat.wav",
+      "tag": "melancholy_slow",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "慢速",
+        "失落",
+        "中世纪",
+        "估算 BPM:86",
+        "曲名:Medieval: Defeat Theme",
+        "时长:0:45"
+      ]
+    },
+    {
+      "file": "bgm/the-sad-battle.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_the_sad_battle",
+      "sha256": "acb578c3705f9669943663e68ec90c88217dd627c79ce96d0c52a08e1a596e9f",
+      "source_file": "https://opengameart.org/sites/default/files/the_sad_battle.wav",
+      "tag": "melancholy_mid",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "中速",
+        "悲壮",
+        "战斗",
+        "曲名:The Sad Battle",
+        "时长:1:35"
+      ]
+    },
+    {
+      "file": "bgm/dungeon-of-qetzyl.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_dungeon_of_qetzyl",
+      "sha256": "fc6afbaf8f29dcc94cfdf217b0d1f6aef82f85a5f0a36e4c955065d9e7254ef7",
+      "source_file": "https://opengameart.org/sites/default/files/11_-_dungeon_of_qetzyl_0.ogg",
+      "tag": "tense_slow",
+      "tags": [
+        "氛围",
+        "悬疑",
+        "慢速",
+        "潜行",
+        "地牢",
+        "曲名:Dungeon of Qetzyl",
+        "时长:3:02"
+      ]
+    },
+    {
+      "file": "bgm/elf-in-the-dark-world.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_elf_in_the_dark_world",
+      "sha256": "64a7397b49a8cf5f3ddd6d3248f3127698352b1df868433389e63646785355b5",
+      "source_file": "https://opengameart.org/sites/default/files/07_-_youthful_elf_in_the_dark_world.ogg",
+      "tag": "tense_mid",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "中速",
+        "对峙",
+        "暗色",
+        "估算 BPM:60",
+        "曲名:Youthful Elf in the Dark World",
+        "时长:1:12"
+      ]
+    },
+    {
+      "file": "bgm/tower-of-the-vampire.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_tower_of_the_vampire",
+      "sha256": "6b640524c838090bdd06ced1ade1a848a2526158befe454b20e715a57d76635c",
+      "source_file": "https://opengameart.org/sites/default/files/05_-_tower_of_the_vampire.ogg",
+      "tag": "danger_mid",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "中速",
+        "危机",
+        "暗色",
+        "曲名:Tower of the Vampire",
+        "时长:2:34"
+      ]
+    },
+    {
+      "file": "bgm/medieval-battle.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_medieval_battle",
+      "sha256": "89c174cc8dc313c75b3859b84f6305c64379e9d603e3332cae0befdf72440ad0",
+      "source_file": "https://opengameart.org/sites/default/files/battle_1.wav",
+      "tag": "danger_fast",
+      "tags": [
+        "打击乐",
+        "奇幻",
+        "快速",
+        "战斗",
+        "中世纪",
+        "tense_fast",
+        "估算 BPM:105",
+        "曲名:Medieval: Battle",
+        "时长:1:19"
+      ]
+    },
+    {
+      "file": "bgm/poison-the-sultan.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_poison_the_sultan",
+      "sha256": "14a748e86d257941185cf396c3c36035ac9cb297deeb690ea197c28cea139a14",
+      "source_file": "https://opengameart.org/sites/default/files/08_-_poison_the_sultan_with_saltpeter_slower_world_version.ogg",
+      "tag": "serious_mid",
+      "tags": [
+        "世界音乐",
+        "异域",
+        "中速",
+        "密谈",
+        "估算 BPM:67",
+        "曲名:Poison the Sultan with Saltpeter (slower)",
+        "时长:1:17"
+      ]
+    },
+    {
+      "file": "bgm/prologue-theme.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_prologue_theme",
+      "sha256": "c78875eb9faf4c9be598fc123975bba0a468a5057fbcb646c432063329470e31",
+      "source_file": "https://opengameart.org/sites/default/files/Prologue%20Theme.zip",
+      "tag": "solemn_slow",
+      "tags": [
+        "管弦",
+        "文学",
+        "慢速",
+        "肃穆",
+        "序幕",
+        "估算 BPM:76",
+        "曲名:Prologue Theme",
+        "时长:1:22"
+      ]
+    },
+    {
+      "file": "bgm/medieval-rejoicing.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_medieval_rejoicing",
+      "sha256": "9a82c975d3dcfa9b83d7f7f5b44532c4da58c7c5ebe307407b49156500c92377",
+      "source_file": "https://opengameart.org/sites/default/files/Loop_Rejoicing.wav",
+      "tag": "joyful_mid",
+      "tags": [
+        "民谣",
+        "奇幻",
+        "中速",
+        "庆祝",
+        "中世纪",
+        "估算 BPM:69",
+        "曲名:Medieval: Rejoicing",
+        "时长:0:42"
+      ]
+    },
+    {
+      "file": "bgm/childrens-march.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_childrens_march",
+      "sha256": "ae50efe412a9cb216272c1117a2964a23da4535d621f0f13e91a08f8f536b863",
+      "source_file": "https://opengameart.org/sites/default/files/childrens_march_theme.zip",
+      "tag": "comic_mid",
+      "tags": [
+        "进行曲",
+        "管弦",
+        "中速",
+        "喜剧",
+        "童趣",
+        "估算 BPM:90",
+        "曲名:Children's March Theme",
+        "时长:1:04"
+      ]
+    },
+    {
+      "file": "bgm/wacky-idlings.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_wacky_idlings",
+      "sha256": "411a54e1f0b30c8480d4d4e3ea079d7336b682128ee8609a9beae92118e78d22",
+      "source_file": "https://opengameart.org/sites/default/files/wackyidlings_0.ogg",
+      "tag": "quirky_mid",
+      "tags": [
+        "电子",
+        "复古",
+        "中速",
+        "诙谐",
+        "comic_fast",
+        "估算 BPM:88",
+        "曲名:Wacky Idlings",
+        "时长:0:16"
+      ]
+    },
+    {
+      "file": "bgm/ninja-dream.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_ninja_dream",
+      "sha256": "5e55ba6528993407c22c4a874c3ce5c635c568683346cd51fe4aa1507aa941ad",
+      "source_file": "https://raw.githubusercontent.com/pixel-boy/NinjaAdventure/main/audio/music/theme_dream.ogg",
+      "tag": "mysterious_slow",
+      "tags": [
+        "复古",
+        "电子",
+        "慢速",
+        "梦境",
+        "估算 BPM:105",
+        "科幻",
+        "曲名:Ninja Adventure: Dream",
+        "时长:1:36"
+      ]
+    },
+    {
+      "file": "bgm/elf-seeking-adventure.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_elf_seeking_adventure",
+      "sha256": "df0c34217060692e499e9d1dd9a98e601db1787cfc051af89a555a47d23f5dfd",
+      "source_file": "https://opengameart.org/sites/default/files/04_-_youthful_elf_seeking_adventure.ogg",
+      "tag": "legend_mid",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "中速",
+        "冒险",
+        "hope_fast",
+        "估算 BPM:70",
+        "曲名:Youthful Elf Seeking Adventure",
+        "时长:1:50"
+      ]
+    },
+    {
+      "file": "bgm/ali-khans-palace.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_ali_khans_palace",
+      "sha256": "44d65c350582682f0c9a84adbc2bd63e26a9e5145811936583d9536292ffe20e",
+      "source_file": "https://opengameart.org/sites/default/files/ali%20khan%27s%20palace%20v3_1.ogg",
+      "tag": "ancient_slow",
+      "tags": [
+        "世界音乐",
+        "异域",
+        "慢速",
+        "宫殿",
+        "估算 BPM:111",
+        "曲名:Ali Khan's Palace",
+        "时长:3:09"
+      ]
+    },
+    {
+      "file": "bgm/samurai-and-ninja.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_samurai_and_ninja",
+      "sha256": "39ce04f3d7004a8db327d59e53ee08e65c0fe021d92a7503d91e9aecaef9b5a6",
+      "source_file": "https://opengameart.org/sites/default/files/06_-_samurai_eats_ninja_for_breakfast.ogg",
+      "tag": "ancient_mid",
+      "tags": [
+        "东亚",
+        "日式",
+        "中速",
+        "行旅",
+        "估算 BPM:60",
+        "曲名:Samurai Eats Ninja for Breakfast",
+        "时长:0:48"
+      ]
+    },
+    {
+      "file": "bgm/medieval-victory.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_medieval_victory",
+      "sha256": "c632e25c8fb6f9c99dbeaa31acc676a39d4c6172c5e4ce5f409d1dbde7166c2c",
+      "source_file": "https://opengameart.org/sites/default/files/victory.wav",
+      "tag": "hope_mid",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "中速",
+        "胜利",
+        "中世纪",
+        "估算 BPM:140",
+        "曲名:Medieval: Victory Theme",
+        "时长:0:32"
+      ]
+    },
+    {
+      "file": "bgm/medieval-exploration.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_music_medieval_exploration",
+      "sha256": "e0ce9d661cab55ea5932f0ace6d9b73275d791120c656dcb5f82af996f091828",
+      "source_file": "https://opengameart.org/sites/default/files/Exploration_0.mp3",
+      "tag": "dawn_slow",
+      "tags": [
+        "管弦",
+        "奇幻",
+        "慢速",
+        "启程",
+        "中世纪",
+        "calm",
+        "曲名:Medieval: Exploration",
+        "时长:3:56"
+      ]
+    },
+    {
+      "file": "bgm/snowfall.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_snowfall",
+      "sha256": "a0e302d99b59e69bea03a4d1927e0e29e4337b431f5c1557f7254b2048feeabd",
+      "source_file": "https://opengameart.org/sites/default/files/Snowfall%20%28Looped%20ver.%29_0.ogg",
+      "source_sha256": "803113b1ee1c9b9ee638b1b1ffd9553fa973759595c12c452bd9090bb58e4651",
+      "tag": "calm_slow",
+      "tags": [
+        "钢琴",
+        "文学",
+        "慢速",
+        "冬日",
+        "无缝循环",
+        "估算 BPM:81",
+        "曲名:Snowfall",
+        "时长:0:50"
+      ]
+    },
+    {
+      "file": "bgm/jrpg-piano.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_jrpg_piano",
+      "sha256": "3a488da365572dcf883ce8ec276f6d728f52a5fb295ea02316d0406e48199e2b",
+      "source_file": "https://opengameart.org/sites/default/files/JRPG%20Piano.mp3",
+      "source_sha256": "87a99f62e901b8365f1b868cd53bc015d2bf9f887e4c8a89a4fad11a36a62c16",
+      "tag": "calm_slow",
+      "tags": [
+        "钢琴",
+        "文学",
+        "慢速",
+        "独白",
+        "循环版",
+        "曲名:JRPG Piano",
+        "时长:0:25"
+      ]
+    },
+    {
+      "file": "bgm/contemplation-0.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_contemplation_0",
+      "sha256": "d984c2a1de65e2425fc915967ac468a95303924a00873849457623ab16b02227",
+      "source_file": "https://opengameart.org/sites/default/files/Contemplation.mp3",
+      "source_sha256": "283962d3a975c93613c46cda30c9f0816176ae3e2899f961591a49e2d41b4bf3",
+      "tag": "calm_slow",
+      "tags": [
+        "氛围",
+        "文学",
+        "慢速",
+        "沉思",
+        "循环版",
+        "科幻",
+        "悬疑",
+        "曲名:Contemplation",
+        "时长:2:00"
+      ]
+    },
+    {
+      "file": "bgm/sadness.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_sadness",
+      "sha256": "bbf7599053d59c4547e8034b924edd40635f8129c9dddad193d0d86266c0dabd",
+      "source_file": "https://opengameart.org/sites/default/files/Sadness_0.ogg",
+      "source_sha256": "1a981931dbb0301563fe791c2dff909ad722ce29f9537e00c04f7afa677e3f0c",
+      "tag": "melancholy_slow",
+      "tags": [
+        "钢琴",
+        "文学",
+        "慢速",
+        "离别",
+        "无缝循环",
+        "曲名:Sadness",
+        "时长:0:25"
+      ]
+    },
+    {
+      "file": "bgm/emotional-piano-solo.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_emotional_piano_solo",
+      "sha256": "d2a32462f11e3fee22edc767b6743dd16c2f3bcf769c1739d95a2bb4c5266034",
+      "source_file": "https://opengameart.org/sites/default/files/emotional_piano_solo_0.ogg",
+      "source_sha256": "78fd14ad3cb28e9f9f608f15efa1eeaceefde2f045db189b8d18d971d3f22c58",
+      "tag": "melancholy_slow",
+      "tags": [
+        "钢琴",
+        "文学",
+        "慢速",
+        "回忆",
+        "估算 BPM:100",
+        "曲名:Emotional Piano",
+        "时长:1:17"
+      ]
+    },
+    {
+      "file": "bgm/sad-scene-music-what-is-left.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_sad_scene_music_what_is_left",
+      "sha256": "d1a7114f9ae8fbc790520cd1e911c60e36407135b5c144c78d7ffcedc97206cc",
+      "source_file": "https://opengameart.org/sites/default/files/WhatIsLeft_0.mp3",
+      "source_sha256": "9d6c50267d3bded1f0c8c713ba955b32350c60ba7cce589ee67423e52ef4d953",
+      "tag": "melancholy_slow",
+      "tags": [
+        "抒情",
+        "文学",
+        "慢速",
+        "失落",
+        "曲名:Sad Scene Music (What is Left)",
+        "时长:2:12"
+      ]
+    },
+    {
+      "file": "bgm/small-things.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_small_things",
+      "sha256": "dac277f0036718068edcd7bf0da284e55b17216a6808be4ddd816c0fd47cd193",
+      "source_file": "https://opengameart.org/sites/default/files/small%20things.ogg",
+      "source_sha256": "56f2134add7598cf6cc29876338e893b959b4e8304db215b5f7484190e47b4a2",
+      "tag": "melancholy_mid",
+      "tags": [
+        "抒情",
+        "文学",
+        "中速",
+        "往事",
+        "曲名:Small Things",
+        "时长:1:04"
+      ]
+    },
+    {
+      "file": "bgm/jrpg2-piano.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_jrpg2_piano",
+      "sha256": "b8de67f30a6812d1691b6a39356c5bfdb416433ce54aaec76479850e151e0ae8",
+      "source_file": "https://opengameart.org/sites/default/files/JRPG2%20Piano.mp3",
+      "source_sha256": "00deeedf5970d8ca6e6ea7033adbfae9f770476efa0df52a70d1625902985eca",
+      "tag": "warm_slow",
+      "tags": [
+        "钢琴",
+        "文学",
+        "慢速",
+        "叙旧",
+        "循环版",
+        "曲名:JRPG2 Piano",
+        "时长:0:32"
+      ]
+    },
+    {
+      "file": "bgm/in-the-middle-of-nowhere.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_in_the_middle_of_nowhere",
+      "sha256": "c7605cd10bf2517b7745ebbaa5195313e19dfdcc9ea28877ef28c6dc0de82190",
+      "source_file": "https://opengameart.org/sites/default/files/unknown_space_bassed_0.mp3",
+      "source_sha256": "ac1ab0b12fb897e27fe96b35327c5d394c4ca1c116e4ff7fbc3c616aebf7836a",
+      "tag": "warm_slow",
+      "tags": [
+        "吉他",
+        "现代",
+        "慢速",
+        "日常",
+        "估算 BPM:100",
+        "曲名:In the middle of nowhere",
+        "时长:1:36"
+      ]
+    },
+    {
+      "file": "bgm/eye-of-the-storm.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_eye_of_the_storm",
+      "sha256": "634a7ec24a767d97a0948527fa246135dadf57fee6532094730da33238135837",
+      "source_file": "https://opengameart.org/sites/default/files/Eye%20of%20the%20Storm.mp3",
+      "source_sha256": "3f25710090659287e3f184a2968af8c965b1480eb6d7665b0a0c43866eb8af85",
+      "tag": "warm_slow",
+      "tags": [
+        "抒情",
+        "文学",
+        "慢速",
+        "回忆",
+        "循环版",
+        "估算 BPM:83",
+        "曲名:Eye of the Storm",
+        "时长:0:46"
+      ]
+    },
+    {
+      "file": "bgm/beautiful-forest-orchestra.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_beautiful_forest_orchestra",
+      "sha256": "33a3be77dabbe952a9aee7d1cb04af2ebe61c8df07c677043c82d6fcb5bf42fe",
+      "source_file": "https://opengameart.org/sites/default/files/beautiful_forest_16bit_44.1khz_1.ogg",
+      "source_sha256": "affee8ea651ac18b5def59388049406c95e271ef2fc223097605a17527175644",
+      "tag": "dawn_mid",
+      "tags": [
+        "管弦",
+        "古风",
+        "中速",
+        "森林",
+        "估算 BPM:86",
+        "ancient",
+        "legend",
+        "曲名:Beautiful Forest [Orchestra]",
+        "时长:1:10"
+      ]
+    },
+    {
+      "file": "bgm/blue-meadow-in-green-sky.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_blue_meadow_in_green_sky",
+      "sha256": "771a24b9e471a34a5ee2f6d6e943cf013aaadd984a9724ecf15072efcf6d5a5e",
+      "source_file": "https://opengameart.org/sites/default/files/BMGS_0.ogg",
+      "source_sha256": "efc340c14f5f5e74933efd90bbe1a6089a09551f7e8014bbe28d995e7d112355",
+      "tag": "joyful_mid",
+      "tags": [
+        "田野",
+        "田园",
+        "中速",
+        "漫步",
+        "循环版",
+        "估算 BPM:91",
+        "dawn",
+        "曲名:Blue Meadow In Green Sky",
+        "时长:1:06"
+      ]
+    },
+    {
+      "file": "bgm/feel-good-island.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_feel_good_island",
+      "sha256": "2e1949a84fe05fb2f89b604601891a2d0c6c1b8bb428b6275388edd2c5788291",
+      "source_file": "https://opengameart.org/sites/default/files/island_0.ogg",
+      "source_sha256": "e8e5a246faa95cdb7bb86fa7c62edfc4636749cabe83d158f43bd62c366cdc9d",
+      "tag": "comic_mid",
+      "tags": [
+        "钢琴",
+        "轻松",
+        "中速",
+        "俏皮",
+        "quirky",
+        "曲名:Feel good island",
+        "时长:1:53"
+      ]
+    },
+    {
+      "file": "bgm/haunting-piano.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_haunting_piano",
+      "sha256": "d5410222b247acfaf9af957eaa1210407f19db5487bc34a384a3d6dedda55d16",
+      "source_file": "https://opengameart.org/sites/default/files/haunting%20piano_0.mp3",
+      "source_sha256": "54721bfb4515ac0d50eb6f29e9176aff58e19f900b52b7cdd52dd422177e7685",
+      "tag": "tense_slow",
+      "tags": [
+        "钢琴",
+        "悬疑",
+        "慢速",
+        "不安",
+        "估算 BPM:76",
+        "曲名:Haunting piano",
+        "时长:0:58"
+      ]
+    },
+    {
+      "file": "bgm/unsolved-investigation.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_unsolved_investigation",
+      "sha256": "d24cb2cbc4b1f7c6075e473553c1e2e65d025d2edf758349ee674e5b9f6c3c23",
+      "source_file": "https://opengameart.org/sites/default/files/Unsolved-Investigation-isaiah658_0.ogg",
+      "source_sha256": "2877e423ff90cb99b3082840e66cf79d69a809708466c6f27c750c0e1ce2a912",
+      "tag": "tense_mid",
+      "tags": [
+        "管弦",
+        "悬疑",
+        "中速",
+        "调查",
+        "无缝循环",
+        "估算 BPM:120",
+        "mysterious",
+        "曲名:Unsolved Investigation",
+        "时长:0:48"
+      ]
+    },
+    {
+      "file": "bgm/insistent-background-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_insistent_background_loop",
+      "sha256": "1813cf619d263187c5510cd49628319563e5c008831e0a2264f789b34e445e1a",
+      "source_file": "https://opengameart.org/sites/default/files/Insistent.ogg",
+      "source_sha256": "c5e0eccb09379301c56e95c6b6586e842be0ef363938b8d1062518280da99cfb",
+      "tag": "tense_mid",
+      "tags": [
+        "氛围",
+        "悬疑",
+        "中速",
+        "逼近",
+        "循环版",
+        "科幻",
+        "danger_mid",
+        "曲名:Insistent: background loop",
+        "时长:2:09"
+      ]
+    },
+    {
+      "file": "bgm/suspense.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_suspense",
+      "sha256": "77f22f3b565bc368abeb92530d3cddfad67e13bf314e1b862efde9ce5675fa00",
+      "source_file": "https://opengameart.org/sites/default/files/suspense_0.ogg",
+      "source_sha256": "1b75b3eebb4a526cd7c337dc41aa5ca39d4dc0f44890a3a6c969e8edc205b8cf",
+      "tag": "tense_mid",
+      "tags": [
+        "悬念",
+        "武侠",
+        "中速",
+        "等待",
+        "估算 BPM:143",
+        "曲名:Suspense",
+        "时长:0:27"
+      ]
+    },
+    {
+      "file": "bgm/panic-mode.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_panic_mode",
+      "sha256": "08f32634576bcc20dd21dc6c8c82a26858c6fde3f6157f5db40d7ad71ab783f8",
+      "source_file": "https://opengameart.org/sites/default/files/panic.ogg",
+      "source_sha256": "d94b9ea99f26e15d031b8632951dec0c3ef203dade26e1e8bde43201df14be2a",
+      "tag": "tense_fast",
+      "tags": [
+        "悬疑",
+        "追逐",
+        "快速",
+        "危机",
+        "循环版",
+        "danger_fast",
+        "曲名:Panic mode",
+        "时长:0:24"
+      ]
+    },
+    {
+      "file": "bgm/mysterious-ambience-song21.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_mysterious_ambience_song21",
+      "sha256": "1793f686901f97af94f7e793dbab083be65dec90ab86014a8b789dd1d7bb1e82",
+      "source_file": "https://opengameart.org/sites/default/files/song21_0.mp3",
+      "source_sha256": "9b83b4c7e86ade6aeeffa71e2d928c3d84be30802c239151eaae7365f12d9151",
+      "tag": "mysterious_slow",
+      "tags": [
+        "钢琴",
+        "悬疑",
+        "慢速",
+        "探索",
+        "估算 BPM:100",
+        "曲名:Mysterious Ambience (song21)",
+        "时长:0:43"
+      ]
+    },
+    {
+      "file": "bgm/emotional-piano-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_emotional_piano_loop",
+      "sha256": "4237ca72140ae39e38f0729a7bfe87e622f14ee2e7343a8ca540868c6e9667ea",
+      "source_file": "https://opengameart.org/sites/default/files/Piano%20Loop.wav",
+      "source_sha256": "6280cf2a20c9d941ddb012656143c53044f32bed54c2a0d1411a3fdfbbbcad6d",
+      "tag": "serious_mid",
+      "tags": [
+        "钢琴",
+        "文学",
+        "中速",
+        "决断",
+        "循环版",
+        "bpm:138",
+        "solemn",
+        "曲名:Emotional piano loop",
+        "时长:0:28"
+      ]
+    },
+    {
+      "file": "bgm/bittersweet.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_bittersweet",
+      "sha256": "d3c93f1bfd0e37c7f0c89fb3658b773663a7415d9f0f864c9f14cc1b1f234a47",
+      "source_file": "https://opengameart.org/sites/default/files/bittersweet_0.mp3",
+      "source_sha256": "977117457cf96abb7ec42dc8c1ab54da82d118ac8b922a59f2ada6bd7fcd0327",
+      "tag": "solemn_slow",
+      "tags": [
+        "弦乐",
+        "文学",
+        "慢速",
+        "哀悼",
+        "估算 BPM:100",
+        "曲名:Bittersweet",
+        "时长:0:34"
+      ]
+    },
+    {
+      "file": "bgm/prepare-your-swords.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_prepare_your_swords",
+      "sha256": "8e4911d47da8b6a2690777ba022d326e6295ce83342ca3bc37750c2b9349cb6a",
+      "source_file": "https://opengameart.org/sites/default/files/prepare_your_swords_0.ogg",
+      "source_sha256": "d0d2bc4a0a871b92d0c7b3af1e58da7162dbddff110d04cea51aaa72e1cd53c3",
+      "tag": "serious_slow",
+      "tags": [
+        "管弦",
+        "武侠",
+        "慢速",
+        "备战",
+        "估算 BPM:60",
+        "曲名:\"Prepare your swords\"",
+        "时长:1:28"
+      ]
+    },
+    {
+      "file": "bgm/vampires-piano.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_vampires_piano",
+      "sha256": "40b2fc9e6f934a08acaf624e1046087bb03474ec477c1117393a0c7a80e5a9a2",
+      "source_file": "https://opengameart.org/sites/default/files/vampires_piano_6.mp3",
+      "source_sha256": "d4f8a4a39bc5557a199c6f39b8924a30cd270f8d4e3eb060d12a05246d892cbc",
+      "tag": "melancholy_slow",
+      "tags": [
+        "钢琴",
+        "奇幻",
+        "慢速",
+        "暗夜",
+        "循环版",
+        "估算 BPM:72",
+        "曲名:Vampire's Piano",
+        "时长:1:29"
+      ]
+    },
+    {
+      "file": "bgm/fairies-talking.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_fairies_talking",
+      "sha256": "4bc233f933499ecbade8e02d82c6ea62e7da31af867a175c0bfce410373a8482",
+      "source_file": "https://opengameart.org/sites/default/files/FairiesTalking.ogg",
+      "source_sha256": "309ad4dce53f52293bb054396e747ac775deda194564931b0444ec87106ed3fc",
+      "tag": "mysterious_mid",
+      "tags": [
+        "奇幻",
+        "梦境",
+        "中速",
+        "循环版",
+        "曲名:Fairies Talking",
+        "时长:1:50"
+      ]
+    },
+    {
+      "file": "bgm/the-hope.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_the_hope",
+      "sha256": "8f4b4029749af512c6fc1ff58a4e86bf467ee66eb21268bffcec278b7082d2af",
+      "source_file": "https://opengameart.org/sites/default/files/Hope.mp3",
+      "source_sha256": "70317acdb8c778cfb668541b3e0338566961015d648104112ae8b533103d8150",
+      "tag": "hope_mid",
+      "tags": [
+        "管弦",
+        "向往",
+        "中速",
+        "转机",
+        "legend",
+        "曲名:The Hope",
+        "时长:3:39"
+      ]
+    },
+    {
+      "file": "bgm/wintery-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_wintery_loop",
+      "sha256": "119994bf59e62f1c359a0ff14dbf4954db8f8978c56805f0d4663ea0e6e737d9",
+      "source_file": "https://opengameart.org/sites/default/files/wintery%20loop.wav",
+      "source_sha256": "2abe80e3b68c4bd27ce33998ce1daf208564579bf4a1f91435d64d5b4403a670",
+      "tag": "calm_mid",
+      "tags": [
+        "轻音乐",
+        "日常",
+        "中速",
+        "冬日",
+        "循环版",
+        "估算 BPM:130",
+        "warm",
+        "曲名:Wintery loop",
+        "时长:0:44"
+      ]
+    },
+    {
+      "file": "bgm/bleeding-out.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_story_music_bleeding_out",
+      "sha256": "37dac174d917f840c0759d30a01025142e43925398dfd16ebbc187d566e7402a",
+      "source_file": "https://opengameart.org/sites/default/files/bleeding_out2_2.ogg",
+      "source_sha256": "0a2f7b07e01e5bd681ef760cb12217f55c3ed785c982c4e6abef956658debbd7",
+      "tag": "danger_slow",
+      "tags": [
+        "小提琴",
+        "危机",
+        "慢速",
+        "诀别",
+        "估算 BPM:79",
+        "曲名:Bleeding out",
+        "时长:2:39"
+      ]
+    }
+  ],
+  "default_license": {
+    "confirmed_by_user": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "spdx": "CC0-1.0",
+    "terms_note": "Per-track authors and source releases are recorded in licenses."
+  },
+  "library": {
+    "id": "n2s_story_music",
+    "name": "通用剧情配乐"
+  },
+  "licenses": {
+    "n2s_music_ali_khans_palace": {
+      "author": "Spring Spring",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/ali-khans-palace",
+      "spdx": "CC0-1.0",
+      "terms_note": "Ali Khan's Palace. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_bards_tale": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-the-bards-tale",
+      "spdx": "CC0-1.0",
+      "terms_note": "The Bard's Tale. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_childrens_march": {
+      "author": "Cleyton Kauffman",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/childrens-march-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Children's March Theme. Original CC0 release. Transcoded to Vorbis and level adjusted. Source archive entry: Children's March Theme.wav."
+    },
+    "n2s_music_chill_lofi": {
+      "author": "omfgdude, loop edit by qubodup",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/chill-lofi-inspired-loop-edit",
+      "spdx": "CC0-1.0",
+      "terms_note": "Chill lofi inspired (loop edit). Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_dungeon_of_qetzyl": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dungeon of Qetzyl. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_elf_in_the_dark_world": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Youthful Elf in the Dark World. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_elf_seeking_adventure": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Youthful Elf Seeking Adventure. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_forget_me_not": {
+      "author": "Kistol",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/forget-me-not",
+      "spdx": "CC0-1.0",
+      "terms_note": "Forget Me Not. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_medieval_battle": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-battle",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Battle. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_medieval_defeat": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-defeat-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Defeat Theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_medieval_exploration": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-exploration",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Exploration. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_medieval_rejoicing": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-rejoicing",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Rejoicing. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_medieval_victory": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-victory-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Medieval: Victory Theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_ninja_dream": {
+      "author": "Pixel-Boy & AAA",
+      "confirmed_by_user": true,
+      "source_url": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+      "spdx": "CC0-1.0",
+      "terms_note": "Ninja Adventure: Dream. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_old_tower_inn": {
+      "author": "RandomMind",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/medieval-the-old-tower-inn",
+      "spdx": "CC0-1.0",
+      "terms_note": "The Old Tower Inn. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_poison_the_sultan": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Poison the Sultan with Saltpeter (slower). Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_prologue_theme": {
+      "author": "Cleyton Kauffman",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/prologue-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Prologue Theme. Original CC0 release. Transcoded to Vorbis and level adjusted. Source archive entry: Prologue Theme.wav."
+    },
+    "n2s_music_samurai_and_ninja": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Samurai Eats Ninja for Breakfast. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_the_sad_battle": {
+      "author": "Eldritch Grim",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/the-sad-battle",
+      "spdx": "CC0-1.0",
+      "terms_note": "The Sad Battle. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_tower_of_the_vampire": {
+      "author": "Ragnar Random",
+      "confirmed_by_user": true,
+      "source_url": "https://ragnarrandom.itch.io/orchestral-and-world-music-for-games",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tower of the Vampire. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_music_wacky_idlings": {
+      "author": "Fupi",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/wacky-idlings",
+      "spdx": "CC0-1.0",
+      "terms_note": "Wacky Idlings. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_beautiful_forest_orchestra": {
+      "author": "nene",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/beautiful-forest-orchestra",
+      "spdx": "CC0-1.0",
+      "terms_note": "Beautiful Forest [Orchestra]. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_bittersweet": {
+      "author": "Emma_MA",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/bittersweet",
+      "spdx": "CC0-1.0",
+      "terms_note": "Bittersweet. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_bleeding_out": {
+      "author": "Brandon Morris (Submitted by HaelDB )",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/bleeding-out",
+      "spdx": "CC0-1.0",
+      "terms_note": "Bleeding out. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_blue_meadow_in_green_sky": {
+      "author": "yd",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/blue-meadow-in-green-sky",
+      "spdx": "CC0-1.0",
+      "terms_note": "Blue Meadow In Green Sky. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_contemplation_0": {
+      "author": "Joth",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/contemplation-0",
+      "spdx": "CC0-1.0",
+      "terms_note": "Contemplation. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_emotional_piano_loop": {
+      "author": "extenz",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/emotional-piano-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Emotional piano loop. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_emotional_piano_solo": {
+      "author": "Centurion_of_war",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/emotional-piano-0",
+      "spdx": "CC0-1.0",
+      "terms_note": "Emotional Piano. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_eye_of_the_storm": {
+      "author": "Joth",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/eye-of-the-storm",
+      "spdx": "CC0-1.0",
+      "terms_note": "Eye of the Storm. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_fairies_talking": {
+      "author": "KiluaBoy",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/sci-fi-adventure-eastern-quiet-piano-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Fairies Talking. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_feel_good_island": {
+      "author": "Brandon75689 (Submitted by HaelDB )",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/feel-good-island",
+      "spdx": "CC0-1.0",
+      "terms_note": "Feel good island. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_haunting_piano": {
+      "author": "Emma_MA",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/haunting-piano",
+      "spdx": "CC0-1.0",
+      "terms_note": "Haunting piano. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_in_the_middle_of_nowhere": {
+      "author": "Centurion_of_war",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/in-the-middle-of-nowhere",
+      "spdx": "CC0-1.0",
+      "terms_note": "In the middle of nowhere. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_insistent_background_loop": {
+      "author": "yd",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/insistent-background-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Insistent: background loop. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_jrpg2_piano": {
+      "author": "Joth",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/jrpg2-piano",
+      "spdx": "CC0-1.0",
+      "terms_note": "JRPG2 Piano. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_jrpg_piano": {
+      "author": "Joth",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/jrpg-piano",
+      "spdx": "CC0-1.0",
+      "terms_note": "JRPG Piano. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_mysterious_ambience_song21": {
+      "author": "cynicmusic",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/mysterious-ambience-song21",
+      "spdx": "CC0-1.0",
+      "terms_note": "Mysterious Ambience (song21). Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_panic_mode": {
+      "author": "Breadman",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/panic-mode",
+      "spdx": "CC0-1.0",
+      "terms_note": "Panic mode. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_prepare_your_swords": {
+      "author": "bojidar-bg",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/prepare-your-swords",
+      "spdx": "CC0-1.0",
+      "terms_note": "\"Prepare your swords\". Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_sad_scene_music_what_is_left": {
+      "author": "SeKa",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/sad-scene-music-what-is-left",
+      "spdx": "CC0-1.0",
+      "terms_note": "Sad Scene Music (What is Left). Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_sadness": {
+      "author": "Kistol",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/sadness",
+      "spdx": "CC0-1.0",
+      "terms_note": "Sadness. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_small_things": {
+      "author": "3xBlast",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/small-things",
+      "spdx": "CC0-1.0",
+      "terms_note": "Small Things. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_snowfall": {
+      "author": "Kistol",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/snowfall",
+      "spdx": "CC0-1.0",
+      "terms_note": "Snowfall. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_suspense": {
+      "author": "wipics",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/suspense-0",
+      "spdx": "CC0-1.0",
+      "terms_note": "Suspense. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_the_hope": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/the-hope",
+      "spdx": "CC0-1.0",
+      "terms_note": "The Hope. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_unsolved_investigation": {
+      "author": "isaiah658",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/unsolved-investigation",
+      "spdx": "CC0-1.0",
+      "terms_note": "Unsolved Investigation. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_vampires_piano": {
+      "author": "TAD",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/vampires-piano",
+      "spdx": "CC0-1.0",
+      "terms_note": "Vampire's Piano. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_story_music_wintery_loop": {
+      "author": "Emma_MA",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/wintery-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Wintery loop. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    }
+  }
+}

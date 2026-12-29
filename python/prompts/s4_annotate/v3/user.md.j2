@@ -1,0 +1,13 @@
+作品：{{ work_title or "未命名" }}
+{% if known_names %}
+已知人物（原文出现过的称呼）：{{ known_names | join("、") }}
+{% endif %}
+{% if context_text %}
+上文（已经标注好，仅供理解，不要重复输出）：
+{{ context_text }}
+{% endif %}
+需要标注的片段（按原文顺序；`线索` 是程序用规则抽出的说话候选，可能为空）：
+
+{{ unit_text }}
+
+请输出 JSON：{"segments": [{"segment_id": "...", "block_type": "dialogue|thought|narration", "speaker": "原文中的称呼或 null", "self_confidence": 0.0}]}

@@ -1,0 +1,31 @@
+作品名：{{ work_title }}
+已知角色：{{ characters | join("、") }}
+{% if character_variant_hints is defined and character_variant_hints -%}
+角色可选时期、状态与服装造型：{{ character_variant_hints | join("；") }}
+{% endif -%}
+已知地点：{{ locations | join("、") }}
+{% if preceding_text is defined and preceding_text -%}
+前段原文仅供判断衔接，不得用作本窗起点或引文。延续前段时首项标为 continuous。
+<previous_source>{{ preceding_text }}</previous_source>
+{% endif -%}
+{% if prev_scene_context is defined and prev_scene_context -%}
+上一窗口末尾场景状态：标题「{{ prev_scene_context.title }}」，地点「{{ prev_scene_context.location }}」，时空「{{ prev_scene_context.timeline }}」（若本窗口首段仍在同一长篇回忆/倒叙或同一连续场景中，请保持对应时空与连续性）。
+{% if prev_scene_context.cast is defined and prev_scene_context.cast -%}
+前一场在场人物：{{ prev_scene_context.cast }}。
+{% endif -%}
+{% if prev_scene_context.excerpt is defined and prev_scene_context.excerpt -%}
+前一章末尾原文（仅用于判断衔接）：
+<previous_source>{{ prev_scene_context.excerpt }}</previous_source>
+{% endif -%}
+{% endif -%}
+
+返回镜头的起点清单。scenes 的首项必须从本窗首段开始，同一列表内每个起点只列一次。start_paragraph 只能复制段号本身（例如 "p_000001"），不能复制段落文字、方括号或章节号。evidence_text 单独复制该段的短语。省略所有延续镜头的段落；一次连续交谈无论换了几轮说话人，只列一个起点。
+先比对叙述此刻与事件发生的相对时间：当一个人物想到早先的经历，后文把当时的行动和对话演出来，整次经历属于 flashback。离开对方后若仍在往事里，先换实际在场者，回到叙述者当下独处时再切 present。
+先填写 timeline_changes，只列时空真正改变的起点，例如“候车时想起上周的一场争执”展开了当时的行动，就是 flashback，接下来几轮对话共用该时空；“广播声让我回过神来”就是 present。两个起点分别给出原文证据、地点和实际在场者。未发生切换时填 []。再填写 scenes，只列镜头变化，多轮问答合在一个镜头。两个列表可以共用起点。
+
+输出对象包含 timeline_changes 和 scenes 两个数组。两者中的每项都要有简短的 title、start_paragraph、evidence_text、location、timeline 和 characters_present。人物用字符串数组，mood 也用字符串数组。
+<source>
+{% for p in paragraphs -%}
+[{{ p.id }}] (ch={{ p.chapter_id }}) {{ p.summary }}
+{% endfor -%}
+</source>

@@ -1,0 +1,833 @@
+{
+  "library": {
+    "id": "n2s_bg_enchanted",
+    "name": "奇树与秘境",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vgbigtree": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/colorful-big-tree-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgmushroom": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/mushroom-forest-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgmoss": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/mossy-green-forest-bgp",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vgbigtree": {
+      "license_ref": "lic_bg_vgbigtree",
+      "source_file": "https://vgdr.itch.io/colorful-big-tree-background-pack/file/7990440",
+      "source_sha256": "d2cb2bff70e10fd7e89603dfb122d10c7e1877418069e31216a3816350833215"
+    },
+    "vgmushroom": {
+      "license_ref": "lic_bg_vgmushroom",
+      "source_file": "https://vgdr.itch.io/mushroom-forest-background-pack/file/7997300",
+      "source_sha256": "158b940fbd06f460fde11515c5e18577cfb81683fae0b5dd4395ff5aa6f037fb"
+    },
+    "vgmoss": {
+      "license_ref": "lic_bg_vgmoss",
+      "source_file": "https://vgdr.itch.io/mossy-green-forest-bgp/file/7985812",
+      "source_sha256": "6cda717c3562829faab384c56becc928a79568333f2d88b7566953a26caba1e0"
+    }
+  },
+  "output_width": 1472,
+  "assets": [
+    {
+      "file": "bg/waterfall_tree_01.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 01",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_1.jpg",
+      "source_sha256": "cbc62191c6bf4a8623d7904c65d41ced58d52bc7be4500bd7da89d31689d577a",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_02.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 02",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_2.jpg",
+      "source_sha256": "26cd9f8c19b0f05857958843798848478f9e597e0d0d9d9a07a40c485d53b39e",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_03.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 03",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_3.jpg",
+      "source_sha256": "4605d89feb3531c6b51ab231d3afa0d027cbb4fd72b19169fb41ab00773b8713",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_04.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 04",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_4.jpg",
+      "source_sha256": "178995584181e5b83d3f74b19cf4d8ae9b8dc09a904812867ad04b1baefffab2",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_05.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 05",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_5.jpg",
+      "source_sha256": "41ab7071a147398db13c08e8e38acc3ad6b9b37094ab5fbfe14a1bc5f61790bb",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_06.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 06",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_6.jpg",
+      "source_sha256": "37565f9e0b1ca042a2c8279e3bc4cb8a5810739638636c71f561924cda2e848a",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_07.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 07",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_7.jpg",
+      "source_sha256": "aef079cedcb047e9c750abcff159192133d533131949203a0c5a5f7223f74a16",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_08.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 08",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_8.jpg",
+      "source_sha256": "7e3d536b05904416a8e6eb129c7cf84d57263f9a186d5a95866151d70d8c2b6f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_09.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 09",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Moonrise/ColorfulBigTree_Moonrise_9.jpg",
+      "source_sha256": "ee8c8346c65799e9f8ad94b9ac706fb2a31900247c215fa4a3d2743c859b236e",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/waterfall_tree_11.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 11",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_1.jpg",
+      "source_sha256": "5d4d0d33d08ae150b8ed91a4e986ff68ec2d6335f2334867580bad169a83b151",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_12.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 12",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_2.jpg",
+      "source_sha256": "d6c4de471626364bdd4252c2bb2801a4ea143ff55cce36a43d7f35e349d7e31e",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_13.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 13",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_3.jpg",
+      "source_sha256": "694ac6d6acacd371a029153d57cc31d85215560e5db0f8cab4e24ff35c0f364a",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_14.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 14",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_4.jpg",
+      "source_sha256": "9334a4dcfc6c34fd496f008903d5c1c06ed2ad37783961ae48d1695bb675d7d4",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_15.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 15",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_5.jpg",
+      "source_sha256": "bcf5197c79c1a4950855a12e8a2d4bec7b19f3063bf59d3a13093118a4da9d83",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_16.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 16",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_6.jpg",
+      "source_sha256": "6a326ff22c03390c478492c9e78f11c69945f98eaf2f216b4866af98c265e5a6",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_17.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 17",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_7.jpg",
+      "source_sha256": "568287ee3b2b77903e9ba0c4a25d5cbaead356ef474417be2ce0b3e860022837",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/waterfall_tree_18.webp",
+      "kind": "background",
+      "location": "waterfall_tree",
+      "tags": [
+        "神树瀑布 18",
+        "神树瀑布",
+        "神树",
+        "参天神树",
+        "瀑布古树"
+      ],
+      "license_ref": "lic_bg_vgbigtree",
+      "archive": "vgbigtree",
+      "member": "Colorful Big Tree Pack/Sunrise/ColorfulBigTree_Sunrise_8.jpg",
+      "source_sha256": "df0b265814342c16478b683c8db4f53ac02b271320fa18645b063ce3776f851b",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/mushroom_grove_01.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 01",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_1.jpg",
+      "source_sha256": "d50e8dd90952d90d507776fcfc840192692b271e95d8631f83b1ee2501883f19"
+    },
+    {
+      "file": "bg/mushroom_grove_02.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 02",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_2.jpg",
+      "source_sha256": "10c2f9940f765a20efd18af4125d1b6d27d67b9b4d365cd43dbbd71d5861d33a"
+    },
+    {
+      "file": "bg/mushroom_grove_03.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 03",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_3.jpg",
+      "source_sha256": "fa2c0c44281160b28614f59e3c2a9ce6ec60a844781cfc6f614b154ebda19d0f"
+    },
+    {
+      "file": "bg/mushroom_grove_04.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 04",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_4.jpg",
+      "source_sha256": "c90a78852900113ec3d5cb6a2aa74bbbbfe0055108dbc5f9e908bf70d63291ab"
+    },
+    {
+      "file": "bg/mushroom_grove_05.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 05",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_5.jpg",
+      "source_sha256": "1ccab50e14fe38992293a6d9f2a1f3ace9cf7c3e8db527049eb5d15f77220f21"
+    },
+    {
+      "file": "bg/mushroom_grove_06.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 06",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_6.jpg",
+      "source_sha256": "42ce729a89086f40a14c4a04c1cc6a6d0c678969be056a9a6d0a632f18d36ae8"
+    },
+    {
+      "file": "bg/mushroom_grove_07.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 07",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_7.jpg",
+      "source_sha256": "5ddfbe5e87523575caddc1b23457fdf632ee27095b0fb38aa5af66b01ff30ec5"
+    },
+    {
+      "file": "bg/mushroom_grove_08.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 08",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_8.jpg",
+      "source_sha256": "5457097c988058f4f6f772be1bda52c19dc918914d6b0272da82c39f4c25f1cd"
+    },
+    {
+      "file": "bg/mushroom_grove_09.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 09",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_9.jpg",
+      "source_sha256": "55feecce266b9d440469d92efb6ba2f7b48434da78feff841bcfdabfdf518135"
+    },
+    {
+      "file": "bg/mushroom_grove_10.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 10",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_10.jpg",
+      "source_sha256": "57ae802a8588565cdf8eff0059165ff8cff7dcd0a8406f177ab813ef8f4fe6fe"
+    },
+    {
+      "file": "bg/mushroom_grove_11.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 11",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_11.jpg",
+      "source_sha256": "f345175ee390a788ea90cb65470bde5f38f69874af91001822ac7934c067c17a"
+    },
+    {
+      "file": "bg/mushroom_grove_12.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 12",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_12.jpg",
+      "source_sha256": "4bb922e0e40744a10716aa753b8c33c9a96c1064cc1e1aa23072bb47d694a023"
+    },
+    {
+      "file": "bg/mushroom_grove_13.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 13",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_13.jpg",
+      "source_sha256": "0c3d718a4ee7b4d70f1d0ade4e0e1f20dcb6c5c84683f668c2cb1f4d35e2305c"
+    },
+    {
+      "file": "bg/mushroom_grove_14.webp",
+      "kind": "background",
+      "location": "mushroom_grove",
+      "tags": [
+        "蘑菇森林 14",
+        "蘑菇森林",
+        "蘑菇林",
+        "巨菇林",
+        "蘑菇丛"
+      ],
+      "license_ref": "lic_bg_vgmushroom",
+      "archive": "vgmushroom",
+      "member": "Mushroom Forest Pack/MushroomForest_14.jpg",
+      "source_sha256": "a939d2bcd3427d1d9c9f2d197265f321dc432e12bd2f887a79d914c5a17f78ae"
+    },
+    {
+      "file": "bg/moss_cavern_01.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 01",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_1.jpg",
+      "source_sha256": "2b51a6a3879cd98ed461dd29124218f4c178784fce5a32c6f4d81d1a629e1992",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_02.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 02",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_2.jpg",
+      "source_sha256": "ad4726dd82144d9803c9d605f459c82f394e3fd5133f9588121cc7d5ae761425",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_03.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 03",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_3.jpg",
+      "source_sha256": "8a180e59130d6b0642451b6d3105d36d7d07b6d4512ef00b74f730167f603d75",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_04.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 04",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_4.jpg",
+      "source_sha256": "a3f868dda914ffc89a561476aa56c284c90807bcd1cb974af4209d6035c70fc0",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_05.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 05",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_5.jpg",
+      "source_sha256": "a100e0043bd7dca0b3d00caab3a162d2d15039bb38bacf2c3884d4fb6742ab14",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_06.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 06",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_6.jpg",
+      "source_sha256": "57764e8c56d9d652615b15d843908771bdbc0c59201c0904c72385cff47bc323",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_07.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 07",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_7.jpg",
+      "source_sha256": "21600f9937d92a886c05a14eccad8269bf75df37d00254ff33e6a07b756801e8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_08.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 08",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_8.jpg",
+      "source_sha256": "8d7c42d09d5f307a7f55f8b5197113d92cf2451d2d741de1bb521c4ad17c5738",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_09.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 09",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_9.jpg",
+      "source_sha256": "05a84b6794ce6c2265124854c204fd5b2665ba7eba811c107c68113a84f2fd2f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_10.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 10",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Dark/MossyGreenForest_Dark_10.jpg",
+      "source_sha256": "002f857918452c90a5f616b0772b43de1352061cbf0b677f6a1cf2482a293b93",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/moss_cavern_11.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 11",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Normal/MossyGreenForest_Normal_1.jpg",
+      "source_sha256": "63e2227b9551b87a23a535e621d634d7c4c64132c97f53d859253f28c93dd485"
+    },
+    {
+      "file": "bg/moss_cavern_12.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 12",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Normal/MossyGreenForest_Normal_2.jpg",
+      "source_sha256": "34315d4000bcddcaa2f86b7bbf5db1ed63e251acb330a5fe9df24095fd5800a8"
+    },
+    {
+      "file": "bg/moss_cavern_13.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 13",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Normal/MossyGreenForest_Normal_3.jpg",
+      "source_sha256": "339082cbe6ea0bf5acb7eda1dd49277cc83aa3def1c88d18809d811bb7d90bad"
+    },
+    {
+      "file": "bg/moss_cavern_14.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 14",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Normal/MossyGreenForest_Normal_4.jpg",
+      "source_sha256": "95fa98273bc76e37664d73388bb9f29e3774470dbf9f6567982067d824dc0e87"
+    },
+    {
+      "file": "bg/moss_cavern_15.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 15",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Normal/MossyGreenForest_Normal_5.jpg",
+      "source_sha256": "ae4d0b99d379f6c9260463ed35333dbf113ff3bf45d82cfb448906445619c127"
+    },
+    {
+      "file": "bg/moss_cavern_16.webp",
+      "kind": "background",
+      "location": "moss_cavern",
+      "tags": [
+        "苔藓洞窟 16",
+        "苔藓洞窟",
+        "青苔洞穴",
+        "苔洞",
+        "森林洞穴"
+      ],
+      "license_ref": "lic_bg_vgmoss",
+      "archive": "vgmoss",
+      "member": "Mossy Green Florest Pack/Normal/MossyGreenForest_Normal_6.jpg",
+      "source_sha256": "6fdfe87c3c8f81f8b44697f966d5c3240dd9310f87a3314189dc3a4657b3ec96"
+    }
+  ]
+}

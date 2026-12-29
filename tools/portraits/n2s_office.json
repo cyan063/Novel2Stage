@@ -1,0 +1,44 @@
+{
+  "library": {
+    "id": "n2s_office",
+    "name": "办公室 · 都市彩绘"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "author": "DasBilligeAlien",
+    "source_url": "https://opengameart.org/content/visual-novel-tutorial-set",
+    "terms_note": "Visual Novel Tutorial Set · https://creativecommons.org/publicdomain/zero/1.0/ · Novel2Stage 已按角色身高裁切、缩放并调整透明画布。"
+  },
+  "archive": {
+    "source_file": "Belle_Tutorial.zip",
+    "source_sha256": "68e689746f218772b7a3bfae6c1f3e28715251f1c6940e7b458c40ed41c6ee28",
+    "download_url": "https://opengameart.org/sites/default/files/Belle%20Tutorial.zip"
+  },
+  "assets": [
+    {
+      "bank_id": "tie",
+      "name": "蓝西装紫领带男士",
+      "height_cm": 179,
+      "tags": ["现代", "职场", "男", "青年", "经理", "西装", "领带", "短发", "modern", "male", "young_adult", "manager", "suit", "tie", "short_hair"],
+      "images": {
+        "neutral": {
+          "source_file": "VN_tutorial_assets_Dude..png",
+          "source_sha256": "64adee9cbf45cdd14ea03f478febf0117db7135c8a68ea4ea2a197ed10e16508"
+        }
+      }
+    },
+    {
+      "bank_id": "jacket",
+      "portrait_facing": "left",
+      "name": "绿短发夹克女青年",
+      "height_cm": 164,
+      "tags": ["现代", "日常", "女", "青年", "短发", "夹克", "高领毛衣", "迷彩裤", "modern", "female", "young_adult", "short_hair", "jacket"],
+      "images": {
+        "neutral": {
+          "source_file": "VN_tutorial_assets_Girl..png",
+          "source_sha256": "63a00d50806ee8c9fc2f4fdb0fe9d4f513cfd68683a99aecfc01c0144729f206"
+        }
+      }
+    }
+  ]
+}

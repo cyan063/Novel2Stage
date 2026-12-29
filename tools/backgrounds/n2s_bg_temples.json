@@ -1,0 +1,1050 @@
+{
+  "library": {
+    "id": "n2s_bg_temples",
+    "name": "古寺与幽境",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vgtemple": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/the-ancient-temple-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vggrave": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/graveyard-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgdungeon1": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/dungeon-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgdungeon2": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/dungeon-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vgtemple": {
+      "license_ref": "lic_bg_vgtemple",
+      "source_file": "https://vgdr.itch.io/the-ancient-temple-background-pack/file/7946405",
+      "source_sha256": "91396b7c2fbe29b7ef63cd958e8876ae1731a25bc354e9f28812dcc1182a4c73"
+    },
+    "vggrave": {
+      "license_ref": "lic_bg_vggrave",
+      "source_file": "https://vgdr.itch.io/graveyard-background-pack/file/7814968",
+      "source_sha256": "b473c0f2ac4fbad4fb5053c65030109b37e4aa4c743c119ab80b6e1b861ffc45"
+    },
+    "vgdungeon1": {
+      "license_ref": "lic_bg_vgdungeon1",
+      "source_file": "https://vgdr.itch.io/dungeon-background-pack/file/7813044",
+      "source_sha256": "b1099d882776410812ada1b81a10f9879a37cab274eb76d761339a35bbd72919"
+    },
+    "vgdungeon2": {
+      "license_ref": "lic_bg_vgdungeon2",
+      "source_file": "https://vgdr.itch.io/dungeon-background-pack/file/7813045",
+      "source_sha256": "5ed1c60307aa22e92527b813a0fbdb543aad8328a426e096e4ee0caf17b25dbc"
+    }
+  },
+  "output_width": 1472,
+  "assets": [
+    {
+      "file": "bg/rock_temple_01.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 01",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_1.jpg",
+      "source_sha256": "87c0cbcdb82fcd1488e7ff87f47c3957414e1e409f9c664a7c1c99e5d5dccc51",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_02.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 02",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_2.jpg",
+      "source_sha256": "f7976cd813b701ea2ce995378e6128b617f2f4740104bbb9fe4534920d354862",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_03.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 03",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_3.jpg",
+      "source_sha256": "a02d418b3052a9e63331aef9608793cfdfa958d39f6038f44df41d3dd4582120",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_04.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 04",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_4.jpg",
+      "source_sha256": "ae20a57ec8e7f9f3eb9f0ae2acdbd8df59acda29dbc0b98d9fcfa7291187e187",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_05.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 05",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_5.jpg",
+      "source_sha256": "ab0dd61be29bcfa4149efeb616f28c69da8eb590c6dc90a1bfdc508626d2ba7e",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_06.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 06",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_6.jpg",
+      "source_sha256": "976290cc98c5b8fc645e511e10b5decd71d88db3a01c9e5ea52b9b960e4f6558",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_07.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 07",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_7.jpg",
+      "source_sha256": "9c81a5c797814b5db0a6af370d806349127426c2c7ea4b294d5cabb327d43f88",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_08.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 08",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_8.jpg",
+      "source_sha256": "fcc2791eb15c629d201c23de43b4320d344dbe93b42c29b0ddc3525df0adbdfe",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_09.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 09",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_9.jpg",
+      "source_sha256": "064bd1f4e47f81ee917f1db84b995904dce00b53ccf0c41e62066c6abecc4b62",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_10.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 10",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Afternoon/TheAncientTemple_Afternoon_10.jpg",
+      "source_sha256": "4cca5c40aa5ace89da2a92443152a3fb7c8e1c87241053b29efd7afc459b085b",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/rock_temple_11.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 11",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_1.jpg",
+      "source_sha256": "dd4a9fbaceeecec912996f59b1fddc2e04689ef7a89d67029d9565c7a6b0b6d1",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_12.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 12",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_2.jpg",
+      "source_sha256": "dbb62814d97c695091f98676db745d2d2698432fed27886862795dbe4a2d68fa",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_13.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 13",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_3.jpg",
+      "source_sha256": "368a454c72d99b63d0fab6c1c952177025c991146233a0be8a9d5dabcc328faa",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_14.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 14",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_4.jpg",
+      "source_sha256": "81ada60ab00fcfbd1834223ba571b903f290ade2f80c970cde9e3a2de8bb6de8",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_15.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 15",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_5.jpg",
+      "source_sha256": "78c78d6fff4e2a33a2e07f50d12f50549117e9fba4c66014df597f6eb599c95c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_16.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 16",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_6.jpg",
+      "source_sha256": "c0ee2bd1d1072929a74f28d25f6dc7d1512e2c5006d244ba200a8b9ecc3b5d56",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_17.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 17",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_7.jpg",
+      "source_sha256": "b7fcb7057dd0055f3429473ae6f76b7482397d7d8cb8216625267bbf74c18202",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_18.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 18",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_8.jpg",
+      "source_sha256": "04c209e2389a9c81acb29c0fc6387d2ace69f209b39d20789ce806689f3db652",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_19.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 19",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_9.jpg",
+      "source_sha256": "9c6025e24290de8a8d76a84c7ca3feb9028f4d45579eaf30f25d57bd8971f36b",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_20.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 20",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Morning/TheAncientTemple_Morning_10.jpg",
+      "source_sha256": "bd430213b8b4f1d191c3febb97b9257354345e80e92df753839321c882b2bb69",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/rock_temple_21.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 21",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_1.jpg",
+      "source_sha256": "10328a95b0093f90ce0542bdabf4438b9489d1021d2988b8aaaaaac08936a0d8",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_22.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 22",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_2.jpg",
+      "source_sha256": "df60fc4321c4e1e8184b8dc63216123d39dfcb7a27467b6f84ef9bb0754cefca",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_23.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 23",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_3.jpg",
+      "source_sha256": "f97dfb2c234b9d7141c8d3959b11ab110af08cc6ee124fdba97c5f2bda397aef",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_24.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 24",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_4.jpg",
+      "source_sha256": "f89e6e0cec29a10ee4fbf90ce77743a80990d3b5a9e052cc6d6835ac8a9f02b2",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_25.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 25",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_5.jpg",
+      "source_sha256": "01d0815d630794b29776d5745e85feb47b3e2ef99f7219ecfc1514ce6da7243d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_26.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 26",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_6.jpg",
+      "source_sha256": "1b6babafe0b368f8effe8f5880406d8969009f351d357aea87a4043d7077d4a9",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_27.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 27",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_7.jpg",
+      "source_sha256": "41175ce23cd4fffd72489b4664d2064479d378f25ea57969797a949f44c06b55",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_28.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 28",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_8.jpg",
+      "source_sha256": "50c3c2ec528bd693010e6a084228bbe4a2ee1e3f4cc2d99e8fe6ce85040e6061",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_29.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 29",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_9.jpg",
+      "source_sha256": "0fecc1a5b545dd7d466aebb5620b208f2083daf7295f61b3c690f2b022640f03",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/rock_temple_30.webp",
+      "kind": "background",
+      "location": "rock_temple",
+      "tags": [
+        "山间古寺 30",
+        "山间古寺",
+        "古寺",
+        "古庙",
+        "寺院",
+        "寺庙",
+        "山中寺庙",
+        "神殿外"
+      ],
+      "license_ref": "lic_bg_vgtemple",
+      "archive": "vgtemple",
+      "member": "The Ancient Temple Pack/Night/TheAncientTemple_Night_10.jpg",
+      "source_sha256": "f5fbab1b554c7cb9d6074ca3ac4463c038f78acc588007582a7d7ef2df5c7dec",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_01.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 01",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_1.jpg",
+      "source_sha256": "b21fc374fca6c7e41ccdfd91c8c3e40359431e3c0d099c78f3b380bb01445bbe",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_02.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 02",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_2.jpg",
+      "source_sha256": "029faa33681a76bac1192d2bac47eb3c25e1d77d03153d4d76a63f0bf1341f87",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_03.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 03",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_3.jpg",
+      "source_sha256": "bf06c0839ff1ac6fcdd566be91960893ab565085117eece931202b27ed0c5443",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_04.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 04",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_4.jpg",
+      "source_sha256": "b0899dd45b38e06a38af0f9c0103c26024ef1eac9dd5bf7c3f925e9af81e8aa7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_05.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 05",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_5.jpg",
+      "source_sha256": "0c6045760ad0c487166644c0ef752cc6411601f9196ff588cf12581421e9e4f2",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_06.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 06",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_6.jpg",
+      "source_sha256": "5a22d6190b7d512d39c551296867740c240449b2940bdea8cc80d72f27d08666",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_07.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 07",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_7.jpg",
+      "source_sha256": "06c6a271ccc707b2eed7a6c1bcf8992b832244e8724130e5774d346d7548383d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/grave_fog_08.webp",
+      "kind": "background",
+      "location": "grave_fog",
+      "tags": [
+        "幽暗墓地 08",
+        "幽暗墓地",
+        "阴森墓园",
+        "深夜坟场"
+      ],
+      "license_ref": "lic_bg_vggrave",
+      "archive": "vggrave",
+      "member": "Graveyard/Graveyard_8.jpg",
+      "source_sha256": "86d0e8c953b3953a85bb28ec916138ff54db81ce3b3f32c18f310a1ccf82fcf1",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/fire_cavern_01.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 01",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_1.jpg",
+      "source_sha256": "a457b9da93f9eac9e18abf6cb168540be24a7da7f3294eecd1edd922b1621905"
+    },
+    {
+      "file": "bg/fire_cavern_02.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 02",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_2.jpg",
+      "source_sha256": "bd782e237ac67a6d5f0727ed8bb7fe30d74101bdb1c3eac0f869480178bc3702"
+    },
+    {
+      "file": "bg/fire_cavern_03.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 03",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_3.jpg",
+      "source_sha256": "20f6bd8eb71d8636ac1ebaf74e94aa4556ffb155a608a8a79e3263a5c5276df2"
+    },
+    {
+      "file": "bg/fire_cavern_04.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 04",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_4.jpg",
+      "source_sha256": "c78e839314b34d5d8deccb80d1b66289cca66d975dc036300330a7910f6f22e3"
+    },
+    {
+      "file": "bg/fire_cavern_05.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 05",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_5.jpg",
+      "source_sha256": "b91bedefaf7a15434a2a5c6e9768ad5485285870e05b75b9462245d7b5e013e0"
+    },
+    {
+      "file": "bg/fire_cavern_07.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 07",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_7.jpg",
+      "source_sha256": "a654cfd792518cf4e8cc14e823f7de8ea49d4a3bf569f944d473d7ca0f19e078"
+    },
+    {
+      "file": "bg/fire_cavern_08.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 08",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_8.jpg",
+      "source_sha256": "64f6b1d34270e86671f6bd583339ec5d0165ea7fe2e49b0bfda13e3b5cac20a2"
+    },
+    {
+      "file": "bg/fire_cavern_09.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 09",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_9.jpg",
+      "source_sha256": "ecc4f2452d895ec38eaa61c362d4b12a55a8eb70057c4395101b18758f0371bb"
+    },
+    {
+      "file": "bg/fire_cavern_10.webp",
+      "kind": "background",
+      "location": "fire_cavern",
+      "tags": [
+        "烈焰洞窟 10",
+        "烈焰洞窟",
+        "火焰洞穴",
+        "火洞",
+        "熔岩洞"
+      ],
+      "license_ref": "lic_bg_vgdungeon1",
+      "archive": "vgdungeon1",
+      "member": "Fire Dungeon/Fire_Dungeon_10.jpg",
+      "source_sha256": "0e22e3bb2e772b6ce3fabdb89c9dec81dd590fefb7173aa29396666624fbce91"
+    },
+    {
+      "file": "bg/ice_cavern_01.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 01",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_1.jpg",
+      "source_sha256": "7c1f56e7ee022f25054d54387cb05b29120c25ffbfe1209cd1a0c7ec35caddd4"
+    },
+    {
+      "file": "bg/ice_cavern_04.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 04",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_4.jpg",
+      "source_sha256": "75ac98164091355804ac7cef21bb7f000739bc6f0682eac47cc9ed5273844826"
+    },
+    {
+      "file": "bg/ice_cavern_05.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 05",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_5.jpg",
+      "source_sha256": "450111cb6753bb762a482d85e70ca6dcc21a8e1dd906c9901f6d99e322caa53f"
+    },
+    {
+      "file": "bg/ice_cavern_06.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 06",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_6.jpg",
+      "source_sha256": "13e0c83acd54fd0ad2316fbe631917005fad04cbc04741fce8d7467897322499"
+    },
+    {
+      "file": "bg/ice_cavern_07.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 07",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_7.jpg",
+      "source_sha256": "565aabaa911b2b56c334ef257040bc294c4104fcddcc609b4c5fffaa9ee154a7"
+    },
+    {
+      "file": "bg/ice_cavern_08.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 08",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_8.jpg",
+      "source_sha256": "e0c68bc2074a03ef4a6d58144c2971065e0afc2231b35f542d5e25876b56a91f"
+    },
+    {
+      "file": "bg/ice_cavern_09.webp",
+      "kind": "background",
+      "location": "ice_cavern",
+      "tags": [
+        "寒冰洞窟 09",
+        "寒冰洞窟",
+        "冰洞",
+        "冰窟",
+        "冰穴"
+      ],
+      "license_ref": "lic_bg_vgdungeon2",
+      "archive": "vgdungeon2",
+      "member": "Ice Dungeon/Ice_Dungeon_9.jpg",
+      "source_sha256": "333d5dfb44be781faa3a07f8f6bc6d7194108b9b750257ee41e00dff26f214ac"
+    }
+  ]
+}

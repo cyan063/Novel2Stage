@@ -1,0 +1,582 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_luoyangchengxiangfu.night",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_26410790",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "wipe_lr"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.tense",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_d8c4b9e0",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_77122ef7",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 927,
+          "char_start": 913,
+          "match": "exact",
+          "segment": "p_000029.s01"
+        }
+      ],
+      "target": null,
+      "text": "董卓自专大权之后，每日饮宴。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.direction": {
+          "join_previous": "b_77122ef7"
+        }
+      },
+      "id": "b_fa45fc10",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 941,
+          "char_start": 927,
+          "match": "exact",
+          "segment": "p_000029.s01"
+        }
+      ],
+      "target": null,
+      "text": "李儒接得告急文书，迳来禀卓。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.direction": {
+          "join_previous": "b_fa45fc10"
+        }
+      },
+      "id": "b_6e003703",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 952,
+          "char_start": 941,
+          "match": "exact",
+          "segment": "p_000029.s01"
+        }
+      ],
+      "target": null,
+      "text": "卓大惊，急聚众将商议。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_lvbu",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.33,
+          "x": 0.483
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_d37001a8",
+      "position": "M",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_lvbu",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "serious",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_47ac35b3",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "asset": null,
+      "backstage": false,
+      "character": "char_lvbu",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_adcf581d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "actor": "char_lvbu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "吕布挺身出列请战",
+      "expression": "serious",
+      "extensions": {
+        "n2s.condensed_text": "温侯吕布挺身。",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_64d714ed",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 963,
+          "char_start": 954,
+          "match": "exact",
+          "segment": "p_000030.s01"
+        }
+      ],
+      "target": null,
+      "text": "温侯吕布挺身出曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "proud",
+      "extensions": {},
+      "id": "b_09c30285",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 999,
+          "char_start": 963,
+          "match": "exact",
+          "segment": "p_000030.s02"
+        }
+      ],
+      "speaker": "char_lvbu",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_dongzhuo",
+      "text": "“父亲勿虑：关外诸侯，布视之如草芥。愿提虎狼之师，尽斩其首，悬于都门。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_dongzhuo",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "happy",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.07,
+          "x": 0.176
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": "SL",
+      "id": "b_26f587b4",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_dongzhuo",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "happy",
+      "extensions": {
+        "n2s.condensed_text": "",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_d2d29d8a",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1006,
+          "char_start": 1001,
+          "match": "exact",
+          "segment": "p_000031.s01"
+        }
+      ],
+      "target": null,
+      "text": "卓大喜曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_efcfdba1",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1019,
+          "char_start": 1006,
+          "match": "exact",
+          "segment": "p_000031.s02"
+        }
+      ],
+      "speaker": "char_dongzhuo",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_lvbu",
+      "text": "“吾有奉先，高枕无忧矣！”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": "sfx.armor",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_69d4403d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_huaxiong",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.anonymous": true,
+        "n2s.position": {
+          "depth": 0,
+          "x": 0.804
+        }
+      },
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_003d124b",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_huaxiong",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "serious",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_2fa776f4",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "asset": null,
+      "backstage": false,
+      "character": "char_huaxiong",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_a9565c0d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "actor": "char_huaxiong",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "华雄自吕布背后出列请战",
+      "expression": "serious",
+      "extensions": {
+        "n2s.condensed_text": "言未绝，吕布背后一人高声出。",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_d43ac0eb",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1036,
+          "char_start": 1021,
+          "match": "exact",
+          "segment": "p_000032.s01"
+        }
+      ],
+      "target": null,
+      "text": "言未绝，吕布背后一人高声出曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": null,
+      "command": "wait",
+      "condition": null,
+      "duration": 0.48,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_3c459d92",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "shout",
+      "display_name_override": "？？？",
+      "expression": "proud",
+      "extensions": {
+        "n2s.anonymous": true
+      },
+      "id": "b_d4bcb2c6",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1069,
+          "char_start": 1036,
+          "match": "exact",
+          "segment": "p_000032.s02"
+        }
+      ],
+      "speaker": "char_huaxiong",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_lvbu",
+      "text": "“‘割鸡焉用牛刀？’不劳温侯亲往。吾斩众诸侯首级，如探囊取物耳。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "董卓打量华雄并加封遣将",
+      "expression": null,
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_f59163af",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1103,
+          "char_start": 1071,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "卓视之，其人身长九尺，虎体狼腰，豹头猿臂：关西人也；姓华，名雄。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_2ce9b6f1",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1139,
+          "char_start": 1103,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "卓闻言大喜，加为骁骑校尉，拨马步军五万，同李肃，胡轸，赵岑星夜赴关迎敌。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_huaxiong",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "proud",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0,
+          "x": 0.804
+        }
+      },
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_23574f96",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_0006",
+  "location_id": "loc_luoyangchengxiangfu",
+  "mood": [
+    "tense"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0007"
+    }
+  ],
+  "source_span": {
+    "from": "p_000029",
+    "to": "p_000033"
+  },
+  "time_of_day": "night",
+  "timeline": "present",
+  "title": "洛阳相府",
+  "type": "linear",
+  "weather": "unknown"
+}

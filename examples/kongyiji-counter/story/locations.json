@@ -1,0 +1,13 @@
+{
+  "locations": [
+    {
+      "description": "当街曲尺形大柜台，柜内备有热水，可随时温酒",
+      "display_name": "鲁镇酒店",
+      "extensions": {},
+      "id": "loc_luzhenjiudian",
+      "tags": [
+        "indoor"
+      ]
+    }
+  ]
+}

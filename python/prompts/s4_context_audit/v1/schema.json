@@ -1,0 +1,55 @@
+{
+  "title": "ContextReview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segment_id",
+          "role",
+          "subject",
+          "evidence",
+          "reaction"
+        ],
+        "properties": {
+          "segment_id": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "spoken",
+              "inner",
+              "mention",
+              "unknown"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reaction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_luzhen.unknown",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_1c811da5",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "wipe_lr"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_weilaopozi",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "happy",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_38e66071",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishen",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_3058ce1a",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.calm_slow",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_100b418f",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "enter",
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子醉醺醺来拜年谈祥林嫂",
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_332ed24c",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4678,
+          "char_start": 4628,
+          "match": "exact",
+          "segment": "p_000053.s01"
+        }
+      ],
+      "target": null,
+      "text": "新正将尽，卫老婆子来拜年了，已经喝得醉醺醺的，自说因为回了一趟卫家山的娘家，住下几天，所以来得迟了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_5daa958a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4694,
+          "char_start": 4678,
+          "match": "exact",
+          "segment": "p_000053.s01"
+        }
+      ],
+      "target": null,
+      "text": "她们问答之间，自然就谈到祥林嫂。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_d4c3f12d",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4701,
+          "char_start": 4696,
+          "match": "exact",
+          "segment": "p_000054.s01"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "implicit",
+      "target": "char_sishen",
+      "text": "“她么？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子高兴说话",
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_111994b7",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4710,
+          "char_start": 4701,
+          "match": "exact",
+          "segment": "p_000054.s02"
+        }
+      ],
+      "target": "char_sishen",
+      "text": "卫老婆子高兴的说，",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_49688b42",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4769,
+          "char_start": 4710,
+          "match": "exact",
+          "segment": "p_000054.s03"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_sishen",
+      "text": "“现在是交了好运了。她婆婆来抓她回去的时候，是早已许给了贺家坳的贺老六的，所以回家之后不几天，也就装在花轿里抬去了。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.4,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "surprised",
+      "extensions": {},
+      "id": "b_88d0456d",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4784,
+          "char_start": 4771,
+          "match": "exact",
+          "segment": "p_000055.s01"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_weilaopozi",
+      "text": "“阿呀，这样的婆婆！……”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四嫂惊奇说话",
+      "expression": "surprised",
+      "extensions": {},
+      "id": "b_a43f24d0",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4791,
+          "char_start": 4784,
+          "match": "exact",
+          "segment": "p_000055.s02"
+        }
+      ],
+      "target": "char_weilaopozi",
+      "text": "四婶惊奇的说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "proud",
+      "extensions": {},
+      "id": "b_1a9aeba7",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4983,
+          "char_start": 4793,
+          "match": "exact",
+          "segment": "p_000056.s01"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "implicit",
+      "target": "char_sishen",
+      "text": "“阿呀，我的太太！你真是大户人家的太太的话。我们山里人，小户人家，这算得甚么？她有小叔子，也得娶老婆。不嫁了她，那有这一注钱来做聘礼？他的婆婆倒是精明强干的女人呵，很有打算，所以就将地嫁到里山去。倘许给本村人，财礼就不多；惟独肯嫁进深山野坳里去的女人少，所以她就到手了八十千。现在第二个儿子的媳妇也娶进了，财礼花了五十，除去办喜事的费用，还剩十多千。吓，你看，这多么好打算？……”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_c210212b",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4996,
+          "char_start": 4985,
+          "match": "exact",
+          "segment": "p_000057.s01"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "implicit",
+      "target": "char_weilaopozi",
+      "text": "“祥林嫂竟肯依？……”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.8,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "surprised",
+      "extensions": {},
+      "id": "b_7081b645",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5324,
+          "char_start": 4998,
+          "match": "exact",
+          "segment": "p_000058.s01"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "implicit",
+      "target": "char_sishen",
+      "text": "“这有甚么依不依。——闹是谁也总要闹一闹的，只要用绳子一捆，塞在花轿里，抬到男家，捺上花冠，拜堂，关上房门，就完事了。可是祥林嫂真出格，听说那时实在闹得利害，大家还都说大约因为在念书人家做过事，所以与众不同呢。太太，我们见得多了：回头人出嫁，哭喊的也有，说要寻死觅活的也有，抬到男家闹得拜不成天地的也有，连花烛都砸了的也有。祥林嫂可是异乎寻常，他们说她一路只是嚎，骂，抬到贺家坳，喉咙已经全哑了。拉出轿来，两个男人和她的小叔子使劲的捺住她也还拜不成天地。他们一不小心，一松手，阿呀，阿弥陀佛，她就一头撞在香案角上，头上碰了一个大窟窿，鲜血直流，用了两把香灰，包上两块红布还止不住血呢。直到七手八脚的将她和男人反关在新房里，还是骂，阿呀呀，这真是……。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_weilaopozi",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "awkward",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_383e6b65",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "shake_head",
+      "asset": null,
+      "backstage": false,
+      "character": "char_weilaopozi",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_f46fdc4b",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "shake_head",
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子摇头停话",
+      "expression": "awkward",
+      "extensions": {},
+      "id": "b_d8358daf",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5339,
+          "char_start": 5324,
+          "match": "exact",
+          "segment": "p_000058.s02"
+        }
+      ],
+      "target": null,
+      "text": "她摇一摇头，顺下眼睛，不说了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_5e6cd56b",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5350,
+          "char_start": 5341,
+          "match": "exact",
+          "segment": "p_000059.s01"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_weilaopozi",
+      "text": "“后来怎么样呢？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四嫂继续询问",
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_59ed3122",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5355,
+          "char_start": 5350,
+          "match": "exact",
+          "segment": "p_000059.s02"
+        }
+      ],
+      "target": "char_weilaopozi",
+      "text": "四婢还问。",
+      "type": "narration"
+    },
+    {
+      "action": "look",
+      "asset": null,
+      "backstage": false,
+      "character": "char_weilaopozi",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_f1403b5b",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "look",
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_1d549d65",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5370,
+          "char_start": 5357,
+          "match": "exact",
+          "segment": "p_000060.s01"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_sishen",
+      "text": "“听说第二天也没有起来。”",
+      "type": "dialogue"
+    },
+    {
+      "action": "look",
+      "asset": null,
+      "backstage": false,
+      "character": "char_weilaopozi",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_81093f4b",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "look",
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子抬眼说话",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_49a0fe80",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5377,
+          "char_start": 5370,
+          "match": "exact",
+          "segment": "p_000060.s02"
+        }
+      ],
+      "target": "char_sishen",
+      "text": "她抬起眼来说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_31233c9c",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5385,
+          "char_start": 5379,
+          "match": "exact",
+          "segment": "p_000061.s01"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "implicit",
+      "target": "char_weilaopozi",
+      "text": "“后来呢？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_199cee6f",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5500,
+          "char_start": 5387,
+          "match": "exact",
+          "segment": "p_000062.s01"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "implicit",
+      "target": "char_sishen",
+      "text": "“后来？——起来了。她到年底就生了一个孩子，男的，新年就两岁了。我在娘家这几天，就有人到贺家坳去，回来说看见他们娘儿俩，母亲也胖，儿子也胖；上头又没有婆婆，男人所有的是力气，会做活；房子是自家的。——唉唉，她真是交了好运了。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四婶不再提祥林嫂",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_7c70b953",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 5519,
+          "char_start": 5502,
+          "match": "exact",
+          "segment": "p_000063.s01"
+        }
+      ],
+      "target": null,
+      "text": "从此之后，四婶也就不再提起祥林嫂。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {
+    "char_xianglinsao": "early_widow"
+  },
+  "extensions": {},
+  "id": "sc_0003",
+  "location_id": "loc_luzhen",
+  "mood": [
+    "calm"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0004"
+    }
+  ],
+  "source_span": {
+    "from": "p_000053",
+    "to": "p_000063"
+  },
+  "time_of_day": "unknown",
+  "timeline": "flashback",
+  "title": "再嫁消息",
+  "type": "linear",
+  "weather": "unknown"
+}

@@ -1,0 +1,81 @@
+{
+  "library": {
+    "id": "n2s_bg_watercolor",
+    "name": "手绘林野",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_paint": {
+      "author": "Clifton Lambert",
+      "source_url": "https://prismshard77.itch.io/handpainted-visual-novel-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。原图居中裁切并转为 16:9 WebP。授权见作者参赛页 https://itch.io/jam/make-visual-novels-assets-jam/rate/3329475 。作者标明为手绘扫描图。"
+    }
+  },
+  "archives": {
+    "paint0": {
+      "license_ref": "lic_bg_paint",
+      "format": "png",
+      "source_file": "https://prismshard77.itch.io/handpainted-visual-novel-backgrounds/file/12822698",
+      "source_sha256": "5083f4f1f37a2dd3c5b2768de38b10eb6003d3ba63733ae2bd5695076cd4a919"
+    },
+    "paint1": {
+      "license_ref": "lic_bg_paint",
+      "format": "png",
+      "source_file": "https://prismshard77.itch.io/handpainted-visual-novel-backgrounds/file/12822700",
+      "source_sha256": "a17ef54902c08132e0b1989694e3f6613cd3f2cd2ed913b243c5cec62edb39f5"
+    },
+    "paint2": {
+      "license_ref": "lic_bg_paint",
+      "format": "png",
+      "source_file": "https://prismshard77.itch.io/handpainted-visual-novel-backgrounds/file/12822699",
+      "source_sha256": "c87c2d2c9208b9ed6d0598caed495c918b075e1f0a154505aa5a97089ebdd197"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/watercolor_grove.webp",
+      "kind": "background",
+      "location": "watercolor_grove",
+      "tags": [
+        "水彩树林",
+        "透光树林",
+        "林中阳光"
+      ],
+      "license_ref": "lic_bg_paint",
+      "archive": "paint0",
+      "source_sha256": "5083f4f1f37a2dd3c5b2768de38b10eb6003d3ba63733ae2bd5695076cd4a919"
+    },
+    {
+      "file": "bg/watercolor_road.webp",
+      "kind": "background",
+      "location": "watercolor_road",
+      "tags": [
+        "草场小路",
+        "田间小路",
+        "田埂"
+      ],
+      "license_ref": "lic_bg_paint",
+      "archive": "paint1",
+      "source_sha256": "a17ef54902c08132e0b1989694e3f6613cd3f2cd2ed913b243c5cec62edb39f5"
+    },
+    {
+      "file": "bg/watercolor_field.webp",
+      "kind": "background",
+      "location": "watercolor_field",
+      "tags": [
+        "水彩草甸",
+        "草野",
+        "绿草原"
+      ],
+      "license_ref": "lic_bg_paint",
+      "archive": "paint2",
+      "source_sha256": "c87c2d2c9208b9ed6d0598caed495c918b075e1f0a154505aa5a97089ebdd197"
+    }
+  ]
+}

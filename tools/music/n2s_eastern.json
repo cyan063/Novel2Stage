@@ -1,0 +1,787 @@
+{
+  "assets": [
+    {
+      "file": "bgm/asianoriental1.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_asianoriental1",
+      "sha256": "0e18c45e96a370283ae6a1013f6878601727a6c04e1a80a6903419a053cc9507",
+      "source_file": "https://opengameart.org/sites/default/files/asianoriental1_0.ogg",
+      "source_sha256": "172d95262348d020d7d1428046b100aefbad0a6cbaa93ef87efafeb8add107d0",
+      "tag": "calm_mid",
+      "tags": [
+        "古风",
+        "筝",
+        "中速",
+        "尺八",
+        "弦乐",
+        "日式",
+        "曲名:Asianoriental1",
+        "时长:1:43"
+      ]
+    },
+    {
+      "file": "bgm/asianoriental2.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_asianoriental2",
+      "sha256": "d9d584a67198bf98d655d00e42dbbe398bd03fa91369d2900f4179c73d2c012c",
+      "source_file": "https://opengameart.org/sites/default/files/asianoriental2_0.ogg",
+      "source_sha256": "ad7a04dca194d467b7f135b019b7e2b381b1e8cd2d21f38448df5bb2d145b211",
+      "tag": "ancient_slow",
+      "tags": [
+        "古风",
+        "筝",
+        "慢速",
+        "弦乐",
+        "宫廷",
+        "中式",
+        "曲名:Asianoriental2",
+        "时长:3:12"
+      ]
+    },
+    {
+      "file": "bgm/hot-springs-town.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_hot_springs_town",
+      "sha256": "a9f74d89f9eb1a73e27d119690455a3c9bb8b3b0710b70047cf6c8fc06cbcf47",
+      "source_file": "https://opengameart.org/sites/default/files/hot_spring_town_1.ogg",
+      "source_sha256": "2a38145b9f898aab620ff6b70e2ceb7604fe01e3eeee1a2e34f885796d654869",
+      "tag": "warm_mid",
+      "tags": [
+        "古风",
+        "筝",
+        "中速",
+        "日式",
+        "客栈",
+        "曲名:Hot Springs Town",
+        "时长:2:40"
+      ]
+    },
+    {
+      "file": "bgm/hyoshi-tiny-sparrow-short-1.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_hyoshi_tiny_sparrow_short_1",
+      "sha256": "e34697dad0b2271802a0ac316d9585f3b723eebf5f798d207dec5fc8b53347a6",
+      "source_file": "https://opengameart.org/sites/default/files/hyoshitinysparrow_2.ogg",
+      "source_sha256": "2ac695b089eacd551660c5bc8fad6928b5f12aaf8425ca488f71dfe4e5ea65ba",
+      "tag": "joyful_mid",
+      "tags": [
+        "古风",
+        "筝",
+        "中速",
+        "行旅",
+        "日式",
+        "曲名:Hyoshi Tiny Sparrow Short 1",
+        "时长:1:12"
+      ]
+    },
+    {
+      "file": "bgm/jaoan.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_jaoan",
+      "sha256": "f2c6a4ffc1d4a4c398ab10b213bf718d013468127b5af593fa9d42b22dbd4144",
+      "source_file": "https://opengameart.org/sites/default/files/Jaoan_0.ogg",
+      "source_sha256": "e99e1b4ccd3d4a82e4162a5f81912b99506788a4fc3b2f6266d5c97555c314ae",
+      "tag": "ancient_mid",
+      "tags": [
+        "古风",
+        "筝",
+        "中速",
+        "日式",
+        "旅途",
+        "曲名:Jaoan",
+        "时长:2:35"
+      ]
+    },
+    {
+      "file": "bgm/kingdom-of-a-million-elephants-under-a-white-parasol.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_kingdom_of_a_million_elephants_under_a_white_parasol",
+      "sha256": "1b44ac76293abc4b7a145c352c0586731d5374d89ae0d8da11ae0ca8163ca82e",
+      "source_file": "https://opengameart.org/sites/default/files/kingdom%20of%20a%20million%20elephants%20under%20a%20white%20parasol_4.ogg",
+      "source_sha256": "2c138c24ecd6f3af12393e71f0a29ff2c38df0913cba222c62636d70bd445e5c",
+      "tag": "ancient_mid",
+      "tags": [
+        "古风",
+        "笛子",
+        "中速",
+        "弦乐",
+        "宫廷",
+        "估算 BPM:94",
+        "曲名:Kingdom of a Million Elephants under a White Parasol",
+        "时长:1:33"
+      ]
+    },
+    {
+      "file": "bgm/looping-japanese-fight-track.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_looping_japanese_fight_track",
+      "sha256": "f379a53e3aad3675398b8d819d0c7776936dbeedc059da21f686d972dc668ed4",
+      "source_file": "https://opengameart.org/sites/default/files/BeepBox-Song_0.wav",
+      "source_sha256": "1ba8e03160351b0a86fca4cb701b892f2e29f0bb2e45e25075f5e24b36476d59",
+      "tag": "danger_fast",
+      "tags": [
+        "古风",
+        "电子",
+        "快速",
+        "日式",
+        "交锋",
+        "循环版",
+        "估算 BPM:100",
+        "曲名:Looping Japanese fight track",
+        "时长:1:04"
+      ]
+    },
+    {
+      "file": "bgm/ninja-theme.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_ninja_theme",
+      "sha256": "9ecc856de1e30b1eb93888d0a7f3d972c56a3d5b82385a5ad5c341ab32216d89",
+      "source_file": "https://opengameart.org/sites/default/files/ninja%20theme_0.ogg",
+      "source_sha256": "88acaa2a8361716f22fe9a7a12c6101cd78c60ecfb0758ac0129774f1f68c5a3",
+      "tag": "mysterious_slow",
+      "tags": [
+        "古风",
+        "筝",
+        "慢速",
+        "合成器",
+        "潜行",
+        "估算 BPM:60",
+        "曲名:Ninja Theme",
+        "时长:2:44"
+      ]
+    },
+    {
+      "file": "bgm/orien.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_orien",
+      "sha256": "37fb86a2c598870d1b380fdfe42c0cf1e197a7ddd53f4e72e8cc87c036ad0e3b",
+      "source_file": "https://opengameart.org/sites/default/files/orien_2.ogg",
+      "source_sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+      "tag": "calm_slow",
+      "tags": [
+        "古风",
+        "弦乐",
+        "慢速",
+        "远行",
+        "沉思",
+        "曲名:Orien",
+        "时长:2:23"
+      ]
+    },
+    {
+      "file": "bgm/orient-peace-valley.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_orient_peace_valley",
+      "sha256": "b65004e44c08790fcf1f7618473c779de9f67882e0cb69ea759228c5ca5d7dca",
+      "source_file": "https://opengameart.org/sites/default/files/orien1_0.ogg",
+      "source_sha256": "9d1f12c3c7dc52cd565dac0d1df22be479dfb58cff0708a6eb9de6b935973038",
+      "tag": "calm_mid",
+      "tags": [
+        "古风",
+        "田园",
+        "中速",
+        "山谷",
+        "东亚",
+        "曲名:Orient Peace Valley",
+        "时长:2:18"
+      ]
+    },
+    {
+      "file": "bgm/oriental.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_oriental",
+      "sha256": "e77efbdc8808cf39edd7d892c2913fbe78ebb97e729cd866f5e10c7577cd3950",
+      "source_file": "https://opengameart.org/sites/default/files/Oriental.wav",
+      "source_sha256": "6204ca54e074cf1c1e6438c63f7c1efc6104c4a254e6b4cf3eb16e3125794d5c",
+      "tag": "calm_slow",
+      "tags": [
+        "古风",
+        "东亚",
+        "慢速",
+        "探索",
+        "山林",
+        "估算 BPM:120",
+        "曲名:Oriental",
+        "时长:0:22"
+      ]
+    },
+    {
+      "file": "bgm/oriental8.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_oriental8",
+      "sha256": "d3d06f92e477c074fa6d699a9309234f95b27f9b4472adf93ab3a0d58fbe8a53",
+      "source_file": "https://opengameart.org/sites/default/files/orient8_0.ogg",
+      "source_sha256": "507fc3c4a076f7eaf19916e182461d9a092041af8ff88086680e71854dc9f10e",
+      "tag": "ancient_mid",
+      "tags": [
+        "古风",
+        "筝",
+        "中速",
+        "东亚",
+        "赴宴",
+        "曲名:Oriental8",
+        "时长:1:50"
+      ]
+    },
+    {
+      "file": "bgm/not-that-east.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_not_that_east",
+      "sha256": "5a307fba1c150fce289d20f177d901f8da749a2ad65d8acc9be9ed689a434f24",
+      "source_file": "https://opengameart.org/sites/default/files/NotThatEast.ogg",
+      "source_sha256": "61df92c237baffb16631996ef36bc047d3c45c3e26d6578cabd413c7d341e183",
+      "tag": "mysterious_mid",
+      "tags": [
+        "古风",
+        "东亚",
+        "中速",
+        "奇遇",
+        "探索",
+        "循环版",
+        "曲名:Not That East",
+        "时长:0:48"
+      ]
+    },
+    {
+      "file": "bgm/tyhosi-asian-sparrow-4-kimono-market-zone.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_tyhosi_asian_sparrow_4_kimono_market_zone",
+      "sha256": "dcced06d132e2e4fc583a5af6534bce7adc4d27e10b0184e4709f5f8b77a6ee4",
+      "source_file": "https://opengameart.org/sites/default/files/asiansparrow4_0.ogg",
+      "source_sha256": "575c5fc0ded6adab98be832cab30916b88ed16281175b69e2d802d416fe2308f",
+      "tag": "joyful_mid",
+      "tags": [
+        "古风",
+        "日式",
+        "中速",
+        "市集",
+        "旅途",
+        "曲名:Tyhosi Asian Sparrow 4 Kimono Market Zone",
+        "时长:1:44"
+      ]
+    },
+    {
+      "file": "bgm/tyhosi-asian-style-1.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_tyhosi_asian_style_1",
+      "sha256": "78d01133e3902478f339dcdb753ffefcbcb14626360d28fc170d98d56289b34f",
+      "source_file": "https://opengameart.org/sites/default/files/tyhosiasianstyle1_0.ogg",
+      "source_sha256": "2ac448a3c09739ad882a2050345b27fbf6742f1c593462d344dced424a97d1dc",
+      "tag": "ancient_mid",
+      "tags": [
+        "古风",
+        "东亚",
+        "中速",
+        "漫步",
+        "探索",
+        "曲名:Tyhosi Asian Style 1",
+        "时长:0:56"
+      ]
+    },
+    {
+      "file": "bgm/tyhosi-sparrow-street-bird.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_tyhosi_sparrow_street_bird",
+      "sha256": "a4b6c9d572168184b9f6e09c83e9ffeaad868ecbe70153ded452b80ebae9df98",
+      "source_file": "https://opengameart.org/sites/default/files/tyhosisparrow_0.ogg",
+      "source_sha256": "849e05eec622abb92261318b710101789c035968ac50c3b61922657e9d75f80d",
+      "tag": "warm_mid",
+      "tags": [
+        "古风",
+        "东亚",
+        "中速",
+        "街巷",
+        "日常",
+        "曲名:Tyhosi Sparrow (street bird)",
+        "时长:2:12"
+      ]
+    },
+    {
+      "file": "bgm/tyhosi-sparrow.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_tyhosi_sparrow",
+      "sha256": "9fcb88aceca97bb47f631ac903bc04fde33533da90a66d850f29036617f786de",
+      "source_file": "https://opengameart.org/sites/default/files/Tyhosisparrow_0.ogg",
+      "source_sha256": "13e35918747fe6f271d168e4e6dea3b716031647e94e4dccba28a76bb2fe09b1",
+      "tag": "calm_slow",
+      "tags": [
+        "古风",
+        "日式",
+        "慢速",
+        "庭园",
+        "回忆",
+        "曲名:Tyhosi Sparrow",
+        "时长:4:38"
+      ]
+    },
+    {
+      "file": "bgm/tyhosiasian.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_tyhosiasian",
+      "sha256": "58ee5d79d7cf5d8fd029af6900ffd81a328843222fee3f82b271180bbadcfcc0",
+      "source_file": "https://opengameart.org/sites/default/files/tyhosiasian_0.ogg",
+      "source_sha256": "5643ebbcb580b0ac04ec5a6de607875df9bd0cd53815780baa895411e22897b6",
+      "tag": "quirky_mid",
+      "tags": [
+        "古风",
+        "日式",
+        "中速",
+        "日常",
+        "村镇",
+        "曲名:Tyhosiasian",
+        "时长:3:29"
+      ]
+    },
+    {
+      "file": "bgm/calming-rpg-town-theme.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_calming_rpg_town_theme",
+      "sha256": "7d24f1eaae2db0490e93fb3ce827f144ccd8e01a8d9352c1585c541053d2e8f4",
+      "source_file": "https://opengameart.org/sites/default/files/CalmTownTheme_0.mp3",
+      "source_sha256": "52920d544a144a6a90c59e44a7601bdd265322aad3eb78aebb9d3eecf47935ac",
+      "tag": "warm_mid",
+      "tags": [
+        "古风",
+        "笛子",
+        "中速",
+        "村镇",
+        "日常",
+        "估算 BPM:100",
+        "曲名:Calming RPG Town Theme",
+        "时长:1:28"
+      ]
+    },
+    {
+      "file": "bgm/melody-vollen.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_melody_vollen",
+      "sha256": "bf45b37c8d3b198bcbd8d4d8702e599fad656ec939c7196167473cb28b1246d8",
+      "source_file": "https://opengameart.org/sites/default/files/melodyvollen.mp3",
+      "source_sha256": "c19401d5830f90d7008608371035ba28023a5db3c57928b6995236bb589678b8",
+      "tag": "ancient_slow",
+      "tags": [
+        "古风",
+        "笛子",
+        "慢速",
+        "东亚",
+        "独白",
+        "曲名:Melody Vollen",
+        "时长:2:36"
+      ]
+    },
+    {
+      "file": "bgm/minimalistic-flute-strings-tune.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_minimalistic_flute_strings_tune",
+      "sha256": "ed129119650f98a7eed3dd6a3ccc878841505c79fda8102a0773baa41748aca8",
+      "source_file": "https://opengameart.org/sites/default/files/ff_2.ogg",
+      "source_sha256": "42bc911a56867092a1d89c326ed755a0155cb468d1d8a2c22bf0139f2dd890dc",
+      "tag": "melancholy_slow",
+      "tags": [
+        "古风",
+        "笛子",
+        "慢速",
+        "弦乐",
+        "追忆",
+        "估算 BPM:94",
+        "曲名:Minimalistic Flute & Strings Tune",
+        "时长:3:15"
+      ]
+    },
+    {
+      "file": "bgm/soft-electric-chords-with-pan-flute.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_soft_electric_chords_with_pan_flute",
+      "sha256": "59f22dbbea4b6d1259ee27823c3a38c518849c2b7688701bb8d696c0ab2c0ba1",
+      "source_file": "https://opengameart.org/sites/default/files/softelectrichords_0.ogg",
+      "source_sha256": "f449b122609a2e7e4a36623faffebde0994e748bae1916cc95275a563c198a3c",
+      "tag": "warm_slow",
+      "tags": [
+        "古风",
+        "排箫",
+        "慢速",
+        "电子",
+        "黄昏",
+        "曲名:Soft Electric Chords with Pan Flute",
+        "时长:2:21"
+      ]
+    },
+    {
+      "file": "bgm/the-road-we-use-to-travel-when-we-were-kids.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_the_road_we_use_to_travel_when_we_were_kids",
+      "sha256": "879d9099b146ed21373ce93d8b303bb05fd0a6d1630899352c949e61e63747ac",
+      "source_file": "https://opengameart.org/sites/default/files/Komiku%20-%20Tale%20on%20the%20Late%20-%2003%20The%20road%20we%20use%20to%20travel%20when%20we%20were%20kids_0.mp3",
+      "source_sha256": "8f36eba681d034d65832e992d6a0a7b9dffd2fa4a4ca00fde2340a9c039350fd",
+      "tag": "warm_mid",
+      "tags": [
+        "古风",
+        "笛子",
+        "中速",
+        "归乡",
+        "回忆",
+        "bpm:130",
+        "曲名:The road we use to travel when we were kids",
+        "时长:2:20"
+      ]
+    },
+    {
+      "file": "bgm/the-wind.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_the_wind",
+      "sha256": "e53dfa4abea09214b6531ea36c97055e982e6013f13a8647655a398865e3ab18",
+      "source_file": "https://opengameart.org/sites/default/files/Komiku%20-%20Tale%20on%20the%20Late%20-%2013%20The%20Wind_0.mp3",
+      "source_sha256": "89d1c7fb635963932fdd6928f99be3d1a5b971dc35a0ef4d3d12134d6496c0e8",
+      "tag": "tense_mid",
+      "tags": [
+        "古风",
+        "笛子",
+        "中速",
+        "武侠",
+        "远行",
+        "bpm:120",
+        "曲名:The Wind",
+        "时长:1:54"
+      ]
+    },
+    {
+      "file": "bgm/through-fire-through-sea-violin-flute-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_through_fire_through_sea_violin_flute_loop",
+      "sha256": "50f694d4dbd60f590b165ccaa6469b6d879b3320df73bb9d8fd09057e871285d",
+      "source_file": "https://opengameart.org/sites/default/files/ThroughFire.ogg",
+      "source_sha256": "53500cdf66cfdd1ff84c725bfccac8ec48b43ad2fee0058ff8a161caa59fcd1b",
+      "tag": "tense_mid",
+      "tags": [
+        "古风",
+        "小提琴",
+        "中速",
+        "笛子",
+        "武侠",
+        "对峙",
+        "循环版",
+        "估算 BPM:95",
+        "曲名:Through Fire",
+        "时长:1:21"
+      ]
+    },
+    {
+      "file": "bgm/dark-forest-theme.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_dark_forest_theme",
+      "sha256": "f8de4ecd3dc773d0d7a8f5298151ab9f48e1ad5507ee77d41f86481b7b8c29e2",
+      "source_file": "https://opengameart.org/sites/default/files/GameMusic_ForestTheme_24_0.mp3",
+      "source_sha256": "c9e83d01741e97a462c44963aff81645a9c2aa3a7a33e5849114a1399d1b0914",
+      "tag": "tense_slow",
+      "tags": [
+        "古风",
+        "弦乐",
+        "慢速",
+        "吉他",
+        "山林",
+        "估算 BPM:109",
+        "曲名:Dark Forest Theme",
+        "时长:1:33"
+      ]
+    },
+    {
+      "file": "bgm/tension.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_tension",
+      "sha256": "c7b8a24b7d40b89e55ed62be771f5ef1995b1ee53fd3961d1db42d0dc970a3e8",
+      "source_file": "https://opengameart.org/sites/default/files/Komiku%20-%20It%27s%20time%20for%20adventure%20vol%202%20-%2012%20Tension_0.mp3",
+      "source_sha256": "8b35ad4804bf5d1f2f52323e6dfd48633e6b7f38625fffd058a41e87bd6dbfa6",
+      "tag": "serious_mid",
+      "tags": [
+        "古风",
+        "冒险",
+        "中速",
+        "武侠",
+        "僵持",
+        "估算 BPM:60",
+        "曲名:Tension",
+        "时长:3:21"
+      ]
+    },
+    {
+      "file": "bgm/frozen-orchard.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_frozen_orchard",
+      "sha256": "7fd0c56eb312d475e87ccc46b740aab725d6c2f7007bf384a8c72736543062f6",
+      "source_file": "https://opengameart.org/sites/default/files/frozen%20orchard.mp3",
+      "source_sha256": "a75063a1b0ecf2f597f3b9720e846e3b0b863851fc2eb201db68c7b276b7d186",
+      "tag": "melancholy_mid",
+      "tags": [
+        "古风",
+        "抒情",
+        "中速",
+        "冬日",
+        "诀别",
+        "估算 BPM:128",
+        "曲名:frozen orchard",
+        "时长:1:44"
+      ]
+    },
+    {
+      "file": "bgm/osare-unrest-theme.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_osare_unrest_theme",
+      "sha256": "4fb24701c48387f38d25d041b782c99d6da8f861fdb1efd0d002f00701c165b8",
+      "source_file": "https://opengameart.org/sites/default/files/42b4b.ogg",
+      "source_sha256": "8ef0ceec4c70e5c2b8fadad32f04e73c6af1ab6365e4d26b9d08712dc869184d",
+      "tag": "tense_slow",
+      "tags": [
+        "古风",
+        "笛子",
+        "慢速",
+        "弦乐",
+        "山村",
+        "估算 BPM:79",
+        "曲名:Osare (Unrest Theme)",
+        "时长:5:07"
+      ]
+    },
+    {
+      "file": "bgm/treacherous-path-loop.ogg",
+      "kind": "bgm",
+      "license_ref": "n2s_eastern_treacherous_path_loop",
+      "sha256": "be907f267208f2ec1deaa930e47ee0d086bf8720cebed1e9cf0d8275c3ab715f",
+      "source_file": "https://opengameart.org/sites/default/files/the_treacherous_path_in_game.ogg",
+      "source_sha256": "d4f345e7bbab6b986d3113e0bdd6794d6f5e99f11bb1f60fa1a80762b9a74cea",
+      "tag": "mysterious_slow",
+      "tags": [
+        "古风",
+        "筝",
+        "慢速",
+        "日式",
+        "小径",
+        "循环版",
+        "估算 BPM:65",
+        "曲名:Treacherous Path Loop",
+        "时长:0:11"
+      ]
+    }
+  ],
+  "default_license": {
+    "confirmed_by_user": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "spdx": "CC0-1.0",
+    "terms_note": "Per-track authors and source releases are recorded in licenses."
+  },
+  "library": {
+    "id": "n2s_eastern",
+    "name": "东方古风与江湖"
+  },
+  "licenses": {
+    "n2s_eastern_asianoriental1": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/asianoriental1",
+      "spdx": "CC0-1.0",
+      "terms_note": "Asianoriental1. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_asianoriental2": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/asianoriental2",
+      "spdx": "CC0-1.0",
+      "terms_note": "Asianoriental2. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_calming_rpg_town_theme": {
+      "author": "Destin715",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/calming-rpg-town-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Calming RPG Town Theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_dark_forest_theme": {
+      "author": "cynicmusic",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/dark-forest-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Dark Forest Theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_frozen_orchard": {
+      "author": "Bobjt",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/frozen-orchard",
+      "spdx": "CC0-1.0",
+      "terms_note": "frozen orchard. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_hot_springs_town": {
+      "author": "Kistol",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/hot-springs-town",
+      "spdx": "CC0-1.0",
+      "terms_note": "Hot Springs Town. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_hyoshi_tiny_sparrow_short_1": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/hyoshi-tiny-sparrow-short-1",
+      "spdx": "CC0-1.0",
+      "terms_note": "Hyoshi Tiny Sparrow Short 1. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_jaoan": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/jaoan",
+      "spdx": "CC0-1.0",
+      "terms_note": "Jaoan. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_kingdom_of_a_million_elephants_under_a_white_parasol": {
+      "author": "Spring Spring",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/kingdom-of-a-million-elephants-under-a-white-parasol",
+      "spdx": "CC0-1.0",
+      "terms_note": "Kingdom of a Million Elephants under a White Parasol. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_looping_japanese_fight_track": {
+      "author": "Pepsidog",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/looping-japanese-fight-track",
+      "spdx": "CC0-1.0",
+      "terms_note": "Looping Japanese fight track. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_melody_vollen": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/melody-vollen",
+      "spdx": "CC0-1.0",
+      "terms_note": "Melody Vollen. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_minimalistic_flute_strings_tune": {
+      "author": "Spring Spring",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/minimalistic-flute-strings-tune",
+      "spdx": "CC0-1.0",
+      "terms_note": "Minimalistic Flute & Strings Tune. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_ninja_theme": {
+      "author": "Spring Spring",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/ninja-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Ninja Theme. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_not_that_east": {
+      "author": "KiluaBoy",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/sci-fi-adventure-eastern-quiet-piano-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Not That East. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_orien": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/orien",
+      "spdx": "CC0-1.0",
+      "terms_note": "Orien. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_orient_peace_valley": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/orient-peace-valley",
+      "spdx": "CC0-1.0",
+      "terms_note": "Orient Peace Valley. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_oriental": {
+      "author": "Shadowfire452",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/oriental",
+      "spdx": "CC0-1.0",
+      "terms_note": "Oriental. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_oriental8": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/oriental8",
+      "spdx": "CC0-1.0",
+      "terms_note": "Oriental8. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_osare_unrest_theme": {
+      "author": "Augmentality (Brandon Morris) (Submitted by HaelDB )",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/osare-unrest-theme",
+      "spdx": "CC0-1.0",
+      "terms_note": "Osare (Unrest Theme). Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_soft_electric_chords_with_pan_flute": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/soft-electric-chords-with-pan-flute",
+      "spdx": "CC0-1.0",
+      "terms_note": "Soft Electric Chords with Pan Flute. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_tension": {
+      "author": "Loyalty Freak Music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tension",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tension. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_the_road_we_use_to_travel_when_we_were_kids": {
+      "author": "Loyalty Freak Music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/the-road-we-use-to-travel-when-we-were-kids",
+      "spdx": "CC0-1.0",
+      "terms_note": "The road we use to travel when we were kids. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_the_wind": {
+      "author": "Loyalty Freak Music",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/the-wind",
+      "spdx": "CC0-1.0",
+      "terms_note": "The Wind. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_through_fire_through_sea_violin_flute_loop": {
+      "author": "KiluaBoy",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/through-fire-through-sea-violin-flute-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Through Fire. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_treacherous_path_loop": {
+      "author": "beardalaxy",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/treacherous-path-loop",
+      "spdx": "CC0-1.0",
+      "terms_note": "Treacherous Path Loop. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_tyhosi_asian_sparrow_4_kimono_market_zone": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tyhosi-asian-sparrow-4-kimono-market-zone",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tyhosi Asian Sparrow 4 Kimono Market Zone. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_tyhosi_asian_style_1": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tyhosi-asian-style-1",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tyhosi Asian Style 1. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_tyhosi_sparrow": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tyhosi-sparrow",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tyhosi Sparrow. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_tyhosi_sparrow_street_bird": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tyhosi-sparrow-street-bird",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tyhosi Sparrow (street bird). Original CC0 release. Transcoded to Vorbis and level adjusted."
+    },
+    "n2s_eastern_tyhosiasian": {
+      "author": "Tozan",
+      "confirmed_by_user": true,
+      "source_url": "https://opengameart.org/content/tyhosiasian",
+      "spdx": "CC0-1.0",
+      "terms_note": "Tyhosiasian. Original CC0 release. Transcoded to Vorbis and level adjusted."
+    }
+  }
+}

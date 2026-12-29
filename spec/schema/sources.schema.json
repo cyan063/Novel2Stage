@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "SourceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "char_count": {
+          "minimum": 0,
+          "title": "Char Count",
+          "type": "integer"
+        },
+        "embedded_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedded Path"
+        },
+        "license": {
+          "$ref": "#/$defs/SourceLicenseInfo"
+        },
+        "normalized_sha256": {
+          "title": "Normalized Sha256",
+          "type": "string"
+        },
+        "normalizer_version": {
+          "title": "Normalizer Version",
+          "type": "string"
+        },
+        "origin": {
+          "default": "local",
+          "title": "Origin",
+          "type": "string"
+        },
+        "paragraph_count": {
+          "minimum": 0,
+          "title": "Paragraph Count",
+          "type": "integer"
+        },
+        "raw_sha256": {
+          "title": "Raw Sha256",
+          "type": "string"
+        },
+        "source_id": {
+          "default": "src_0001",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "license",
+        "raw_sha256",
+        "normalized_sha256",
+        "normalizer_version",
+        "char_count",
+        "paragraph_count"
+      ],
+      "title": "SourceEntry",
+      "type": "object"
+    },
+    "SourceLicenseInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "spdx": {
+          "title": "Spdx",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spdx"
+      ],
+      "title": "SourceLicenseInfo",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/sources.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceEntry"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "title": "SourcesFile",
+  "type": "object"
+}

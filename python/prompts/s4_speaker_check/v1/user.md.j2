@@ -1,0 +1,16 @@
+人物候选
+{% for id, name in cast.items() %}{{ id }} {{ name }}
+{% endfor %}
+连续原文
+{% for id, text in source.items() %}[{{ id }}] {{ text }}
+{% endfor %}
+{% if anchors %}已确认的相邻发言（只读，含原文提示与前序确认）
+{% for id, attribution in anchors.items() %}{{ id }} {{ attribution }}
+{% endfor %}{% endif %}
+待判片段
+{% for id, text in targets.items() %}{{ id }} {{ text }}
+{% endfor %}
+{% if prior_question is defined and prior_question %}
+旁白此前已转述完另一件事的问话：{{ prior_question }}
+请引用能独立确定当前话题发问者、知情者的原文。只有这段旁白能说明双方曾经交谈时，填 unknown。
+{% endif %}

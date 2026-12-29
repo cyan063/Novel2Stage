@@ -1,0 +1,26 @@
+{
+  "title": "SpeakerDecisions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segment_id", "role", "addressed_as", "addressee_id", "speaker_id", "unlisted_speaker", "basis", "paragraphs"],
+        "properties": {
+          "segment_id": {"type": "string"},
+          "role": {"enum": ["spoken", "inner", "mention", "unknown"]},
+          "addressed_as": {"type": ["string", "null"]},
+          "addressee_id": {"type": ["string", "null"]},
+          "speaker_id": {"type": ["string", "null"]},
+          "unlisted_speaker": {"type": ["string", "null"]},
+          "basis": {"enum": ["attribution", "exchange", "self_identification", "quotation", "uncertain"]},
+          "paragraphs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

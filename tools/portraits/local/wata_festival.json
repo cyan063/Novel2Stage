@@ -1,0 +1,98 @@
+{
+  "library": {
+    "id": "wata_festival",
+    "name": "花火夜 · 和风"
+  },
+  "default_license": {
+    "spdx": "LicenseRef-Wataokiba",
+    "author": "わたおび",
+    "source_url": "https://wataokiba.net/%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84/",
+    "terms_note": "わたおきば  https://wataokiba.net/  原作者保留著作权。可按作者条款在游戏内使用。严禁单独再分发、销售或冒署原画。本机已缩放和裁切。"
+  },
+  "assets": [
+    {
+      "bank_id": "f14",
+      "name": "白发红腰带少女",
+      "height_cm": 161,
+      "portrait_facing": "right",
+      "tags": ["和风", "祭典", "女", "少女", "和服", "白发", "female", "youth", "white_hair"],
+      "page": "https://wataokiba.net/2019/06/15/josei14/",
+      "source_file": "josei_14_wafuku.zip",
+      "source_sha256": "9eff2d6a45bc2585a0194443d3d768edbbb6e91b2918415404a42559948bbe3b",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2019/06/josei_14_wafuku.zip",
+      "images": {"neutral": "a", "serious": "d", "happy": "c", "sad": "h", "surprised": "g"}
+    },
+    {
+      "bank_id": "m11",
+      "name": "白发黑衣青年",
+      "height_cm": 177,
+      "portrait_facing": "left",
+      "tags": ["和风", "祭典", "男", "青年", "和服", "白发", "黑衣", "male", "young_adult", "white_hair", "black_garb"],
+      "page": "https://wataokiba.net/2019/06/15/dainei11/",
+      "source_file": "dansei_11_wafuku.zip",
+      "source_sha256": "b9722442a188ef140da124e4edfb57a6f9f1d30c1026104585b1142fe17754b9",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2019/06/dansei_11_wafuku.zip",
+      "images": {"neutral": "b", "serious": "d", "happy": "c", "sad": "g", "surprised": "f"}
+    },
+    {
+      "bank_id": "f09",
+      "name": "紫花浴衣少女",
+      "height_cm": 164,
+      "portrait_facing": "right",
+      "tags": ["和风", "祭典", "女", "青年", "和服", "浴衣", "短发", "female", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2018/06/20/josei09/",
+      "source_file": "josei_09_yukata_b.zip",
+      "source_sha256": "5d9e71c36d3226dd95ca4d5b149681ce98483658e313d5fe57db59ea302b3521",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_09_yukata_b.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "h", "sad": "e", "surprised": "g"}
+    },
+    {
+      "bank_id": "m07",
+      "name": "蓝条纹浴衣青年",
+      "height_cm": 176,
+      "portrait_facing": "left",
+      "tags": ["和风", "祭典", "男", "青年", "和服", "浴衣", "短发", "male", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2018/06/20/dansei07/",
+      "source_file": "dansei_07_yukata_b.zip",
+      "source_sha256": "71a7d64b10c05da5581bb51bb2fc7446427eada6572ab61383ff755c8dfae22a",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_07_yukata_b.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "h", "sad": "e", "surprised": "g"}
+    },
+    {
+      "bank_id": "f05",
+      "name": "青发黑羽织少女",
+      "height_cm": 165,
+      "portrait_facing": "left",
+      "tags": ["和风", "祭典", "女", "青年", "和服", "黑衣", "和装", "female", "young_adult", "black_garb"],
+      "page": "https://wataokiba.net/2018/02/24/7207999/",
+      "source_file": "josei_05_wa.zip",
+      "source_sha256": "59645ff5f31f32793206eba99ff3d7c838b97242086227707802bc57096cdc6b",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_05_wa.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "m04",
+      "name": "蓝发和装青年",
+      "height_cm": 179,
+      "portrait_facing": "right",
+      "tags": ["和风", "祭典", "男", "青年", "和服", "和装", "短发", "male", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2018/02/17/7148522/",
+      "source_file": "dansei_04_wa.zip",
+      "source_sha256": "05134123ff40a17d745e0069f3152c98d1aa32d6c49fdb8c5f703c14ae6e76a7",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_04_wa.zip",
+      "images": {"neutral": "a", "serious": "d", "happy": "g", "sad": "e", "surprised": "c"}
+    },
+    {
+      "bank_id": "f17",
+      "name": "白发雪女",
+      "height_cm": 170,
+      "portrait_facing": "left",
+      "tags": ["和风", "祭典", "女", "青年", "雪女", "妖怪", "和服", "白发", "长发", "female", "young_adult", "white_hair", "long_hair"],
+      "page": "https://wataokiba.net/2020/12/04/josei17/",
+      "source_file": "josei_17_yuki.zip",
+      "source_sha256": "26c4458ebb77a662bcabcdc7c152d4cd0c9ce5130993b5ec699220c54bb8dad6",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2020/12/josei_17_yuki.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "d", "surprised": "f"}
+    }
+  ]
+}

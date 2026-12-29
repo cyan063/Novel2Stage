@@ -1,0 +1,448 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_guanqian.afternoon",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_37ab98d1",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "wipe_lr"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.danger",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_6409fef9",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "孙坚引四将至关前",
+      "expression": null,
+      "extensions": {
+        "n2s.brief": {
+          "group": "b_80ac0f16",
+          "kind": "summary",
+          "text": "却说孙坚引四将直至关前。"
+        },
+        "n2s.verbatim_gap": "\n\n",
+        "n2s.verbatim_text": "却说孙坚引四将直至关前。"
+      },
+      "id": "b_80ac0f16",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1284,
+          "char_start": 1272,
+          "match": "exact",
+          "segment": "p_000037.s01"
+        }
+      ],
+      "target": null,
+      "text": "却说孙坚引四将直至关前。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.brief": {
+          "group": "b_80ac0f16",
+          "kind": "summary",
+          "text": ""
+        },
+        "n2s.verbatim_text": "那四将：第一个，右北平土垠人：姓程，名普，字德谋，使一条铁脊蛇矛；第二个，姓黄，名盖，字公覆，零陵人也，使铁鞭：第三个，姓韩，名当，字义公，辽西令支人也，使一口大刀；第四个，姓祖，名茂，字大荣，吴郡富春人也，使双刀。"
+      },
+      "id": "b_9fd6e0db",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1392,
+          "char_start": 1284,
+          "match": "exact",
+          "segment": "p_000037.s01"
+        }
+      ],
+      "target": null,
+      "text": "那四将：第一个，右北平土垠人：姓程，名普，字德谋，使一条铁脊蛇矛；第二个，姓黄，名盖，字公覆，零陵人也，使铁鞭：第三个，姓韩，名当，字义公，辽西令支人也，使一口大刀；第四个，姓祖，名茂，字大荣，吴郡富春人也，使双刀。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sunjian",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "angry",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.08,
+          "x": 0.412
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_851db4b3",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "asset": null,
+      "backstage": false,
+      "character": "char_sunjian",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_0456bab0",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "step_forward",
+      "actor": "char_sunjian",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "孙坚指关上骂",
+      "expression": "angry",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_d6c7da12",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1422,
+          "char_start": 1394,
+          "match": "exact",
+          "segment": "p_000038.s01"
+        }
+      ],
+      "target": null,
+      "text": "孙坚披烂银铠，里赤帻，横古锭刀，骑花鬃马，指关上而骂曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "shout",
+      "display_name_override": null,
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_34635ce1",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1434,
+          "char_start": 1422,
+          "match": "exact",
+          "segment": "p_000038.s02"
+        }
+      ],
+      "speaker": "char_sunjian",
+      "speaker_evidence": "grounded_exchange",
+      "target": null,
+      "text": "“助恶匹夫，何不早降！”",
+      "type": "dialogue"
+    },
+    {
+      "action": "trigger",
+      "condition": null,
+      "effect": "screen_shake",
+      "extensions": {},
+      "id": "b_0f17f420",
+      "params": {
+        "amplitude": 4,
+        "duration": 0.23
+      },
+      "type": "effect"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_huzhen",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.entrance": {
+          "arc": false,
+          "origin": "right",
+          "steps": [
+            {
+              "duration_ms": 550,
+              "easing": "ease_in_out",
+              "progress": 1.0
+            }
+          ]
+        },
+        "n2s.position": {
+          "depth": 0.18,
+          "x": 0.785
+        }
+      },
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_de60d570",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.55,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_huzhen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "胡轸出关迎战，程普刺死胡轸",
+      "expression": "neutral",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_e27530b7",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1451,
+          "char_start": 1436,
+          "match": "exact",
+          "segment": "p_000039.s01"
+        }
+      ],
+      "target": null,
+      "text": "华雄副将胡轸引兵五千出关迎战。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_chengpu",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.62,
+          "x": 0.137
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_5122215f",
+      "position": "L2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "sfx.sword_clash",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_664e8a31",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_0e187c4c",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1463,
+          "char_start": 1451,
+          "match": "exact",
+          "segment": "p_000039.s01"
+        }
+      ],
+      "target": null,
+      "text": "程普飞马挺矛，直取胡轸。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": "char_huzhen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "胡轸出关迎战，程普刺死胡轸",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_b49d7ab5",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1482,
+          "char_start": 1463,
+          "match": "exact",
+          "segment": "p_000039.s01"
+        }
+      ],
+      "target": null,
+      "text": "斗不数合，程普刺中胡轸咽喉，死于马下。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_huzhen",
+      "command": "hide",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_303986de",
+      "position": null,
+      "to_position": "SR",
+      "transition": {
+        "duration": 0.35,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_91f19d6f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 1498,
+          "char_start": 1482,
+          "match": "exact",
+          "segment": "p_000039.s01"
+        }
+      ],
+      "target": null,
+      "text": "坚挥军直杀至关前，关上矢石如雨。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {
+    "n2s.shot": {
+      "evidence": "却说孙坚引四将直至关前"
+    }
+  },
+  "id": "sc_0008",
+  "location_id": "loc_guanqian",
+  "mood": [
+    "tense"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0009"
+    }
+  ],
+  "source_span": {
+    "from": "p_000037",
+    "to": "p_000039"
+  },
+  "time_of_day": "afternoon",
+  "timeline": "present",
+  "title": "江东猛虎",
+  "type": "linear",
+  "weather": "unknown"
+}

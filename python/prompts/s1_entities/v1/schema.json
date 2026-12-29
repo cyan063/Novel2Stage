@@ -1,0 +1,139 @@
+{
+  "title": "S1EntitiesResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "characters",
+    "locations"
+  ],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "aliases",
+          "variants",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variant_prompts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          },
+          "default_anonymous_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "first_named_quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "角色所属阵营、家庭或同伴分组标签（如 host、enemy、runtu_family），不确定填 null"
+          },
+          "default_expression": {
+            "type": "string",
+            "default": "neutral"
+          },
+          "description": {
+            "type": "string"
+          },
+          "persona": {
+            "type": "string",
+            "default": ""
+          },
+          "catchphrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "habits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "height_cm": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "aliases",
+          "description",
+          "tags"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

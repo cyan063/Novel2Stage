@@ -1,0 +1,22 @@
+{
+  "id": "voice_pack_scaffold",
+  "name": "配音台本导出与试听语音包生成器",
+  "version": "1.0.0",
+  "author": "Novel2Stage Official Tool",
+  "description": "扫描当前工程所有场景对白，导出分角色录制台本 CSV，并可按角色声部自动生成外挂试听语音 Mod 包。",
+  "entry": "tool.py",
+  "params": [
+    {
+      "name": "generate_synth_preview",
+      "label": "同时生成角色声部试听语音 Mod 包",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "name": "max_preview_lines",
+      "label": "试听合成最大句数上限",
+      "type": "int",
+      "default": 24
+    }
+  ]
+}

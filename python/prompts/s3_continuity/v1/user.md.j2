@@ -1,0 +1,8 @@
+已知角色 {{ names | join("、") }}。前窗最后画面 {{ previous }}。
+从第 {{ first }} 到第 {{ last }} 段逐段核对。first 和 last 只填十进制整数。先看首段有无回想的叙述框架，再跟到行动或对话结束的第一处物理离场、回神或换地点。每组给 time(now/remembered/imagined)、place、cast、change(time/place/cast/continue)、evidence。
+只输出一个对象，顶层为 frames 数组。每项包含 first、last、evidence、time、place、cast、change。cast 必须是人名字符串数组，place 不明时填空字符串。不要输出分析过程。
+每个 frame 的 evidence 只能是一个字符串，从 first 段逐字摘取一处连续短语即可。即使跨多段也不要列举多条证据，不要在对象内放无键的字符串。格式示例（仅示意结构，不照抄内容）：
+{"frames":[{"first":1,"last":2,"evidence":"雨停了","time":"now","place":"","cast":[],"change":"continue"}]}
+<source>
+{{ source }}
+</source>

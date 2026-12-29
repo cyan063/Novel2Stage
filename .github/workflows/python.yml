@@ -1,0 +1,35 @@
+name: Python CI
+
+on:
+  push:
+    branches: ["main", "master", "codex/**"]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Ruff lint and format check
+        run: |
+          ruff check python
+          ruff format --check python
+      - name: Verify JSON Schemas in sync
+        run: n2s schema check
+      - name: Validate reference StoryPackages
+        run: |
+          n2s validate examples/minimal --strict
+          n2s validate examples/effects-showcase --strict
+          n2s validate examples/wenjiu --strict --public
+          n2s validate examples/kongyiji --strict --public
+          n2s validate examples/guxiang --strict --public
+          n2s validate examples/zhufu --strict --public
+      - name: Run unit and integration tests
+        run: pytest

@@ -1,0 +1,24 @@
+{
+  "id": "wine_bill",
+  "type": "dialogue",
+  "speaker": "char_shen",
+  "target": "char_su",
+  "text": "🍶你账上？记你账上",
+  "extensions": {
+    "n2s.direction": {
+      "performances": [
+        {
+          "actor": "char_su",
+          "after_chars": 9,
+          "after_text": "你账上",
+          "occurrence": 2,
+          "steps": [
+            {"expression": "happy", "action": "nod", "hold_ms": 350},
+            {"expression": "neutral", "hold_ms": 650},
+            {"expression": "happy", "action": "turn_away"}
+          ]
+        }
+      ]
+    }
+  }
+}

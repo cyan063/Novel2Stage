@@ -1,0 +1,864 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_yuanshaozhangzhong.morning",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_7c3f840d",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "wipe_lr"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_yuanshao",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "gloomy",
+      "extensions": {
+        "n2s.continues_from": "p_000054",
+        "n2s.position": {
+          "depth": 0.13,
+          "x": 0.344
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_0df61cae",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.tense",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_cbb5b6c6",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_yuanshao",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "doubt",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_60b759e7",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "look",
+      "asset": null,
+      "backstage": false,
+      "character": "char_yuanshao",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_21d000d7",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "look",
+      "actor": "char_yuanshao",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "袁绍举目遍视，见公孙瓒背后三人",
+      "expression": "doubt",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_b98a1806",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2186,
+          "char_start": 2157,
+          "match": "exact",
+          "segment": "p_000058.s01"
+        }
+      ],
+      "target": "char_gongsunzan",
+      "text": "绍举目遍视，见公孙瓒背后立著三人，容貌异常，都在那里冷笑。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_yuanshao",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_ca81bed6",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_yuanshao",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.condensed_text": "",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_63cfe657",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2192,
+          "char_start": 2188,
+          "match": "exact",
+          "segment": "p_000059.s01"
+        }
+      ],
+      "target": null,
+      "text": "绍问曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_f77875aa",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2203,
+          "char_start": 2192,
+          "match": "exact",
+          "segment": "p_000059.s02"
+        }
+      ],
+      "speaker": "char_yuanshao",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_gongsunzan",
+      "text": "“公孙太守背后何人？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.entrance": {
+          "arc": false,
+          "origin": "right",
+          "steps": [
+            {
+              "duration_ms": 550,
+              "easing": "ease_in_out",
+              "progress": 1.0
+            }
+          ]
+        },
+        "n2s.position": {
+          "depth": 0.02,
+          "x": 0.632
+        }
+      },
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_f1403b5b",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.55,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "公孙瓒呼刘备出列",
+      "expression": null,
+      "extensions": {
+        "n2s.condensed_text": "瓒呼玄德出。",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_931543d9",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2212,
+          "char_start": 2205,
+          "match": "exact",
+          "segment": "p_000060.s01"
+        }
+      ],
+      "target": "char_liubei",
+      "text": "瓒呼玄德出曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_gongsunzan",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.43,
+          "x": 0.877
+        }
+      },
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_81093f4b",
+      "position": "R2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_ec6fdb29",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2231,
+          "char_start": 2212,
+          "match": "exact",
+          "segment": "p_000060.s02"
+        }
+      ],
+      "speaker": "char_gongsunzan",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_yuanshao",
+      "text": "“此吾自幼同舍兄弟，平原令刘备是也。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_caocao",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.29,
+          "x": 0.114
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": "SL",
+      "id": "b_f4921b44",
+      "position": "L2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_caocao",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.condensed_text": "",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_70566b55",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2237,
+          "char_start": 2233,
+          "match": "exact",
+          "segment": "p_000061.s01"
+        }
+      ],
+      "target": null,
+      "text": "曹操曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_0abfb6e2",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2249,
+          "char_start": 2237,
+          "match": "exact",
+          "segment": "p_000061.s02"
+        }
+      ],
+      "speaker": "char_caocao",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_gongsunzan",
+      "text": "“莫非破黄巾刘玄德乎？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_gongsunzan",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.condensed_text": "",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_ffa6d6b7",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2254,
+          "char_start": 2251,
+          "match": "exact",
+          "segment": "p_000062.s01"
+        }
+      ],
+      "target": null,
+      "text": "瓒曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_86f02263",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2258,
+          "char_start": 2254,
+          "match": "exact",
+          "segment": "p_000062.s02"
+        }
+      ],
+      "speaker": "char_gongsunzan",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_caocao",
+      "text": "“然。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "serious",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_b3a945a2",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "bow",
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_f654a7ec",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "bow",
+      "actor": "char_liubei",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "刘备拜见袁绍，公孙瓒细说其功",
+      "expression": "serious",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_7c70b953",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2268,
+          "char_start": 2260,
+          "match": "exact",
+          "segment": "p_000063.s01"
+        }
+      ],
+      "target": null,
+      "text": "即令刘玄德拜见。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_f1e72517",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2285,
+          "char_start": 2268,
+          "match": "exact",
+          "segment": "p_000063.s01"
+        }
+      ],
+      "target": null,
+      "text": "瓒将玄德功劳，并其出身，细说一遍。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_yuanshao",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_9a558dfb",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_yuanshao",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.condensed_text": "",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_fd7254d3",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2290,
+          "char_start": 2287,
+          "match": "exact",
+          "segment": "p_000064.s01"
+        }
+      ],
+      "target": null,
+      "text": "绍曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_bc6f2a73",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2303,
+          "char_start": 2290,
+          "match": "exact",
+          "segment": "p_000064.s02"
+        }
+      ],
+      "speaker": "char_yuanshao",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_liubei",
+      "text": "“既是汉室宗派，取坐来。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "awkward",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_e08b6336",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "bow",
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_88bb931e",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_2afde077",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2308,
+          "char_start": 2305,
+          "match": "exact",
+          "segment": "p_000065.s01"
+        }
+      ],
+      "target": null,
+      "text": "命坐。",
+      "type": "narration"
+    },
+    {
+      "action": "bow",
+      "actor": "char_liubei",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "刘备逊谢",
+      "expression": "awkward",
+      "extensions": {},
+      "id": "b_eacbf96f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 2312,
+          "char_start": 2308,
+          "match": "exact",
+          "segment": "p_000065.s01"
+        }
+      ],
+      "target": null,
+      "text": "备逊谢。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": "char_yuanshao",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.condensed_text": "",
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_17cb1db1",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2317,
+          "char_start": 2314,
+          "match": "exact",
+          "segment": "p_000066.s01"
+        }
+      ],
+      "target": null,
+      "text": "绍曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": null,
+      "command": "wait",
+      "condition": null,
+      "duration": 0.56,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_c0edb638",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "cold",
+      "display_name_override": null,
+      "expression": "proud",
+      "extensions": {},
+      "id": "b_22a8ce81",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2336,
+          "char_start": 2317,
+          "match": "exact",
+          "segment": "p_000066.s02"
+        }
+      ],
+      "speaker": "char_yuanshao",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_liubei",
+      "text": "“吾非敬汝名爵，吾敬汝是帝室之胄耳。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_603117b9",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "sit",
+      "asset": null,
+      "backstage": false,
+      "character": "char_liubei",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_f9c1905b",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "sit",
+      "actor": "char_liubei",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "刘备坐末位，关张侍立其后",
+      "expression": "neutral",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_2c4059bf",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2356,
+          "char_start": 2338,
+          "match": "exact",
+          "segment": "p_000067.s01"
+        }
+      ],
+      "target": null,
+      "text": "玄德乃坐于末位，关、张叉手侍立于后。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {
+    "n2s.shot": {
+      "evidence": "绍举目遍视"
+    }
+  },
+  "id": "sc_0018",
+  "location_id": "loc_yuanshaozhangzhong",
+  "mood": [
+    "comic"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0019"
+    }
+  ],
+  "source_span": {
+    "from": "p_000058",
+    "to": "p_000067"
+  },
+  "time_of_day": "morning",
+  "timeline": "present",
+  "title": "末席",
+  "type": "linear",
+  "weather": "unknown"
+}

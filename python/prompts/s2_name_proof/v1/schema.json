@@ -1,0 +1,34 @@
+{
+  "title": "NameProof",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "same_person",
+    "name",
+    "alias",
+    "evidence"
+  ],
+  "properties": {
+    "same_person": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alias": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

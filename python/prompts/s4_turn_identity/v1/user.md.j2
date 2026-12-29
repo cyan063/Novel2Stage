@@ -1,0 +1,15 @@
+人物表
+{% for id, name in cast.items() %}{{ id }} {{ name }}
+{% endfor %}
+按原顺序排列的原文
+{% for i, text in lines.items() %}[{{ i }}] {{ text }}
+{% endfor %}
+{% if anchors %}相邻原文已确认的发言（行号与人物 ID）
+{% for i, speaker in anchors.items() %}[{{ i }}] {{ speaker }}
+{% endfor %}{% endif %}
+只回答第 {{ target }} 行：{{ quote }}
+{% if prior_question is defined and prior_question %}
+此前已经转述完的问话为「{{ prior_question }}」。当前问题另有话题。请找出能独立说明谁掌握答案、谁在打听的原文行。证据不足时填 unknown。
+{% endif %}
+若叙事中只描写了身体局部、动作或声音，请核对后面署名的回答究竟属于谁。除非原文明确拟人，让独立角色说话，不要把身体部位当成发话人。引用能指认人物的叙述行。
+只输出 {"role":"spoken","speaker_id":"人物表中的ID","supporting_lines":[行号]} 形式的 JSON 对象。role 只能是 spoken、inner、mention 或 unknown，mention 和 unknown 的 speaker_id 必须为 null。

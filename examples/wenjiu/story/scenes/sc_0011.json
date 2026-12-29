@@ -1,0 +1,234 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_guanshang.night",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_4f3979c1",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "dissolve"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.tense",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_2143b250",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "sfx.wind",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_764d4b73",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_c556718d",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1614,
+          "char_start": 1606,
+          "match": "exact",
+          "segment": "p_000043.s01"
+        }
+      ],
+      "target": null,
+      "text": "李肃为华雄谋曰：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_lisu",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "thinking",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_6aa962b0",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.35,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.85,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "thinking",
+      "extensions": {},
+      "id": "b_edde756e",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1646,
+          "char_start": 1614,
+          "match": "exact",
+          "segment": "p_000043.s02"
+        }
+      ],
+      "speaker": "char_lisu",
+      "speaker_evidence": "grounded_exchange",
+      "target": "char_huaxiong",
+      "text": "“今夜我引一军从小路下关，袭孙坚寨后，将军挥其前寨，坚可擒矣。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_huaxiong",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "proud",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_8688c701",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "nod",
+      "asset": null,
+      "backstage": false,
+      "character": "char_huaxiong",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_7c24532b",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "nod",
+      "actor": "char_huaxiong",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": "proud",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_b9617bc1",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 1664,
+          "char_start": 1648,
+          "match": "exact",
+          "segment": "p_000044.s01"
+        }
+      ],
+      "target": null,
+      "text": "雄从之，传令军士饱餐，乘夜下关。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {
+    "n2s.shot": {
+      "evidence": "李肃为华雄谋曰"
+    }
+  },
+  "id": "sc_0011",
+  "location_id": "loc_guanshang",
+  "mood": [
+    "tense"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0012"
+    }
+  ],
+  "source_span": {
+    "from": "p_000043",
+    "to": "p_000044"
+  },
+  "time_of_day": "night",
+  "timeline": "present",
+  "title": "关上定计",
+  "type": "linear",
+  "weather": "clear"
+}

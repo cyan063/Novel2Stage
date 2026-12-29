@@ -1,0 +1,60 @@
+{
+  "id": "sc_9001",
+  "chapter_id": "ch_0001",
+  "title": "寒江密舟 · 携手破局（同人Mod支线）",
+  "location_id": "loc_inn",
+  "timeline": "present",
+  "time_of_day": "dawn",
+  "weather": "clear",
+  "mood": [
+    "warm"
+  ],
+  "type": "linear",
+  "next": [],
+  "blocks": [
+    {
+      "id": "b_mod_bg",
+      "type": "command",
+      "command": "background",
+      "asset": "bg.loc_inn.night.heavy_rain",
+      "transition": {
+        "type": "ink_wipe",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "b_mod_show_su",
+      "type": "command",
+      "command": "show",
+      "character": "char_su",
+      "position": "L1",
+      "expression": "serious",
+      "facing": "right",
+      "backstage": false
+    },
+    {
+      "id": "b_mod_show_shen",
+      "type": "command",
+      "command": "show",
+      "character": "char_shen",
+      "position": "R1",
+      "expression": "happy",
+      "facing": "left",
+      "backstage": false
+    },
+    {
+      "id": "b_mod_line_1",
+      "type": "dialogue",
+      "speaker": "char_su",
+      "expression": "serious",
+      "text": "“幸得这封临安密信提前揭破暗桩，寒江渡口乌篷船已备妥，今夜便可全身而退！”"
+    },
+    {
+      "id": "b_mod_line_2",
+      "type": "dialogue",
+      "speaker": "char_shen",
+      "expression": "happy",
+      "text": "“好一招釜底抽薪！待天明云开，我们三人便共赴京师昭雪旧案！”"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "assets": [
+    {
+      "file": "assets/backgrounds/bg_loc_storm_night_rain.png",
+      "id": "bg.loc_storm.night.rain",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_storm",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "night",
+        "variant": null,
+        "weather": "rain"
+      },
+      "resolver": "placeholder",
+      "sha256": "c28e2d35944804bdd516737b76674436f0eb68b9bb76ffc94b2053305b0fc92a"
+    },
+    {
+      "file": "assets/characters/char_runtu/neutral.png",
+      "id": "ch.char_runtu.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_runtu",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "b3dc28985d91d9a657737b00969c018494cfe923ec7d99b1879572bbd9b36973"
+    }
+  ]
+}

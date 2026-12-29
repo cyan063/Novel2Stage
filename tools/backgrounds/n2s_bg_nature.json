@@ -1,0 +1,489 @@
+{
+  "library": {
+    "id": "n2s_bg_nature",
+    "name": "山川原野",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_obsydianx": {
+      "author": "ObsydianX",
+      "source_url": "https://obsydianx.itch.io/ai-generated-fantasy-landscapes",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "AI Generated Fantasy Landscapes。作者标注为 AI 生成并确认 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。居中裁切并转为 1920×1080 WebP。"
+    }
+  },
+  "archives": {
+    "legend": {
+      "license_ref": "lic_bg_obsydianx",
+      "source_file": "https://obsydianx.itch.io/ai-generated-fantasy-landscapes/file/5700575",
+      "source_sha256": "7d334c91c310f936bbe768637baf30fc854ff9bd8fc23eb7a3a982e35e7f7cc9"
+    }
+  },
+  "assets": [
+    {
+      "file": "bg/rocky_coast.webp",
+      "kind": "background",
+      "location": "rocky_coast",
+      "tags": [
+        "海边礁石",
+        "海岸礁石",
+        "礁石滩",
+        "海岸线",
+        "海边岩滩"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/04.jpg",
+      "source_sha256": "ff0e7fda371161aaa0bec073fdf3c643c0f6358f5d24ba944be9ebeb3454282f"
+    },
+    {
+      "file": "bg/old_ferry.webp",
+      "kind": "background",
+      "location": "old_ferry",
+      "tags": [
+        "枯树渡口",
+        "老渡口",
+        "江边渡口",
+        "河岸孤树"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/05.jpg",
+      "source_sha256": "5e2fc06a4c8c9f854d4399d876e0390127a3abca929e7c91008d29f20220fcd5"
+    },
+    {
+      "file": "bg/red_desert.webp",
+      "kind": "background",
+      "location": "red_desert",
+      "tags": [
+        "赤色戈壁",
+        "红土荒漠",
+        "戈壁滩",
+        "戈壁",
+        "沙漠"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/06.jpg",
+      "source_sha256": "5efccf1090471c7d192fc01e7d52570d8b4afe7fcb91a34a7eb6783ac5faf6c1"
+    },
+    {
+      "file": "bg/frozen_waste.webp",
+      "kind": "background",
+      "location": "frozen_waste",
+      "tags": [
+        "北地荒原",
+        "冰原",
+        "冻原",
+        "冻土",
+        "荒寒雪岭"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/07.jpg",
+      "source_sha256": "adfddc09fd111e375b179fc946e789dbe3cd5eb3911984e29fa23c43ff07abad"
+    },
+    {
+      "file": "bg/high_meadow.webp",
+      "kind": "background",
+      "location": "high_meadow",
+      "tags": [
+        "高山草甸",
+        "山间草甸",
+        "高原牧场",
+        "草原",
+        "牧场"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/09.jpg",
+      "source_sha256": "dff876474eb9e5af871bb3858b4b290a399a1165bd854266bba95369427a9769"
+    },
+    {
+      "file": "bg/winding_river.webp",
+      "kind": "background",
+      "location": "winding_river",
+      "tags": [
+        "河谷",
+        "曲流",
+        "河湾",
+        "山间河谷",
+        "溪谷"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/10.jpg",
+      "source_sha256": "cf4e969fbb5b47a1f1a05e49bdbe1b6a266d6451bc4434536da38d8ec4a636c9"
+    },
+    {
+      "file": "bg/tidal_flats.webp",
+      "kind": "background",
+      "location": "tidal_flats",
+      "tags": [
+        "高原滩涂",
+        "河滩",
+        "浅滩",
+        "滩涂"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/16.jpg",
+      "source_sha256": "084dec26f7300c805d89395e8be0b32a44b82c2774ecd0d0c5027979fb365dc1"
+    },
+    {
+      "file": "bg/storm_hills.webp",
+      "kind": "background",
+      "location": "storm_hills",
+      "tags": [
+        "风暴山丘",
+        "雷雨山坡",
+        "山雨将至",
+        "暴雨前的山野"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/18.jpg",
+      "source_sha256": "4531eee57b50565162359a6635c7d56b2c6ef205d83b736ced21106f6e892839"
+    },
+    {
+      "file": "bg/reed_lake_dusk.webp",
+      "kind": "background",
+      "location": "reed_lake",
+      "tags": [
+        "芦苇湖畔",
+        "芦苇荡",
+        "湖边芦苇",
+        "湖湾"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/19.jpg",
+      "source_sha256": "3cd8af87d15aba2c498012a7703389168ce1cc3741f970403c0652905e7c44bb",
+      "time_of_day": "dusk"
+    },
+    {
+      "file": "bg/forest_pond.webp",
+      "kind": "background",
+      "location": "forest_pond",
+      "tags": [
+        "林中水潭",
+        "碧潭",
+        "水潭",
+        "池塘",
+        "林间池塘"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/22.jpg",
+      "source_sha256": "2239fbf326eb76d55157677945832f50fd4910c0b602c51298d8524e5fa379af"
+    },
+    {
+      "file": "bg/snow_range.webp",
+      "kind": "background",
+      "location": "snow_range",
+      "tags": [
+        "雪山脚下",
+        "雪山山麓",
+        "雪山",
+        "雪岭",
+        "山脚"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/24.jpg",
+      "source_sha256": "cb28c92cb3ab7eea369981ee47a51cbb16fd47a672d8b00e1f1e584bdc3dc6f7"
+    },
+    {
+      "file": "bg/misty_ridge.webp",
+      "kind": "background",
+      "location": "misty_ridge",
+      "tags": [
+        "雾中山岭",
+        "雾岭",
+        "山峦",
+        "群山",
+        "云雾山谷"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/27.jpg",
+      "source_sha256": "8e3f3e016ff0dd78b2d62a9af2e36d483e1f814c5f95b8a3c0ec2ab392ef6120"
+    },
+    {
+      "file": "bg/jungle.webp",
+      "kind": "background",
+      "location": "jungle",
+      "tags": [
+        "古树密林",
+        "丛林",
+        "雨林",
+        "森林深处",
+        "古树林"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/28.jpg",
+      "source_sha256": "8fc46b94702eef7040ccc88918971ce6920a405050dd63eedaad502d43e72262"
+    },
+    {
+      "file": "bg/flower_meadow.webp",
+      "kind": "background",
+      "location": "flower_meadow",
+      "tags": [
+        "山野花田",
+        "花田",
+        "花海",
+        "开满野花的草地",
+        "花丛"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/32.jpg",
+      "source_sha256": "9c6a11acc0c302a864b3f130314cb8a4197a1971fc52f1d4c9494c6e8a5ab29e"
+    },
+    {
+      "file": "bg/red_cliffs.webp",
+      "kind": "background",
+      "location": "red_cliffs",
+      "tags": [
+        "丹霞绝壁",
+        "赤壁",
+        "红崖",
+        "红色断崖",
+        "丹霞地貌"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/41.jpg",
+      "source_sha256": "befaeb9472118c557f5259b45a1deef84e15c2ad5ed03f66d30be6b562c24024"
+    },
+    {
+      "file": "bg/twin_falls.webp",
+      "kind": "background",
+      "location": "twin_falls",
+      "tags": [
+        "山谷瀑布",
+        "瀑布",
+        "飞瀑",
+        "双瀑",
+        "山涧瀑布"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/43.jpg",
+      "source_sha256": "42442996ca52a4e2c568c5d747a922eb063c4d8184b8bc57b5bbb6df43223c2d"
+    },
+    {
+      "file": "bg/summit.webp",
+      "kind": "background",
+      "location": "summit",
+      "tags": [
+        "雪峰",
+        "雪山之巅",
+        "冰峰",
+        "雪山顶",
+        "皑皑雪峰"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/44.jpg",
+      "source_sha256": "b6f08042f4a1b4041bf7e5df92df26c7cdc95a50021d385b506889b6c1a0d0a8"
+    },
+    {
+      "file": "bg/moor.webp",
+      "kind": "background",
+      "location": "moor",
+      "tags": [
+        "荒原",
+        "旷野",
+        "荒野",
+        "山间荒地",
+        "山间旷野"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/46.jpg",
+      "source_sha256": "9a1955daf152d2abf721dc9e35ae4f48bbd3a55114926c51616798f0bedf7259"
+    },
+    {
+      "file": "bg/wetland.webp",
+      "kind": "background",
+      "location": "wetland",
+      "tags": [
+        "高原湿地",
+        "草泽",
+        "水草地",
+        "湿地草原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/50.jpg",
+      "source_sha256": "2c59613ba99505c463871762f10285c05c166ca1d39ad49c53b64064d0d4c2e1"
+    },
+    {
+      "file": "bg/lakeshore.webp",
+      "kind": "background",
+      "location": "lakeshore",
+      "tags": [
+        "湖岸",
+        "湖边",
+        "湖畔",
+        "湖泊",
+        "湖滨"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/51.jpg",
+      "source_sha256": "791c56426829ff9ca5e2c8012bdd5f094c9b3ee0df340dd2e3244c368e6bf6ac"
+    },
+    {
+      "file": "bg/autumn_path_afternoon.webp",
+      "kind": "background",
+      "location": "autumn_path",
+      "tags": [
+        "秋林小路",
+        "秋林",
+        "枫林",
+        "林间土路",
+        "秋日林间小径"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/53.jpg",
+      "source_sha256": "b2c986fc9d3b2ccecdefaa634476ad08aa931520b7bdd18e35992e0fff79dbe8",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/frozen_pines.webp",
+      "kind": "background",
+      "location": "frozen_pines",
+      "tags": [
+        "雪中松林",
+        "雪林",
+        "冰封河面",
+        "冰河",
+        "雪地松林"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/56.jpg",
+      "source_sha256": "36e8dc13a01b4b8a5c8ab98a84cdf43fb99197cc282e319a41d88ebf9263828c"
+    },
+    {
+      "file": "bg/reed_field.webp",
+      "kind": "background",
+      "location": "reed_field",
+      "tags": [
+        "芦草原",
+        "芦草地",
+        "荒草地",
+        "枯草原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/68.jpg",
+      "source_sha256": "e3872794ba9ffe908d0e5f12750d67165a11d8a4a00983f2a2f569c4eeffb618"
+    },
+    {
+      "file": "bg/sandbar.webp",
+      "kind": "background",
+      "location": "sandbar",
+      "tags": [
+        "江心洲",
+        "沙洲",
+        "河中小岛",
+        "江面",
+        "江湾"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/73.jpg",
+      "source_sha256": "e470b9c1213044a0f16dac7343dead0ba0445e69968f936538e3c57b480cfa91"
+    },
+    {
+      "file": "bg/rapids.webp",
+      "kind": "background",
+      "location": "rapids",
+      "tags": [
+        "山峡急流",
+        "山涧",
+        "峡谷溪流",
+        "湍流",
+        "急流"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/84.jpg",
+      "source_sha256": "31fa78aabfefaccf0777e5917df12b04894cd7d2557ae3105c6856bf59b6e702"
+    },
+    {
+      "file": "bg/woodland_creek.webp",
+      "kind": "background",
+      "location": "woodland_creek",
+      "tags": [
+        "溪边",
+        "小溪",
+        "林间溪畔",
+        "林间溪流",
+        "山溪"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/85.jpg",
+      "source_sha256": "31a3a70127e27037275dfbc51f77ffa2091f1fc7104870ec033345eabbb68fc6"
+    },
+    {
+      "file": "bg/forest_edge_dawn.webp",
+      "kind": "background",
+      "location": "forest_edge",
+      "tags": [
+        "林缘",
+        "林子边缘",
+        "林外",
+        "雾林",
+        "林海"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/87.jpg",
+      "source_sha256": "d272a0991e2845a3f4e96dd7384056f89b0b64fd53a3c1ea256f0ca391765700",
+      "time_of_day": "dawn"
+    },
+    {
+      "file": "bg/snowy_wild.webp",
+      "kind": "background",
+      "location": "snowy_wild",
+      "tags": [
+        "雪地",
+        "雪原",
+        "冰天雪地",
+        "雪野",
+        "风雪荒原"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/91.jpg",
+      "source_sha256": "c7d9657a84f3aca9436ac110da7604219019e474fd83b1d052bf9fb125d7d1d5"
+    },
+    {
+      "file": "bg/dry_canyon.webp",
+      "kind": "background",
+      "location": "dry_canyon",
+      "tags": [
+        "沙漠峡谷",
+        "干涸河床",
+        "红岩峡谷",
+        "荒漠峡谷"
+      ],
+      "license_ref": "lic_bg_obsydianx",
+      "archive": "legend",
+      "member": "HD Fantasy Pictures/95.jpg",
+      "source_sha256": "f5012539220ae27400af2710eabc0037008d2eb0d4f99033170b8d8e2f1a6f79"
+    }
+  ]
+}

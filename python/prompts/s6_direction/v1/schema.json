@@ -1,0 +1,585 @@
+{
+  "$defs": {
+    "DirectedBeat": {
+      "description": "A source line that merits its own page or an on-stage listener reaction.",
+      "properties": {
+        "at_segment": {
+          "type": "string"
+        },
+        "at_sentence": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "accent",
+            "listener",
+            "center"
+          ],
+          "type": "string"
+        },
+        "pause_sec": {
+          "anyOf": [
+            {
+              "maximum": 2.5,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "at_segment",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "DirectedBrief": {
+      "properties": {
+        "at_segment": {"type": "string"},
+        "kind": {"enum": ["summary", "setting", "gesture"], "type": "string"},
+        "excerpts": {"items": {"type": "string"}, "type": "array"}
+      },
+      "required": ["at_segment", "kind", "excerpts"],
+      "type": "object"
+    },
+    "DirectedCgIntent": {
+      "description": "剧情 CG 的起点与对白轮数。",
+      "properties": {
+        "at_segment": {
+          "type": "string"
+        },
+        "cg_id": {
+          "type": "string"
+        },
+        "turns": {
+          "default": 2,
+          "maximum": 6,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "title": {
+          "default": "",
+          "type": "string"
+        },
+        "prompt_hint": {
+          "default": "",
+          "type": "string"
+        },
+        "characters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "at_segment",
+        "cg_id"
+      ],
+      "type": "object"
+    },
+    "DirectedEntrance": {
+      "properties": {
+        "at_segment": {
+          "type": "string"
+        },
+        "at_sentence": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/EntranceStep"
+          },
+          "type": "array"
+        },
+        "route": {
+          "items": {
+            "$ref": "#/$defs/TimedEntrancePhase"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "at_segment",
+        "at_sentence",
+        "actor"
+      ],
+      "type": "object"
+    },
+    "DirectedItemPopupIntent": {
+      "description": "S6 关键叙事信物/器物特写浮窗意图（密度严格受控）。",
+      "properties": {
+        "at_segment": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "prompt_hint": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at_segment",
+        "item_id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "DirectedMusicCue": {
+      "description": "Change the music before an existing source line.",
+      "properties": {
+        "at_segment": {
+          "type": "string"
+        },
+        "at_sentence": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "action": {
+          "default": "play",
+          "enum": [
+            "play",
+            "stop"
+          ],
+          "type": "string"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "at_segment"
+      ],
+      "type": "object"
+    },
+    "DirectedPerformance": {
+      "description": "Start an actor's ordered steps when a literal source phrase has been revealed.",
+      "properties": {
+        "after_text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "occurrence": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "actor": {
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/PerformanceStep"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "at_segment": {
+          "type": "string"
+        },
+        "stage_only": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "after_text",
+        "actor",
+        "steps",
+        "at_segment"
+      ],
+      "type": "object"
+    },
+    "EntranceStep": {
+      "properties": {
+        "progress": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "duration_ms": {
+          "maximum": 2000,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "easing": {
+          "default": "ease_in_out",
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "type": "string"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arrival": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "slow",
+                "stop"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "progress",
+        "duration_ms"
+      ],
+      "type": "object"
+    },
+    "LLMEffectItem": {
+      "properties": {
+        "effect": {
+          "type": "string"
+        },
+        "action": {
+          "default": "trigger",
+          "enum": [
+            "start",
+            "stop",
+            "trigger"
+          ],
+          "type": "string"
+        },
+        "at_segment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "at_sentence": {
+          "anyOf": [
+            {"minimum": 0, "type": "integer"},
+            {"type": "null"}
+          ],
+          "default": null
+        },
+        "evidence_text": {
+          "anyOf": [
+            {"type": "string"},
+            {"type": "null"}
+          ],
+          "default": null
+        },
+        "params": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "confidence": {
+          "default": 0.8,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "effect"
+      ],
+      "type": "object"
+    },
+    "LLMSfxItem": {
+      "properties": {
+        "tag": {
+          "type": "string"
+        },
+        "at_segment": {
+          "type": "string"
+        },
+        "at_sentence": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "evidence_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "tag",
+        "at_segment"
+      ],
+      "type": "object"
+    },
+    "PerformanceStep": {
+      "properties": {
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hold_ms": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "intensity": {
+          "default": "normal",
+          "enum": [
+            "restrained",
+            "normal",
+            "strong"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TimedEntrancePhase": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "travel",
+            "hold"
+          ],
+          "type": "string"
+        },
+        "evidence_text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "toward_entry",
+                "toward_goal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration_ms": {
+          "maximum": 2000,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "easing": {
+          "default": "ease_in_out",
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "type": "string"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arrival": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "slow",
+                "stop"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "本移动拍落点处的速度意图：通过、减速通过或停稳。"
+        }
+      },
+      "required": [
+        "kind",
+        "evidence_text",
+        "duration_ms"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "prompt_hint": {
+      "default": "",
+      "type": "string"
+    },
+    "music_tag": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "music_cues": {
+      "items": {
+        "$ref": "#/$defs/DirectedMusicCue"
+      },
+      "type": "array"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/DirectedBeat"
+      },
+      "type": "array"
+    },
+    "performances": {
+      "items": {
+        "$ref": "#/$defs/DirectedPerformance"
+      },
+      "type": "array"
+    },
+    "entrances": {
+      "items": {
+        "$ref": "#/$defs/DirectedEntrance"
+      },
+      "type": "array"
+    },
+    "ambient_tag": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sfx": {
+      "items": {
+        "$ref": "#/$defs/LLMSfxItem"
+      },
+      "type": "array"
+    },
+    "effects": {
+      "items": {
+        "$ref": "#/$defs/LLMEffectItem"
+      },
+      "type": "array"
+    },
+    "item_popups": {
+      "items": {
+        "$ref": "#/$defs/DirectedItemPopupIntent"
+      },
+      "type": "array"
+    },
+    "briefs": {
+      "items": {"$ref": "#/$defs/DirectedBrief"},
+      "type": "array"
+    },
+    "attribution_tails": {
+      "additionalProperties": {"type": "string"},
+      "type": "object"
+    },
+    "event_cgs": {
+      "items": {
+        "$ref": "#/$defs/DirectedCgIntent"
+      },
+      "type": "array"
+    }
+  },
+  "title": "LLMDirectionResponse",
+  "type": "object"
+}

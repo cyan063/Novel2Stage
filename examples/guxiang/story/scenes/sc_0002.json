@@ -1,0 +1,482 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_guxianglaowu.morning",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_74c46bd0",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "wipe_lr"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_narrator_self",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_88a065af",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_honger",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": null,
+      "id": "b_1e493b51",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.warm_slow",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_8c7c7319",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_248a8b9a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 368,
+          "char_start": 352,
+          "match": "exact",
+          "segment": "p_000006.s01"
+        }
+      ],
+      "target": null,
+      "text": "第二日清早晨我到了我家的门口了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_75d128dc",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 398,
+          "char_start": 368,
+          "match": "exact",
+          "segment": "p_000006.s01"
+        }
+      ],
+      "target": null,
+      "text": "瓦楞上许多枯草的断茎当风抖着，正在说明这老屋难免易主的原因。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_dcd78fb2",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 417,
+          "char_start": 398,
+          "match": "exact",
+          "segment": "p_000006.s01"
+        }
+      ],
+      "target": null,
+      "text": "几房的本家大约已经搬走了，所以很寂静。",
+      "type": "narration"
+    },
+    {
+      "action": "rush_in",
+      "actor": "char_honger",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "宏儿跑出来",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_18673165",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 452,
+          "char_start": 417,
+          "match": "exact",
+          "segment": "p_000006.s01"
+        }
+      ],
+      "target": "char_narrator_self",
+      "text": "我到了自家的房外，我的母亲早已迎着出来了，接着便飞出了八岁的侄儿宏儿。",
+      "type": "narration"
+    },
+    {
+      "action": "stand",
+      "asset": null,
+      "backstage": false,
+      "character": "char_honger",
+      "command": "act",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_4b134a1d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_522961dd",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 493,
+          "char_start": 454,
+          "match": "exact",
+          "segment": "p_000007.s01"
+        }
+      ],
+      "target": null,
+      "text": "我的母亲很高兴，但也藏着许多凄凉的神情，教我坐下，歇息，喝茶，且不谈搬家的事。",
+      "type": "narration"
+    },
+    {
+      "action": "stand",
+      "actor": "char_honger",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "宏儿站着看我",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_6be5af9f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 512,
+          "char_start": 493,
+          "match": "exact",
+          "segment": "p_000007.s01"
+        }
+      ],
+      "target": "char_narrator_self",
+      "text": "宏儿没有见过我，远远的对面站着只是看。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_muqin",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "serious",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_ec82fe70",
+      "position": "R2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_f8a1e02d",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 526,
+          "char_start": 514,
+          "match": "exact",
+          "segment": "p_000008.s01"
+        }
+      ],
+      "target": null,
+      "text": "但我们终于谈到搬家的事。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_0123a1e0",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 566,
+          "char_start": 526,
+          "match": "exact",
+          "segment": "p_000008.s01"
+        }
+      ],
+      "target": null,
+      "text": "我说外间的寓所已经租定了，又买了几件家具，此外须将家里所有的木器卖去，再去增添。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": "char_muqin",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "母亲回应搬家安排",
+      "expression": "serious",
+      "extensions": {},
+      "id": "b_49389c3a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 605,
+          "char_start": 566,
+          "match": "exact",
+          "segment": "p_000008.s01"
+        }
+      ],
+      "target": "char_narrator_self",
+      "text": "母亲也说好，而且行李也略已齐集，木器不便搬运的，也小半卖去了，只是收不起钱来。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "serious",
+      "extensions": {},
+      "id": "b_d22b3b88",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 634,
+          "char_start": 607,
+          "match": "exact",
+          "segment": "p_000009.s01"
+        }
+      ],
+      "speaker": "char_muqin",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_narrator_self",
+      "text": "‘你休息一两天，去拜望亲戚本家一回，我们便可以走了。’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_muqin",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_98f415f5",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_muqin",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "母亲说话",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_ba30e35f",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 638,
+          "char_start": 634,
+          "match": "exact",
+          "segment": "p_000009.s02"
+        }
+      ],
+      "target": "char_narrator_self",
+      "text": "母亲说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_d89f32d6",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 645,
+          "char_start": 640,
+          "match": "exact",
+          "segment": "p_000010.s01"
+        }
+      ],
+      "speaker": "char_narrator_self",
+      "speaker_evidence": "implicit",
+      "target": "char_muqin",
+      "text": "‘是的。’",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_924c9015",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 699,
+          "char_start": 647,
+          "match": "exact",
+          "segment": "p_000011.s01"
+        }
+      ],
+      "speaker": "char_muqin",
+      "speaker_evidence": "implicit",
+      "target": "char_narrator_self",
+      "text": "‘还有闰土，他每到我家来时，总问起你，很想见你一回面。我已经将你到家的大约日期通知他，他也许就要来了。’",
+      "type": "dialogue"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {},
+  "id": "sc_0002",
+  "location_id": "loc_guxianglaowu",
+  "mood": [
+    "warm",
+    "melancholy"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0003"
+    }
+  ],
+  "source_span": {
+    "from": "p_000006",
+    "to": "p_000011"
+  },
+  "time_of_day": "morning",
+  "timeline": "present",
+  "title": "老屋重逢",
+  "type": "linear",
+  "weather": "unknown"
+}

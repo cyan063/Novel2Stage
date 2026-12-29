@@ -1,0 +1,98 @@
+{
+  "library": {
+    "id": "wata_campus",
+    "name": "放学以后 · 校园"
+  },
+  "default_license": {
+    "spdx": "LicenseRef-Wataokiba",
+    "author": "わたおび",
+    "source_url": "https://wataokiba.net/%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84/",
+    "terms_note": "わたおきば  https://wataokiba.net/  原作者保留著作权。可按作者条款在游戏内使用。严禁单独再分发、销售或冒署原画。本机已缩放和裁切。"
+  },
+  "assets": [
+    {
+      "bank_id": "f01",
+      "name": "红领结棕长发女生",
+      "height_cm": 163,
+      "portrait_facing": "left",
+      "tags": ["校园", "现代", "modern", "女", "少女", "学生", "校服", "毛衣", "长发", "female", "youth", "student", "uniform", "long_hair"],
+      "page": "https://wataokiba.net/2018/02/06/7000244/",
+      "source_file": "josei_01_gakusei.zip",
+      "source_sha256": "8440c14aa551be823d9d2647991bea036dea348e968625c7b1e13df27fa41416",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_01_gakusei.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "m01",
+      "name": "灰开衫棕发男生",
+      "height_cm": 176,
+      "portrait_facing": "right",
+      "tags": ["校园", "现代", "modern", "男", "少年", "学生", "校服", "衬衫", "短发", "male", "youth", "student", "uniform", "shirt", "short_hair"],
+      "page": "https://wataokiba.net/2018/02/07/7001884/",
+      "source_file": "dansei_01_gakusei.zip",
+      "source_sha256": "9ef9e365a33b2cbc8d3890d6e9c2a9f1aabb34436a5a49d0b873fd11ce8ae512",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_01_gakusei.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "f06",
+      "name": "黑长发水手服女生",
+      "height_cm": 165,
+      "portrait_facing": "left",
+      "tags": ["校园", "现代", "modern", "女", "少女", "学生", "校服", "水手服", "长发", "female", "youth", "student", "uniform", "long_hair"],
+      "page": "https://wataokiba.net/2018/03/10/7729482/",
+      "source_file": "josei_06_sailor.zip",
+      "source_sha256": "6a6312814e7dd604f415ba51bce475e6905fdc7146a4ce1f2c6119695e7c4e99",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_06_sailor.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "m06",
+      "name": "抱臂的黑发学长",
+      "height_cm": 177,
+      "portrait_facing": "left",
+      "tags": ["校园", "现代", "modern", "男", "少年", "学生", "校服", "黑衣", "短发", "male", "youth", "student", "uniform", "black_garb", "short_hair"],
+      "page": "https://wataokiba.net/2018/03/17/7815662/",
+      "source_file": "dansei_06_gakuran.zip",
+      "source_sha256": "e4c796cc7256be4d33c5913eb1c0e6b536ed565db1196d0747746ba2dcfc613e",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_06_gakuran.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "h", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "f07",
+      "name": "浅金短发学妹",
+      "height_cm": 158,
+      "portrait_facing": "right",
+      "tags": ["校园", "现代", "modern", "女", "少女", "学生", "校服", "水手服", "短发", "female", "youth", "student", "uniform", "short_hair"],
+      "page": "https://wataokiba.net/2018/03/24/7831830/",
+      "source_file": "josei_07_sailor.zip",
+      "source_sha256": "17dc987010ad8c7760d5e6b0abd6f11aa4f05b7a69228be7157bfbe23df766a0",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_07_sailor.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "m05",
+      "name": "校服卷发少年",
+      "height_cm": 166,
+      "portrait_facing": "left",
+      "tags": ["校园", "现代", "modern", "男", "少年", "学生", "制服", "短发", "male", "youth", "student", "uniform", "short_hair"],
+      "page": "https://wataokiba.net/2018/03/03/7236542/",
+      "source_file": "dansei_05_gakuran.zip",
+      "source_sha256": "689dd13158601a4888893500dc5f2c81ebd8e7db4ccfd402d864910cd88dfdc8",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_05_gakuran.zip",
+      "images": {"neutral": "c", "serious": "e", "happy": "g", "sad": "a", "surprised": "d"}
+    },
+    {
+      "bank_id": "m14",
+      "name": "背带短裤男孩",
+      "height_cm": 149,
+      "portrait_facing": "left",
+      "tags": ["校园", "现代", "modern", "男", "孩子", "领结", "student", "child", "male"],
+      "page": "https://wataokiba.net/2020/02/17/dansei14/",
+      "source_file": "dansei_14_sussg.zip",
+      "source_sha256": "c757dd30ad9e3cdeb38f780da63e74d2d2e5658372d2d721f00e849520b6cb8e",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2020/02/dansei_14_sussg.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    }
+  ]
+}

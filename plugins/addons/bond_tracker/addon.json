@@ -1,0 +1,8 @@
+{
+  "id": "bond_tracker",
+  "name": "人物羁绊与心意录",
+  "version": "1.0.0",
+  "author": "Novel2Stage Official Addon",
+  "entry": "entry.gd",
+  "description": "在舞台 HUD 注入「♥ 羁绊」系统面板，自动追踪同行对话频次与剧情信任变量，并支持随书签存档持久化。"
+}

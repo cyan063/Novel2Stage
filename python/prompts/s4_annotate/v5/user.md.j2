@@ -1,0 +1,49 @@
+作品：{{ work_title or "未命名" }}
+{% set names = known_names if known_names is defined and known_names else (known_characters if known_characters is defined else []) %}
+{% if candidate_rows is defined and candidate_rows %}
+局部人物候选（仅作线索，也可能有未列出的人物）：
+{% for row in candidate_rows %}
+- {{ row.id }} {{ row.name }}{% if row.evidence %}（原文 {{ row.evidence }}）{% endif %}{% if row.prior_text %} · 较早的原文线索（只读）：{{ row.prior_text }}{% endif %}
+{% endfor %}
+确认候选身份时可输出其 ID。能确认原文称呼但无法确定身份时可保留原文称呼。无法辨认说话人时填 null。
+{% elif names %}
+已知人物（原文出现过的称呼）：{{ names | join("、") }}
+{% endif %}
+{% if ambiguous_names is defined and ambiguous_names %}
+这些称呼在全书对应多个人物，请根据该处原文判断，不要仅凭称呼选定身份：{{ ambiguous_names | join("、") }}
+{% endif %}
+{% if context_text %}
+上文（只读，仅供理解）：
+{{ context_text }}
+{% endif %}
+{% if following_text is defined and following_text %}
+下文（只读，仅供理解，可用来识别前面是谁说话）：
+{{ following_text }}
+{% endif %}
+需要标注的片段（按原文顺序；`线索` 是程序用规则抽出的说话候选，可能为空）：
+
+{{ unit_text }}
+
+### A. 引号片段规则
+按已锁定的身份与引语类型填写 speaker 和 block_type。引词随原句标 narration，自语标 thought。结合连读原文标注受话人 target、当时的称谓 referred_as、表情 expression、可见动作 action 和发声方式 delivery。明确克制身体动作时摘录 stillness_evidence。实际动作在 action_evidence 逐字给出，强度用 restrained、normal 或 strong。
+
+仅当本轮对白直接确认 speaker 与明确受话人 target 之间的关系发生变化时填写 bond_change，取 close（亲近）、estranged（疏离）或 hostile（敌对）。疑问、设想、引用、转述、暂时情绪或没有变化时省略。
+
+### B. 叙述片段与出入场路线规则
+仅在叙述明确切换当前场景的时段时填写 time_changes 数组。每项 evidence_text 逐字摘录本片段中唯一的完整原句（含标点），period 取 dawn、morning、noon、afternoon、dusk、night 或 late_night，从该句生效。仅提及其他时段、假设、转述或无法定位时省略。
+按原句判断人物何时首次可见。已经在镜头里用 place，实际跨入用 enter，真正离开用 exit。景物、宅子主人、回忆、假设、被制止的动作和画外声音不触发入场。第一人称亲身抵达或会面也要标注。保留写景空镜，动作放在人物实际出现的句子。
+每个 staging_event 填 subjects、从 0 起的 at_sentence、该句逐字的 evidence_text。其他空间关系沿用词表。enter 可填有依据的 origin（left/right/top/bottom）、横越障碍的 arc、刚入场时的 entry_expression。
+同行者用一个 enter 或 exit 的 subjects 列全，分别离开的人分开标。有明确出入口时 portal 逐字摘录原文地点，同地同门沿用相同称呼。原文缺少离场方向时省略 departure。单人 place、enter、move 有明确位置或景深依据时可给 x（画面从左到右 0.05–0.95）和 depth（前景 0 到后景 1），move 可按原文节奏给 duration_ms（60–3500）。须标 at_sentence 和 evidence_text，无依据时省略这些字段。
+原文明确靠近或远离一位在场人物时，单人 move 可用 anchors 指定对方，以 distance 表示移动结束时两人横向间距占画宽的比例（0.05–0.9），此时不填 x。只写看向对方时用 look。
+同句的一趟入场用一个 enter.phases，离场用 exit.departure（含 destination、arc 和 phases）。每拍按原文顺序摘录互不重叠的 evidence_text。移动用 travel，实际停脚用 hold，抵达不必另加停步。duration_ms 为 60–2000，总计不超过 3500 毫秒。easing 可取 linear/ease_in/ease_out/ease_in_out。travel 可标 progress 和抵达时速度 arrival（pass/slow/stop），hold 保持上一位置。有朝向依据时 facing 填 toward_entry 或 toward_goal。跨句动作留在各自原句。
+{% if scoped_targets is defined and scoped_targets %}
+只输出未标记“只读”的目标片段。
+{% endif %}
+
+请输出 JSON：{"segments": [{"segment_id": "...", "block_type": "dialogue|thought|narration", "speaker": "称呼或 null", "actor": "称呼或 null", "target": "称呼或 null", "with_character": "随行依附角色称呼或 null", "staging_events": [], "referred_as": "未揭晓真名前的代称或 null", "expression": "neutral|...|null", "action": "none|enter|leave|...", "presence": "on_stage|silhouette|offscreen|exit", "delivery": "normal|...", "event_summary": "不超过20字或 null", "self_confidence": 0.9}]}
+{% if required_segment_ids is defined and required_segment_ids %}
+{% if repair is defined and repair %}这是对遗漏片段的一次补标。已完成的片段仅供连读。{% endif %}
+本次必须返回 {{ required_segment_ids | length }} 项，按顺序逐一使用以下 segment_id：
+{{ required_segment_ids | join("、") }}
+纯叙述、景物、标点和「她说」这样的短提示也各占一项。没有可见动作的叙述填 narration、action="none"、staging_events=[]。对白和自语沿用锁定类型。出入场的路线与动作按原文填写。
+{% endif %}

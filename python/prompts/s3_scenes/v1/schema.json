@@ -1,0 +1,122 @@
+{
+  "title": "S3ScenesResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenes", "timeline_changes"
+  ],
+  "properties": {
+    "timeline_changes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["start_paragraph","evidence_text","title","location","timeline","characters_present"],
+        "properties": {
+          "start_paragraph": {"type":"string","pattern":"^p_[0-9]+$"},
+          "evidence_text": {"type":"string"},
+          "title": {"type":"string"},
+          "location": {"type":["string","null"]},
+          "timeline": {"enum":["present","flashback","imagined"]},
+          "characters_present": {"type":"array","items":{"type":"string"}}
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start_paragraph",
+          "scope",
+          "evidence_text",
+          "title",
+          "location",
+          "timeline",
+          "continuity",
+          "time_of_day",
+          "weather",
+          "mood",
+          "characters_present"
+        ],
+        "properties": {
+          "scope": {"enum": ["scene", "shot"]},
+          "evidence_text": {"type": "string"},
+          "start_paragraph": {
+            "type": "string",
+            "pattern": "^p_[0-9]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timeline": {
+            "enum": [
+              "present",
+              "flashback",
+              "imagined"
+            ]
+          },
+          "continuity": {
+            "enum": [
+              "location_change",
+              "time_jump",
+              "timeline_shift",
+              "continuous"
+            ],
+            "default": "location_change"
+          },
+          "time_of_day": {
+            "enum": [
+              "dawn",
+              "morning",
+              "noon",
+              "afternoon",
+              "dusk",
+              "night",
+              "late_night",
+              "unknown"
+            ]
+          },
+          "weather": {
+            "enum": [
+              "clear",
+              "overcast",
+              "rain",
+              "heavy_rain",
+              "snow",
+              "fog",
+              "storm",
+              "unknown"
+            ]
+          },
+          "mood": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "characters_present": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "character_variants": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          }
+        }
+      }
+    }
+  }
+}

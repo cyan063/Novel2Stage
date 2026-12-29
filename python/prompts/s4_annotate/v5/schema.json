@@ -1,0 +1,185 @@
+{
+  "title": "S4AnnotationsV5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "segments"
+  ],
+  "properties": {
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segment_id",
+          "block_type",
+          "speaker",
+          "actor",
+          "target",
+          "expression",
+          "action",
+          "presence",
+          "delivery",
+          "event_summary",
+          "self_confidence"
+        ],
+        "properties": {
+          "segment_id": {
+            "type": "string"
+          },
+          "block_type": {
+            "enum": [
+              "dialogue",
+              "thought",
+              "narration"
+            ]
+          },
+          "speaker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bond_change": {"enum": ["close", "estranged", "hostile", null]},
+          "time_changes": {"type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["evidence_text", "period"],
+            "properties": {"evidence_text": {"type": "string"}, "period": {"type": "string"}}
+          }},
+          "with_character": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "staging_events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "subjects"],
+              "properties": {
+                "kind": {
+                  "enum": ["place", "enter", "move", "swap", "look", "offscreen", "exit"]
+                },
+                "at_sentence": {"type": ["integer", "null"], "minimum": 0},
+                "evidence_text": {"type": ["string", "null"]},
+                "origin": {"enum": ["left", "right", "top", "bottom", null]},
+                "arc": {"type": "boolean"},
+                "portal": {"type": ["string", "null"], "minLength": 1, "maxLength": 32},
+                "x": {"type": ["number", "null"], "minimum": 0.05, "maximum": 0.95},
+                "depth": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                "distance": {"type": ["number", "null"], "minimum": 0.05, "maximum": 0.9},
+                "duration_ms": {"type": ["integer", "null"], "minimum": 60, "maximum": 3500},
+                "departure": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": ["destination", "phases"],
+                  "properties": {
+                    "destination": {"enum": ["left", "right", "top", "bottom"]},
+                    "arc": {"type": "boolean"},
+                    "phases": {
+                      "type": "array", "minItems": 1, "maxItems": 6,
+                      "items": {
+                        "type": "object", "additionalProperties": false,
+                        "required": ["kind", "evidence_text", "duration_ms"],
+                        "properties": {
+                          "kind": {"enum": ["travel", "hold"]},
+                          "evidence_text": {"type": "string", "minLength": 1},
+                          "progress": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                          "duration_ms": {"type": "integer", "minimum": 60, "maximum": 2000},
+                          "easing": {"enum": ["linear", "ease_in", "ease_out", "ease_in_out"]},
+                          "facing": {"enum": ["left", "right", "toward_goal", "toward_entry", null]},
+                          "arrival": {"enum": ["pass", "slow", "stop", null]}
+                        }
+                      }
+                    }
+                  }
+                },
+                "entry_expression": {"type": ["string", "null"]},
+                "phases": {
+                  "type": "array", "maxItems": 6,
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["kind", "evidence_text", "facing"],
+                    "properties": {
+                      "kind": {"enum": ["travel", "hold"]},
+                      "evidence_text": {"type": "string", "minLength": 1},
+                      "facing": {"enum": ["left", "right", "toward_entry", "toward_goal", null]}
+                    }
+                  }
+                },
+                "subjects": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {"type": "string"}
+                },
+                "anchors": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "relation": {
+                  "enum": ["beside", "across", "apart", "between", "around", "left_of", "right_of", null]
+                }
+              }
+            }
+          },
+          "referred_as": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "expression": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "action_evidence": {"type": ["string", "null"]},
+          "action_intensity": {"enum": ["restrained", "normal", "strong"]},
+          "stillness_evidence": {"type": ["string", "null"]},
+          "presence": {
+            "enum": [
+              "on_stage",
+              "silhouette",
+              "offscreen",
+              "exit"
+            ]
+          },
+          "delivery": {
+            "type": "string"
+          },
+          "event_summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "self_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

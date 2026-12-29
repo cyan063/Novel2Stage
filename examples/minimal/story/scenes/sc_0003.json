@@ -1,0 +1,86 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": null,
+      "character": "char_runtu",
+      "command": "show",
+      "duration": null,
+      "expression": "sad",
+      "facing": "left",
+      "fade": null,
+      "from_position": "offscreen_right",
+      "id": "b_6674ca68",
+      "position": "center",
+      "to_position": null,
+      "transition": {
+        "duration": 0.4,
+        "type": "fade"
+      },
+      "type": "command",
+      "variant": "middle_aged"
+    },
+    {
+      "action": "stand",
+      "actor": "char_runtu",
+      "confidence": 1.0,
+      "event_summary": "中年闰土重逢时神情欢喜又凄凉，态度变得恭敬生分",
+      "expression": "bitter",
+      "id": "b_d11acce1",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 93,
+          "char_start": 46,
+          "match": "exact",
+          "segment": "p_000003.s01"
+        }
+      ],
+      "target": "char_narrator",
+      "text": "他站住了，脸上现出欢喜和凄凉的神情；动着嘴唇，却没有作声。他的态度终于恭敬起来了，分明的叫道：",
+      "type": "narration"
+    },
+    {
+      "action": "bow",
+      "confidence": 0.95,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "sad",
+      "id": "b_3ef43071",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 99,
+          "char_start": 94,
+          "match": "exact",
+          "segment": "p_000003.s02"
+        }
+      ],
+      "speaker": "char_runtu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_narrator",
+      "text": "老爷！……",
+      "type": "dialogue"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {
+    "char_runtu": "middle_aged"
+  },
+  "id": "sc_0003",
+  "location_id": "loc_old_house",
+  "mood": [
+    "melancholy"
+  ],
+  "next": [],
+  "source_span": {
+    "from": "p_000003",
+    "to": "p_000003"
+  },
+  "time_of_day": "afternoon",
+  "timeline": "present",
+  "title": "重逢闰土",
+  "type": "linear",
+  "weather": "clear"
+}

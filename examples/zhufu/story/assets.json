@@ -1,0 +1,1258 @@
+{
+  "assets": [
+    {
+      "file": "assets/backgrounds/bg_loc_luzhen_night.png",
+      "id": "bg.loc_luzhen.night",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_luzhen",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "night",
+        "variant": null,
+        "weather": "unknown"
+      },
+      "resolver": "placeholder",
+      "sha256": "71bd9409905e130f7cbba72b4be88f3e8f7e12b41a27acc76eb6b3e7f22d71f0"
+    },
+    {
+      "file": "assets/backgrounds/bg_loc_luzhen_night_snow.png",
+      "id": "bg.loc_luzhen.night.snow",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_luzhen",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "night",
+        "variant": null,
+        "weather": "snow"
+      },
+      "resolver": "placeholder",
+      "sha256": "daddba336a34aa21bf2be87b9aef2eaa096d4f653c4b10da972b34d03da76817"
+    },
+    {
+      "file": "assets/backgrounds/bg_loc_luzhen_unknown.png",
+      "id": "bg.loc_luzhen.unknown",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_luzhen",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "unknown",
+        "variant": null,
+        "weather": "unknown"
+      },
+      "resolver": "placeholder",
+      "sha256": "15f2928d63b5df772f289d2ac6f1b89d7016b34c1b7eb71ae14fcd0ad355cfbb"
+    },
+    {
+      "file": "assets/backgrounds/bg_loc_sishujia_afternoon_snow.png",
+      "id": "bg.loc_sishujia.afternoon.snow",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_sishujia",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "afternoon",
+        "variant": null,
+        "weather": "snow"
+      },
+      "resolver": "placeholder",
+      "sha256": "e73d393dd9ef501e6c3c0744249bce2e3ed784b1233649caa519a6b22eb6ab57"
+    },
+    {
+      "file": "assets/backgrounds/bg_loc_sishujia_morning.png",
+      "id": "bg.loc_sishujia.morning",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_sishujia",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "morning",
+        "variant": null,
+        "weather": "unknown"
+      },
+      "resolver": "placeholder",
+      "sha256": "7e614a8e25d085c87381df7fb5783ef531ee0ed4d7891a3d77cf8ac18ad97a74"
+    },
+    {
+      "file": "assets/backgrounds/bg_loc_sishujia_night_snow.png",
+      "id": "bg.loc_sishujia.night.snow",
+      "kind": "background",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "background",
+        "location": "loc_sishujia",
+        "outfit": null,
+        "tag": null,
+        "time_of_day": "night",
+        "variant": null,
+        "weather": "snow"
+      },
+      "resolver": "placeholder",
+      "sha256": "ef0d5041e71e83d83b13c57f9aa80ad8c9b5cff8c0ec555737bf89d4560da0b0"
+    },
+    {
+      "file": "assets/audio/bgm_calm_slow.wav",
+      "id": "bgm.calm_slow",
+      "kind": "bgm",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "bgm",
+        "location": null,
+        "outfit": null,
+        "tag": "calm_slow",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "619e1cc14162bd83e8fea783caaa1c7ec9a2ba0ee063d24961524a9fb206d8a5"
+    },
+    {
+      "file": "assets/audio/bgm_comic_mid.wav",
+      "id": "bgm.comic_mid",
+      "kind": "bgm",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "bgm",
+        "location": null,
+        "outfit": null,
+        "tag": "comic_mid",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ef54da641616b48267b5c5ae3e940b9765113a0f84f6417147a59a4e9190768a"
+    },
+    {
+      "file": "assets/audio/bgm_melancholy_slow.wav",
+      "id": "bgm.melancholy_slow",
+      "kind": "bgm",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "bgm",
+        "location": null,
+        "outfit": null,
+        "tag": "melancholy_slow",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "4561cfa797ce5412701baee604c55d10f65a7815e4a8774f17ae5b7931a8b1fe"
+    },
+    {
+      "file": "assets/audio/bgm_solemn_slow.wav",
+      "id": "bgm.solemn_slow",
+      "kind": "bgm",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "bgm",
+        "location": null,
+        "outfit": null,
+        "tag": "solemn_slow",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "4561cfa797ce5412701baee604c55d10f65a7815e4a8774f17ae5b7931a8b1fe"
+    },
+    {
+      "file": "assets/audio/bgm_tense_mid.wav",
+      "id": "bgm.tense_mid",
+      "kind": "bgm",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "bgm",
+        "location": null,
+        "outfit": null,
+        "tag": "tense_mid",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "e28453a712f592cfbc7a6998d3cdc7fcc57dc77e619d0bd8dce3fc185c85efc8"
+    },
+    {
+      "file": "assets/characters/char_amao/neutral.png",
+      "id": "ch.char_amao.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_amao",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "3992514a75b0760ce13aa6d68ed346ab76bbc77657216d0c6ac52ed147798d87"
+    },
+    {
+      "file": "assets/characters/char_aniu/neutral.png",
+      "id": "ch.char_aniu.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_aniu",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "26c6d28961e38dad3cc572348e153fa4f03dad205301b5be4d15f8f8d3ea87ce"
+    },
+    {
+      "file": "assets/characters/char_duangong/neutral.png",
+      "id": "ch.char_duangong.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_duangong",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "683bd25f56c3c31b9adf28d11dfd0bb079e35f27baec27b5edaff7ea9e8b7fed"
+    },
+    {
+      "file": "assets/characters/char_helaoliu/neutral.png",
+      "id": "ch.char_helaoliu.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_helaoliu",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "0c090b5547a68457b90145337cff3a96cbf5a4464df0e1eef6672d027692d2fe"
+    },
+    {
+      "file": "assets/characters/char_liuma/doubt.png",
+      "id": "ch.char_liuma.doubt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_liuma",
+        "expression": "doubt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "6a8de057f68d30aeba6b5711d414a7eb77ff82a50a5b6d1973ec86a6eb6e2f9f"
+    },
+    {
+      "file": "assets/characters/char_liuma/happy.png",
+      "id": "ch.char_liuma.happy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_liuma",
+        "expression": "happy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "88eef5939ef32c34def1dcc349c7e7cbe863d17aca1a3f835f724fdc0903e052"
+    },
+    {
+      "file": "assets/characters/char_liuma/neutral.png",
+      "id": "ch.char_liuma.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_liuma",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "cc9c1df83e98bb506b28251e07f1568cd5b1e97b54a329679888ba7a189d9d4e"
+    },
+    {
+      "file": "assets/characters/char_liuma/serious.png",
+      "id": "ch.char_liuma.serious",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_liuma",
+        "expression": "serious",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "609fa7ce0cdc44c0eda5f4c6e6543f6a8ce57575994591240b9c762929418f78"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/afraid.png",
+      "id": "ch.char_narrator_self.afraid",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "afraid",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "13b9e9ea8bceca4259468091dcc620146138cf6ec34338bd8943a6c5dc7463cf"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/awkward.png",
+      "id": "ch.char_narrator_self.awkward",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "awkward",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "a48f6d94aee1833846e3e4a7b6bcfc3ca0f90485db3ae162137cc3c8351e73ab"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/doubt.png",
+      "id": "ch.char_narrator_self.doubt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "doubt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "9f23f2eb458b20474c3fad5cfb479b892b80f2a2cc113f1b38cce0b86f0a6604"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/gloomy.png",
+      "id": "ch.char_narrator_self.gloomy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "gloomy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "bb5908a0247c8db6fe58050aa357901dadb70a900745d2a8ca0857e7d754bbe9"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/neutral.png",
+      "id": "ch.char_narrator_self.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "f3f4dc336537d430ab095825da93dba6803ab4fae636a65714ec695f57bffa1b"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/surprised.png",
+      "id": "ch.char_narrator_self.surprised",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "surprised",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "8a331a3e6ad75083d20d329f32f1250daf9e4ac726e815ffe5ef29fe409ccf9d"
+    },
+    {
+      "file": "assets/characters/char_narrator_self/thinking.png",
+      "id": "ch.char_narrator_self.thinking",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_narrator_self",
+        "expression": "thinking",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "3de71456c26fcde7b473d97bf891e658e7234eedf2c22349427068edc70c402b"
+    },
+    {
+      "file": "assets/characters/char_sishen/afraid.png",
+      "id": "ch.char_sishen.afraid",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "afraid",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "8fdb2eec40b5e6a5c21b0c074795d4d3a5def36914fcb684d65c66e10f2ddffa"
+    },
+    {
+      "file": "assets/characters/char_sishen/angry.png",
+      "id": "ch.char_sishen.angry",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "angry",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "48dc0ee4740271fa928bc7b4f7f98fbc74456f54f54c82629002482d0c232cc6"
+    },
+    {
+      "file": "assets/characters/char_sishen/awkward.png",
+      "id": "ch.char_sishen.awkward",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "awkward",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "e0013ace66fc9ecab9ce484f0641b4caa07f37a8c092c217a963447ba2ec46bd"
+    },
+    {
+      "file": "assets/characters/char_sishen/doubt.png",
+      "id": "ch.char_sishen.doubt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "doubt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "c669b4ef9543952bfa8e4de07de1ddbf2f85679ba87cfe90136f8883481d9267"
+    },
+    {
+      "file": "assets/characters/char_sishen/gloomy.png",
+      "id": "ch.char_sishen.gloomy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "gloomy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "71b75f381c7abd5368efdf90429e6dc23fc710c09446418a668306e385235279"
+    },
+    {
+      "file": "assets/characters/char_sishen/neutral.png",
+      "id": "ch.char_sishen.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "01ac1f131418c3bd848d3897ae4ccc9ce560ef68751e4fad0ca6b3d663a7f743"
+    },
+    {
+      "file": "assets/characters/char_sishen/sad.png",
+      "id": "ch.char_sishen.sad",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "sad",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "b40870803980b1a52efec4cfc4aa41e1e69d60a0c704f5c3941fdce0877014dd"
+    },
+    {
+      "file": "assets/characters/char_sishen/serious.png",
+      "id": "ch.char_sishen.serious",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "serious",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "15ab30f6c9ce05ec621a7bd9d5a1f4b08709a6c8a385df984c20bf8ef6adc447"
+    },
+    {
+      "file": "assets/characters/char_sishen/surprised.png",
+      "id": "ch.char_sishen.surprised",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "surprised",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "a9d62e92de88cf1f18c4b6618df5f305a7162c0646ee531703fec4f9d5c5395c"
+    },
+    {
+      "file": "assets/characters/char_sishen/thinking.png",
+      "id": "ch.char_sishen.thinking",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishen",
+        "expression": "thinking",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "473d311a43975bf6cff4e5b758e948b5670bd913a04668f493b33052d5662ddb"
+    },
+    {
+      "file": "assets/characters/char_sishu/angry.png",
+      "id": "ch.char_sishu.angry",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishu",
+        "expression": "angry",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "2fde24e7a8293498bf6126167f8d765e33dcce1b849d70c94076e94bc1acfba9"
+    },
+    {
+      "file": "assets/characters/char_sishu/doubt.png",
+      "id": "ch.char_sishu.doubt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishu",
+        "expression": "doubt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "7343e84766f90129ced193530f64462944f7259570589ca6a1b2e71056df17bd"
+    },
+    {
+      "file": "assets/characters/char_sishu/neutral.png",
+      "id": "ch.char_sishu.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_sishu",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "0c090b5547a68457b90145337cff3a96cbf5a4464df0e1eef6672d027692d2fe"
+    },
+    {
+      "file": "assets/characters/char_weilaopozi/awkward.png",
+      "id": "ch.char_weilaopozi.awkward",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_weilaopozi",
+        "expression": "awkward",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "bb081b9ee4543ae2ab316f2b2130f21a0c5a88da42f46a6220409f0b3241522a"
+    },
+    {
+      "file": "assets/characters/char_weilaopozi/happy.png",
+      "id": "ch.char_weilaopozi.happy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_weilaopozi",
+        "expression": "happy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "88eef5939ef32c34def1dcc349c7e7cbe863d17aca1a3f835f724fdc0903e052"
+    },
+    {
+      "file": "assets/characters/char_weilaopozi/neutral.png",
+      "id": "ch.char_weilaopozi.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_weilaopozi",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "cc9c1df83e98bb506b28251e07f1568cd5b1e97b54a329679888ba7a189d9d4e"
+    },
+    {
+      "file": "assets/characters/char_weilaopozi/proud.png",
+      "id": "ch.char_weilaopozi.proud",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_weilaopozi",
+        "expression": "proud",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ae08220b2166e4e1126a403261750335a097adb12d9b8703b5a5dd8cac15619c"
+    },
+    {
+      "file": "assets/characters/char_weilaopozi/serious.png",
+      "id": "ch.char_weilaopozi.serious",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_weilaopozi",
+        "expression": "serious",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "609fa7ce0cdc44c0eda5f4c6e6543f6a8ce57575994591240b9c762929418f78"
+    },
+    {
+      "file": "assets/characters/char_weilaopozi/surprised.png",
+      "id": "ch.char_weilaopozi.surprised",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_weilaopozi",
+        "expression": "surprised",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "47111b91e29561a5047f64124fc6b14b83412080959f64ca4ee672bdce2d4ab5"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/beggar_doubt.png",
+      "id": "ch.char_xianglinsao.beggar.doubt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "doubt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "beggar",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "933b5ef7c30c43003934098d8a2dd158b9ca6896d3fe785dc6227b817c295d4d"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/beggar_neutral.png",
+      "id": "ch.char_xianglinsao.beggar.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "beggar",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "3992514a75b0760ce13aa6d68ed346ab76bbc77657216d0c6ac52ed147798d87"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/beggar_serious.png",
+      "id": "ch.char_xianglinsao.beggar.serious",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "serious",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "beggar",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ec8d11f62f857c146bc6638cacf676c7beed57fc6fc74d68473a1fb184975875"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/beggar_surprised.png",
+      "id": "ch.char_xianglinsao.beggar.surprised",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "surprised",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "beggar",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "675a6b06483fa189bdc0db131db71a50e04c7f37173b2617fd31e8480d5a5e62"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_afraid.png",
+      "id": "ch.char_xianglinsao.bereaved.afraid",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "afraid",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "a5f0230f39569469277dc1c56412f30b45e21b17bcb5cbc7e0f95d95544feb8d"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_awkward.png",
+      "id": "ch.char_xianglinsao.bereaved.awkward",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "awkward",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "cfcc412600b932d5600a54a9b03344d0d496fcf397f3ccc816223a1057d687f1"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_bitter.png",
+      "id": "ch.char_xianglinsao.bereaved.bitter",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "bitter",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "83e42cf4ea7fd4e90b03dc1d8854ef8d76e4717abf0d8d2eb1235f315a5fd441"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_doubt.png",
+      "id": "ch.char_xianglinsao.bereaved.doubt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "doubt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "933b5ef7c30c43003934098d8a2dd158b9ca6896d3fe785dc6227b817c295d4d"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_gloomy.png",
+      "id": "ch.char_xianglinsao.bereaved.gloomy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "gloomy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "a6e42d10d666e504ffeee09dee30684de5c55e62e62f032cb4ec7f98852aa122"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_happy.png",
+      "id": "ch.char_xianglinsao.bereaved.happy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "happy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "54e5dc7e7a593fa42d995bd76d744dc9f9191f07dd9d6bb811585780bcc95904"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_hurt.png",
+      "id": "ch.char_xianglinsao.bereaved.hurt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "hurt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "17540b6e5c822788dc7ccd6221164da17db38b8d29e263ddaea4742d46b84365"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_neutral.png",
+      "id": "ch.char_xianglinsao.bereaved.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "3992514a75b0760ce13aa6d68ed346ab76bbc77657216d0c6ac52ed147798d87"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_sad.png",
+      "id": "ch.char_xianglinsao.bereaved.sad",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "sad",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "17540b6e5c822788dc7ccd6221164da17db38b8d29e263ddaea4742d46b84365"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/bereaved_surprised.png",
+      "id": "ch.char_xianglinsao.bereaved.surprised",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "surprised",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "bereaved",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "675a6b06483fa189bdc0db131db71a50e04c7f37173b2617fd31e8480d5a5e62"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/early_widow_afraid.png",
+      "id": "ch.char_xianglinsao.early_widow.afraid",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "afraid",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "early_widow",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "a5f0230f39569469277dc1c56412f30b45e21b17bcb5cbc7e0f95d95544feb8d"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/early_widow_happy.png",
+      "id": "ch.char_xianglinsao.early_widow.happy",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "happy",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "early_widow",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "54e5dc7e7a593fa42d995bd76d744dc9f9191f07dd9d6bb811585780bcc95904"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/stricken_hurt.png",
+      "id": "ch.char_xianglinsao.stricken.hurt",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "hurt",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "stricken",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "17540b6e5c822788dc7ccd6221164da17db38b8d29e263ddaea4742d46b84365"
+    },
+    {
+      "file": "assets/characters/char_xianglinsao/stricken_neutral.png",
+      "id": "ch.char_xianglinsao.stricken.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsao",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": "stricken",
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "3992514a75b0760ce13aa6d68ed346ab76bbc77657216d0c6ac52ed147798d87"
+    },
+    {
+      "file": "assets/characters/char_xianglinsaodepopo/neutral.png",
+      "id": "ch.char_xianglinsaodepopo.neutral",
+      "kind": "portrait",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": "char_xianglinsaodepopo",
+        "expression": "neutral",
+        "kind": "portrait",
+        "location": null,
+        "outfit": null,
+        "tag": null,
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "1fe7268b79e21454fc45ec138b482fc100d810c6c88140120f9363bc70961f7a"
+    },
+    {
+      "file": "assets/audio/sfx_cup_place.wav",
+      "id": "sfx.cup_place",
+      "kind": "sfx",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "sfx",
+        "location": null,
+        "outfit": null,
+        "tag": "cup_place",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ab006b28b47db82166b943fe9814b47c4da1b7c631999c16ef81bd545287a982"
+    },
+    {
+      "file": "assets/audio/sfx_sigh.wav",
+      "id": "sfx.sigh",
+      "kind": "sfx",
+      "license_ref": "lic_placeholder_cc0",
+      "request": {
+        "character": null,
+        "expression": null,
+        "kind": "sfx",
+        "location": null,
+        "outfit": null,
+        "tag": "sigh",
+        "time_of_day": null,
+        "variant": null,
+        "weather": null
+      },
+      "resolver": "placeholder",
+      "sha256": "ab006b28b47db82166b943fe9814b47c4da1b7c631999c16ef81bd545287a982"
+    }
+  ]
+}

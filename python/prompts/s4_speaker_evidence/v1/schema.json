@@ -1,0 +1,10 @@
+{
+  "title": "SpeakerProof",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject", "evidence"],
+  "properties": {
+    "subject": {"type": ["string", "null"]},
+    "evidence": {"type": ["string", "null"]}
+  }
+}

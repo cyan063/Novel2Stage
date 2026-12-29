@@ -1,0 +1,12 @@
+{
+  "licenses": {
+    "lic_placeholder_cc0": {
+      "author": "n2s placeholder generator",
+      "confirmed_by_user": true,
+      "generator": null,
+      "source_url": null,
+      "spdx": "CC0-1.0",
+      "terms_note": "Auto-generated procedural placeholder asset"
+    }
+  }
+}

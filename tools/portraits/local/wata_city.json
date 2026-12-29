@@ -1,0 +1,134 @@
+{
+  "library": {
+    "id": "wata_city",
+    "name": "街角重逢 · 现代"
+  },
+  "default_license": {
+    "spdx": "LicenseRef-Wataokiba",
+    "author": "わたおび",
+    "source_url": "https://wataokiba.net/%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84/",
+    "terms_note": "わたおきば  https://wataokiba.net/  原作者保留著作权。可按作者条款在游戏内使用。严禁单独再分发、销售或冒署原画。本机已缩放和裁切。"
+  },
+  "assets": [
+    {
+      "bank_id": "f20",
+      "name": "红挑染白卫衣女孩",
+      "height_cm": 161,
+      "portrait_facing": "left",
+      "tags": ["都市", "现代", "modern", "女", "青年", "卫衣", "短发", "female", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2023/05/01/josei20/",
+      "source_file": "josei_20_pw.zip",
+      "source_sha256": "dbd0cd1113d79f45892c66b4573137117ffedc37f7249b8a4064b6f78fce17b4",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2023/05/josei_20_pw.zip",
+      "images": {"neutral": "a", "serious": "e", "happy": "f", "sad": "c", "surprised": "b"}
+    },
+    {
+      "bank_id": "m16",
+      "name": "白衬衫灰外套青年",
+      "height_cm": 181,
+      "portrait_facing": "right",
+      "tags": ["都市", "现代", "modern", "男", "青年", "衬衫", "开衫", "短发", "male", "young_adult", "shirt", "short_hair"],
+      "page": "https://wataokiba.net/2023/05/03/dansei16/",
+      "source_file": "dansei_16_cardigan.zip",
+      "source_sha256": "f2711ecec7e5546760769e507b4dd52def45ac06de911e303798834b20474f4e",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2023/05/dansei_16_cardigan.zip",
+      "images": {"neutral": "a", "serious": "d", "happy": "g", "sad": "c", "surprised": "e"}
+    },
+    {
+      "bank_id": "f03",
+      "name": "深蓝发白裙女孩",
+      "height_cm": 165,
+      "portrait_facing": "left",
+      "tags": ["都市", "现代", "modern", "女", "青年", "白裙", "短发", "female", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2018/02/11/7026278/",
+      "source_file": "josei_03_shirowanpi.zip",
+      "source_sha256": "d78a2771a4fecd03b40624d3f14c0615be6666f4669bcd72a9605d964e1af3ca",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_03_shirowanpi.zip",
+      "images": {"neutral": "a", "serious": "e", "happy": "g", "sad": "c", "surprised": "b"}
+    },
+    {
+      "bank_id": "m03",
+      "name": "黑色卫衣青年",
+      "height_cm": 177,
+      "portrait_facing": "right",
+      "tags": ["都市", "现代", "modern", "男", "青年", "黑衣", "卫衣", "短发", "male", "young_adult", "black_garb", "short_hair"],
+      "page": "https://wataokiba.net/2018/02/13/7062203/",
+      "source_file": "dansei_03_kuropa.zip",
+      "source_sha256": "7a092fa8bf7da3ecd2125d72b718aa3f4737d354211fe6b2bc43f95dd4b2f757",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_03_kuropa.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "h", "sad": "e", "surprised": "d"}
+    },
+    {
+      "bank_id": "f04",
+      "name": "冬日红围巾少女",
+      "height_cm": 155,
+      "portrait_facing": "right",
+      "tags": ["都市", "现代", "modern", "女", "少女", "大衣", "短发", "female", "youth", "short_hair"],
+      "page": "https://wataokiba.net/2018/02/15/7093679/",
+      "source_file": "josei_04_akamafu.zip",
+      "source_sha256": "a871eb49a5ae04d3d4b5de2d9bf92e5f1925ba4f8a6580ea6779481f72751788",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_04_akamafu.zip",
+      "images": {"neutral": "d", "serious": "e", "happy": "h", "sad": "a", "surprised": "b"}
+    },
+    {
+      "bank_id": "m09",
+      "name": "冬装毛领大衣青年",
+      "height_cm": 182,
+      "portrait_facing": "left",
+      "tags": ["都市", "现代", "modern", "男", "青年", "风衣", "外套", "短发", "male", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2018/12/09/dansei09/",
+      "source_file": "dansei_09_modscoat.zip",
+      "source_sha256": "25cdad78fdd79516e8723d838687b202f35a2f9f7593bd1ff312b21140ae4404",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/12/dansei_09_modscoat.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "d", "sad": "f", "surprised": "b"}
+    },
+    {
+      "bank_id": "f11",
+      "name": "浅粉短发病人",
+      "height_cm": 159,
+      "portrait_facing": "right",
+      "tags": ["都市", "现代", "modern", "女", "少女", "病人", "短发", "female", "youth", "short_hair"],
+      "page": "https://wataokiba.net/2019/03/07/josei11/",
+      "source_file": "josei_11_kanja.zip",
+      "source_sha256": "a5dc312cfce9016020b642c89b8142f51b3044e7d855f31d1de60c2a40c7d07d",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2019/03/josei_11_kanja.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "h", "sad": "e", "surprised": "g"}
+    },
+    {
+      "bank_id": "m15",
+      "name": "蓝宝石领结青年",
+      "height_cm": 173,
+      "portrait_facing": "right",
+      "tags": ["都市", "现代", "modern", "男", "青年", "领带", "浅发", "male", "young_adult", "tie"],
+      "page": "https://wataokiba.net/2020/12/07/dansei15/",
+      "source_file": "dansei_15_looptie.zip",
+      "source_sha256": "76adc3746b1730bb48a0ac47dbbad854bdd9f86b85ffafee38e72ac44964b3ea",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2020/12/dansei_15_looptie.zip",
+      "images": {"neutral": "a", "serious": "d", "happy": "g", "sad": "f", "surprised": "c"}
+    },
+    {
+      "bank_id": "f12",
+      "name": "蓝色中式上衣女孩",
+      "height_cm": 162,
+      "portrait_facing": "left",
+      "tags": ["都市", "现代", "modern", "女", "青年", "中式", "旗袍", "短发", "female", "young_adult", "short_hair"],
+      "page": "https://wataokiba.net/2019/03/16/josei12/",
+      "source_file": "josei_12_china.zip",
+      "source_sha256": "4bd8df9e791d4f674d5303ab03f11fd851b10818222cac9c57f1e1f0c5ed4846",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2019/03/josei_12_china.zip",
+      "images": {"neutral": "a", "serious": "e", "happy": "f", "sad": "c", "surprised": "g"}
+    },
+    {
+      "bank_id": "f16",
+      "name": "耳麦领航员",
+      "height_cm": 166,
+      "portrait_facing": "right",
+      "tags": ["都市", "现代", "modern", "女", "青年", "制服", "未来", "科幻", "female", "young_adult", "uniform"],
+      "page": "https://wataokiba.net/2020/01/18/josei16/",
+      "source_file": "josei_16_guide.zip",
+      "source_sha256": "d6852ad4f61a6b7ab7e761f364f518748b887e03d657fd308659216dd647b944",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2020/01/josei_16_guide.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "d"}
+    }
+  ]
+}

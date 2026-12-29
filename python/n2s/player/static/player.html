@@ -1,0 +1,3911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Novel2Stage Web Player</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f131a;
+      color: #f0f2f5;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+    #toolbar {
+      width: min(960px, 100%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #1b202b;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid #2d3548;
+      border-bottom: none;
+    }
+    #toolbar > div { min-width: 0; overflow-wrap: anywhere; }
+    #scene-select { max-width: 100%; }
+    #stage-viewport {
+      position: relative;
+      width: min(960px, 100%);
+      height: 540px;
+      overflow: hidden;
+      border: 1px solid #2d3548;
+      border-radius: 0 0 8px 8px;
+      background: #141923;
+      user-select: none;
+      cursor: pointer;
+    }
+    #stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      --char-ambient-filter: url(#character-light);
+      background: #2b3444;
+      background-size: cover;
+      background-position: center;
+      transition: filter 0.45s ease, transform 0.35s ease, background-color 0.5s ease;
+      transform-origin: center center;
+    }
+    #stage.shaking { transition: none; }
+    #stage-art {
+      position: absolute;
+      inset: 0;
+      background: #2b3444 center / cover no-repeat;
+      filter: url(#stage-light);
+      pointer-events: none;
+    }
+    #stage.despair #stage-art { filter: url(#stage-light) grayscale(0.6) brightness(0.86); }
+    #bg-transition-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+      transition: opacity 0.4s ease;
+    }
+    #bg-transition-mask.wipe-lr {
+      opacity: 1;
+      background: #080b10;
+      animation: wipe-lr-anim 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    #bg-transition-mask.wipe-rl {
+      opacity: 1;
+      background: #080b10;
+      animation: wipe-rl-anim 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes wipe-lr-anim {
+      0% { transform: translateX(-100%); opacity: 1; }
+      45% { transform: translateX(0%); opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    @keyframes wipe-rl-anim {
+      0% { transform: translateX(100%); opacity: 1; }
+      45% { transform: translateX(0%); opacity: 1; }
+      100% { transform: translateX(-100%); opacity: 0; }
+    }
+    #char-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #stage.event-cg #char-layer {
+      opacity: 0;
+    }
+    #item-popup-card {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 320px;
+      max-width: min(460px, 88%);
+      padding: 12px 16px;
+      background: rgba(12, 15, 24, 0.95);
+      border: 1.5px solid #e6a85c;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+    #item-popup-card.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #item-popup-img {
+      width: 96px;
+      height: 96px;
+      flex: none;
+      border-radius: 6px;
+      border: 1px solid rgba(230, 168, 92, 0.45);
+      object-fit: contain;
+      background: #141923;
+      image-rendering: pixelated;
+    }
+    #item-popup-tag {
+      font-size: 11px;
+      color: #e6a85c;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+    #item-popup-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fffbeb;
+    }
+    #item-popup-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    /* 《活侠传》7 槽 100% 原大尺寸立绘，允许肩部自然叠放，绝不按人数缩小 */
+    .char-slot {
+      position: absolute;
+      bottom: 138px;
+      width: 156px;
+      height: 272px;
+      margin-left: -78px;
+      border-radius: 12px 12px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      z-index: 10;
+      transition: left 0.35s ease, transform 0.22s ease, filter 0.25s ease, opacity 0.3s ease;
+    }
+    .char-slot.focused { z-index: 20; filter: brightness(1.0) var(--char-ambient-filter, brightness(1.0)); }
+    .char-slot.dim { z-index: 10; filter: brightness(0.55) var(--char-ambient-filter, brightness(1.0)); }
+    .char-slot.variant-crossfade { animation: variant-fade 0.32s ease; }
+    @keyframes variant-fade {
+      0% { opacity: 0.35; }
+      100% { opacity: 1; }
+    }
+    .char-slot[hidden] { display: none; }
+    .char-slot.exit-drop {
+      animation: exit-drop 0.45s ease forwards;
+      pointer-events: none;
+    }
+    @keyframes exit-drop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      45% { transform: translateY(76px) rotate(90deg); opacity: 1; }
+      100% { transform: translateY(175px) rotate(90deg); opacity: 0; }
+    }
+    .char-slot.hit {
+      animation: char-hit 0.35s ease;
+      filter: brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(4) !important;
+    }
+    .stage-head-bubble {
+      position: absolute;
+      z-index: 6;
+      display: grid;
+      place-items: center;
+      padding: var(--mood-padding, 7px);
+      border: var(--mood-border-width, 1px) solid var(--mood-border, #a17b51);
+      border-radius: var(--mood-radius, 999px);
+      background: var(--mood-bg, #fff6e8);
+      background-image: var(--mood-texture, none);
+      background-size: 100% 100%;
+      box-shadow: 0 3px var(--mood-shadow-size, 7px) var(--mood-shadow, #170d0944);
+      pointer-events: none;
+    }
+    .stage-head-bubble[hidden] { display: none; }
+    .head-mood-icon { display: block; width: 44px; height: 44px; }
+    .head-mood-icon svg, .head-mood-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .stage-head-bubble[data-cloud]:not([data-textured]) {
+      box-sizing: border-box;
+      width: 71px;
+      height: 51px;
+      padding: 0;
+      border: 0;
+      background: var(--mood-cloud-art) center / 100% 100% no-repeat;
+      box-shadow: none;
+    }
+    .stage-head-bubble::before, .stage-head-bubble::after {
+      content: "";
+      position: absolute;
+      border: var(--mood-border-width, 1px) solid var(--mood-border, #a17b51);
+      border-radius: 50%;
+      background: var(--mood-bg, #fff6e8);
+    }
+    .stage-head-bubble::before, .stage-head-bubble::after { transform: translate(-50%, -50%); }
+    .stage-head-bubble::before { left: var(--tail-x); top: var(--tail-y); width: 9px; height: 9px; }
+    .stage-head-bubble::after { left: var(--tail-to-x); top: var(--tail-to-y); width: 5px; height: 5px; }
+    .stage-head-bubble[data-textured]::before, .stage-head-bubble[data-textured]::after { display: none; }
+    .stage-head-bubble[data-cloud]:not([data-textured])::before,
+    .stage-head-bubble[data-cloud]:not([data-textured])::after {
+      border-color: var(--mood-cloud-border);
+      background: var(--mood-cloud-fill);
+    }
+    @keyframes pop {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1.0); opacity: 1; }
+    }
+    /* 9 类角色微动作 CSS 动画 (设计文档 6.9.3 节) */
+    .char-slot { --gesture-size: 1; --gesture-time: 1; }
+    .char-slot[data-intensity="restrained"] { --gesture-size: .48; --gesture-time: 1.25; }
+    .char-slot[data-intensity="strong"] { --gesture-size: 1.4; --gesture-time: .82; }
+    html[data-gentle] .char-slot[data-intensity] { --gesture-size: .32; --gesture-time: 1.5; }
+    html[data-gentle] .char-slot:is(.act-tremble, .hit, .variant-crossfade),
+    html[data-gentle] #dialogue-text.shout,
+    html[data-gentle] #stage.ken-burns #stage-art { animation: none; }
+    .act-nod { animation: act-nod calc(.24s * var(--gesture-time)) ease; }
+    .act-shake_head { animation: act-shake-head calc(.28s * var(--gesture-time)) ease; }
+    .act-bow { animation: act-bow calc(.45s * var(--gesture-time)) ease; }
+    .act-tremble { animation: act-tremble calc(.4s * var(--gesture-time)) linear; }
+    .act-jump { animation: act-jump calc(.28s * var(--gesture-time)) ease; }
+    .act-fall { transform: translateY(76px) rotate(90deg); opacity: 0.92; }
+    .act-enter { animation: act-nod 0.3s ease; }
+    .act-rush_in { animation: act-jump 0.22s ease; }
+    .act-leave { transform: translateX(-36px); opacity: 0.7; }
+    .act-flee { transform: translateX(-56px); opacity: 0.5; }
+    @keyframes act-nod {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(calc(12px * var(--gesture-size))); }
+    }
+    @keyframes act-shake-head {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(calc(-10px * var(--gesture-size))); }
+      75% { transform: translateX(calc(10px * var(--gesture-size))); }
+    }
+    @keyframes act-bow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      45%, 70% { transform: translateY(calc(10px * var(--gesture-size))) rotate(calc(12deg * var(--gesture-size))); }
+    }
+    @keyframes act-tremble {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(calc(-4px * var(--gesture-size))); }
+      40%, 80% { transform: translateX(calc(4px * var(--gesture-size))); }
+    }
+    @keyframes act-jump {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(calc(-35px * var(--gesture-size))); }
+    }
+    @keyframes char-hit {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-12px); }
+      75% { transform: translateX(12px); }
+    }
+    #weather-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+    #scene-location-card {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      z-index: 6;
+      background: linear-gradient(135deg, rgba(14, 18, 28, 0.88), rgba(26, 34, 48, 0.78));
+      border-left: 3px solid #e6a85c;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px 8px 8px 4px;
+      padding: 8px 16px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    #scene-location-card.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    #scene-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 1px;
+    }
+    #scene-card-meta {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    #stage.ken-burns #stage-art {
+      animation: ken-burns-breath 6.5s ease-in-out infinite alternate;
+    }
+    @keyframes ken-burns-breath {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.04); }
+    }
+    .char-slot.has-portrait {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    .char-slot.has-portrait.focused {
+      filter: brightness(1.0) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+    }
+    .char-slot.has-portrait.dim {
+      filter: brightness(0.55) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+    }
+    .char-slot.portrait-flipped.has-portrait {
+      scale: -1 1;
+    }
+    #think-mask {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.72) 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 4;
+    }
+    #think-mask.active, #think-mask.os_mask { opacity: 1; }
+    #fx-overlay {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 7;
+      transition: opacity 0.18s ease;
+    }
+    #choice-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 9;
+      background: rgba(8, 11, 18, 0.72);
+      backdrop-filter: blur(2px);
+      padding: 28px 48px;
+    }
+    #choice-overlay.open { display: flex; }
+    #choice-overlay.map-open { background: var(--map-piece-bg, #111721); padding: 12px; }
+    #choice-options.map-options {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+      justify-content: center;
+    }
+    .exploration-art-space {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      container-type: size;
+    }
+    .exploration-art {
+      position: relative;
+      border: var(--map-piece-border-width, 1px) solid var(--map-piece-border, #4a5260);
+      border-radius: var(--map-piece-radius, 8px);
+      box-shadow: 0 8px var(--map-piece-shadow-size, 28px) var(--map-piece-shadow, #0006);
+    }
+    .exploration-art > img {
+      display: block;
+      max-width: calc(100cqw - 2 * var(--map-piece-border-width, 1px));
+      max-height: calc(100cqh - 2 * var(--map-piece-border-width, 1px));
+      border-radius: inherit;
+      filter: url(#map-light);
+    }
+    .exploration-pin {
+      position: absolute;
+      width: max-content;
+      z-index: 2;
+      display: grid;
+      justify-items: start;
+      align-content: start;
+      gap: 3px;
+      max-width: min(228px, 100%);
+      max-height: 100%;
+    }
+    .exploration-pin.crowded { overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; }
+    .exploration-anchor, .exploration-leader {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .exploration-anchor {
+      width: 10px; height: 10px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #fbf1da;
+      border-radius: 50%;
+      background: #c49b5d;
+      box-shadow: 0 0 0 1px #30423a, 0 1px 3px #15251e75;
+    }
+    .exploration-anchor.quiet { width: 8px; height: 8px; background: #57645b; }
+    .exploration-leader {
+      height: 2px;
+      transform-origin: left center;
+      background: #f5ead2;
+      box-shadow: 0 1px 1px #31443b;
+    }
+    .exploration-control {
+      --marker-bg: #25312f;
+      --marker-ink: #f8f0dc;
+      --marker-edge: #a18a65;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-sizing: border-box;
+      max-width: min(228px, 100%);
+      color: var(--map-piece-text, var(--marker-ink));
+      background-color: var(--map-piece-bg, var(--marker-bg));
+      background-image: var(--map-piece-texture, none);
+      background-size: 100% 100%;
+      border: var(--map-piece-border-width, 1px) solid var(--map-piece-border, var(--marker-edge));
+      border-radius: var(--map-piece-radius, 6px);
+      padding: var(--map-piece-pad-v, 4px) var(--map-piece-pad-h, 9px);
+      font: inherit;
+      font-size: var(--map-piece-font-size, 14px);
+      line-height: 1.3;
+    }
+    button.exploration-control:not(:disabled), select.exploration-control { cursor: pointer; }
+    button.exploration-control:not(:disabled):hover {
+      background-color: var(--map-piece-hover-bg, var(--marker-hover, #374941));
+      border-color: var(--map-piece-hover-border, #c89957);
+      color: var(--map-piece-hover-text, var(--map-piece-text, var(--marker-ink)));
+    }
+    button.exploration-control:not(:disabled):active {
+      background-color: var(--map-piece-pressed-bg, var(--marker-pressed, #31443b));
+      color: var(--map-piece-pressed-text, var(--map-piece-text, var(--marker-ink)));
+    }
+    .exploration-control:focus-visible {
+      outline: 2px solid #ffda86; outline-offset: 2px;
+      box-shadow: 0 0 0 5px #263d38;
+    }
+    .exploration-symbol {
+      flex: 0 0 auto; width: 16px; height: 16px;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .exploration-place, .exploration-region, .exploration-landmark {
+      --marker-bg: #263d38;
+      min-height: 32px;
+      max-width: min(177px, 100%);
+      font-family: "Songti SC", SimSun, serif;
+      font-weight: 700;
+      font-size: calc(var(--map-piece-font-size, 14px) + 1px);
+      box-shadow: 0 2px var(--map-piece-shadow-size, 5px) var(--map-piece-shadow, #1b2b235f);
+    }
+    .exploration-place { --marker-bg: #48584e; --marker-edge: #748077; }
+    .exploration-control > .map-caption, .exploration-stack > * {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .exploration-avatar {
+      --marker-ink: #283e39;
+      --marker-bg: #faf2e1;
+      --marker-edge: #b99d72;
+      --marker-hover: #fffaf0;
+      --marker-pressed: #ebdabd;
+      min-height: 54px;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: var(--map-piece-pad-v, 5px) var(--map-piece-pad-h, 9px);
+      border-radius: var(--map-piece-radius, 10px);
+      box-shadow: 0 3px var(--map-piece-shadow-size, 7px) var(--map-piece-shadow, #1d2d2752);
+    }
+    .exploration-done { --marker-bg: #ded9c8; }
+    .exploration-faces { display: flex; flex: 0 0 auto; align-items: center; }
+    .exploration-medallion {
+      position: relative;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      width: 42px; height: 42px;
+      overflow: hidden;
+      border-radius: var(--map-piece-radius, 50%);
+      color: var(--map-piece-text, #394b40);
+      background: var(--map-piece-bg, #ecdfc2) var(--map-piece-texture, none) center / cover;
+    }
+    .exploration-medallion::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      border: var(--map-piece-border-width, 1px) solid var(--map-piece-border, #ac946e);
+      border-radius: inherit;
+    }
+    .exploration-faces.pair .exploration-medallion { width: 34px; height: 34px; }
+    .exploration-medallion + .exploration-medallion { margin-left: -8px; }
+    .exploration-medallion .exploration-symbol { width: 50%; height: 50%; }
+    .exploration-medallion img {
+      position: absolute; display: block; max-width: none; max-height: none;
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+    }
+    .exploration-stack { display: grid; gap: 1px; flex: 1; text-align: left; min-width: 0; }
+    .exploration-stack strong {
+      font: 700 calc(var(--map-piece-font-size, 14px) + 3px)/1.25 "Songti SC", SimSun, serif;
+    }
+    .exploration-identity { display: flex; align-items: baseline; gap: 6px; }
+    .exploration-identity strong { overflow: hidden; text-overflow: ellipsis; }
+    .exploration-identity small { flex: none; font-size: 11px; opacity: .76; }
+    .exploration-topic { font-size: var(--map-piece-font-size, 13px); opacity: .83; }
+    .exploration-avatar > .exploration-symbol { width: 13px; height: 13px; opacity: .8; }
+    .exploration-notice {
+      display: inline-grid; place-items: center;
+      flex: 0 0 auto; width: 17px; height: 17px;
+      border-radius: var(--map-piece-radius, 50%);
+      color: var(--map-piece-text, #35291c);
+      background: var(--map-piece-bg, #efc584);
+      font: 800 12px/1 system-ui, sans-serif;
+    }
+    .exploration-nav, .exploration-exit { --marker-bg: #212936; }
+    .exploration-header, .exploration-fallback { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
+    .exploration-header { flex: none; font-weight: 700; }
+    .exploration-exit { flex: none; width: auto; }
+    .exploration-fallback { min-height: 0; overflow: auto; }
+    .exploration-art-space + .exploration-fallback { max-height: 30%; }
+    #choice-prompt {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+    #choice-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(640px, 88%);
+    }
+    .choice-option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      text-align: left;
+      background: rgba(24, 31, 46, 0.92);
+      border: 1px solid rgba(230, 168, 92, 0.45);
+      border-radius: 8px;
+      color: #f1f5f9;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .choice-option-btn:hover:not(.disabled) {
+      background: rgba(42, 54, 79, 0.96);
+      border-color: #f59e0b;
+      transform: translateX(4px);
+    }
+    .choice-option-btn.disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
+    }
+    .choice-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .choice-badge.canon {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .choice-badge.derived {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    #center-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: safe center;
+      justify-content: center;
+      z-index: 8;
+      background: #0d121b;
+      color: #f1f5f9;
+      font: clamp(18px, 3vw, 26px)/1.8 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      text-align: center;
+      text-wrap: balance;
+      white-space: pre-line;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      padding: 5% 12%;
+    }
+    #dialogue-box {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 16px;
+      height: 126px;
+      max-height: calc(100% - 32px);
+      overflow: hidden;
+      background: var(--dialogue-bg, rgba(16, 20, 28, 0.90));
+      background-image: var(--dialogue-texture, none);
+      background-size: 100% 100%;
+      border: var(--dialogue-border-width, 1px) solid var(--dialogue-border, #e6b46a59);
+      border-radius: var(--dialogue-radius, 19px);
+      padding: var(--dialogue-pad-v, 14px) var(--dialogue-pad-h, 24px);
+      color: var(--dialogue-text, #f0f2f5);
+      box-shadow: 0 5px var(--dialogue-shadow-size, 16px) var(--dialogue-shadow, #080b1266);
+      z-index: 5;
+    }
+    #dialogue-text.shout { animation: act-tremble 0.25s ease; }
+    #stage-viewport.reaction-shot #dialogue-box,
+    #stage-viewport.reaction-shot #center-overlay { visibility: hidden; }
+    .dialogue-row {
+      display: flex;
+      gap: clamp(10px, 2vw, 24px);
+      height: 100%;
+    }
+    #speaker-label {
+      display: flex;
+      flex: 0 0 clamp(4rem, 22%, 10rem);
+      flex-direction: column;
+      align-items: center;
+      justify-content: safe center;
+      overflow-y: auto;
+      gap: 8px;
+      border-inline-end: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+      min-width: 0;
+      padding-inline-end: clamp(8px, 1.5vw, 18px);
+      font-family: "Kaiti SC", KaiTi, STKaiti, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      font-weight: 700;
+      font-size: clamp(18px, 3vw, 29px);
+      line-height: 1.25;
+      text-align: center;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      color: #e6a85c;
+    }
+    #speaker-label::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex: none;
+      background: currentColor;
+      opacity: 0.8;
+      transform: rotate(45deg);
+    }
+    #speaker-label:empty { visibility: hidden; }
+    #dialogue-text {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    #dialogue-text.thought { font-style: italic; color: var(--dialogue-text, #cbd5e1); }
+    #dialogue-text.whisper { font-size: 15px; color: var(--dialogue-text, #94a3b8); }
+    button, select, label.toggle-chip {
+      background: #2b3346;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #37425b; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: min(680px, calc(100% - 24px));
+      max-height: calc(100dvh - 24px);
+      background: #1b202b;
+      border: 1px solid #3b465e;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-body {
+      overflow-y: auto;
+      max-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .backlog-item, .save-slot {
+      background: #232a38;
+      border: 1px solid #333e54;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+    .save-slot {
+      display: flex;
+      flex: none;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .save-slot > :first-child { min-width: 0; overflow-wrap: anywhere; }
+    .save-slot-actions { display: flex; flex: none; gap: 6px; }
+    #backlog-modal .modal-panel {
+      width: min(1120px, calc(100% - 24px));
+      height: min(820px, calc(100dvh - 24px));
+      max-height: none;
+    }
+    #backlog-list {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      scrollbar-gutter: stable;
+    }
+    .backlog-item {
+      display: grid;
+      grid-template-columns: clamp(3.75rem, 14%, 5.75rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(10px, 2vw, 20px);
+      flex: none;
+      line-height: 1.55;
+    }
+    .backlog-speaker {
+      color: #f0c488;
+      font-weight: 700;
+      text-align: end;
+      overflow-wrap: anywhere;
+    }
+    .backlog-text {
+      font-size: 18px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .backlog-verbatim {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #94a3b8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .backlog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-top: 4px;
+      color: #94a3b8;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 620px), (max-height: 500px) {
+      body { padding: 0; min-height: 100dvh; justify-content: flex-start; }
+      #toolbar { gap: 4px; padding: 6px; max-height: 30dvh; overflow-y: auto; }
+      #toolbar button, #toolbar select { min-height: 38px; }
+      #stage-viewport { height: 70dvh; flex: 1; touch-action: manipulation; }
+      #dialogue-box { left: 8px; right: 8px; bottom: 8px; max-height: 48%; padding: 10px 14px; }
+    }
+    /* reader-style */
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <div>
+      <strong id="pack-title">Loading...</strong>
+      <span id="scene-indicator" style="margin-left:10px;color:#94a3b8;font-size:12px;"></span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <select id="scene-select" title="选择场景"></select>
+      <button id="btn-prev" title="快捷键: ← / ↑ / Backspace">上一句 (←)</button>
+      <button id="btn-next" title="快捷键: Space / → / ↓ / Enter">下一句 (Space/→)</button>
+      <button id="btn-skip">快进: 关</button>
+      <button id="btn-auto">自动: 关</button>
+      <select id="performance-speed" title="演出字幕速度" aria-label="演出字幕速度">
+        <option value="22.5">慢速显字</option><option value="45" selected>正常显字</option>
+        <option value="90">快速显字</option><option value="0">瞬间显字</option>
+      </select>
+      <select id="auto-speed" title="自动播放倍速">
+        <option value="1800">0.75x</option>
+        <option value="1200" selected>1.0x</option>
+        <option value="650">2.0x</option>
+      </select>
+      <button id="btn-backlog">回看 (B)</button>
+      <button id="btn-track" title="V 切换舞台凝练、舞台精简与逐字原著，Shift+V 直接查看原文">舞台凝练 (V)</button>
+      <button id="btn-compare" title="临时对照原著与舞台，再按返回 (Shift+V)">原著</button>
+      <button id="btn-save">存档/读档 (S)</button>
+      <label class="toggle-chip" title="光敏保护：减弱闪白、雷电与屏幕震动">
+        <input type="checkbox" id="chk-reduce-effects" style="vertical-align:middle;" /> 光敏保护
+      </label>
+      <label class="toggle-chip">
+        <input type="checkbox" id="chk-head-mood-motion" checked /> 头顶情绪动效
+      </label>
+    </div>
+  </div>
+
+  <div id="stage-viewport">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <symbol id="map-icon-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></symbol>
+        <symbol id="map-icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
+        <symbol id="map-icon-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+        <symbol id="map-icon-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+        <symbol id="map-icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+        <symbol id="map-icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+        <symbol id="map-icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <filter id="stage-light" color-interpolation-filters="sRGB"><feColorMatrix id="stage-light-matrix" type="matrix"/></filter>
+        <filter id="map-light" color-interpolation-filters="sRGB"><feColorMatrix id="map-light-matrix" type="matrix"/></filter>
+        <filter id="character-light" color-interpolation-filters="sRGB"><feColorMatrix id="character-light-matrix" type="matrix"/></filter>
+      </defs>
+    </svg>
+    <div id="stage">
+      <div id="stage-art"></div>
+      <div id="bg-transition-mask"></div>
+      <div id="scene-location-card">
+        <div id="scene-card-title"></div>
+        <div id="scene-card-meta"></div>
+      </div>
+      <div id="char-layer"></div>
+      <canvas id="weather-canvas" width="960" height="540"></canvas>
+      <div id="think-mask"></div>
+      <div class="stage-head-bubble" id="head-bubble" hidden>
+        <span class="head-mood-icon"></span>
+      </div>
+      <div id="item-popup-card" aria-live="polite">
+        <img id="item-popup-img" alt="" />
+        <div>
+          <div id="item-popup-tag">❖ 关键信物特写</div>
+          <div id="item-popup-title"></div>
+          <div id="item-popup-desc"></div>
+        </div>
+      </div>
+    </div>
+    <div id="choice-overlay">
+      <div id="choice-prompt"></div>
+      <div id="choice-options"></div>
+    </div>
+    <div id="center-overlay"></div>
+    <div id="dialogue-box">
+      <div class="dialogue-row">
+        <div id="speaker-label"></div>
+        <div id="dialogue-text">点击画面或按空格键开始播放</div>
+      </div>
+    </div>
+    <div id="fx-overlay"></div>
+  </div>
+
+  <!-- 历史对话回看 Backlog Modal -->
+  <div id="backlog-modal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>剧情回看</strong>
+        <button id="btn-close-backlog">关闭</button>
+      </div>
+      <div id="backlog-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 多槽位存档/读档 Modal -->
+  <div id="save-modal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>存档与读档 (Save / Load)</strong>
+        <button id="btn-close-save">关闭</button>
+      </div>
+      <div id="save-slots" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // 《活侠传》7 槽固定比例坐标体系 + 台外候场槽 SL/SR（向下兼容旧别名）
+    const POS_X = {
+      SL: "-12%",
+      offscreen_left: "-12%",
+      L3: "12%",
+      far_left: "12%",
+      L2: "23%",
+      L1: "34%",
+      left: "30%",
+      M: "50%",
+      center: "50%",
+      R1: "66%",
+      right: "70%",
+      R2: "77%",
+      R3: "88%",
+      far_right: "88%",
+      SR: "112%",
+      offscreen_right: "112%"
+    };
+    const STEP_OFFSET_X = 0.04;
+    const stageMoods = /* stage-moods */ null;
+    const stageMoodFx = /* stage-mood-fx */ null;
+    const moodCloud = stageMoodFx?.head_bubble;
+    const WEATHER_LABELS = {
+      clear: "晴", overcast: "阴", rain: "雨", heavy_rain: "暴雨",
+      snow: "雪", fog: "雾", storm: "雷暴", unknown: ""
+    };
+    let pkg = null, scenes = {}, charMap = {}, locMap = {}, assetMap = {}, cardTimer = null;
+    let currScene = null, blockIdx = 0, currBlockId = null, currentTimeOfDay = "unknown";
+    const sceneLighting = /* scene-lighting */ null;
+    const explorationAreas = new Map();
+    let voicedBlocks = new Set();
+    let mapLayoutObserver;
+    let onStage = {}, exitingChars = [], persistentEffects = {}, currentBg = null, currentBgm = null, currentAmbient = null;
+    let eventCgActive = false, activeItemPopup = null;
+    let variables = {}, inlineQueue = [], pendingSceneTo = null, preChoiceStageSnapshot = null, activeChoiceBlock = null, historyStack = [];
+    let backlog = [], autoTimer = null, skipTimer = null, reduceEffects = false;
+    let readingPerformance = null;
+    const readingTracks = {stage_condensed: "舞台凝练", stage_brief: "舞台精简", faithful: "逐字原著"};
+    let readingTrack = "stage_condensed", comparisonBase = null;
+    let currentReadingPage = null;
+    let silentPage = false;
+
+    function verbatimBlockText(blk) {
+      const base = blk?.text || "";
+      const ext = blk?.extensions;
+      if (!ext || typeof ext !== "object") return base;
+      const lead = ext["n2s.verbatim_lead"] ? String(ext["n2s.verbatim_lead"]) : "";
+      const body = ext["n2s.verbatim_text"] ? String(ext["n2s.verbatim_text"]) : base;
+      const tail = ext["n2s.verbatim_tail"] ? String(ext["n2s.verbatim_tail"]) : "";
+      return `${lead}${body}${tail}`;
+    }
+
+    function briefOf(blk) {
+      const ext = blk?.extensions, brief = ext?.["n2s.brief"];
+      if (blk?.type !== "narration" || ext?.["n2s.verbatim_text"] !== blk.text || typeof brief?.text !== "string") return null;
+      return brief;
+    }
+
+    function trackText(blk, mode, paper = reader?.mode === "text") {
+      if (mode === "faithful") return verbatimBlockText(blk);
+      const brief = briefOf(blk);
+      if (mode === "stage_brief" && brief && (!paper || brief.kind === "summary")) return brief.text;
+      const alt = blk?.extensions?.["n2s.condensed_text"];
+      return blk?.type === "narration" && typeof alt === "string" ? alt : (blk?.text || "");
+    }
+
+    function displayBlockText(blk) {
+      return trackText(blk, readingTrack);
+    }
+
+    function historyText(item) {
+      if (readingTrack === "faithful") return item.verbatim_text || item.text;
+      if (readingTrack === "stage_brief" && item.brief_text != null &&
+          !(item.stage_beat && reader?.mode === "text")) return item.brief_text;
+      return item.stage_text ?? item.text;
+    }
+
+    function updateSilentPage() {
+      if (silentPage) clearStagePause();
+      const first = currentReadingPage?.[0];
+      if (!first || first.layout === "center") return;
+      silentPage = first.type === "narration" && currentReadingPage.every(line => !displayBlockText(line));
+      document.getElementById("dialogue-box").style.display = silentPage ? "none" : "block";
+      if (silentPage) {
+        const ms = Math.min(2500, Math.max(0, Number(briefOf(first)?.hold_ms) || 0));
+        scheduleStagePause(skipTimer ? 0 : ms);
+      }
+    }
+
+    function syncTrackButtonLabel() {
+      const btn = document.getElementById("btn-track");
+      if (btn) btn.textContent = readingTracks[readingTrack] + (reader ? "" : " (V)");
+      const compare = document.getElementById("btn-compare");
+      compare.textContent = comparisonBase ? "返回" : readingTrack === "faithful" ? "舞台" : "原著";
+      compare.setAttribute("aria-pressed", String(Boolean(comparisonBase)));
+      compare.setAttribute("aria-label", comparisonBase ? "返回" + readingTracks[comparisonBase] :
+        readingTrack === "faithful" ? "对照舞台凝练" : "对照逐字原著");
+    }
+
+    function refreshCurrentReadingTrackText() {
+      syncTrackButtonLabel();
+      if (!currentReadingPage || !currentReadingPage.length) return;
+      if (readingPerformance) settlePerformance(readingPerformance);
+      cancelPerformance();
+      const first = currentReadingPage[0];
+      const joined = currentReadingPage.map(line => displayBlockText(line)).join("");
+      updateSilentPage();
+      if (first.layout === "center") {
+        document.getElementById("center-overlay").textContent = joined;
+      } else {
+        document.getElementById("dialogue-text").textContent = joined;
+      }
+      if (document.getElementById("backlog-modal").classList.contains("open")) {
+        renderBacklogModal();
+      }
+    }
+
+    function toggleReadingTrack(compare = false) {
+      if (compare === true) {
+        const base = comparisonBase;
+        comparisonBase = base ? null : readingTrack;
+        readingTrack = base || (readingTrack === "faithful" ? "stage_condensed" : "faithful");
+      } else {
+        const modes = Object.keys(readingTracks);
+        comparisonBase = null;
+        readingTrack = modes[(modes.indexOf(readingTrack) + 1) % modes.length];
+        try { localStorage.setItem("n2s:reading-track", readingTrack); } catch {}
+      }
+      refreshCurrentReadingTrackText();
+      reader?.paintPage();
+    }
+
+    function parseLiteralValue(raw) {
+      if (raw === "true") return true;
+      if (raw === "false") return false;
+      if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
+        return raw.slice(1, -1);
+      }
+      return Number(raw);
+    }
+
+    function evalConditionAtom(atom) {
+      const bareMatch = atom.match(/^(!?)([a-zA-Z_][a-zA-Z0-9_]*)$/);
+      if (bareMatch) {
+        const neg = bareMatch[1] === "!";
+        const val = Boolean(variables[bareMatch[2]]);
+        return neg ? !val : val;
+      }
+      const cmpMatch = atom.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(==|!=|>=|<=|>|<)\s*(true|false|-?\d+(?:\.\d+)?|"[^"]*"|'[^']*')$/);
+      if (!cmpMatch) return false;
+      const varName = cmpMatch[1], op = cmpMatch[2], rhs = parseLiteralValue(cmpMatch[3]);
+      const defaultLhs = typeof rhs === "boolean" ? false : (typeof rhs === "string" ? "" : 0);
+      const lhs = (varName in variables) ? variables[varName] : defaultLhs;
+      if (op === "==") return lhs === rhs;
+      if (op === "!=") return lhs !== rhs;
+      if (typeof lhs === "number" && typeof rhs === "number") {
+        if (op === ">=") return lhs >= rhs;
+        if (op === "<=") return lhs <= rhs;
+        if (op === ">") return lhs > rhs;
+        if (op === "<") return lhs < rhs;
+      }
+      return false;
+    }
+
+    function evaluateCondition(expr) {
+      if (!expr || !String(expr).trim()) return true;
+      const orParts = String(expr).trim().split("||");
+      for (const orPart of orParts) {
+        const andAtoms = orPart.trim().split("&&").map(s => s.trim()).filter(Boolean);
+        if (andAtoms.length > 0 && andAtoms.every(evalConditionAtom)) return true;
+      }
+      return false;
+    }
+
+    function applySetDict(setMap) {
+      if (!setMap || typeof setMap !== "object") return;
+      for (const [rawKey, val] of Object.entries(setMap)) {
+        const m = rawKey.match(/^([a-zA-Z_][a-zA-Z0-9_]*)([+-])?$/);
+        if (!m) continue;
+        const varName = m[1], suffix = m[2];
+        if (suffix === "+" && typeof val === "number") {
+          const base = typeof variables[varName] === "number" ? variables[varName] : 0;
+          variables[varName] = base + val;
+        } else if (suffix === "-" && typeof val === "number") {
+          const base = typeof variables[varName] === "number" ? variables[varName] : 0;
+          variables[varName] = base - val;
+        } else {
+          variables[varName] = val;
+        }
+      }
+    }
+
+    function applySetBlock(blk) {
+      if (!blk || !blk.variable) return;
+      if (blk.op === "+=" && typeof blk.value === "number") {
+        const base = typeof variables[blk.variable] === "number" ? variables[blk.variable] : 0;
+        variables[blk.variable] = base + blk.value;
+      } else if (blk.op === "-=" && typeof blk.value === "number") {
+        const base = typeof variables[blk.variable] === "number" ? variables[blk.variable] : 0;
+        variables[blk.variable] = base - blk.value;
+      } else {
+        variables[blk.variable] = blk.value;
+      }
+    }
+
+    function hasIllustration(id) {
+      return Boolean(assetMap[id]?.file && assetMap[id].resolver !== "placeholder");
+    }
+
+    function applyPicture(blk) {
+      if (blk.command === "item_popup") {
+        if (!hasIllustration(blk.asset)) return false;
+        activeItemPopup = {
+          asset: blk.asset,
+          label: blk.extensions?.["n2s.item_label"] || blk.asset,
+          desc: blk.extensions?.["n2s.item_description"] || ""
+        };
+      } else {
+        const cg = Boolean(blk.extensions?.["n2s.event_cg"]);
+        if (cg && !hasIllustration(blk.asset)) return false;
+        if (blk.extensions?.["n2s.event_cg_end"] && !eventCgActive && currentBg === blk.asset) return false;
+        currentBg = blk.asset;
+        eventCgActive = cg;
+      }
+      return true;
+    }
+
+    function restorePictures(bg, cg, item, blocks, before) {
+      eventCgActive = Boolean(cg && hasIllustration(bg));
+      currentBg = cg && !eventCgActive ? blocks.slice(0, before).reverse().find(b =>
+        b.command === "background" && !b.condition && !b.extensions?.["n2s.event_cg"])?.asset || null : bg;
+      activeItemPopup = item && hasIllustration(item.asset) ? item : null;
+      renderItemPopupAndCgState();
+    }
+
+    function renderItemPopupAndCgState() {
+      const stageEl = document.getElementById("stage");
+      if (stageEl) stageEl.classList.toggle("event-cg", Boolean(eventCgActive));
+      const card = document.getElementById("item-popup-card");
+      if (!card) return;
+      if (!activeItemPopup) {
+        card.classList.remove("visible");
+        return;
+      }
+      const img = document.getElementById("item-popup-img");
+      const asset = assetMap[activeItemPopup.asset];
+      if (asset && asset.file && reader?.mode !== "text") {
+        img.src = assetRoot + asset.file.replace(/^\/+/, "");
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+      document.getElementById("item-popup-title").textContent = activeItemPopup.label || activeItemPopup.asset || "";
+      document.getElementById("item-popup-desc").textContent = activeItemPopup.desc || "";
+      card.classList.add("visible");
+    }
+
+    function pushHistorySnapshot() {
+      if (!currScene) return;
+      historyStack.push(JSON.parse(JSON.stringify({
+        sceneId: currScene.id,
+        page: currentReadingPage,
+        backlogLength: backlog.length,
+        pageEntry,
+        blockIdx,
+        currBlockId,
+        currentTimeOfDay,
+        onStage: readingPerformance?.castAtStart || onStage,
+        persistentEffects,
+        currentBg,
+        eventCgActive,
+        activeItemPopup,
+        currentBgm,
+        currentAmbient,
+        variables,
+        inlineQueue,
+        pendingSceneTo,
+        preChoiceStageSnapshot,
+        activeChoiceBlock,
+        focusedCid: document.querySelector("#char-layer .focused")?.dataset.charId,
+        hasHeadBubble: !document.getElementById("head-bubble").hidden,
+        speakerLabel: document.getElementById("speaker-label").textContent,
+        speakerColor: document.getElementById("speaker-label").style.color,
+        dialogueText: document.getElementById("dialogue-text").textContent,
+        dialogueClass: document.getElementById("dialogue-text").className,
+        centerDisplay: document.getElementById("center-overlay").style.display,
+        centerText: document.getElementById("center-overlay").textContent,
+        dboxDisplay: document.getElementById("dialogue-box").style.display,
+        thinkMaskClass: document.getElementById("think-mask").className,
+        performancePage: readingPerformance?.page,
+        performanceEntry: readingPerformance?.entry,
+        performanceCues: readingPerformance?.cues
+      })));
+      if (historyStack.length > 300) historyStack.shift();
+      reader?.checkpoint();
+    }
+
+    function restoreHistorySnapshot(snap) {
+      if (!snap || !scenes[snap.sceneId]) return;
+      clearStagePause();
+      cancelPerformance();
+      stopAutoAndSkip();
+      document.getElementById("scene-location-card").classList.remove("visible");
+      currScene = scenes[snap.sceneId];
+      currentReadingPage = snap.page;
+      pageEntry = snap.pageEntry;
+      if (reader) backlog.length = Math.min(backlog.length, snap.backlogLength);
+      selectSceneInToolbar(currScene.id);
+      document.getElementById("scene-indicator").textContent = `[${currScene.timeline}] ${currScene.title}`;
+      blockIdx = snap.blockIdx;
+      currBlockId = snap.currBlockId;
+      currentTimeOfDay = snap.currentTimeOfDay || timeBefore(currScene, blockIdx);
+      onStage = JSON.parse(JSON.stringify(snap.onStage || {}));
+      persistentEffects = JSON.parse(JSON.stringify(snap.persistentEffects || {}));
+      stageFx.reset();
+      restorePictures(snap.currentBg, snap.eventCgActive, snap.activeItemPopup, currScene.blocks, blockIdx);
+      currentBgm = snap.currentBgm;
+      currentAmbient = ambientTrack(snap.currentAmbient);
+      syncBgm();
+      variables = JSON.parse(JSON.stringify(snap.variables || {}));
+      inlineQueue = JSON.parse(JSON.stringify(snap.inlineQueue || []));
+      pendingSceneTo = snap.pendingSceneTo || null;
+      preChoiceStageSnapshot = snap.preChoiceStageSnapshot ? JSON.parse(JSON.stringify(snap.preChoiceStageSnapshot)) : null;
+      activeChoiceBlock = snap.activeChoiceBlock ? JSON.parse(JSON.stringify(snap.activeChoiceBlock)) : null;
+
+      applySceneFilter(currScene, false);
+      hideHeadBubble();
+      renderStage(snap.focusedCid, null, null);
+      const speaker = document.getElementById("speaker-label");
+      speaker.textContent = snap.speakerLabel || "";
+      speaker.style.color = snap.speakerColor || "#e6a85c";
+      const text = document.getElementById("dialogue-text");
+      text.textContent = snap.dialogueText || "";
+      text.className = snap.dialogueClass || "";
+      document.getElementById("center-overlay").style.display = snap.centerDisplay || "none";
+      document.getElementById("center-overlay").textContent = snap.centerText || "";
+      document.getElementById("dialogue-box").style.display = snap.dboxDisplay || "block";
+      speaker.scrollTop = 0;
+      text.scrollTop = 0;
+      document.getElementById("think-mask").className = snap.thinkMaskClass || "";
+
+      if (activeChoiceBlock) {
+        renderChoiceOverlay(activeChoiceBlock);
+      } else {
+        hideChoiceOverlay();
+        if (snap.hasHeadBubble) showHeadBubble({}, snap.focusedCid);
+        if (snap.page) refreshCurrentReadingTrackText();
+        if (snap.performancePage) {
+          const cues = performanceCues(snap.page).concat(snap.performanceCues.filter(c => c.command || c.line));
+          startPerformance(snap.page, snap.focusedCid, snap.performanceEntry, cues.sort((a,b) => a.end - b.end), true);
+        }
+      }
+      reader?.checkpoint();
+    }
+
+    function hideChoiceOverlay() {
+      mapLayoutObserver?.disconnect();
+      const ov = document.getElementById("choice-overlay");
+      if (ov) ov.classList.remove("open");
+    }
+
+    function selectChoiceOption(optIndex) {
+      if (reader?.blocked) return;
+      if (!activeChoiceBlock || !activeChoiceBlock.options) return;
+      const opt = activeChoiceBlock.options[optIndex];
+      if (!opt) return;
+      if (!evaluateCondition(opt.condition)) return;
+
+      const chosenBlock = activeChoiceBlock;
+      activeChoiceBlock = null;
+      hideChoiceOverlay();
+
+      if (opt.id) variables[opt.id] = true;
+      if (Array.isArray(opt.flags)) {
+        for (const f of opt.flags) {
+          if (f) variables[f] = true;
+        }
+      }
+      applySetDict(opt.set);
+      backlog.push({
+        scene_id: currScene.id,
+        scene_title: currScene.title,
+        block_id: chosenBlock.id,
+        speaker: "【抉择】",
+        text: opt.text
+      });
+
+      if (opt.blocks && opt.blocks.length > 0) {
+        inlineQueue = JSON.parse(JSON.stringify(opt.blocks));
+        pendingSceneTo = opt.to || null;
+        stepForward();
+      } else if (opt.to) {
+        preChoiceStageSnapshot = null;
+        loadScene(opt.to);
+      } else {
+        if (preChoiceStageSnapshot) {
+          onStage = JSON.parse(JSON.stringify(preChoiceStageSnapshot));
+          preChoiceStageSnapshot = null;
+        }
+        stepForward();
+      }
+    }
+
+    function applyMapStyle(element, variant) {
+      const components = pkg?.manifest?.extensions?.ui_theme?.components || {};
+      const selector = `map.${variant}`;
+      const base = { ...components.map, ...components[selector] };
+      const put = (suffix, value) => element.style.setProperty(`--map-piece-${suffix}`, value || "initial");
+      const color = value => typeof value === "string" && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value) ? value : "";
+      for (const name of ["bg", "text", "border", "shadow"]) {
+        put(name, color(base[name]));
+        for (const state of ["hover", "pressed"]) {
+          const props = { ...components[`map:${state}`], ...components[`${selector}:${state}`] };
+          put(`${state}-${name}`, color(props[name]));
+        }
+      }
+      for (const name of ["radius", "border_width", "shadow_size", "pad_h", "pad_v", "font_size"]) {
+        const value = base[name];
+        put(name.replace("_", "-"), Number.isFinite(value) ? `${Math.max(0, Math.min(value, 100))}px` : "");
+      }
+      const texture = themeAssetUrl(base.texture);
+      put("texture", texture ? `url("${texture}")` : "");
+    }
+
+    function mapIcon(name) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "exploration-symbol");
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS(ns, "use");
+      use.setAttribute("href", "#map-icon-" + name);
+      svg.appendChild(use);
+      return svg;
+    }
+
+    function mapNotice() {
+      const notice = document.createElement("span");
+      notice.className = "exploration-notice";
+      notice.textContent = "!";
+      notice.setAttribute("aria-label", "有可交谈人物");
+      applyMapStyle(notice, "notice");
+      return notice;
+    }
+
+    function mapControl(text, variant, action, pending = false, glyph) {
+      const node = document.createElement(action ? "button" : "span");
+      node.className = `exploration-control exploration-${variant}`;
+      const label = document.createElement("span");
+      label.className = "map-caption";
+      label.textContent = text;
+      const icon = glyph || { place: "map-pin", landmark: "map-pin", nav: "chevron-left" }[variant];
+      if (icon) node.appendChild(mapIcon(icon));
+      node.appendChild(label);
+      if (pending) node.appendChild(mapNotice());
+      if (action) node.onclick = event => { event.stopPropagation(); action(); };
+      applyMapStyle(node, variant);
+      return node;
+    }
+
+    function nameRevealed(character) {
+      const state = onStage[character.id];
+      if (state?.backstage || state?.anonymous) return false;
+      const reveal = character.first_named_segment_id;
+      if (!reveal) return true;
+      // Backlog can contain future pages after a rewind or a save restore.
+      for (let i = blockIdx - 1; i >= 0; --i) {
+        const refs = currScene?.blocks[i]?.source_refs || [];
+        const source = refs.find(ref => ref.match === "exact")?.segment;
+        if (!source) continue;
+        if (source === reveal) return i < blockIdx - 1;
+        if (source.startsWith("p_") && reveal.startsWith("p_"))
+          return source.localeCompare(reveal, "en", {numeric: true}) > 0;
+      }
+      return false;
+    }
+
+    function mapPeople(opt) {
+      const target = scenes[opt.to];
+      const meta = opt.extensions || {};
+      const ids = Array.isArray(meta.character_ids) ? [...meta.character_ids]
+        : meta.character_id ? [meta.character_id] : [];
+      if (!ids.length && target) {
+        ids.push(...(target.map_cast || []));
+        for (const block of target.blocks || []) {
+          if (block.condition) continue;
+          if (block.type === "dialogue") ids.push(block.speaker);
+          else if (block.command === "show" && !block.backstage) ids.push(block.character);
+          else if (block.type === "narration") ids.push(block.actor);
+        }
+        ids.push(...Object.keys(target.character_variants || {}));
+      }
+      const people = [];
+      for (const id of new Set(ids)) {
+        const character = charMap[id];
+        if (!character || character.is_narrator || id === "char_unknown" || id === "char_crowd") continue;
+        const known = nameRevealed(character);
+        const name = known ? character.display_name : anonymousLabel(character, null, character.display_name);
+        people.push({ id, name, known });
+        if (people.length === 2) break;
+      }
+      return people;
+    }
+
+    function mapMedallion(person, target) {
+      const frame = document.createElement("span");
+      frame.className = "exploration-medallion";
+      frame.setAttribute("aria-hidden", "true");
+      applyMapStyle(frame, "portrait");
+      const fallback = mapIcon(person ? "user-round" : "message-circle");
+      frame.appendChild(fallback);
+      const asset = person?.known && resolvePortraitAsset(person.id, {
+        expression: "neutral", variant: target?.character_variants?.[person.id]
+      });
+      if (!asset?.file) return frame;
+      const image = document.createElement("img");
+      const url = assetRoot + asset.file;
+      image.alt = "";
+      image.onload = () => {
+        const cached = preloadedImages.get(url);
+        const shape = portraitBrowShape(cached?.naturalWidth ? cached : image);
+        if (!shape) { image.remove(); return; }
+        const width = image.naturalWidth, height = image.naturalHeight;
+        const [left, top, right, bottom] = shape.mapBounds;
+        const w = (right - left) * width, h = (bottom - top) * height;
+        const crown = shape.crownWidth * width;
+        const shoulderWidth = crown < w * .9 ? crown * 1.25 : 0;
+        const cropHeight = h > w * 1.35 ? Math.max(h * .24, shoulderWidth) : h * .94;
+        const side = Math.max(1, Math.min(w, cropHeight));
+        const head = asset.extensions?.stage_anchors?.head;
+        const authored = Array.isArray(head) && head.length === 2
+          && head.every(v => Number.isFinite(v) && v >= 0 && v <= 1);
+        const x = (authored ? head[0] : shape.mapHeadX) * width - side / 2;
+        const y = authored ? head[1] * height - side * .20 : top * height - side * .04;
+        image.style.width = width / side * 100 + "%";
+        image.style.height = height / side * 100 + "%";
+        image.style.left = -Math.max(0, Math.min(width - side, x)) / side * 100 + "%";
+        image.style.top = -Math.max(0, Math.min(height - side, y)) / side * 100 + "%";
+        fallback.style.visibility = "hidden";
+      };
+      image.onerror = () => image.remove();
+      image.src = url;
+      frame.appendChild(image);
+      return frame;
+    }
+
+    function positionMapPins(art, groups) {
+      const width = art.clientWidth, height = art.clientHeight;
+      if (!width || !height) return;
+      const gap = 14, placed = [];
+      for (const { pin, point, leader, coords } of groups.values()) {
+        pin.classList.toggle("crowded", pin.scrollHeight > height);
+        const x = coords[0] * width, y = coords[1] * height;
+        const w = pin.offsetWidth, h = pin.offsetHeight;
+        const dx = x + gap + w > width ? [-gap - w, gap] : [gap, -gap - w];
+        let left = 0, top = 0, best = Infinity;
+        for (const row of [0, -1, 1, -2, 2, -3, 3]) {
+          for (const offset of dx) {
+            const l = Math.max(0, Math.min(width - w, x + offset));
+            const t = Math.max(0, Math.min(height - h, y - h / 2 + row * (h + gap)));
+            let overlap = l - 3 <= x && x <= l + w + 3 && t - 3 <= y && y <= t + h + 3 ? gap * gap : 0;
+            for (const box of placed) {
+              overlap += Math.max(0, Math.min(l + w + 3, box.right) - Math.max(l - 3, box.left))
+                * Math.max(0, Math.min(t + h + 3, box.bottom) - Math.max(t - 3, box.top));
+            }
+            if (overlap < best) { best = overlap; left = l; top = t; }
+            if (!best) break;
+          }
+          if (!best) break;
+        }
+        placed.push({ left, top, right: left + w, bottom: top + h });
+        pin.style.left = left + "px";
+        pin.style.top = top + "px";
+        point.style.left = leader.style.left = x + "px";
+        point.style.top = leader.style.top = y + "px";
+        const endX = Math.max(left, Math.min(left + w, x)) - x;
+        const endY = Math.max(top, Math.min(top + h, y)) - y;
+        leader.style.width = Math.hypot(endX, endY) + "px";
+        leader.style.transform = `rotate(${Math.atan2(endY, endX)}rad)`;
+        point.classList.toggle("quiet", !pin.querySelector("button"));
+        const focused = document.activeElement;
+        if (pin.classList.contains("crowded") && pin.contains(focused)) {
+          const item = focused.getBoundingClientRect(), frame = pin.getBoundingClientRect();
+          if (item.bottom > frame.bottom) pin.scrollTop += item.bottom - frame.bottom;
+          else if (item.top < frame.top) pin.scrollTop -= frame.top - item.top;
+        }
+      }
+    }
+
+    function renderExplorationMap(blk, listEl) {
+      const spec = pkg.manifest.extensions?.exploration_map;
+      const areas = spec?.areas || {};
+      const owners = new Map();
+      for (const [id, region] of Object.entries(areas)) {
+        for (const location of region.location_ids || []) owners.set(location, id);
+      }
+      const areaOf = location => owners.get(location) || spec?.root_area;
+      const remembered = explorationAreas.get(currScene?.id);
+      const areaId = areas[remembered] ? remembered : areaOf(currScene?.location_id);
+      const area = areas[areaId];
+      const map = area || spec;
+      const baseMapAsset = map?.background_asset;
+      const mapAsset = variantArt(baseMapAsset, map?.time_variants);
+      const image = assetMap[mapAsset];
+      const options = blk.options || [];
+      const stop = options.findIndex(opt => opt.id === blk.extensions.continue_option_id);
+      if (stop < 0 || !evaluateCondition(options[stop].condition)) return false;
+      const navigate = id => {
+        explorationAreas.set(currScene.id, id);
+        renderChoiceOverlay(blk);
+      };
+      const destinationLocation = opt => scenes[opt.to]?.location_id || opt.extensions?.location_id;
+      const destinations = options
+        .map((opt, index) => ({ opt, index, completed: Boolean(variables[opt.extensions?.completed_variable]) }))
+        .filter(({ opt, index, completed }) => index !== stop && (completed || evaluateCondition(opt.condition)))
+        .map(row => ({ ...row, people: mapPeople(row.opt) }));
+      const pendingPlaces = new Map();
+      const pendingAreas = new Set();
+      for (const { opt, index, completed } of destinations) {
+        if (completed) continue;
+        const location = destinationLocation(opt);
+        if (!pendingPlaces.has(location)) pendingPlaces.set(location, []);
+        pendingPlaces.get(location).push(index);
+        let region = areaOf(location);
+        while (areas[region] && !pendingAreas.has(region)) {
+          pendingAreas.add(region);
+          region = areas[region].parent_id;
+        }
+      }
+      const covered = map?.location_ids;
+      const showArt = area || !Array.isArray(covered) || covered.includes(currScene?.location_id)
+        || destinations.some(({ opt }) => covered.includes(destinationLocation(opt)));
+      const fallback = document.createElement("div");
+      fallback.className = "exploration-fallback";
+      if (area) {
+        const navigation = document.createElement("div");
+        navigation.className = "exploration-header";
+        if (areas[area.parent_id]) {
+          const back = mapControl("返回上级地图", "nav", () => navigate(area.parent_id), pendingAreas.has(area.parent_id));
+          navigation.appendChild(back);
+        }
+        const label = document.createElement("span");
+        label.textContent = [area.name, lightingLabel(currentTimeOfDay)].filter(Boolean).join(" · ");
+        navigation.appendChild(label);
+        if (Object.keys(areas).length > 1 && pendingPlaces.size) {
+          const picker = document.createElement("select");
+          picker.className = "exploration-control exploration-nav";
+          picker.setAttribute("aria-label", "拜访一览");
+          picker.title = "在地图上定位当前可拜访的事件";
+          applyMapStyle(picker, "nav");
+          const ready = destinations.filter(row => !row.completed);
+          const placeholder = new Option(`拜访一览（${ready.length}）`, "");
+          placeholder.disabled = true;
+          picker.add(placeholder);
+          for (const { opt, index, people } of ready) {
+            const location = destinationLocation(opt);
+            const region = areas[areaOf(location)].name;
+            const place = locMap[location]?.display_name;
+            const parts = [...people.map(person => person.name), region, place !== region && place, opt.text];
+            picker.add(new Option(parts.filter(Boolean).join(" · "), String(index)));
+          }
+          picker.selectedIndex = 0;
+          picker.onchange = () => {
+            const index = Number(picker.value);
+            navigate(areaOf(destinationLocation(options[index])));
+            const destination = listEl.querySelector(`[data-visit-index="${index}"]`);
+            destination?.focus({ preventScroll: Boolean(destination.closest(".exploration-pin")) });
+          };
+          navigation.appendChild(picker);
+        }
+        listEl.appendChild(navigation);
+      }
+      const pins = new Map();
+      const pinsByPoint = new Map();
+      const visitButtons = new Map();
+      let art;
+      function pinAt(coords) {
+        if (!art || !Array.isArray(coords) || coords.length !== 2
+            || !coords.every(value => Number.isFinite(value) && value >= 0 && value <= 1)) return null;
+        const key = coords.join(",");
+        if (!pinsByPoint.has(key)) {
+          const pin = document.createElement("div");
+          pin.className = "exploration-pin";
+          const point = document.createElement("i"), leader = document.createElement("i");
+          point.className = "exploration-anchor";
+          leader.className = "exploration-leader";
+          point.setAttribute("aria-hidden", "true");
+          leader.setAttribute("aria-hidden", "true");
+          art.append(leader, point, pin);
+          pinsByPoint.set(key, { pin, point, leader, coords });
+        }
+        return pinsByPoint.get(key).pin;
+      }
+      if (image?.file && showArt) {
+        art = document.createElement("div");
+        art.className = "exploration-art";
+        applyMapStyle(art, "frame");
+        const background = document.createElement("img");
+        background.src = assetRoot + image.file;
+        background.alt = "区域地图";
+        writeLight("map", lightingTint(currScene, mapAsset, mapAsset !== baseMapAsset));
+        art.appendChild(background);
+        const space = document.createElement("div");
+        space.className = "exploration-art-space";
+        space.appendChild(art);
+        listEl.appendChild(space);
+        for (const [location, coords] of Object.entries(map.locations || {})) {
+          const place = locMap[location];
+          if (!place) continue;
+          const pin = pinAt(coords);
+          if (!pin) continue;
+          const ready = pendingPlaces.get(location) || [];
+          const action = ready.length === 1 ? () => selectChoiceOption(ready[0])
+            : ready.length > 1 ? () => visitButtons.get(ready[0])?.focus() : null;
+          pin.appendChild(mapControl(place.display_name, ready.length ? "landmark" : "place", action, Boolean(ready.length)));
+          pins.set(location, pin);
+        }
+      }
+
+      if (area) {
+        for (const [id, child] of Object.entries(areas)) {
+          if (child.parent_id !== areaId) continue;
+          const pending = pendingAreas.has(id);
+          const button = mapControl(child.name, pending ? "region" : "place", pending ? () => navigate(id) : null, pending, "map");
+          button.title = pending ? "有可交谈人物" : "当前没有可交谈人物";
+          (pinAt(area.portals?.[id]) || fallback).appendChild(button);
+        }
+      }
+      destinations.forEach(({ opt, index, completed, people }) => {
+        const target = scenes[opt.to];
+        const location = destinationLocation(opt);
+        if (area && areaOf(location) !== areaId) return;
+        const button = document.createElement(completed ? "span" : "button");
+        button.className = `exploration-control exploration-avatar exploration-${completed ? "done" : "visit"}`;
+        applyMapStyle(button, completed ? "done" : "visit");
+        const name = people.map(person => person.name).join("、");
+        const cast = document.createElement("span");
+        cast.className = "exploration-faces" + (people.length > 1 ? " pair" : "");
+        for (const person of people.length ? people : [null]) cast.appendChild(mapMedallion(person, target));
+        button.appendChild(cast);
+        const labels = document.createElement("span");
+        labels.className = "exploration-stack";
+        if (name || completed) {
+          const identity = document.createElement("span");
+          identity.className = "exploration-identity";
+          if (name) {
+            const person = document.createElement("strong");
+            person.textContent = name;
+            identity.appendChild(person);
+          }
+          if (completed) {
+            const status = document.createElement("small");
+            status.textContent = "已交谈";
+            identity.appendChild(status);
+          }
+          labels.appendChild(identity);
+        }
+        const caption = document.createElement("span");
+        caption.className = "exploration-topic";
+        caption.textContent = [pins.has(location) ? "" : locMap[location]?.display_name, opt.text]
+          .filter(Boolean).join(" · ");
+        labels.appendChild(caption);
+        button.appendChild(labels);
+        button.appendChild(mapIcon(completed ? "check" : "chevron-right"));
+        button.title = [pins.has(location) && locMap[location]?.display_name, name, caption.textContent, completed && "已交谈"]
+          .filter(Boolean).join(" · ");
+        button.setAttribute("aria-label", button.title);
+        if (!completed) {
+          button.dataset.visitIndex = String(index);
+          button.onclick = event => { event.stopPropagation(); selectChoiceOption(index); };
+          visitButtons.set(index, button);
+        }
+        (pins.get(location) || fallback).appendChild(button);
+      });
+      if (fallback.childElementCount) listEl.appendChild(fallback);
+      if (art && pinsByPoint.size) {
+        const layoutPins = () => positionMapPins(art, pinsByPoint);
+        mapLayoutObserver = new ResizeObserver(layoutPins);
+        mapLayoutObserver.observe(art);
+        for (const { pin } of pinsByPoint.values()) mapLayoutObserver.observe(pin);
+      }
+
+      const exit = mapControl(options[stop].text, "exit", () => {
+        explorationAreas.delete(currScene?.id);
+        selectChoiceOption(stop);
+      });
+      listEl.appendChild(exit);
+      return true;
+    }
+
+    function renderChoiceOverlay(blk) {
+      mapLayoutObserver?.disconnect();
+      hideHeadBubble();
+      const ov = document.getElementById("choice-overlay");
+      const promptEl = document.getElementById("choice-prompt");
+      const listEl = document.getElementById("choice-options");
+      listEl.replaceChildren();
+      const exploration = blk.extensions?.presentation === "exploration_map";
+      const isMap = reader?.mode !== "text" && exploration
+        && renderExplorationMap(blk, listEl);
+      ov.classList.toggle("map-open", isMap);
+      if (isMap) applyMapStyle(ov, "backdrop");
+      listEl.classList.toggle("map-options", isMap);
+      promptEl.textContent = blk.prompt || (exploration ? "区域探索" : "请选择");
+      (isMap ? [] : blk.options || []).forEach((opt, idx) => {
+        const enabled = evaluateCondition(opt.condition);
+        if (reader && exploration && !enabled) return;
+        const btn = document.createElement("button");
+        btn.className = "choice-option-btn" + (enabled ? "" : " disabled");
+        const leftSpan = document.createElement("span");
+        const lockPrefix = reader ? "" : enabled ? `${idx + 1}. ` : `🔒 ${idx + 1}. `;
+        const hintSuffix = (!enabled && (opt.disabled_hint || (!reader && opt.condition)))
+          ? ` （${opt.disabled_hint || opt.condition}）`
+          : "";
+        leftSpan.textContent = `${lockPrefix}${opt.text}${hintSuffix}`;
+        const badge = document.createElement("span");
+        const isCanon = opt.lineage === "canon";
+        badge.className = "choice-badge " + (isCanon ? "canon" : "derived");
+        badge.textContent = isCanon ? "原著" : "IF·改命";
+        btn.appendChild(leftSpan);
+        if (!reader || !exploration) btn.appendChild(badge);
+        if (enabled) {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            selectChoiceOption(idx);
+          };
+        } else {
+          btn.disabled = true;
+          btn.onclick = (e) => e.stopPropagation();
+        }
+        listEl.appendChild(btn);
+      });
+      ov.classList.add("open");
+    }
+    let bgmAudio = new Audio(), outgoingBgm = new Audio(), bgmFadeFrame = 0;
+    let sfxAudio = new Audio(), lastStepTime = 0;
+    const ambience = new Audio();
+    ambience.loop = true;
+    ambience.volume = .55;
+    bgmAudio.loop = true;
+    outgoingBgm.loop = true;
+    const preloadedImages = new Map();
+
+    function warmImage(asset, priority = "auto") {
+      if (!asset?.file || reader?.mode === "text") return;
+      const url = assetRoot + asset.file.replace(/^\/+/, "");
+      if (preloadedImages.has(url)) return;
+      const image = new Image();
+      image.decoding = "async";
+      image.fetchPriority = priority;
+      image.src = url;
+      preloadedImages.set(url, image);
+      if (preloadedImages.size > 24) preloadedImages.delete(preloadedImages.keys().next().value);
+    }
+
+    async function init(forceReload = false) {
+      const url = staticPlayer ? "./package.json" : forceReload ? "/api/package?reload=1" : "/api/package";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("无法打开故事包");
+      pkg = await res.json();
+      const preset = pkg.manifest.extensions?.["n2s.adaptation_mode"];
+      let saved;
+      try { saved = localStorage.getItem("n2s:reading-track"); } catch {}
+      if (saved === "verbatim") saved = "faithful";
+      if (saved === "stage") saved = "stage_condensed";
+      comparisonBase = null;
+      readingTrack = Object.hasOwn(readingTracks, saved) ? saved :
+        Object.hasOwn(readingTracks, preset) ? preset : "stage_condensed";
+      syncTrackButtonLabel();
+      voicedBlocks = new Set([...(pkg.voiced_block_ids || []), ...Object.keys(pkg.voice_map || {})]);
+      explorationAreas.clear();
+      applyStageLook();
+      document.getElementById("pack-title").textContent = pkg.manifest.title;
+      charMap = {};
+      for (const c of (pkg.characters || [])) charMap[c.id] = c;
+      locMap = {};
+      for (const l of (pkg.locations || [])) locMap[l.id] = l;
+      assetMap = {};
+      for (const a of (pkg.assets || [])) assetMap[a.id] = a;
+      scenes = pkg.scenes || {};
+      if (reader) return reader.start();
+      const sel = document.getElementById("scene-select");
+      sel.innerHTML = "";
+      const chapterScenes = new Set((pkg.chapters || []).flatMap(chapter => chapter.scene_ids || []));
+      let hasMapScenes = false;
+      for (const sid of Object.keys(scenes).sort()) {
+        if (window.parent === window && sid.startsWith("sc_explore_") && !chapterScenes.has(sid)) {
+          hasMapScenes = true;
+          continue;
+        }
+        const opt = document.createElement("option");
+        opt.value = sid;
+        opt.textContent = `${sid}: ${scenes[sid].title}`;
+        sel.appendChild(opt);
+      }
+      if (hasMapScenes) {
+        const exploring = new Option("地图探索中", "");
+        exploring.hidden = exploring.disabled = true;
+        sel.add(exploring);
+      }
+      sel.onchange = () => loadScene(sel.value);
+      loadScene(pkg.manifest.entry_scene);
+    }
+
+    function selectSceneInToolbar(id) {
+      if (reader) return;
+      const picker = document.getElementById("scene-select");
+      picker.value = id;
+      if (picker.selectedIndex < 0) picker.value = "";
+    }
+
+    function showLocationCard(sc) {
+      const card = document.getElementById("scene-location-card");
+      const titleEl = document.getElementById("scene-card-title");
+      const metaEl = document.getElementById("scene-card-meta");
+      if (!card || !sc) return;
+      const locName = (sc.location_id && locMap[sc.location_id]) ? locMap[sc.location_id].display_name : "";
+      const timeStr = lightingLabel(currentTimeOfDay);
+      const weatherStr = WEATHER_LABELS[sc.weather] || "";
+      const tlBadge = sc.timeline === "flashback" ? "【追忆】" : (sc.timeline === "imagined" ? "【幻境】" : "");
+      titleEl.textContent = `${tlBadge}${sc.title || sc.id}`;
+      const metaParts = [locName, timeStr, weatherStr].filter(Boolean);
+      metaEl.textContent = metaParts.join(" · ");
+      card.classList.add("visible");
+      if (cardTimer) clearTimeout(cardTimer);
+      cardTimer = setTimeout(() => card.classList.remove("visible"), 2600);
+    }
+
+    function lightingLabel(period) {
+      return sceneLighting?.periods?.[period]?.label || "";
+    }
+
+    function lightingCue(blk) {
+      if (blk?.condition) return "";
+      const period = blk?.extensions?.["n2s.time_of_day"];
+      return period !== "unknown" && sceneLighting?.periods?.[period] ? period : "";
+    }
+
+    function timeBefore(sc, index) {
+      let period = sc?.time_of_day || "unknown";
+      for (let i = 0; i < Math.min(index, sc?.blocks?.length ?? 0); i++) {
+        period = lightingCue(sc.blocks[i]) || period;
+      }
+      return period;
+    }
+
+    function variantArt(base, variants) {
+      const candidate = variants?.[currentTimeOfDay];
+      return assetMap[candidate]?.kind === "background" && assetMap[candidate]?.file ? candidate : base;
+    }
+
+    function lightingTint(sc, assetId, exact = false) {
+      const asset = assetMap[assetId];
+      const native = asset?.extensions?.["n2s.art_time_of_day"]
+        || (asset?.resolver === "placeholder" ? asset.request?.time_of_day : null);
+      const override = pkg?.manifest?.extensions?.scene_lighting?.[currentTimeOfDay];
+      const validOverride = Array.isArray(override) && override.length === 3
+        && override.every(x => Number.isFinite(x) && x >= 0 && x <= 1);
+      const neutral = [1, 1, 1];
+      const period = exact || native === currentTimeOfDay ? neutral
+        : (validOverride ? override : sceneLighting?.periods?.[currentTimeOfDay]?.rgb || neutral);
+      const timeline = sceneLighting?.timeline?.[sc?.timeline] || neutral;
+      const weather = sceneLighting?.weather?.[sc?.weather] || neutral;
+      return period.map((value, i) => value * timeline[i] * weather[i]);
+    }
+
+    function writeLight(kind, [r, g, b]) {
+      document.getElementById(`${kind}-light-matrix`).setAttribute(
+        "values", `${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`
+      );
+    }
+
+    function applySceneFilter(sc, scenicBreath = false) {
+      const st = document.getElementById("stage");
+      const classes = [];
+      if (sc.timeline === "flashback") classes.push("sepia", "stage-memory");
+      else if (sc.timeline === "imagined") classes.push("dream", "stage-dream");
+      if ((sc.mood || []).includes("despair")) classes.push("despair");
+      if (scenicBreath && !reduceEffects && !reducedMotion.matches) classes.push("ken-burns");
+      if (eventCgActive) classes.push("event-cg");
+      st.className = classes.join(" ");
+    }
+
+    let stagePauseTimer = null;
+    let stagePauseEnd = 0;
+    const storyTime = (t = performance.now()) => reader ? reader.clock(t) : t;
+    function scheduleStagePause(ms) {
+      stagePauseEnd = storyTime() + ms;
+      stagePauseTimer = setTimeout(() => readingPerformance && !silentPage ? clearStagePause() : stepForward(), Math.ceil(ms));
+      if (reader?.paused) clearTimeout(stagePauseTimer);
+    }
+    function pauseStageTimer(paused) {
+      if (!stagePauseTimer) return;
+      if (paused) clearTimeout(stagePauseTimer);
+      else scheduleStagePause(Math.max(0, stagePauseEnd - storyTime()));
+    }
+    let entranceFrame = null;
+    let resumeEntrance = null;
+    let settleEntrance = null;
+    let departingActors = null;
+    function clearStagePause() {
+      silentPage = false;
+      if (readingPerformance?.waitingSince != null) {
+        readingPerformance.start += storyTime() - readingPerformance.waitingSince;
+        readingPerformance.waitingSince = null;
+      }
+      if (entranceFrame !== null) cancelAnimationFrame(entranceFrame);
+      entranceFrame = null;
+      resumeEntrance = null;
+      if (settleEntrance) settleEntrance();
+      settleEntrance = null;
+      departingActors = null;
+      document.getElementById("stage-viewport").classList.remove("reaction-shot");
+      if (stagePauseTimer) {
+        clearTimeout(stagePauseTimer);
+        stagePauseTimer = null;
+      }
+    }
+    function stagePauseSeconds(blk) {
+      if (!blk || typeof blk !== "object") return 0;
+      if (blk.type === "command" && blk.command === "wait") {
+        const d = Number(blk.duration);
+        return Number.isFinite(d) ? Math.max(0, Math.min(3.0, d)) : 0.5;
+      }
+      const extDur = blk.extensions?.["n2s.stage_pause"];
+      if (typeof extDur === "number" && Number.isFinite(extDur)) {
+        return Math.max(0, Math.min(2.5, extDur));
+      }
+      return 0;
+    }
+
+    function entryEase(t, easing) {
+      if (easing === "linear") return t;
+      if (easing === "ease_in") return t * t;
+      if (easing === "ease_out") return 1 - (1 - t) ** 2;
+      return t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;
+    }
+
+    // Average route progress per millisecond. A hold has zero pace.
+    function entryPace(steps, i) {
+      const start = i ? steps[i - 1].progress : 0;
+      return (steps[i].progress - start) / steps[i].duration_ms;
+    }
+
+    function entryJoinSpeed(steps, i) {
+      const incoming = entryPace(steps, i), outgoing = entryPace(steps, i + 1);
+      if (incoming <= 0 || outgoing <= 0 || steps[i].arrival === "stop") return 0;
+      if (steps[i].arrival === "slow") return 0.5 * Math.min(incoming, outgoing);
+      return 2 * incoming * outgoing / (incoming + outgoing);
+    }
+
+    function entryFraction(steps, i, t) {
+      const step = steps[i], easing = step.easing || "ease_in_out";
+      if (steps.length === 1 && !step.arrival) return entryEase(t, easing);
+      const pace = entryPace(steps, i);
+      if (pace <= 0) return 0;
+      const startSlope = i > 0 ? entryJoinSpeed(steps, i - 1) / pace :
+        (easing === "ease_out" ? 2 : easing === "linear" ? 1 : 0);
+      const endSlope = i + 1 < steps.length ? entryJoinSpeed(steps, i) / pace : 0;
+      if (startSlope === 0 && endSlope === 0 && easing === "ease_in_out") return entryEase(t, easing);
+      // Shift the middle of an ease-in/out beat. This offset and its derivative
+      // vanish at both ends, so shaping this beat cannot change a shared speed.
+      const offset = (t * (1 - t)) ** 2;
+      if (easing === "ease_in") t -= offset;
+      if (easing === "ease_out") t += offset;
+      // Cubic Hermite with shared physical endpoint speeds, normalized to this beat.
+      const u = 1 - t;
+      return t * t * (3 - 2 * t) + startSlope * t * u * u - endSlope * t * t * u;
+    }
+
+    function playStageRoutes(first, fromInline) {
+      const departing = first.command === "hide";
+      const routes = new Map(), farthest = new Map();
+      const stream = fromInline ? inlineQueue : currScene.blocks;
+      let duration = stagePauseSeconds(first) * 1000;
+      let block = first;
+      while (block?.type === "command" && block.command === first.command) {
+        const actor = block.character;
+        const motion = block.extensions?.[departing ? "n2s.exit" : "n2s.entrance"];
+        const state = departing ? onStage[actor] : block;
+        if (!actor || routes.has(actor) || !motion?.steps?.length || !visibleActor(state) ||
+            (!departing && onStage[actor])) break;
+        if (block !== first) {
+          if (block.condition || lightingCue(block) || stagePauseSeconds(block)) break;
+          if (fromInline) inlineQueue.shift();
+          else blockIdx++;
+          currBlockId = block.id;
+        }
+        if (!departing) showStageCharacter(block);
+        const edge = departing ? motion.destination : motion.origin;
+        routes.set(actor, {motion, edge});
+        duration = Math.max(duration, motion.steps.reduce((ms,s) => ms + s.duration_ms, 0));
+        if (first.condition || stagePauseSeconds(first) || fromInline == null) break;
+        block = stream[fromInline ? 0 : blockIdx];
+      }
+      if (!routes.size) return false;
+      departingActors = departing ? routes : null;
+      renderStage(first.character, null, null);
+      const layer = document.getElementById("char-layer");
+      for (const [actor, route] of routes) {
+        const el = layer.querySelector('[data-char-id="' + CSS.escape(actor) + '"]');
+        route.el = el;
+        route.portrait = resolvePortraitAsset(actor, onStage[actor]);
+        route.flip = el.classList.contains("portrait-flipped");
+        route.depth = el.style.translate;
+        el.style.transition = "none";
+        el.style.left = getStageLeft(onStage[actor]);
+        const x = parseFloat(el.style.left) / 100;
+        const distance = route.edge === "left" ? x : 1 - x;
+        farthest.set(route.edge, Math.max(distance, farthest.get(route.edge) || 0));
+      }
+      function finish(route, actor) {
+        routes.delete(actor);
+        const el = route.el;
+        if (departing) {
+          delete onStage[actor];
+          el.remove();
+          return;
+        }
+        el.style.translate = route.depth;
+        el.style.transition = "";
+        el.classList.toggle("portrait-flipped", route.flip);
+      }
+      function place(route, actor, elapsed) {
+        const {motion, edge, el, portrait} = route;
+        const inward = {left: "right", right: "left"}[edge];
+        let previous = 0, facing = inward ? (departing ? edge : inward) : onStage[actor].facing;
+        for (let i = 0; i < motion.steps.length; i++) {
+          const step = motion.steps[i];
+          facing = step.facing || facing;
+          if (elapsed < step.duration_ms) {
+            const t = entryFraction(motion.steps, i, elapsed / step.duration_ms);
+            const progress = previous + (step.progress - previous) * t;
+            const span = farthest.get(edge) * layer.clientWidth + el.offsetWidth / 2;
+            const dx = edge === "left" ? -span : edge === "right" ? span : 0;
+            const dy = edge === "top" ? -el.offsetTop - el.offsetHeight :
+              edge === "bottom" ? layer.clientHeight - el.offsetTop : 0;
+            const lift = motion.arc && !reduceEffects && !reducedMotion.matches
+              ? 4 * progress * (1 - progress) * 0.2 * layer.clientHeight : 0;
+            const offset = departing ? progress : 1 - progress;
+            const depth = -0.065 * (onStage[actor].placement?.depth || 0) * innerHeight;
+            el.style.translate = `${dx * offset}px ${dy * offset - lift + depth}px`;
+            if (portrait) el.classList.toggle("portrait-flipped", flipsPortrait(portrait, {facing}));
+            return;
+          }
+          elapsed -= step.duration_ms;
+          previous = step.progress;
+        }
+        finish(route, actor);
+      }
+      settleEntrance = () => routes.forEach(finish);
+      const start = storyTime();
+      function draw(now) {
+        if (reader?.paused) { resumeEntrance = draw; return; }
+        const elapsed = Math.max(0, storyTime(now) - start);
+        for (const [actor, route] of routes) place(route, actor, elapsed);
+        if (routes.size) entranceFrame = requestAnimationFrame(draw);
+      }
+      draw(performance.now());
+      document.getElementById("stage-viewport").classList.add("reaction-shot");
+      scheduleStagePause(duration);
+      return true;
+    }
+
+    function loadScene(sid, startIdx = 0, preserveSnapshot = false, inlineResume = null) {
+      if (reader && !scenes[sid]?.blocks) {
+        return reader.load(sid, () => loadScene(sid, startIdx, preserveSnapshot, inlineResume));
+      }
+      clearStagePause();
+      cancelPerformance();
+      const next = scenes[sid];
+      if (!next) return;
+      document.querySelector(".outgoing-shot")?.remove();
+      const cut = next.blocks?.[0]?.transition;
+      if (currScene && !preserveSnapshot && !startIdx && cut?.type === "dissolve"
+          && !skipTimer && !reduceEffects && !reducedMotion.matches) {
+        const outgoing = document.getElementById("char-layer").cloneNode(true);
+        outgoing.removeAttribute("id");
+        outgoing.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+        outgoing.className = "outgoing-shot";
+        outgoing.setAttribute("aria-hidden", "true");
+        outgoing.inert = true;
+        outgoing.style.cssText = "position:absolute;inset:0;z-index:5;pointer-events:none";
+        outgoing.style.background = getComputedStyle(document.getElementById("stage-art")).background;
+        document.getElementById("stage").append(outgoing);
+        outgoing.animate([{opacity: 1}, {opacity: 0}], {duration: cut.duration * 1000, easing: "ease-out"})
+          .onfinish = () => outgoing.remove();
+      }
+      currScene = scenes[sid];
+      reader?.sceneChanged(currScene);
+      currentTimeOfDay = timeBefore(currScene, startIdx);
+      selectSceneInToolbar(sid);
+      document.getElementById("scene-indicator").textContent = `[${currScene.timeline}] ${currScene.title}`;
+      applySceneFilter(currScene, false);
+      showLocationCard(currScene);
+      activeChoiceBlock = null;
+      inlineQueue = inlineResume?.blocks || [];
+      pendingSceneTo = inlineResume?.to || null;
+      preChoiceStageSnapshot = inlineResume?.stageBefore || null;
+      hideChoiceOverlay();
+      exitingChars = [];
+      if (!preserveSnapshot) {
+        onStage = {};
+        persistentEffects = {};
+        currentAmbient = null;
+        syncAmbient();
+        eventCgActive = false;
+        activeItemPopup = null;
+        renderItemPopupAndCgState();
+        const layer = document.getElementById("char-layer");
+        if (layer) layer.innerHTML = "";
+      }
+      blockIdx = startIdx;
+      stageFx.reset();
+      if (reader?.paused) {
+        reader.resumeNext = preserveSnapshot ? "restore" : true;
+        return;
+      }
+      stepForward(preserveSnapshot);
+    }
+
+    function nextBgm(blk) {
+      if (blk.action === "stop" || !blk.asset || ["silent", "bgm.silence"].includes(blk.asset)) return null;
+      const asset = assetMap[blk.asset];
+      return asset?.file && asset.resolver !== "placeholder" ? blk.asset : currentBgm;
+    }
+
+    function ambientTrack(id) {
+      return id && id !== "silent" && assetMap[id]?.file && assetMap[id].resolver !== "placeholder" ? id : null;
+    }
+
+    function syncAmbient() {
+      const asset = assetMap[currentAmbient];
+      if (reader?.paused || reader?.muted || !asset?.file || asset.resolver === "placeholder") {
+        ambience.pause();
+        return;
+      }
+      if (ambience.dataset.assetId !== currentAmbient) {
+        ambience.src = assetRoot + asset.file.replace(/^\/+/, "");
+        ambience.dataset.assetId = currentAmbient;
+      }
+      if (ambience.paused) ambience.play().catch(() => {});
+    }
+
+    function syncBgm(fade = 0) {
+      syncAmbient();
+      if (reader?.muted || reader?.paused) {
+        cancelAnimationFrame(bgmFadeFrame);
+        bgmAudio.pause();
+        outgoingBgm.pause();
+        sfxAudio.pause();
+        return;
+      }
+      const asset = assetMap[currentBgm];
+      const id = asset?.file && asset.resolver !== "placeholder" ? currentBgm : "";
+      const hash = id ? (asset.sha256 || "") : "";
+      if ((bgmAudio.dataset.assetId || "") === id || (hash && bgmAudio.dataset.assetHash === hash)) {
+        bgmAudio.dataset.assetId = id;
+        if (id && bgmAudio.paused) {
+          bgmAudio.volume = 1;
+          bgmAudio.play().catch(() => {});
+        }
+        if (!id && fade <= 0) {
+          cancelAnimationFrame(bgmFadeFrame);
+          outgoingBgm.pause();
+        }
+        return;
+      }
+      cancelAnimationFrame(bgmFadeFrame);
+      outgoingBgm.pause();
+      [bgmAudio, outgoingBgm] = [outgoingBgm, bgmAudio];
+      bgmAudio.dataset.assetId = id;
+      bgmAudio.dataset.assetHash = hash;
+      if (id) {
+        bgmAudio.src = assetRoot + asset.file.replace(/^\/+/, "");
+        bgmAudio.volume = fade > 0 ? 0 : 1;
+        bgmAudio.play().catch(() => {});
+      }
+      if (fade <= 0) {
+        outgoingBgm.pause();
+        return;
+      }
+      const start = performance.now(), outgoingVolume = outgoingBgm.volume;
+      function mix(now) {
+        const progress = Math.min(1, Math.max(0, (now - start) / (fade * 1000)));
+        bgmAudio.volume = progress;
+        outgoingBgm.volume = outgoingVolume * (1 - progress);
+        if (progress < 1) bgmFadeFrame = requestAnimationFrame(mix);
+        else outgoingBgm.pause();
+      }
+      bgmFadeFrame = requestAnimationFrame(mix);
+    }
+
+    function playSoundEffect(assetId) {
+      if (reader?.muted || reader?.paused) return;
+      const asset = assetMap[assetId];
+      if (!asset?.file || performance.now() - lastStepTime <= 90) return;
+      sfxAudio.src = assetRoot + asset.file.replace(/^\/+/, "");
+      sfxAudio.play().catch(() => {});
+    }
+
+    function triggerTransition(trans) {
+      if (!trans || trans.type === "none" || trans.type === "instant" || trans.type === "cut") return;
+      if (skipTimer || reduceEffects || reducedMotion.matches || (trans.type === "dissolve" && document.querySelector(".outgoing-shot"))) return;
+      const mask = document.getElementById("bg-transition-mask");
+      mask.className = "";
+      if (trans.type === "wipe_lr" || trans.type === "wipe_rl") {
+        void mask.offsetWidth;
+        mask.className = trans.type === "wipe_lr" ? "wipe-lr" : "wipe-rl";
+        setTimeout(() => { mask.className = ""; mask.style.opacity = "0"; }, 560);
+        return;
+      }
+      mask.style.background = trans.type === "fade_white" ? "#ffffff" : "#000000";
+      mask.style.opacity = trans.type === "dissolve" ? "0.65" : "0.78";
+      setTimeout(() => { mask.style.opacity = "0"; }, Math.min(480, (trans.duration || 0.4) * 500));
+    }
+
+    function executeEffect(blk) {
+      stageFx.play(blk);
+    }
+
+    const EXPRESSION_FALLBACK_CHAIN = {
+      neutral: ["neutral", "calm", "serious"],
+      happy: ["happy", "proud", "surprised", "neutral"],
+      affection: ["affection", "happy", "shy", "neutral"],
+      proud: ["proud", "happy", "serious", "neutral"],
+      sad: ["sad", "bitter", "gloomy", "hurt", "neutral"],
+      bitter: ["bitter", "sad", "gloomy", "awkward", "neutral"],
+      gloomy: ["gloomy", "sad", "bitter", "thinking", "neutral"],
+      hurt: ["hurt", "sad", "afraid", "bitter", "neutral"],
+      angry: ["angry", "serious", "gloomy", "neutral"],
+      serious: ["serious", "thinking", "doubt", "neutral"],
+      thinking: ["thinking", "doubt", "serious", "gloomy", "neutral"],
+      doubt: ["doubt", "thinking", "surprised", "serious", "neutral"],
+      surprised: ["surprised", "afraid", "awkward", "doubt", "neutral"],
+      afraid: ["afraid", "awkward", "hurt", "surprised", "sad", "neutral"],
+      awkward: ["awkward", "afraid", "bitter", "surprised", "sad", "neutral"],
+      shy: ["shy", "awkward", "happy", "neutral"]
+    };
+
+    function visibleActor(st) {
+      return Boolean(st) && !st.backstage &&
+        !["SL", "SR", "offscreen_left", "offscreen_right"].includes(st.position);
+    }
+
+    function resolvePortraitAsset(cid, st) {
+      if (!visibleActor(st)) return null;
+      const c = charMap[cid];
+      if (!c) return null;
+      const expr = (st && st.expression) || c.default_expression || "neutral";
+      const exprChain = EXPRESSION_FALLBACK_CHAIN[expr] || [expr, "neutral"];
+      const variant = st?.anonymous ? "default" : (st && st.variant) || (currScene && currScene.character_variants && currScene.character_variants[cid]) || null;
+      const candidates = [];
+      if (variant && variant !== "default") {
+        for (const fbExpr of exprChain) {
+          if (c.asset_ids && c.asset_ids[`${variant}.${fbExpr}`]) candidates.push(c.asset_ids[`${variant}.${fbExpr}`]);
+          candidates.push(`ch.${cid}.${variant}.${fbExpr}`);
+        }
+        for (const [k, aid] of Object.entries(c.asset_ids || {})) {
+          if (k.startsWith(`${variant}.`) || String(aid).startsWith(`ch.${cid}.${variant}.`)) {
+            candidates.push(aid);
+          }
+        }
+      }
+      for (const fbExpr of exprChain) {
+        candidates.push(`ch.${cid}.${fbExpr}`);
+        if (c.asset_ids && c.asset_ids[fbExpr]) candidates.push(c.asset_ids[fbExpr]);
+      }
+      for (const aid of Object.values(c.asset_ids || {})) {
+        candidates.push(aid);
+      }
+      for (const [aid, aEntry] of Object.entries(assetMap)) {
+        if (aEntry && aEntry.kind === "portrait" && aid.startsWith(`ch.${cid}.`)) {
+          candidates.push(aid);
+        }
+      }
+      for (const aid of candidates) {
+        if (aid && assetMap[aid] && assetMap[aid].file) {
+          if (st?.anonymous) {
+            const req = assetMap[aid].request;
+            if ((req?.variant || "default") !== "default") continue;
+            if (req?.character && req.character !== cid &&
+                (assetMap[aid].kind !== "portrait" || c.asset_ids?.[req.expression] !== aid ||
+                 charMap[req.character]?.asset_ids?.[req.expression] !== aid)) continue;
+          }
+          return assetMap[aid];
+        }
+      }
+      return null;
+    }
+
+    function flipsPortrait(asset, actor) {
+      return Boolean(asset?.file) && ((actor.facing === "left") !== (asset?.extensions?.portrait_facing === "left"));
+    }
+
+    function stageX(st) {
+      return st.placement ? st.placement.x * 100 : parseFloat(POS_X[st.position] || "50%");
+    }
+
+    function stagePlacement(blk, prev, position) {
+      const p = blk.extensions?.["n2s.position"];
+      if (Number.isFinite(p?.x) && p.x >= 0.05 && p.x <= 0.95 && Number.isFinite(p.depth) && p.depth >= 0 && p.depth <= 1)
+        return {placement: p, step_offset_x: 0};
+      return position === prev?.position ? {placement: prev.placement, step_offset_x: prev.step_offset_x} : {placement: null, step_offset_x: 0};
+    }
+
+    const narrowStage = matchMedia("(max-width: 620px) and (orientation: portrait)");
+    narrowStage.addEventListener("change", () => {
+      for (const el of document.querySelectorAll("#char-layer [data-char-id]")) {
+        const actor = onStage[el.dataset.charId];
+        if (actor) el.style.left = getStageLeft(actor);
+      }
+    });
+
+    function frameSlot(st, x) {
+      if (!reader || !narrowStage.matches || !visibleActor(st)) return x;
+      const visible = Object.values(onStage).filter(visibleActor);
+      if (visible.length < 2 || visible.some(s => s.placement)) return x;
+      const slots = visible.map(stageX);
+      const lo = Math.min(...slots), hi = Math.max(...slots), span = hi - lo;
+      // Keep close neighbours half a portrait apart without moving authored coordinates.
+      if (!span || span >= 32) return x;
+      const width = Math.min(32, 2 * span);
+      const left = Math.max(16, Math.min(84 - width, (lo + hi - width) / 2));
+      return left + (x - lo) * width / span;
+    }
+
+    function getStageLeft(st) {
+      const anchor = stageX(st);
+      const projected = frameSlot(st, anchor);
+      const step = 100 * (st.step_offset_x || 0);
+      if (step) {
+        for (const other of Object.values(onStage)) {
+          if (!visibleActor(other) || other.position === st.position) continue;
+          const gap = stageX(other) - anchor;
+          if (gap * step > 0 && Math.abs(gap - step) < 10) return `${projected}%`;
+        }
+      }
+      return `${projected + step}%`;
+    }
+
+    function showStageCharacter(blk) {
+      const prevPending = onStage[blk.character];
+      const keepFrom = blk.from_position || (prevPending && prevPending.from_position) || null;
+      const rawTrans = (blk.transition && blk.transition.type) || null;
+      const keepTrans = (keepFrom && (!rawTrans || rawTrans === "fade"))
+        ? "slide"
+        : (rawTrans || (prevPending && prevPending.transition_type) || null);
+      const position = blk.position || prevPending?.position || "M";
+      onStage[blk.character] = {
+        position,
+        ...stagePlacement(blk, prevPending, position),
+        from_position: keepFrom,
+        transition_type: keepTrans,
+        transition_duration: blk.transition?.duration,
+        facing: blk.facing || (prevPending && prevPending.facing) || "right",
+        expression: blk.expression || (prevPending && prevPending.expression) || "neutral",
+        variant: blk.variant || (prevPending && prevPending.variant) || (currScene && currScene.character_variants && currScene.character_variants[blk.character]) || null,
+        backstage: Boolean(blk.backstage),
+        anonymous: Boolean(blk.backstage || blk.extensions?.["n2s.anonymous"]),
+        masked_by_show: Boolean(blk.extensions?.["n2s.anonymous"]),
+        action: null
+      };
+      const entrance = blk.extensions?.["n2s.entrance"];
+      if (entrance && !prevPending) {
+        onStage[blk.character].from_position = null;
+        onStage[blk.character].transition_type = null;
+      }
+    }
+
+    function moveStageCharacter(st, blk) {
+      const position = blk.to_position || st.position;
+      Object.assign(st, stagePlacement(blk, st, position), {position});
+      if (blk.facing) st.facing = blk.facing;
+    }
+
+    function applyStageAction(st, action) {
+      if (action === "step_forward" || action === "step_back") {
+        const direction = st.facing === "left" ? -1 : 1;
+        st.step_offset_x = (action === "step_forward" ? STEP_OFFSET_X : -STEP_OFFSET_X) * direction;
+      } else if (action === "turn_away") {
+        st.facing = st.facing === "left" ? "right" : "left";
+      }
+    }
+
+    function renderStage(focusedCid, actingCid, activeAction, onlyActor = null, intensity = "normal") {
+      if (!focusedCid) hideHeadBubble();
+      const stageArt = document.getElementById("stage-art");
+      const artId = variantArt(currentBg, assetMap[currentBg]?.extensions?.["n2s.time_variants"]);
+      if (artId && assetMap[artId]?.file && reader?.mode !== "text") {
+        const bgUrl = `url('${assetRoot}${assetMap[artId].file.replace(/^\/+/, "")}')`;
+        if (stageArt.dataset.bgUrl !== bgUrl) {
+          stageArt.style.backgroundImage = bgUrl;
+          stageArt.dataset.bgUrl = bgUrl;
+        }
+      } else {
+        stageArt.style.backgroundImage = "";
+        delete stageArt.dataset.bgUrl;
+      }
+      writeLight("stage", lightingTint(currScene, artId, artId !== currentBg));
+      writeLight("character", lightingTint(currScene).map(value => 1 + (value - 1) * .42));
+      const layer = document.getElementById("char-layer");
+      const activeIds = new Set(Object.keys(onStage));
+      for (const child of Array.from(layer.children)) {
+        if (!child.dataset.charId || !activeIds.has(child.dataset.charId)) {
+          child.remove();
+        }
+      }
+      for (const [cid, st] of Object.entries(onStage)) {
+        if (onlyActor && cid !== onlyActor) continue;
+        const c = charMap[cid];
+        let el = layer.querySelector(`[data-char-id="${cid}"]`);
+        const isNew = !el;
+        if (isNew) {
+          el = document.createElement("div");
+          el.dataset.charId = cid;
+          layer.appendChild(el);
+        }
+        const isFocused = cid === focusedCid && visibleActor(st);
+        let cls = "char-slot";
+        cls += isFocused ? " focused" : " dim";
+        el.hidden = !visibleActor(st);
+        const depth = st.placement?.depth || 0;
+        el.style.scale = depth ? String(1 - 0.22 * depth) : "";
+        el.style.translate = depth ? "0 " + (-6.5 * depth) + "vh" : "";
+        el.style.zIndex = depth ? String(10 - Math.ceil(depth * 8)) : "";
+        const act = (cid === actingCid && activeAction) ? activeAction : st.action;
+        el.dataset.intensity = cid === actingCid ? intensity : "normal";
+        if (act && act !== "none") {
+          cls += ` act-${act}`;
+        }
+
+        const currVar = st.backstage ? "anonymous" : (st.variant || "default");
+        if (el.dataset.variant && el.dataset.variant !== currVar) {
+          cls += " variant-crossfade";
+        }
+        el.dataset.variant = currVar;
+        const portraitAsset = resolvePortraitAsset(cid, st);
+        const portraitFile = portraitAsset ? portraitAsset.file : null;
+        if (portraitFile && reader?.mode !== "text") {
+          warmImage(portraitAsset);
+          cls += " has-portrait";
+          if (flipsPortrait(portraitAsset, st)) cls += " portrait-flipped";
+          const pUrl = `url('${assetRoot}${portraitFile.replace(/^\/+/, "")}')`;
+          if (el.dataset.portraitUrl !== pUrl) {
+            el.style.backgroundColor = "transparent";
+            el.style.backgroundImage = pUrl;
+            el.dataset.portraitUrl = pUrl;
+          }
+          const metrics = portraitAsset.extensions && portraitAsset.extensions.sprite_metrics;
+          if (metrics && typeof metrics.bottom_offset_pct === "number" && metrics.bottom_offset_pct > 0.5) {
+            el.style.backgroundPosition = `center calc(100% + ${metrics.bottom_offset_pct.toFixed(1)}%)`;
+          } else {
+            el.style.backgroundPosition = "bottom center";
+          }
+        } else {
+          el.style.backgroundImage = "";
+          el.dataset.portraitUrl = "";
+          el.style.backgroundColor = el.hidden ? "transparent" : (c?.name_color || "#6b7280");
+        }
+        el.className = cls;
+
+        const targetLeft = getStageLeft(st);
+        if (st.from_position && st.transition_type === "slide") {
+          el.style.transition = "none";
+          el.style.left = POS_X[st.from_position] || "-12%";
+          el.style.opacity = "0.15";
+          void el.offsetWidth;
+          el.style.transition = `left ${st.transition_duration ?? 0.38}s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, transform 0.22s ease, filter 0.25s ease`;
+          el.style.left = targetLeft;
+          el.style.opacity = "1";
+        } else if (st.transition_type === "fade" && isNew) {
+          el.style.transition = "none";
+          el.style.left = targetLeft;
+          el.style.opacity = "0";
+          el.style.transform = "translateY(12px)";
+          void el.offsetWidth;
+          el.style.transition = "left 0.35s ease, opacity 0.36s ease, transform 0.36s ease, filter 0.25s ease";
+          el.style.opacity = "1";
+          el.style.transform = "";
+        } else {
+          if (el.style.left !== targetLeft) {
+            el.style.left = targetLeft;
+          }
+          el.style.opacity = "1";
+        }
+
+        st.action = null;
+        st.from_position = null;
+        st.transition_type = null;
+      }
+
+      // 若本帧属于子舞台镜头切换（批量 hide 旧机位 + 同时 show 新机位角色），不叠加旧机位残影，直接展示新子舞台
+      const hasNewSubstageEntry = Object.values(onStage).some(s => s && s.from_position);
+      if (exitingChars.length >= 2 && hasNewSubstageEntry) {
+        exitingChars.length = 0;
+      }
+
+      // 渲染本句刚触发 drop 倒地或 slide 滑出退场的角色动画
+      while (exitingChars.length > 0) {
+        const ex = exitingChars.shift();
+        const c = charMap[ex.cid] || { display_name: ex.cid, name_color: "#888" };
+        const el = document.createElement("div");
+        let cls = "char-slot dim";
+        if (ex.transition_type === "drop") cls += " exit-drop";
+        el.className = cls;
+        el.style.left = ex.leftPct || POS_X[ex.position] || "50%";
+        const exitingAsset = resolvePortraitAsset(ex.cid, ex);
+        const exPortraitFile = exitingAsset?.file;
+        if (exPortraitFile) {
+          el.classList.add("has-portrait");
+          el.classList.toggle("portrait-flipped", flipsPortrait(exitingAsset, ex));
+          el.style.backgroundColor = "transparent";
+          el.style.backgroundImage = `url('${assetRoot}${exPortraitFile.replace(/^\/+/, "")}')`;
+        } else {
+          el.style.backgroundColor = c.name_color || "#6b7280";
+        }
+        layer.appendChild(el);
+        if (ex.to_position && ex.transition_type !== "drop") {
+          void el.offsetWidth;
+          el.style.transition = "left 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.32s ease";
+          el.style.left = POS_X[ex.to_position] || "-12%";
+          el.style.opacity = "0";
+        }
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 460);
+      }
+    }
+
+    function executeStageCommand(blk, instant = Boolean(skipTimer), silent = false, fromInline = null) {
+      const cmd = blk.command;
+      if (!instant && reader?.mode !== "text" && (cmd === "show" || cmd === "hide") &&
+          playStageRoutes(blk, fromInline)) return true;
+      if (blk.type === "effect") {
+        if (!silent || blk.action !== "trigger") executeEffect(blk);
+      } else if (cmd === "background" || cmd === "item_popup") {
+        if (applyPicture(blk)) {
+          renderItemPopupAndCgState();
+          if (cmd === "background" && !instant) triggerTransition(blk.transition);
+        }
+      } else if (cmd === "music") {
+        currentBgm = nextBgm(blk);
+        syncBgm(skipTimer ? 0 : (blk.fade ?? 0.6));
+      } else if (cmd === "ambient") {
+        currentAmbient = blk.action === "stop" ? null : ambientTrack(blk.asset);
+        syncAmbient();
+      } else if (cmd === "sfx" && blk.asset && !silent) {
+        playSoundEffect(blk.asset);
+      } else if (cmd === "show" && blk.character) {
+        showStageCharacter(blk);
+      } else if (cmd === "expression" && onStage[blk.character]) {
+        onStage[blk.character].expression = blk.expression;
+      } else if (cmd === "act" && onStage[blk.character]) {
+        onStage[blk.character].action = blk.action;
+        applyStageAction(onStage[blk.character], blk.action);
+      } else if ((cmd === "move" || cmd === "hide") && onStage[blk.character]) {
+        const prevSt = onStage[blk.character];
+        const departure = blk.extensions?.["n2s.exit"];
+        const transition = blk.transition?.type || "fade";
+        const noTween = instant || ["instant", "cut", "none"].includes(transition) || (blk.transition?.duration ?? 0.25) <= 0;
+        const leaves = cmd === "hide" || !visibleActor({position: blk.to_position});
+        if (leaves && visibleActor(prevSt) && !departure && !noTween) {
+          exitingChars.push({
+            cid: blk.character,
+            position: prevSt.position,
+            leftPct: getStageLeft(prevSt),
+            to_position: blk.to_position || null,
+            facing: prevSt.facing,
+            expression: prevSt.expression || "neutral",
+            variant: prevSt.variant || null,
+            anonymous: prevSt.anonymous,
+            transition_type: transition
+          });
+        }
+        if (cmd === "move") moveStageCharacter(prevSt, blk);
+        else delete onStage[blk.character];
+      }
+      const pauseSec = instant || reader?.mode === "text" ? 0 : stagePauseSeconds(blk);
+      if (pauseSec > 0) {
+        const actor = cmd === "act" ? blk.character : null;
+        const state = onStage[actor];
+        if (cmd === "act" && !visibleActor(state)) return false;
+        clearStagePause();
+        document.getElementById("stage-viewport").classList.toggle("reaction-shot", Boolean(actor));
+        renderStage(actor, actor, actor ? blk.action : null, null, blk.extensions?.["n2s.intensity"]);
+        scheduleStagePause(pauseSec * 1000);
+        return true;
+      }
+      return false;
+    }
+
+    function stepForward(restore = false) {
+      if (reader?.blocked) return;
+      if (reader?.ended) return;
+      if (!currScene) return;
+      if (activeChoiceBlock) return;
+      const between = stagePauseTimer && !silentPage && !readingPerformance;
+      if (stagePauseTimer) {
+        clearStagePause();
+      }
+      if (readingPerformance) {
+        const p = readingPerformance;
+        if (!skipTimer && p.shown < p.chars.length) {
+          settlePerformance(p);
+          return;
+        }
+        if (p.cursor < p.cues.length || p.running.size) {
+          settlePerformance(p);
+        }
+        cancelPerformance();
+      }
+      document.getElementById("center-overlay").style.display = "none";
+      if (activeItemPopup && !between && restore !== true) {
+        activeItemPopup = null;
+        renderItemPopupAndCgState();
+      }
+      while (inlineQueue.length > 0 || blockIdx < currScene.blocks.length) {
+        if (inlineQueue.length === 0) {
+          if (pendingSceneTo) {
+            const targetSc = pendingSceneTo;
+            pendingSceneTo = null;
+            preChoiceStageSnapshot = null;
+            loadScene(targetSc);
+            return;
+          }
+          if (preChoiceStageSnapshot) {
+            onStage = JSON.parse(JSON.stringify(preChoiceStageSnapshot));
+            preChoiceStageSnapshot = null;
+          }
+        }
+        const fromInline = inlineQueue.length > 0;
+        const blk = fromInline ? inlineQueue.shift() : currScene.blocks[blockIdx++];
+        currBlockId = blk.id;
+        if (blk.condition && !evaluateCondition(blk.condition)) {
+          continue;
+        }
+        const period = lightingCue(blk);
+        if (period && period !== currentTimeOfDay) {
+          currentTimeOfDay = period;
+          document.getElementById("scene-location-card").classList.remove("visible");
+        }
+        if (blk.type === "set") {
+          applySetBlock(blk);
+          continue;
+        }
+        if (blk.type === "choice") {
+          stopAutoAndSkip();
+          currentReadingPage = null;
+          pageEntry = null;
+          renderStage(null, null, null);
+          preChoiceStageSnapshot = JSON.parse(JSON.stringify(onStage));
+          activeChoiceBlock = blk;
+          renderChoiceOverlay(blk);
+          pushHistorySnapshot();
+          return;
+        }
+        if (blk.type === "command" || blk.type === "effect") {
+          if (executeStageCommand(blk, restore === true || Boolean(skipTimer), restore === true, fromInline)) {
+            currentReadingPage = null;
+            pageEntry = null;
+            return;
+          }
+          continue;
+        }
+        showReadingPage(blk, fromInline, restore === true);
+        pushHistorySnapshot();
+        return;
+      }
+      if (pendingSceneTo) {
+        const targetSc = pendingSceneTo;
+        pendingSceneTo = null;
+        preChoiceStageSnapshot = null;
+        loadScene(targetSc);
+        return;
+      }
+      if (currScene.next && currScene.next.length > 0) {
+        const matchedEdge = currScene.next.find(e => evaluateCondition(e.condition));
+        if (matchedEdge && matchedEdge.to) {
+          loadScene(matchedEdge.to);
+          return;
+        }
+      }
+      stopAutoAndSkip();
+      hideHeadBubble();
+      if (reader) reader.finish();
+      document.getElementById("dialogue-box").style.display = "block";
+      document.getElementById("speaker-label").textContent = "";
+      document.getElementById("dialogue-text").textContent = "【全剧终】";
+    }
+
+    let headBubbleFrame = 0;
+    let headBubbleKey = "";
+    let headBubblePop = null;
+    let headBubbleMood = "";
+    let headBubbleLoop = null;
+    const headBubbleMotion = document.getElementById("chk-head-mood-motion");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const portraitBrowCache = new WeakMap();
+    const browCanvas = document.createElement("canvas");
+
+    function portraitBrowShape(image) {
+      if (!image?.complete || !image.naturalWidth) return null;
+      if (portraitBrowCache.has(image)) return portraitBrowCache.get(image);
+      const scale = Math.min(1, 192 / Math.max(image.naturalWidth, image.naturalHeight));
+      const width = Math.max(1, Math.round(image.naturalWidth * scale));
+      const height = Math.max(1, Math.round(image.naturalHeight * scale));
+      browCanvas.width = width;
+      browCanvas.height = height;
+      const ctx = browCanvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(image, 0, 0, width, height);
+      const pixels = ctx.getImageData(0, 0, width, height).data;
+      const scan = (first, end, alpha) => {
+        let left = width, top = height, right = 0, bottom = 0;
+        for (let y = first; y < end; y++) {
+          for (let x = 0; x < width; x++) {
+            if (pixels[(y * width + x) * 4 + 3] < alpha) continue;
+            left = Math.min(left, x);
+            right = Math.max(right, x + 1);
+            top = Math.min(top, y);
+            bottom = y + 1;
+          }
+        }
+        return { left, right, top, bottom };
+      };
+      const bounds = scan(0, height, 1);
+      if (bounds.right <= bounds.left) {
+        portraitBrowCache.set(image, null);
+        return null;
+      }
+      const spanX = bounds.right - bounds.left;
+      const spanY = bounds.bottom - bounds.top;
+      const cap = scan(bounds.top, bounds.top + Math.max(1, Math.floor(spanY * 0.125)), 1);
+      const headX = cap.right > cap.left ? (cap.left + cap.right) / 2 : (bounds.left + bounds.right) / 2;
+      const y = bounds.top + spanY * 0.11;
+      const band = Math.max(1, Math.round(spanY * 0.018));
+      const row = scan(Math.max(bounds.top, Math.round(y) - band), Math.min(bounds.bottom, Math.round(y) + band + 1), 102);
+      const rowWidth = row.right - row.left;
+      const useBand = rowWidth >= 2 && rowWidth <= Math.min(spanX * 0.85, spanY * 0.42);
+      const half = Math.min(spanX * 0.27, spanY * 0.125);
+      const solid = scan(0, height, 20);
+      const mapBounds = solid.right > solid.left ? solid : bounds;
+      const crown = scan(mapBounds.top, mapBounds.top + Math.max(1, Math.round((mapBounds.bottom - mapBounds.top) * .125)), 20);
+      const shape = {
+        mapBounds: [mapBounds.left / width, mapBounds.top / height, mapBounds.right / width, mapBounds.bottom / height],
+        mapHeadX: (crown.right > crown.left ? crown.left + crown.right : mapBounds.left + mapBounds.right) / (2 * width),
+        crownWidth: Math.max(0, crown.right - crown.left) / width,
+        left: [((useBand ? row.left : headX - half) / width), y / height],
+        right: [((useBand ? row.right : headX + half) / width), y / height],
+        head: [headX / width, (bounds.top + spanY * 0.045) / height]
+      };
+      portraitBrowCache.set(image, shape);
+      return shape;
+    }
+
+    function projectPortraitBrows(portrait, actor, asset, viewport, stageRect) {
+      const metrics = asset?.extensions?.sprite_metrics;
+      const authored = asset?.extensions?.stage_anchors;
+      const image = asset?.file ? preloadedImages.get(assetRoot + asset.file.replace(/^\/+/, "")) : null;
+      const aspect = image?.naturalWidth ? image.naturalWidth / image.naturalHeight
+        : metrics?.canvas_width > 0 && metrics?.canvas_height > 0
+          ? metrics.canvas_width / metrics.canvas_height : portrait.offsetWidth / portrait.offsetHeight;
+      const width = Math.min(portrait.offsetWidth, portrait.offsetHeight * aspect);
+      const height = width / aspect;
+      const insetX = (portrait.offsetWidth - width) / 2;
+      const bottomOffset = Number.isFinite(metrics?.bottom_offset_pct) ? Math.max(0, metrics.bottom_offset_pct) : 0;
+      const insetY = (portrait.offsetHeight - height) * (1 + bottomOffset / 100);
+      const valid = pair => Array.isArray(pair) && pair.length === 2 && pair.every(n => Number.isFinite(n) && n >= 0 && n <= 1);
+      const validBounds = metrics && [metrics.bbox_left, metrics.bbox_right, metrics.bbox_top, metrics.bbox_bottom].every(Number.isFinite);
+      const headX = validBounds ? (metrics.bbox_left + metrics.bbox_right) / 2 : 0.5;
+      const top = validBounds ? metrics.bbox_top : 0.06;
+      const heightRatio = validBounds ? metrics.bbox_bottom - metrics.bbox_top : 1.0;
+      const half = validBounds ? Math.min((metrics.bbox_right - metrics.bbox_left) * 0.27, heightRatio * 0.125 / aspect) : 0.11;
+      const y = top + heightRatio * 0.11;
+      const shape = portraitBrowShape(image) || {
+        left: [headX - half, y], right: [headX + half, y], head: [headX, top + heightRatio * 0.045]
+      };
+      const offset = valid(authored?.head) ? authored.head.map((value, i) => value - shape.head[i]) : [0, 0];
+      const flipped = flipsPortrait(asset, actor);
+      const rect = portrait.getBoundingClientRect();
+      const project = (anchor, estimate) => {
+        const [u, v] = valid(anchor) ? anchor : estimate.map((value, i) => Math.max(0, Math.min(1, value + offset[i])));
+        const sx = rect.left - stageRect.left + (insetX + width * (flipped ? 1 - u : u)) * rect.width / portrait.offsetWidth;
+        const sy = rect.top - stageRect.top + (insetY + height * v) * rect.height / portrait.offsetHeight;
+        return { x: sx * viewport.clientWidth / stageRect.width, y: sy * viewport.clientHeight / stageRect.height };
+      };
+      const left = project(authored?.brow_left, shape.left);
+      const right = project(authored?.brow_right, shape.right);
+      return left.x <= right.x ? [left, right] : [right, left];
+    }
+
+    function chooseHeadBubblePosition(brows, facingLeft, width, height, viewport, faces) {
+      const preferred = facingLeft ? 0 : 1;
+      const gap = Math.max(7, Math.min(15, width * 0.18));
+      const maxX = Math.max(10, viewport.clientWidth - width - 10);
+      const maxY = Math.max(10, viewport.clientHeight - height - 10);
+      let best = { cost: Infinity };
+      for (const raised of [false, true]) {
+        for (const side of [preferred, 1 - preferred]) {
+          const brow = brows[side];
+          const idealX = side === 0 ? brow.x - gap - width : brow.x + gap;
+          const idealY = Math.max(10, Math.min(maxY, brow.y - height * 0.58));
+          const x = Math.max(10, Math.min(maxX, idealX));
+          let y = idealY;
+          if (raised) {
+            for (const face of faces) {
+              if (face.left < x + width && face.right > x && face.top < idealY + height && face.bottom > idealY - height * 0.4) {
+                y = Math.min(y, face.top - height - 3);
+              }
+            }
+            y = Math.max(10, y);
+          }
+          let cost = Math.abs(x - idealX) * height + (idealY - y) * width * 0.04;
+          for (const face of faces) {
+            const overlapX = Math.max(0, Math.min(x + width, face.right) - Math.max(x, face.left));
+            const overlapY = Math.max(0, Math.min(y + height, face.bottom) - Math.max(y, face.top));
+            cost += overlapX * overlapY * 2;
+          }
+          if (cost < best.cost) best = { x, y, brow, cost };
+        }
+      }
+      return best;
+    }
+
+    function themeAssetUrl(key) {
+      const file = pkg?.manifest?.extensions?.ui_theme?.assets?.[key];
+      if (typeof file !== "string" || !file.startsWith("assets/ui_theme/")) return "";
+      const parts = file.split("/");
+      if (parts.some(part => !part || part === "." || part === ".." || part.includes("\\"))) return "";
+      return assetRoot + parts.map(encodeURIComponent).join("/");
+    }
+
+    function applyStageLook() {
+      const theme = pkg?.manifest?.extensions?.ui_theme;
+      const viewport = document.getElementById("stage-viewport");
+      if (moodCloud) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="${moodCloud.fill_top}"/><stop offset=".7" stop-color="${moodCloud.fill}"/><stop offset="1" stop-color="${moodCloud.fill_bottom}"/></linearGradient></defs><path fill="url(#paper)" stroke="${moodCloud.border}" stroke-width="1.4" d="${moodCloud.path}"/></svg>`;
+        viewport.style.setProperty("--mood-cloud-art", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+        viewport.style.setProperty("--mood-cloud-border", moodCloud.border);
+        viewport.style.setProperty("--mood-cloud-fill", moodCloud.fill);
+      }
+      const color = value => typeof value === "string" && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value) ? value : "";
+      const px = value => Number.isFinite(value) ? `${Math.max(0, Math.min(value, 999)) * 0.7}px` : "";
+      for (const [name, defaultTexture] of [["mood", "mood_bubble"], ["dialogue", "dialogue_box"]]) {
+        const props = theme?.components?.[name] || {};
+        const texture = themeAssetUrl(props.texture ?? defaultTexture);
+        const dialogue = name === "dialogue";
+        const square = theme?.layout?.button_shape === "square";
+        const put = (prop, value) => viewport.style.setProperty(`--${name}-${prop}`, value);
+        const bg = color(props.bg ?? (dialogue ? theme?.colors?.dialogue_bg : null));
+        put("bg", bg);
+        const ink = color(props.text ?? (dialogue ? theme?.colors?.text_primary : null));
+        const rgb = parseInt(bg.slice(1, 7), 16);
+        const brightness = 0.299 * (rgb >> 16) + 0.587 * ((rgb >> 8) & 255) + 0.114 * (rgb & 255);
+        put("text", ink || (brightness > 160 ? "#24211d" : ""));
+        put("border", color(props.border));
+        put("border-width", px(props.border_width));
+        put("radius", px(props.radius ?? (dialogue && square ? 0 : undefined)));
+        put("shadow", color(props.shadow));
+        put("shadow-size", px(props.shadow_size));
+        put("texture", texture ? `url("${texture}")` : "");
+        const padV = px(props.pad_v);
+        const padH = px(props.pad_h);
+        if (dialogue) {
+          put("pad-v", padV);
+          put("pad-h", padH);
+        } else {
+          put("padding", padV || padH ? `${padV || "7px"} ${padH || "7px"}` : "");
+          const bubble = document.getElementById("head-bubble");
+          bubble.toggleAttribute("data-textured", Boolean(texture));
+          bubble.toggleAttribute("data-cloud", Boolean(moodCloud) && Object.keys(props).length === 0);
+        }
+      }
+      hideHeadBubble();
+    }
+
+    function hideHeadBubble() {
+      cancelAnimationFrame(headBubbleFrame);
+      headBubblePop?.cancel();
+      headBubbleKey = "";
+      headBubbleMood = "";
+      document.getElementById("head-bubble").hidden = true;
+      syncHeadBubbleMotion();
+    }
+
+    function canAnimateHeadBubble() {
+      return headBubbleMotion.checked && !skipTimer && !reduceEffects && !reader?.paused && !reducedMotion.matches;
+    }
+
+    function syncHeadBubbleMotion() {
+      const bubble = document.getElementById("head-bubble");
+      if (!canAnimateHeadBubble() || bubble.hidden) {
+        headBubblePop?.cancel();
+        headBubbleLoop?.cancel();
+        headBubbleLoop = null;
+        return;
+      }
+      const motion = moodCloud?.motions?.[headBubbleMood];
+      if (!motion || headBubbleLoop) return;
+      const frames = motion.keyframes.map(frame => ({
+        offset: frame.at,
+        transform: `translate(${frame.x ?? 0}px, ${frame.y ?? 0}px) rotate(${frame.rotation ?? 0}deg) scale(${frame.scale ?? 1})`,
+        easing: "ease-in-out",
+      }));
+      headBubbleLoop = bubble.querySelector(".head-mood-icon").animate(
+        frames, { duration: motion.duration * 1000, iterations: Infinity }
+      );
+    }
+
+    function showHeadBubble(blk, cid) {
+      const actor = cid && onStage[cid];
+      const portrait = document.querySelector("#char-layer .focused");
+      if (!visibleActor(actor) || !portrait || reader?.mode === "text" || blk.layout === "center") {
+        hideHeadBubble();
+        return;
+      }
+      const mood = moodCloud?.expressions?.[actor.expression] ?? stageMoods?.expressions[actor.expression];
+      const art = moodCloud?.icons?.[mood] ?? stageMoods?.icons[mood];
+      if (!art) {
+        hideHeadBubble();
+        return;
+      }
+
+      const bubble = document.getElementById("head-bubble");
+      const key = JSON.stringify([cid, mood]);
+      const changed = key !== headBubbleKey;
+      if (changed) {
+        headBubbleKey = key;
+        headBubbleMood = mood;
+        headBubbleLoop?.cancel();
+        headBubbleLoop = null;
+        const icon = bubble.querySelector(".head-mood-icon");
+        const svg = `<svg role="img" aria-label="${art.label}" color="${art.ink}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${art.art}</svg>`;
+        const artUrl = themeAssetUrl("mood_icon_" + mood);
+        if (artUrl) {
+          const image = new Image();
+          image.alt = art.label;
+          image.onerror = () => { if (key === headBubbleKey) icon.innerHTML = svg; };
+          image.src = artUrl;
+          icon.replaceChildren(image);
+        } else {
+          icon.innerHTML = svg;
+        }
+      }
+      bubble.hidden = false;
+
+      const viewport = document.getElementById("stage");
+      const tracked = Array.from(document.querySelectorAll("#char-layer .char-slot[data-char-id]:not([hidden])")).map(node => {
+        const actorId = node.dataset.charId;
+        return { node, actor: onStage[actorId], asset: resolvePortraitAsset(actorId, onStage[actorId]) };
+      }).filter(entry => entry.actor);
+      const trackHead = () => {
+        if (reader?.paused || reader?.mode === "text") return;
+        const stageRect = viewport.getBoundingClientRect();
+        if (stageRect.width < 1 || stageRect.height < 1) {
+          headBubbleFrame = requestAnimationFrame(trackHead);
+          return;
+        }
+        let brows;
+        const faces = [];
+        for (const entry of tracked) {
+          const points = projectPortraitBrows(entry.node, entry.actor, entry.asset, viewport, stageRect);
+          if (entry.node === portrait) brows = points;
+          const [left, right] = points;
+          const middleY = (left.y + right.y) / 2;
+          const span = Math.max(9, Math.hypot(right.x - left.x, right.y - left.y));
+          faces.push({ left: left.x - 3, right: right.x + 3, top: middleY - 0.40 * span - 3, bottom: middleY + 0.70 * span + 3 });
+        }
+        if (!brows) return;
+        const width = bubble.offsetWidth;
+        const height = bubble.offsetHeight;
+        const { x, y, brow } = chooseHeadBubblePosition(brows, actor.facing === "left", width, height, viewport, faces);
+        bubble.style.left = `${x}px`;
+        bubble.style.top = `${y}px`;
+        const dx = brow.x - x - width / 2;
+        const dy = brow.y - y - height / 2;
+        const length = Math.hypot(dx, dy) || 1;
+        const rim = 1 / (Math.hypot(2 * dx / width, 2 * dy / height) || 1);
+        const tailX = width / 2 + dx * rim;
+        const tailY = height / 2 + dy * rim;
+        bubble.style.setProperty("--tail-x", `${tailX + dx / length}px`);
+        bubble.style.setProperty("--tail-y", `${tailY + dy / length}px`);
+        bubble.style.setProperty("--tail-to-x", `${tailX + 8 * dx / length}px`);
+        bubble.style.setProperty("--tail-to-y", `${tailY + 8 * dy / length}px`);
+        headBubbleFrame = requestAnimationFrame(trackHead);
+      };
+      cancelAnimationFrame(headBubbleFrame);
+      trackHead();
+      if (changed) {
+        headBubblePop?.cancel();
+        if (canAnimateHeadBubble()) {
+          headBubblePop = bubble.animate([{ transform: "scale(.89)", opacity: 0.58 }, { transform: "scale(1)", opacity: 1 }], {
+            duration: 170, easing: "ease-out"
+          });
+        }
+      }
+      syncHeadBubbleMotion();
+    }
+
+    function isAnonymousSpeaker(blk) {
+      return Boolean(blk.extensions?.["n2s.anonymous"] || onStage[blk.speaker]?.masked_by_show || onStage[blk.speaker]?.backstage ||
+        /[?？]/.test(blk.display_name_override || ""));
+    }
+
+    function updateSpeakerIdentity(blk) {
+      if ((blk.type === "dialogue" || blk.type === "thought") && onStage[blk.speaker]) {
+        onStage[blk.speaker].anonymous = isAnonymousSpeaker(blk);
+      }
+    }
+
+    function anonymousLabel(speaker, alias, realName) {
+      if (alias && alias !== realName) return alias;
+      const fallback = speaker?.default_anonymous_label;
+      return fallback && fallback !== realName ? fallback : "？？？";
+    }
+
+    function publicSpeakerName(blk) {
+      const speaker = charMap[blk.speaker];
+      const realName = speaker?.display_name || blk.speaker || "";
+      if (isAnonymousSpeaker(blk)) {
+        return anonymousLabel(speaker, blk.display_name_override, realName);
+      }
+      return blk.display_name_override || realName;
+    }
+
+    function voiced(block, sceneId) {
+      return voicedBlocks.has(block.id) || voicedBlocks.has(`${sceneId}:${block.id}`);
+    }
+
+    function plainNarration(blk, sceneId) {
+      if (blk?.type !== "narration" || blk.condition || blk.actor || blk.target || blk.expression || blk.event_summary ||
+          (blk.action && blk.action !== "none") || (blk.layout && blk.layout !== "default")) return false;
+      return !voiced(blk, sceneId)
+        && Object.keys(blk.extensions || {}).every(key => ["n2s.direction", "n2s.verbatim_gap"].includes(key))
+        && Object.keys(blk.extensions?.["n2s.direction"] || {}).every(key => ["join_previous", "performances"].includes(key));
+    }
+
+    function continuesNarration(previous, next, sceneId = currScene.id) {
+      return Boolean(previous?.id && next?.extensions?.["n2s.direction"]?.join_previous === previous.id
+        && plainNarration(previous, sceneId) && plainNarration(next, sceneId));
+    }
+
+    function sentenceLine(block, sceneId) {
+      return block?.type === "narration" && block.id && block.text && !block.condition &&
+        (!block.layout || block.layout === "default") &&
+        !voiced(block, sceneId) &&
+        Object.keys(block.extensions || {}).every(key => ["n2s.direction", "n2s.verbatim_gap"].includes(key)) &&
+        Object.keys(block.extensions?.["n2s.direction"] || {}).every(key => ["sentence_join", "performances"].includes(key));
+    }
+
+    function sentenceContinuation(previous, stream, start, sceneId) {
+      if (!sentenceLine(previous, sceneId)) return null;
+      let i = start;
+      while (i < stream.length) {
+        const b = stream[i];
+        if (b.condition || !b.id) return null;
+        if (!(b.type === "command" && ["show", "move", "hide", "act", "expression", "sfx"].includes(b.command)) &&
+            !(b.type === "effect" && b.action === "trigger")) break;
+        i++;
+      }
+      const next = stream[i];
+      const join = next?.extensions?.["n2s.direction"]?.sentence_join;
+      if (join?.previous !== previous.id || !sentenceLine(next, sceneId) ||
+          join.after_chars !== Array.from(previous.text).length || !Array.isArray(join.commands) ||
+          join.commands.length !== i - start || join.commands.some((id, j) => id !== stream[start + j].id)) return null;
+      return stream.slice(start, i);
+    }
+
+    function fitsNarration(page) {
+      if (reader?.mode === "text") return true;
+      const box = document.getElementById("dialogue-box");
+      const el = document.getElementById("dialogue-text");
+      const display = box.style.display, text = el.textContent, style = el.className, top = el.scrollTop;
+      box.style.display = "block";
+      el.className = "";
+      el.textContent = page.map(b => b.text).join("");
+      const fits = el.scrollHeight <= el.clientHeight;
+      el.textContent = text;
+      el.className = style;
+      el.scrollTop = top;
+      box.style.display = display;
+      return fits;
+    }
+
+    function performanceCues(page) {
+      const cues = [];
+      if (!page.some(b => b.extensions?.["n2s.direction"]?.performances?.length)) return cues;
+      let offset = 0;
+      for (const block of page) {
+        const line = block.text || "";
+        const shown = displayBlockText(block);
+        const items = block.extensions?.["n2s.direction"]?.performances;
+        if (Array.isArray(items)) for (const item of items) {
+          if (typeof item?.actor !== "string" || !Array.isArray(item.steps)) continue;
+          const phrase = item.after_text;
+          if (typeof phrase !== "string" || !phrase) continue;
+          let start = line.indexOf(phrase);
+          if (item.occurrence == null) {
+            if (start >= 0 && line.indexOf(phrase, start + 1) >= 0) start = -1;
+          } else if (!Number.isInteger(item.occurrence) || item.occurrence < 1) {
+            start = -1;
+          } else {
+            for (let n = 1; n < item.occurrence && start >= 0; n++) start = line.indexOf(phrase, start + 1);
+          }
+          if (start < 0) {
+            console.warn("句内演出需要重绑", block.id, phrase);
+            continue;
+          }
+          const lead = readingTrack === "faithful" ? block.extensions?.["n2s.verbatim_lead"] || "" : "";
+          const prefix = shown.startsWith(lead + line) ? lead + line.slice(0, start + phrase.length) : shown;
+          cues.push({end: offset + Array.from(prefix).length,
+                     actor: item.actor, steps: item.steps});
+        }
+        offset += Array.from(shown).length;
+      }
+      return cues.sort((a, b) => a.end - b.end);
+    }
+
+    function applyPerformanceStep(actor, step, focus, silent) {
+      const st = Object.hasOwn(onStage, actor) && onStage[actor];
+      if (!visibleActor(st)) return;
+      if (step.expression) st.expression = step.expression;
+      if (step.action) applyStageAction(st, step.action);
+      if (silent) return;
+      if (step.action) {
+        const el = document.querySelector('#char-layer [data-char-id="' + CSS.escape(actor) + '"]');
+        if (el?.classList.contains("act-" + step.action)) {
+          el.classList.remove("act-" + step.action);
+          void el.offsetWidth;
+        }
+      }
+      renderStage(focus, actor, step.action, actor, step.intensity);
+      if (step.expression && focus === actor) showHeadBubble(readingPerformance.page[0], actor);
+    }
+
+    function advanceChain(p, actor, now, silent) {
+      const chain = p.running.get(actor);
+      if (!chain) return;
+      while (chain.due <= now) {
+        if (chain.index === chain.steps.length) {
+          p.running.delete(actor);
+          return;
+        }
+        const step = chain.steps[chain.index++];
+        if (!step || typeof step !== "object") continue;
+        applyPerformanceStep(actor, step, p.focus, silent);
+        chain.due += Math.max(0, Number(step.hold_ms) || 0);
+      }
+    }
+
+    function showCharacters(p, shown) {
+      if (shown <= p.shown) return;
+      p.element.textContent = p.chars.slice(0, shown).join("");
+      p.shown = shown;
+    }
+
+    function revealPerformance(p, shown, now, silent) {
+      if (p.waitingSince != null) {
+        if (!silent) return;
+        clearStagePause();
+      }
+      while (p.cursor < p.cues.length && p.cues[p.cursor].end <= shown) {
+        const cue = p.cues[p.cursor];
+        showCharacters(p, cue.end);
+        if (cue.line || cue.command) {
+          for (const actor of p.running.keys()) {
+            advanceChain(p, actor, silent ? Infinity : now, silent);
+          }
+          if (p.running.size) {
+            p.holdSince ??= now;
+            return;
+          }
+          if (p.holdSince != null) {
+            p.start += now - p.holdSince;
+            p.holdSince = null;
+            if (!silent && p.cps) shown = cue.end;
+          }
+          p.cursor++;
+          if (cue.line) p.focus = presentReadingLine(cue.line);
+          else if (executeStageCommand(cue.command, silent, silent)) {
+            p.waitingSince = now;
+            document.getElementById("stage-viewport").classList.remove("reaction-shot");
+            return;
+          }
+          continue;
+        }
+        p.cursor++;
+        advanceChain(p, cue.actor, Infinity, true);
+        p.running.set(cue.actor, {steps: cue.steps, index: 0, due: now});
+        advanceChain(p, cue.actor, silent ? Infinity : now, silent);
+      }
+      showCharacters(p, shown);
+    }
+
+    function settlePerformance(p) {
+      for (const actor of p.running.keys()) advanceChain(p, actor, Infinity, true);
+      revealPerformance(p, p.chars.length, storyTime(), true);
+      renderStage(p.focus, null, null);
+      for (const anim of document.getElementById("char-layer").getAnimations({subtree:true})) {
+        if (Number.isFinite(anim.effect?.getComputedTiming().endTime)) anim.finish();
+      }
+    }
+
+    function cancelPerformance() {
+      if (readingPerformance?.waitingSince != null) clearStagePause();
+      if (readingPerformance) cancelAnimationFrame(readingPerformance.frame);
+      readingPerformance = null;
+    }
+
+    function startPerformance(page, focus, entry, cues = performanceCues(page), restore = false) {
+      if (!cues.length && (!reader || reader.mode !== "stage" || reduceEffects || reducedMotion.matches)) return;
+      const centered = page[0].layout === "center";
+      const p = {page, focus, entry, castAtStart: structuredClone(onStage), cues, cursor: 0, running: new Map(),
+        element: document.getElementById(centered ? "center-overlay" : "dialogue-text"),
+        chars: Array.from(page.map(line => displayBlockText(line)).join("")), shown: 0,
+        start: storyTime(), cps: Number(document.getElementById("performance-speed").value)};
+      readingPerformance = p;
+      p.element.textContent = "";
+      if (restore || skipTimer || reader?.mode === "text") {
+        settlePerformance(p);
+        return;
+      }
+      function frame(now) {
+        if (readingPerformance !== p) return;
+        if (reader?.paused) { p.resumeFrame = frame; return; }
+        now = storyTime(now);
+        const shown = p.cps ? Math.min(p.chars.length, Math.floor((now - p.start) * p.cps / 1000)) : p.chars.length;
+        revealPerformance(p, Math.max(shown, p.shown), now, false);
+        for (const actor of p.running.keys()) advanceChain(p, actor, now, false);
+        if (p.shown < p.chars.length || p.running.size) p.frame = requestAnimationFrame(frame);
+      }
+      frame(performance.now());
+    }
+
+    function presentReadingLine(blk) {
+      const spkId = blk.speaker || blk.actor;
+      updateSpeakerIdentity(blk);
+      if (spkId && onStage[spkId]) {
+        applyStageAction(onStage[spkId], blk.action);
+        if (blk.expression) onStage[spkId].expression = blk.expression;
+      }
+      const requested = blk.extensions?.["n2s.direction"]?.focus;
+      const listener = typeof requested === "string" && Object.hasOwn(onStage, requested) && onStage[requested];
+      const focus = visibleActor(listener) && !listener.anonymous ? requested :
+        visibleActor(onStage[spkId]) ? spkId : null;
+      const isScenicNarration = (blk.type === "narration" && !focus && blk.layout !== "center");
+      applySceneFilter(currScene, isScenicNarration);
+      renderStage(focus, spkId, blk.action);
+      showHeadBubble(blk, focus);
+      return focus;
+    }
+
+    function collectReadingPage(blk, stream, i, sceneId) {
+      const page = [blk], boundaries = [];
+      const cue = briefOf(blk);
+      if (cue) {
+        // Keep a source group together in every track, except for independent lines and direct seeks.
+        if (blk.id && cue.group === blk.id) {
+          let end = i;
+          while (end < stream.length && briefOf(stream[end])?.group === blk.id) page.push(stream[end++]);
+          if (page.every(line => !line.condition && !voiced(line, sceneId))) return {page, boundaries, next: end};
+        }
+        const extensions = {...blk.extensions};
+        delete extensions["n2s.brief"];
+        return {page: [{...blk, extensions}], boundaries, next: i};
+      }
+      let offset = 0;
+      while (i < stream.length) {
+        const prev = page.at(-1);
+        offset += Array.from(displayBlockText(prev)).length;
+        if (continuesNarration(prev, stream[i], sceneId)) {
+          page.push(stream[i++]);
+          continue;
+        }
+        const commands = sentenceContinuation(prev, stream, i, sceneId);
+        if (!commands || !fitsNarration([...page, stream[i + commands.length]])) break;
+        for (const command of commands) boundaries.push({end: offset, command});
+        i += commands.length;
+        boundaries.push({end: offset, line: stream[i]});
+        page.push(stream[i++]);
+      }
+      return {page, boundaries, next: i};
+    }
+
+    let pageEntry = null;
+    function showReadingPage(blk, fromInline = false, restore = false) {
+      const {page, boundaries, next} = collectReadingPage(blk, fromInline ? inlineQueue : currScene.blocks,
+        fromInline ? 0 : blockIdx, currScene.id);
+      if (fromInline) inlineQueue.splice(0, next);
+      else blockIdx = next;
+      const cues = performanceCues(page).concat(boundaries).sort((a, b) => a.end - b.end);
+      const entry = cues.length ? structuredClone(onStage) : null;
+      pageEntry = entry || structuredClone(onStage);
+      const focus = presentReadingLine(blk);
+      document.getElementById("think-mask").className = blk.type === "thought" ? "active os_mask" : "";
+      const centerEl = document.getElementById("center-overlay");
+      const dbox = document.getElementById("dialogue-box");
+
+      let displaySpeaker = "";
+      if (blk.type === "dialogue" || blk.type === "thought") {
+        const baseName = publicSpeakerName(blk);
+        displaySpeaker = blk.type === "thought" && baseName ? `（${baseName}）` : baseName;
+      }
+
+      currentReadingPage = page;
+      const alreadyLogged = page.every((line, i) => {
+        const entry = backlog[backlog.length - page.length + i];
+        return entry?.scene_id === currScene.id && entry.block_id === line.id;
+      });
+      if (!alreadyLogged) {
+        for (const line of page) backlog.push({
+          scene_id: currScene.id,
+          scene_title: currScene.title,
+          block_id: line.id,
+          speaker: displaySpeaker,
+          text: line.text,
+          stage_text: trackText(line, "stage_condensed"),
+          brief_text: trackText(line, "stage_brief", false),
+          stage_beat: ["setting", "gesture"].includes(briefOf(line)?.kind),
+          verbatim_text: verbatimBlockText(line),
+          source_refs: line.source_refs || []
+        });
+      }
+
+      if (blk.layout === "center") {
+        centerEl.style.display = "flex";
+        centerEl.textContent = displayBlockText(blk);
+        centerEl.scrollTop = 0;
+        dbox.style.display = "none";
+      } else {
+        centerEl.style.display = "none";
+        dbox.style.display = "block";
+        const spkEl = document.getElementById("speaker-label");
+        spkEl.textContent = displaySpeaker;
+        spkEl.scrollTop = 0;
+        spkEl.style.color = (!isAnonymousSpeaker(blk) && charMap[blk.speaker]?.name_color) || "#e6a85c";
+        const txtEl = document.getElementById("dialogue-text");
+        const txtClasses = [];
+        if (blk.type === "thought") txtClasses.push("thought");
+        if (blk.delivery === "whisper") txtClasses.push("whisper");
+        if (blk.delivery === "shout") txtClasses.push("shout");
+        txtEl.className = txtClasses.join(" ");
+        txtEl.textContent = page.map(line => displayBlockText(line)).join("");
+        txtEl.scrollTop = 0;
+      }
+
+      updateSilentPage();
+      startPerformance(page, focus, entry, cues, restore);
+      if (!reader && window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: "n2s:block_changed",
+          scene_id: currScene.id,
+          block_id: blk.id
+        }, "*");
+      }
+    }
+
+    function isTextBlock(blk) {
+      return blk && (blk.type === "dialogue" || blk.type === "thought" || blk.type === "narration");
+    }
+
+    function jumpToSceneBlock(sceneId, blockId) {
+      const sc = scenes[sceneId];
+      if (!sc) return;
+      clearStagePause();
+      cancelPerformance();
+      stopAutoAndSkip();
+      document.getElementById("scene-location-card").classList.remove("visible");
+      currScene = sc;
+      historyStack = [];
+      currentTimeOfDay = sc.time_of_day || "unknown";
+      selectSceneInToolbar(sceneId);
+      document.getElementById("scene-indicator").textContent = `[${sc.timeline}] ${sc.title}`;
+      applySceneFilter(sc);
+      onStage = {};
+      persistentEffects = {};
+      stageFx.reset();
+      eventCgActive = false;
+      activeItemPopup = null;
+      renderItemPopupAndCgState();
+      currentBgm = null;
+      currentAmbient = null;
+
+      const textBlocks = sc.blocks.filter(isTextBlock);
+      const targetId = blockId || (textBlocks[0] && textBlocks[0].id) || null;
+      if (!targetId) {
+        blockIdx = 0;
+        stepForward();
+        return;
+      }
+
+      activeChoiceBlock = null;
+      inlineQueue = [];
+      pendingSceneTo = null;
+      preChoiceStageSnapshot = null;
+      hideChoiceOverlay();
+      blockIdx = 0;
+      while (inlineQueue.length || blockIdx < sc.blocks.length) {
+        const fromInline = inlineQueue.length > 0;
+        const blk = fromInline ? inlineQueue.shift() : sc.blocks[blockIdx++];
+        currBlockId = blk.id;
+        if (blk.id !== targetId && blk.condition && !evaluateCondition(blk.condition)) continue;
+        currentTimeOfDay = lightingCue(blk) || currentTimeOfDay;
+        if (blk.type === "set") {
+          applySetBlock(blk);
+          if (blk.id === targetId) break;
+          continue;
+        }
+        if (blk.type === "choice") {
+          if (blk.id === targetId) {
+            preChoiceStageSnapshot = JSON.parse(JSON.stringify(onStage));
+            activeChoiceBlock = blk;
+            renderStage(null, null, null);
+            renderChoiceOverlay(blk);
+            syncBgm();
+            pushHistorySnapshot();
+            break;
+          }
+          const branch = blk.options.find(opt => opt.blocks?.some(child => child.id === targetId));
+          if (branch) {
+            preChoiceStageSnapshot = JSON.parse(JSON.stringify(onStage));
+            inlineQueue = branch.blocks.slice();
+            pendingSceneTo = branch.to || null;
+          }
+          continue;
+        }
+        if (blk.type === "command") {
+          const cmd = blk.command;
+          if (cmd === "background" || cmd === "item_popup") {
+            applyPicture(blk);
+          } else if (cmd === "music") {
+            currentBgm = nextBgm(blk);
+          } else if (cmd === "ambient") {
+            currentAmbient = blk.action === "stop" ? null : ambientTrack(blk.asset);
+          } else if (cmd === "show" && blk.character) {
+            showStageCharacter(blk);
+            onStage[blk.character].transition_type = null;
+            onStage[blk.character].from_position = null;
+          } else if (cmd === "move" && onStage[blk.character]) {
+            moveStageCharacter(onStage[blk.character], blk);
+          } else if (cmd === "expression" && onStage[blk.character]) {
+            onStage[blk.character].expression = blk.expression;
+          } else if (cmd === "act" && onStage[blk.character]) {
+            applyStageAction(onStage[blk.character], blk.action);
+          } else if (cmd === "hide") {
+            delete onStage[blk.character];
+          }
+          continue;
+        }
+        if (blk.type === "effect") {
+          if (blk.action === "start" || blk.action === "stop" || blk.id === targetId) executeEffect(blk);
+          continue;
+        }
+        if (blk.id === targetId) {
+          syncBgm();
+          renderItemPopupAndCgState();
+          showReadingPage(blk, fromInline);
+          pushHistorySnapshot();
+          break;
+        }
+        // 仅重放目标之前的舞台状态；目标句随阅读页执行一次。
+        activeItemPopup = null;
+        updateSpeakerIdentity(blk);
+        const spkId = blk.speaker || blk.actor;
+        if (spkId && onStage[spkId]) {
+          applyStageAction(onStage[spkId], blk.action);
+          if (blk.expression) onStage[spkId].expression = blk.expression;
+        }
+        for (const cue of performanceCues([blk])) {
+          for (const step of cue.steps) if (step) applyPerformanceStep(cue.actor, step, null, true);
+        }
+      }
+    }
+
+    function stepBackward() {
+      if (reader?.blocked) return;
+      if (!currScene) return;
+      const between = stagePauseTimer && !silentPage && !readingPerformance;
+      if (historyStack.length > 1 || (between && historyStack.length)) {
+        let i = historyStack.length - (between ? 1 : 2);
+        while (i >= 0 && historyStack[i].page?.every(b => b.type === "narration" && !displayBlockText(b))) i--;
+        if (i >= 0) {
+          historyStack.length = i + 1;
+          restoreHistorySnapshot(historyStack[i]);
+        }
+        return;
+      }
+      if (reader) return;
+      const choice = currScene.blocks[blockIdx - 1];
+      const branch = choice?.options?.find(opt => opt.blocks?.some(b => b.id === currBlockId));
+      const stream = branch?.blocks || currScene.blocks;
+      const textBlocks = stream.filter(isTextBlock);
+      const currTextPos = textBlocks.findIndex(b => b.id === currBlockId);
+      if (currTextPos > 0) {
+        jumpToReadingPage(currScene, textBlocks[currTextPos - 1], stream);
+        return;
+      }
+      if (branch) {
+        jumpToSceneBlock(currScene.id, choice.id);
+        return;
+      }
+      // 已在当前场景第一句：查找是否有前驱场景，若有则跳至前驱场景的最后一句文本块
+      const sceneIds = Object.keys(scenes).sort();
+      const currScPos = sceneIds.indexOf(currScene.id);
+      if (currScPos > 0) {
+        const prevSc = scenes[sceneIds[currScPos - 1]];
+        const prevTexts = prevSc ? prevSc.blocks.filter(isTextBlock) : [];
+        if (prevTexts.length > 0) {
+          jumpToReadingPage(prevSc, prevTexts[prevTexts.length - 1]);
+        } else if (prevSc) {
+          loadScene(prevSc.id);
+        }
+      }
+    }
+
+    function jumpToReadingPage(scene, block, stream = scene.blocks) {
+      // On a narrow screen, grouping backwards can pick a different page than forward playback.
+      const target = stream.indexOf(block);
+      for (let i = 0; i <= target;) {
+        if (!isTextBlock(stream[i])) { i++; continue; }
+        const {next} = collectReadingPage(stream[i], stream, i + 1, scene.id);
+        if (next > target) {
+          jumpToSceneBlock(scene.id, stream[i].id);
+          return;
+        }
+        i = next;
+      }
+    }
+
+    function renderBacklogModal() {
+      const list = document.getElementById("backlog-list");
+      list.replaceChildren();
+      for (const item of backlog.slice().reverse()) {
+        const row = document.createElement("div");
+        row.className = "backlog-item";
+        const speaker = document.createElement("div");
+        speaker.className = "backlog-speaker";
+        speaker.textContent = item.speaker;
+        const content = document.createElement("div");
+        const shownText = historyText(item) || "〔舞台演出〕";
+        const text = document.createElement("div");
+        text.className = "backlog-text";
+        text.textContent = shownText;
+        content.appendChild(text);
+        if (item.verbatim_text && item.verbatim_text !== shownText) {
+          const orig = document.createElement("div");
+          orig.className = "backlog-verbatim";
+          orig.textContent = `原著：${item.verbatim_text}`;
+          content.appendChild(orig);
+        }
+        const meta = document.createElement("div");
+        meta.className = "backlog-meta";
+        const scene = document.createElement("span");
+        scene.textContent = item.scene_title;
+        const btn = document.createElement("button");
+        btn.textContent = "跳转至此句";
+        btn.onclick = () => {
+          document.getElementById("backlog-modal").classList.remove("open");
+          jumpToSceneBlock(item.scene_id, item.block_id);
+        };
+        meta.append(scene);
+        if (!reader) meta.append(btn);
+        content.appendChild(meta);
+        row.append(speaker, content);
+        list.appendChild(row);
+      }
+    }
+
+    function saveKey(slot) {
+      const pid = (pkg && pkg.manifest && pkg.manifest.package_id) || "default";
+      return `n2s_save_${pid}_slot_${slot}`;
+    }
+
+    function createSaveData() {
+      const index = currScene?.blocks.findIndex(block => block.id === currBlockId) ?? -1;
+      const choice = currScene?.blocks[blockIdx - 1];
+      const between = stagePauseTimer && !silentPage && !readingPerformance && currBlockId;
+      const cast = between ? onStage : (pageEntry || onStage);
+      return {
+        save_version: 1,
+        package_id: pkg.manifest.package_id,
+        scene_id: currScene ? currScene.id : pkg.manifest.entry_scene,
+        block_id: currBlockId || "",
+        ...(between ? {after_command:true} : {}),
+        block_index_hint: index >= 0 ? index : Math.max(0, blockIdx - 1),
+        ...(index < 0 && choice?.type === "choice" && preChoiceStageSnapshot ? {
+          inline_resume: {choice_id: choice.id, stage_before: preChoiceStageSnapshot}
+        } : {}),
+        stage_snapshot: {
+          background: currentBg,
+          bgm: currentBgm,
+          ambient: currentAmbient,
+          timeline: currScene ? currScene.timeline : "present",
+          event_cg: eventCgActive,
+          item: activeItemPopup,
+          on_stage: Object.entries(cast).filter(([cid]) => !between || !departingActors?.has(cid))
+            .map(([cid, st]) => ({ character_id: cid, ...st })),
+          persistent_effects: Object.entries(persistentEffects).map(([k, v]) => ({ effect: k, params: v }))
+        },
+        variables: JSON.parse(JSON.stringify(variables || {})),
+        timestamp: new Date().toLocaleString("zh-CN")
+      };
+    }
+
+    async function loadSaveData(saveData) {
+      if (!saveData) return;
+      let targetScene = saveData.scene_id;
+      let targetIdx = saveData.block_index_hint || 0;
+      if (reader) {
+        if (saveData.package_id !== pkg.manifest.package_id || !Object.hasOwn(scenes, targetScene)) return false;
+        if (!scenes[targetScene].blocks) return reader.load(targetScene, () => loadSaveData(saveData));
+        targetIdx = scenes[targetScene].blocks.findIndex(b => b.id === saveData.block_id);
+      } else try {
+        const resp = await fetch("/api/resolve-save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(saveData)
+        });
+        if (resp.ok) {
+          const resolved = await resp.json();
+          targetScene = resolved.scene_id;
+          targetIdx = resolved.block_index;
+        }
+      } catch (_e) {}
+
+      const after = block => saveData.after_command === true && saveData.block_id &&
+        block?.id === saveData.block_id && ["command", "effect"].includes(block.type);
+      let inlineResume = null;
+      if (saveData.inline_resume && targetScene === saveData.scene_id) {
+        const blocks = scenes[targetScene]?.blocks || [];
+        const parent = blocks.findIndex(b => b.type === "choice" && b.id === saveData.inline_resume.choice_id);
+        for (const opt of blocks[parent]?.options || []) {
+          const start = (opt.blocks || []).findIndex(b => b.id === saveData.block_id);
+          if (start < 0) continue;
+          targetIdx = parent + 1;
+          inlineResume = {blocks: opt.blocks.slice(start + Number(after(opt.blocks[start]))), to: opt.to,
+            stageBefore: saveData.inline_resume.stage_before};
+          break;
+        }
+      }
+      const snap = saveData.stage_snapshot || {};
+      const resumeAfter = !inlineResume && after(scenes[targetScene]?.blocks[targetIdx]);
+      if (reader) {
+        if (targetIdx < 0 || (saveData.inline_resume && !inlineResume) ||
+            saveData.save_version !== 1 || !saveData.variables || typeof saveData.variables !== "object" ||
+            !Array.isArray(snap.on_stage) || !Array.isArray(snap.persistent_effects) ||
+            snap.on_stage.some(st => typeof st?.character_id !== "string") ||
+            snap.persistent_effects.some(e => typeof e?.effect !== "string") ||
+            (!inlineResume && !resumeAfter && !["narration","dialogue","thought","choice"].includes(scenes[targetScene].blocks[targetIdx]?.type))) return false;
+        backlog = [];
+      }
+      stopAutoAndSkip();
+      currentAmbient = ambientTrack(snap.ambient);
+      if (!Object.hasOwn(snap, "ambient")) {
+        const previous = (scenes[targetScene]?.blocks || []).slice(0, targetIdx + Number(resumeAfter))
+          .reverse().find(b => b.command === "ambient" && !b.condition);
+        if (previous?.action !== "stop") currentAmbient = ambientTrack(previous?.asset);
+      }
+      restorePictures(snap.background || null, snap.event_cg, snap.item, scenes[targetScene]?.blocks || [], targetIdx);
+      currentBgm = snap.bgm || null;
+      syncBgm();
+      onStage = {};
+      for (const { character_id, ...st } of (snap.on_stage || [])) {
+        onStage[character_id] = {
+          ...st,
+          position: st.position || "center",
+          facing: st.facing || "right",
+          expression: st.expression || "neutral"
+        };
+      }
+      persistentEffects = {};
+      for (const eff of (snap.persistent_effects || [])) {
+        persistentEffects[eff.effect] = eff.params || {};
+      }
+      variables = (saveData.variables && typeof saveData.variables === "object")
+        ? JSON.parse(JSON.stringify(saveData.variables))
+        : {};
+      historyStack = [];
+      loadScene(targetScene, resumeAfter ? targetIdx + 1 : targetIdx, true, inlineResume);
+      return true;
+    }
+
+    function readSlot(slot) {
+      try {
+        return JSON.parse(localStorage.getItem(saveKey(slot)));
+      } catch (error) {
+        if (error instanceof SyntaxError && slot === "auto") return {invalid: true};
+        reader?.storageWarning();
+        return null;
+      }
+    }
+
+    function writeSlot(slot, data) {
+      try {
+        localStorage.setItem(saveKey(slot), JSON.stringify(data));
+        return true;
+      } catch {
+        reader?.storageWarning();
+        return false;
+      }
+    }
+
+    function renderSaveModal() {
+      const container = document.getElementById("save-slots");
+      container.innerHTML = "";
+      for (let slot = 1; slot <= 6; slot++) {
+        const data = readSlot(slot);
+        const row = document.createElement("div");
+        row.className = "save-slot";
+        const info = data
+          ? `槽位 ${slot}：${data.scene_id} (${data.block_id}) - ${data.timestamp}`
+          : `槽位 ${slot}：【空】`;
+        const description = document.createElement("div");
+        description.textContent = reader
+          ? `${slot}　${data ? (scenes[data.scene_id]?.title || "已存档") + " · " + data.timestamp : "空存档"}`
+          : info;
+        row.append(description);
+        const actions = document.createElement("div");
+        actions.className = "save-slot-actions";
+        const btnSave = document.createElement("button");
+        btnSave.textContent = "保存";
+        btnSave.onclick = () => {
+          if (reader && data && !confirm("覆盖这个存档？")) return;
+          const saved = reader ? reader.lastSave : createSaveData();
+          if (reader && !saved) reader.notify("到达第一句后即可存档");
+          if (saved && writeSlot(slot, saved)) reader?.notify("进度已保存");
+          renderSaveModal();
+        };
+        actions.appendChild(btnSave);
+        if (data) {
+          const btnLoad = document.createElement("button");
+          btnLoad.textContent = "读取";
+          btnLoad.onclick = async () => {
+            if (reader) reader.showPanel("save", false);
+            else document.getElementById("save-modal").classList.remove("open");
+            if (await loadSaveData(data) === false) reader?.notify("此存档与当前版本不兼容");
+          };
+          actions.appendChild(btnLoad);
+        }
+        row.appendChild(actions);
+        container.appendChild(row);
+      }
+    }
+
+    function stopAutoAndSkip() {
+      clearStagePause();
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        playbackButton("auto", false);
+      }
+      if (skipTimer) {
+        clearInterval(skipTimer);
+        skipTimer = null;
+        playbackButton("skip", false);
+        syncHeadBubbleMotion();
+      }
+    }
+
+    const staticPlayer = false;
+    const assetRoot = staticPlayer ? "./" : "/";
+    let reader = null;
+    /* stage-fx */
+    const stageFx = createStageFx(/* effects */ null);
+    function playbackButton(key, active) {
+      const button = document.getElementById("btn-" + key);
+      const name = key === "auto" ? "自动" : "快进";
+      button.textContent = reader ? name : name + (active ? ": 开" : ": 关");
+      button.setAttribute("aria-pressed", String(active));
+    }
+    document.addEventListener("pointerup", () => {
+      if ((bgmAudio.paused && currentBgm) || (ambience.paused && currentAmbient)) syncBgm();
+    });
+    document.getElementById("stage-viewport").onclick = stepForward;
+    document.getElementById("btn-next").onclick = stepForward;
+    document.getElementById("btn-prev").onclick = stepBackward;
+    document.getElementById("btn-auto").onclick = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        playbackButton("auto", false);
+      } else {
+        if (reader && (reader.blocked || reader.ended || activeChoiceBlock)) return;
+        if (skipTimer) document.getElementById("btn-skip").click();
+        const delay = Number(document.getElementById("auto-speed").value || 1200);
+        autoTimer = setInterval(() => {
+          const p = readingPerformance;
+          if (!stagePauseTimer && (!p || (p.shown === p.chars.length && !p.running.size))) stepForward();
+        }, delay);
+        playbackButton("auto", true);
+      }
+    };
+    document.getElementById("btn-skip").onclick = () => {
+      if (skipTimer) {
+        clearInterval(skipTimer);
+        skipTimer = null;
+        playbackButton("skip", false);
+      } else {
+        if (reader && (reader.blocked || reader.ended || activeChoiceBlock)) return;
+        if (autoTimer) document.getElementById("btn-auto").click();
+        skipTimer = setInterval(stepForward, 120);
+        playbackButton("skip", true);
+      }
+      syncHeadBubbleMotion();
+    };
+    function syncMotionPreference() {
+      reduceEffects = document.getElementById("chk-reduce-effects").checked || Boolean(reader && reader.mode !== "stage");
+      document.documentElement.toggleAttribute("data-gentle", reduceEffects || reducedMotion.matches);
+      stageFx.reset();
+      syncHeadBubbleMotion();
+    }
+    document.getElementById("chk-reduce-effects").onchange = syncMotionPreference;
+    try { headBubbleMotion.checked = localStorage.getItem("n2s:head-bubble-motion") !== "off"; } catch {}
+    headBubbleMotion.onchange = () => {
+      try { localStorage.setItem("n2s:head-bubble-motion", headBubbleMotion.checked ? "on" : "off"); } catch {}
+      syncHeadBubbleMotion();
+    };
+    reducedMotion.addEventListener("change", syncMotionPreference);
+    syncMotionPreference();
+    syncTrackButtonLabel();
+    document.getElementById("btn-track").onclick = () => toggleReadingTrack();
+    document.getElementById("btn-compare").onclick = () => toggleReadingTrack(true);
+    document.getElementById("btn-backlog").onclick = () => {
+      renderBacklogModal();
+      document.getElementById("backlog-modal").classList.add("open");
+    };
+    document.getElementById("btn-close-backlog").onclick = () => {
+      document.getElementById("backlog-modal").classList.remove("open");
+    };
+    document.getElementById("btn-save").onclick = () => {
+      renderSaveModal();
+      document.getElementById("save-modal").classList.add("open");
+    };
+    document.getElementById("btn-close-save").onclick = () => {
+      document.getElementById("save-modal").classList.remove("open");
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || reader?.blocked) return;
+      if (["Space", "Enter"].includes(e.code) && document.activeElement?.matches("button")) return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement && document.activeElement.tagName)) return;
+      if (activeChoiceBlock && ["Enter", "Space"].includes(e.code)
+          && document.activeElement?.matches("#choice-options button")) return;
+      if (activeChoiceBlock && !document.getElementById("choice-overlay").classList.contains("map-open")
+          && /^Digit[1-9]$/.test(e.code)) {
+        const idx = Number(e.code.replace("Digit", "")) - 1;
+        if (idx >= 0 && idx < (activeChoiceBlock.options || []).length) {
+          e.preventDefault();
+          selectChoiceOption(idx);
+          return;
+        }
+      }
+      if (e.code === "Space" || e.code === "ArrowRight" || e.code === "ArrowDown" || e.code === "Enter") {
+        e.preventDefault();
+        const now = performance.now();
+        if (e.repeat && now - lastStepTime < 65) return;
+        stepForward();
+        lastStepTime = now;
+      } else if (e.code === "ArrowLeft" || e.code === "ArrowUp" || e.code === "Backspace" || e.code === "KeyP") {
+        e.preventDefault();
+        const now = performance.now();
+        if (e.repeat && now - lastStepTime < 65) return;
+        stepBackward();
+        lastStepTime = now;
+      } else if (e.code === "KeyB") {
+        renderBacklogModal();
+        document.getElementById("backlog-modal").classList.toggle("open");
+      } else if (e.code === "KeyV" && !e.repeat && !e.isComposing) {
+        e.preventDefault();
+        toggleReadingTrack(e.shiftKey);
+      } else if (e.code === "KeyS") {
+        renderSaveModal();
+        document.getElementById("save-modal").classList.toggle("open");
+      }
+    });
+    // M4 审核工作台内嵌通信接口
+    /* reader-script */
+    if (!reader) window.addEventListener("message", async (e) => {
+      if (e.source !== window.parent || e.origin !== location.origin) return;
+      const msg = e.data || {};
+      if (msg.type === "n2s:jump" && msg.scene_id) {
+        jumpToSceneBlock(msg.scene_id, msg.block_id || null);
+      } else if (msg.type === "n2s:reload") {
+        await init(true);
+        if (msg.scene_id) jumpToSceneBlock(msg.scene_id, msg.block_id || null);
+      }
+    });
+    if (reader) init().catch(error => reader.failed(error, () => location.reload()));
+    else {
+      init();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "work_id": "zhufu",
+  "source_name": "source.txt",
+  "encoding": "utf-8",
+  "normalizer_version": "1",
+  "segmenter_version": "1",
+  "normalized_sha256": "b900cc76dcff2f1f9e30f0b0424e619d87850410a91f88543395c239db4e68c8",
+  "char_count": 9389,
+  "quotes": 84,
+  "candidates": [
+    "char_hanxuanzhihou",
+    "char_jida",
+    "char_shenmejihua",
+    "char_sishu",
+    "char_sishen",
+    "char_weilaopozi",
+    "char_sibi",
+    "char_xianglinsao",
+    "char_liuma"
+  ],
+  "title": "祝福",
+  "provenance": "《彷徨》，1924 年；维基文库校对本，繁转简",
+  "license": "Public domain (author died 1936)",
+  "note": "规则预标注后逐句人工确认；引号只标示词语时记为 narration。",
+  "annotator": "claude (hand-reviewed)",
+  "guideline_version": "1",
+  "source_url": "https://zh.wikisource.org/wiki/祝福",
+  "edition": "维基文库校对页，繁转简",
+  "conversion": "zhconv zh-hans（繁转简，未改标点）",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "changes": [
+        "char_aishen 增加别名“四嫂”（原文第 52 段用的是四嫂，同一人）",
+        "p_000052.s02 改为 thought：“她往往自言自语的说”属于独白",
+        "char_aishen 增加别名“四婢”：1948 年版第 59 段作“四婢还问”，应为四婶"
+      ],
+      "reason": "S4 首次全量评测暴露的金标问题；判定依据见 GUIDELINES 第 2、3 节"
+    }
+  ]
+}

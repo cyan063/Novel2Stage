@@ -1,0 +1,430 @@
+{
+  "library": {
+    "id": "n2s_bg_storybook",
+    "name": "彩绘居家与四季",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_cook": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-kitchen-interior-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_bath": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-bathroom-interior-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_japan": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-japanese-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_snow": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-snow-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_fantasy": {
+      "author": "The Outlander",
+      "source_url": "https://the-outlander.itch.io/free-fantasy-backgrounds",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "cook": {
+      "license_ref": "lic_bg_cook",
+      "source_file": "https://the-outlander.itch.io/free-kitchen-interior-backgrounds/file/7039756",
+      "source_sha256": "829b74c827ed2d7546523fa3124b1866e8ee217a891e87add06a3e9c15f06a11"
+    },
+    "bath": {
+      "license_ref": "lic_bg_bath",
+      "source_file": "https://the-outlander.itch.io/free-bathroom-interior-backgrounds/file/7055942",
+      "source_sha256": "c8398e46d43440dbab571f5f987490e7b18fb01a640c99baf757682f8731f5fe"
+    },
+    "japan": {
+      "license_ref": "lic_bg_japan",
+      "source_file": "https://the-outlander.itch.io/free-japanese-backgrounds/file/7034275",
+      "source_sha256": "62e97cfac92e7be53339b939cade1fb52d6b0931c14819bc22bf65308b84bac2"
+    },
+    "snow": {
+      "license_ref": "lic_bg_snow",
+      "source_file": "https://the-outlander.itch.io/free-snow-backgrounds/file/7039725",
+      "source_sha256": "5e8f19ad2ace5e1bf7222dff4ed5c4ea6153b2793e42cad723af67d5ce539eee"
+    },
+    "fantasy": {
+      "license_ref": "lic_bg_fantasy",
+      "source_file": "https://the-outlander.itch.io/free-fantasy-backgrounds/file/7030546",
+      "source_sha256": "aeeafb212f2b3149dceaa3613e6d0a8aaeedffd8e355225925d60046c1e220bd"
+    }
+  },
+  "output_width": 1536,
+  "assets": [
+    {
+      "file": "bg/pastel_kitchen_01.webp",
+      "kind": "background",
+      "location": "pastel_kitchen",
+      "tags": [
+        "彩绘厨房 01",
+        "彩绘厨房",
+        "厨房",
+        "家中厨房",
+        "灶间"
+      ],
+      "license_ref": "lic_bg_cook",
+      "archive": "cook",
+      "member": "kitchen interior background 1.png",
+      "source_sha256": "a7b7df6659ea468910212caba272096f39661b039a324cc85677b9ed41452885"
+    },
+    {
+      "file": "bg/pastel_kitchen_02.webp",
+      "kind": "background",
+      "location": "pastel_kitchen",
+      "tags": [
+        "彩绘厨房 02",
+        "彩绘厨房",
+        "厨房",
+        "家中厨房",
+        "灶间"
+      ],
+      "license_ref": "lic_bg_cook",
+      "archive": "cook",
+      "member": "kitchen interior background 2.png",
+      "source_sha256": "7d17b7171808a434d6519675891e0a4cb855db52d1d168a849b469bd271a8f88"
+    },
+    {
+      "file": "bg/pastel_kitchen_03.webp",
+      "kind": "background",
+      "location": "pastel_kitchen",
+      "tags": [
+        "彩绘厨房 03",
+        "彩绘厨房",
+        "厨房",
+        "家中厨房",
+        "灶间"
+      ],
+      "license_ref": "lic_bg_cook",
+      "archive": "cook",
+      "member": "kitchen interior background 3.png",
+      "source_sha256": "ae30c5c6a3f1979a9abb851683c8a4135f36a4fe64c97618ccfcaab02d4ae890"
+    },
+    {
+      "file": "bg/pastel_kitchen_04.webp",
+      "kind": "background",
+      "location": "pastel_kitchen",
+      "tags": [
+        "彩绘厨房 04",
+        "彩绘厨房",
+        "厨房",
+        "家中厨房",
+        "灶间"
+      ],
+      "license_ref": "lic_bg_cook",
+      "archive": "cook",
+      "member": "kitchen interior background 4.png",
+      "source_sha256": "8fc5176e7f33c6d045dfb11c3fff65b9a3ba0ed722a1b792f6cf67a8399ab2e7"
+    },
+    {
+      "file": "bg/pastel_bath_01.webp",
+      "kind": "background",
+      "location": "pastel_bath",
+      "tags": [
+        "家庭浴室 01",
+        "家庭浴室",
+        "浴室",
+        "洗手间",
+        "卫生间",
+        "盥洗室"
+      ],
+      "license_ref": "lic_bg_bath",
+      "archive": "bath",
+      "member": "bathroom interior 1.png",
+      "source_sha256": "d16abaa3c9fb912162f3d62d6ad5f9ffffb71275ee68e1de83b5859c9d3e6446"
+    },
+    {
+      "file": "bg/pastel_bath_02.webp",
+      "kind": "background",
+      "location": "pastel_bath",
+      "tags": [
+        "家庭浴室 02",
+        "家庭浴室",
+        "浴室",
+        "洗手间",
+        "卫生间",
+        "盥洗室"
+      ],
+      "license_ref": "lic_bg_bath",
+      "archive": "bath",
+      "member": "bathroom interior 2.png",
+      "source_sha256": "5a86a36db598a389df066a9fdf1cfc19d83430be0c1a0294e4945cc6fc2a05d2"
+    },
+    {
+      "file": "bg/pastel_bath_03.webp",
+      "kind": "background",
+      "location": "pastel_bath",
+      "tags": [
+        "家庭浴室 03",
+        "家庭浴室",
+        "浴室",
+        "洗手间",
+        "卫生间",
+        "盥洗室"
+      ],
+      "license_ref": "lic_bg_bath",
+      "archive": "bath",
+      "member": "bathroom interior 3.png",
+      "source_sha256": "7a9d5d3158d7dbbdf310253c227dd96c9b25d5bcf455aed812453d9d028a1ed7"
+    },
+    {
+      "file": "bg/pastel_bath_04.webp",
+      "kind": "background",
+      "location": "pastel_bath",
+      "tags": [
+        "家庭浴室 04",
+        "家庭浴室",
+        "浴室",
+        "洗手间",
+        "卫生间",
+        "盥洗室"
+      ],
+      "license_ref": "lic_bg_bath",
+      "archive": "bath",
+      "member": "bathroom interior 4.png",
+      "source_sha256": "078b48d4be883315dd3fc81eb77cc120eb15a6a820eaacc232cfadbc6087a301"
+    },
+    {
+      "file": "bg/autumn_temple.webp",
+      "kind": "background",
+      "location": "autumn_temple",
+      "tags": [
+        "红枫寺院",
+        "枫林寺庙"
+      ],
+      "license_ref": "lic_bg_japan",
+      "archive": "japan",
+      "member": "Japanese Background 1.png",
+      "source_sha256": "d144e57aa69a9f5fb2761ef9a3d4dd9860ce4eb5c532033aa9bbd3f44a762f87"
+    },
+    {
+      "file": "bg/fuji_lake.webp",
+      "kind": "background",
+      "location": "fuji_lake",
+      "tags": [
+        "富士山湖畔",
+        "富士山"
+      ],
+      "license_ref": "lic_bg_japan",
+      "archive": "japan",
+      "member": "Japanese Background 2.png",
+      "source_sha256": "14ce9a3ed7a1fab52a8a2a96909e8ab91a33e936cabec9191d50a6b686cf69d9"
+    },
+    {
+      "file": "bg/lake_pagoda.webp",
+      "kind": "background",
+      "location": "lake_pagoda",
+      "tags": [
+        "湖边佛塔",
+        "湖畔寺院"
+      ],
+      "license_ref": "lic_bg_japan",
+      "archive": "japan",
+      "member": "Japanese Background 3.png",
+      "source_sha256": "c68b51e73f8dbd9a8c84d9fac60e2a0dae18b3f133d94d3a0c0ab9b37ec72e69"
+    },
+    {
+      "file": "bg/sakura_pagoda.webp",
+      "kind": "background",
+      "location": "sakura_pagoda",
+      "tags": [
+        "樱花古塔",
+        "樱花林"
+      ],
+      "license_ref": "lic_bg_japan",
+      "archive": "japan",
+      "member": "Japanese Background 4.png",
+      "source_sha256": "d43797d492bb84e3bfa37673f508ca9320cee198665d231ebef3e70a974173f4"
+    },
+    {
+      "file": "bg/pine_snowfield_01.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 01",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (1).png",
+      "source_sha256": "98430b94e4590b058da18769c4ab0fcf11c543bd7a3f8e2cfed03949e987544e"
+    },
+    {
+      "file": "bg/pine_snowfield_02.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 02",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (2).png",
+      "source_sha256": "5e586b68005e59bf321e36f0256b1b8dcd1107af03a4e82f3d698a8c9f6825dd"
+    },
+    {
+      "file": "bg/pine_snowfield_03.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 03",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (3).png",
+      "source_sha256": "e00811817c7133ff386d44790ff99e9daeeee077e9e2cdf13e4f5101c151ab93"
+    },
+    {
+      "file": "bg/pine_snowfield_04.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 04",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (4).png",
+      "source_sha256": "0aec1495646420821a261d2140ecfc0b83d874d982e2389b312e9fab320c5762"
+    },
+    {
+      "file": "bg/pine_snowfield_05.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 05",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (5).png",
+      "source_sha256": "fef24324b03e5dcd8817995830a72242434c56a81c043942baea1f71fd849bf5"
+    },
+    {
+      "file": "bg/pine_snowfield_06.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 06",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (6).png",
+      "source_sha256": "6b35ee835eae31c47064216dbf2d4c1a3929427ca353903bd5d68c12dc798be7"
+    },
+    {
+      "file": "bg/pine_snowfield_07.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 07",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (7).png",
+      "source_sha256": "c1ceb8fcbbfe7f8b869ca38dafd1ddee94343ad3113b13dbec25123b997af77f"
+    },
+    {
+      "file": "bg/pine_snowfield_08.webp",
+      "kind": "background",
+      "location": "pine_snowfield",
+      "tags": [
+        "松林雪野 08",
+        "松林雪野",
+        "积雪山路",
+        "林间雪地",
+        "冬日雪原"
+      ],
+      "license_ref": "lic_bg_snow",
+      "archive": "snow",
+      "member": "Snow Background (8).png",
+      "source_sha256": "bea2998a62ed028c0025395152e6f7f90368ff64c10af2415ed0c7c391a142a8"
+    },
+    {
+      "file": "bg/winding_bridge.webp",
+      "kind": "background",
+      "location": "winding_bridge",
+      "tags": [
+        "彩丘弯桥",
+        "梦境山丘"
+      ],
+      "license_ref": "lic_bg_fantasy",
+      "archive": "fantasy",
+      "member": "Fantasy backgroun 1.png",
+      "source_sha256": "d75ae21ef05481a23cebb36760af44733ab896581993fbd4c397a3ce3bc3462b"
+    },
+    {
+      "file": "bg/autumn_bridge.webp",
+      "kind": "background",
+      "location": "autumn_bridge",
+      "tags": [
+        "秋日石桥",
+        "乡间石桥"
+      ],
+      "license_ref": "lic_bg_fantasy",
+      "archive": "fantasy",
+      "member": "Fantasy backgroun 2.png",
+      "source_sha256": "f62e4e00516249eda7b80fcf58d052c4a5839cebd17b661d1b3ab29b8f138b19"
+    },
+    {
+      "file": "bg/hill_bridge.webp",
+      "kind": "background",
+      "location": "hill_bridge",
+      "tags": [
+        "暮色拱桥",
+        "山间拱桥"
+      ],
+      "license_ref": "lic_bg_fantasy",
+      "archive": "fantasy",
+      "member": "Fantasy backgroun 3.png",
+      "source_sha256": "36a2a6c62bbd2cc5f82be91e27870693665c98c00ad6ef5a3a901f1b44f94f47",
+      "time_of_day": "dusk"
+    }
+  ]
+}

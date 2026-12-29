@@ -1,0 +1,79 @@
+{
+  "expressions": {
+    "afraid": "fear",
+    "angry": "anger",
+    "awkward": "sweat",
+    "bitter": "gloom",
+    "doubt": "question",
+    "gloomy": "gloom",
+    "happy": "notes",
+    "hurt": "pain",
+    "proud": "pride",
+    "sad": "tear",
+    "shy": "blush",
+    "surprised": "surprise",
+    "thinking": "thought"
+  },
+  "icons": {
+    "anger": {
+      "label": "生气",
+      "ink": "#a13631",
+      "art": "<path d='M21 7c0 10-4 14-14 14M27 7c0 10 4 14 14 14M7 27c10 0 14 4 14 14m6 0c0-10 4-14 14-14' stroke-width='4'/>"
+    },
+    "blush": {
+      "label": "害羞",
+      "ink": "#ad4863",
+      "art": "<path d='M5 19q8-5 17 0l-5 11q-8 3-15-1Zm24 0q8-5 16 0l-1 10q-9 4-17 0Z' fill='#f6c2c8' stroke='none'/><path d='m7 30 5-12m4 11 5-12m9 13 5-12m4 11 5-12' stroke-width='2.8'/>"
+    },
+    "fear": {
+      "label": "害怕",
+      "ink": "#65518b",
+      "art": "<path d='m8 13 7 8 5-6 6 8 7-11 7 6M7 28l6 9 6-6 7 8 7-10 7 6' stroke-width='3.5'/>"
+    },
+    "gloom": {
+      "label": "郁闷",
+      "ink": "#444153",
+      "art": "<path d='M9 12h6l-1 17h-4Zm11-4h7l-1 33h-5Zm12 5h6l-1 23h-4Z' fill='currentColor' stroke='none'/><path d='M7 8q16-3 34 0' stroke-width='2.4' opacity='.55'/>"
+    },
+    "notes": {
+      "label": "开心",
+      "ink": "#8b4b77",
+      "art": "<path d='M15 34V15l19-5v19m-19-7 19-5' stroke-width='3.1'/><ellipse cx='10' cy='35' rx='6' ry='4.5' transform='rotate(-21 10 35)' fill='currentColor' stroke='none'/><ellipse cx='29' cy='30' rx='6' ry='4.5' transform='rotate(-21 29 30)' fill='currentColor' stroke='none'/><path d='M39 22q.3-4.5 4.5-5-.9 4.4 3.5 5.1-4.7.5-5.1 5.1-.3-4.7-4.9-5.2Z' fill='#d59b49' stroke='none'/>"
+    },
+    "pain": {
+      "label": "吃痛",
+      "ink": "#9b4536",
+      "art": "<path d='m25 7 1 12 10-6-6 10 12 3-12 3 5 10-10-6-3 9-3-11-11 3 7-9-7-6 12 2Z' fill='#f3ceb4' stroke-width='2.3'/><path d='m5 12 6 3m26 18 6 4' stroke-width='2.7'/>"
+    },
+    "pride": {
+      "label": "得意",
+      "ink": "#8a632d",
+      "art": "<path d='M22 7q1 10 11 12-10 2-11 12-2-10-12-12Q20 17 22 7Z' fill='#f2cc7a' stroke-width='2.4'/><path d='M36 23q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8ZM9 29v10m-5-5h10' stroke-width='2.3'/>"
+    },
+    "question": {
+      "label": "疑惑",
+      "ink": "#3a687a",
+      "art": "<path d='M15 14c1-10 22-10 20 1-1 7-11 8-11 15' stroke-width='4.4'/><circle cx='24' cy='38' r='2.8' fill='currentColor' stroke='none'/><path d='m9 10-3-3m34 4 3-3' stroke-width='2' opacity='.6'/>"
+    },
+    "surprise": {
+      "label": "惊讶",
+      "ink": "#a55c25",
+      "art": "<path d='M20 8h9l-2 22h-5Z' fill='#edb260' stroke-width='2.3'/><circle cx='24.5' cy='38' r='3' fill='currentColor' stroke='none'/><path d='m8 11 6 7m26-7-5 7M6 25l6 1m25 0 6-1' stroke-width='2.5'/>"
+    },
+    "sweat": {
+      "label": "尴尬",
+      "ink": "#386580",
+      "art": "<path d='M21 8c3 8 11 15 11 22a11 11 0 0 1-22 0c0-7 8-14 11-22Z' fill='#a5d5e9' stroke-width='2.6'/><path d='M15 29c0 3 1 5 3 6' stroke='#f5fdff' stroke-width='2.5'/><path d='M36 12q5 4 4 9m-5-12 1 3' stroke-width='2.4'/>"
+    },
+    "tear": {
+      "label": "难过",
+      "ink": "#527588",
+      "art": "<path d='M23 10C27 17 35 26 35 32a11 11 0 0 1-22 0c0-6 7-15 10-22Z' fill='#bdd8e4' stroke-width='2.6'/><path d='M19 34q0 3 4 4m14-21v8m4-13v8' stroke-width='2.1'/>"
+    },
+    "thought": {
+      "label": "思索",
+      "ink": "#635d73",
+      "art": "<circle cx='10' cy='25' r='3.2' fill='currentColor' stroke='none'/><circle cx='24' cy='25' r='3.8' fill='currentColor' stroke='none'/><circle cx='38' cy='25' r='4.2' fill='currentColor' stroke='none'/>"
+    }
+  }
+}

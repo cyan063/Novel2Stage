@@ -1,0 +1,645 @@
+{
+  "normalized_sha256": "d5e5e6f997ea4e33d9ebb9c7ecefdb8beb7bc88613d68d76960e0f8b8c4fd33c",
+  "characters": [],
+  "scene_starts": [],
+  "segments": [
+    {
+      "segment_id": "p_000001.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000002.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000003.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000004.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000005.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000006.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000007.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000008.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000009.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000009.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000010.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000011.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000012.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000013.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000014.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000015.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000016.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000017.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000018.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000019.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000020.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000021.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000022.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000023.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000024.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000025.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000026.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000027.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000028.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000029.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000030.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000031.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000032.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000033.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000033.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000033.s03",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000034.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000035.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000036.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000037.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000038.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000039.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000039.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000040.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000041.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000042.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000043.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000044.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000044.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000044.s03",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000045.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000045.s02",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000045.s03",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000046.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000047.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000047.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000048.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000049.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000050.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000051.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000052.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000052.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000053.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000054.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000055.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000056.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000057.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000058.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000059.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000060.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000061.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000062.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000062.s02",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000062.s03",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000062.s04",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000063.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000064.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000064.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000065.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000065.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000066.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000066.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000067.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "explicit"
+    },
+    {
+      "segment_id": "p_000067.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000068.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000069.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000070.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000071.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000072.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000073.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000074.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000075.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000076.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000077.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000078.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000079.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000080.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000081.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000082.s01",
+      "block_type": "dialogue",
+      "speaker": null,
+      "explicitness": "implicit"
+    },
+    {
+      "segment_id": "p_000082.s02",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000083.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000084.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000085.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000086.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000087.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    },
+    {
+      "segment_id": "p_000088.s01",
+      "block_type": "narration",
+      "speaker": null,
+      "explicitness": null
+    }
+  ],
+  "annotator": "",
+  "guideline_version": "1"
+}

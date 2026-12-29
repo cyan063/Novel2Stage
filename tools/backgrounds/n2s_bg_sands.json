@@ -1,0 +1,1050 @@
+{
+  "library": {
+    "id": "n2s_bg_sands",
+    "name": "雪峰与大漠",
+    "kind": "background"
+  },
+  "default_license": {
+    "spdx": "CC0-1.0",
+    "confirmed_by_user": true
+  },
+  "licenses": {
+    "lic_bg_vgmount": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/mountain-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    },
+    "lic_bg_vgdesert": {
+      "author": "VGDR",
+      "source_url": "https://vgdr.itch.io/desert-background-pack",
+      "spdx": "CC0-1.0",
+      "confirmed_by_user": true,
+      "terms_note": "作者在发布页标注 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。仅取原包中的场景图，按 16:9 居中裁切并转为 WebP。"
+    }
+  },
+  "archives": {
+    "vgmount": {
+      "license_ref": "lic_bg_vgmount",
+      "source_file": "https://vgdr.itch.io/mountain-background-pack/file/7965979",
+      "source_sha256": "a8a78f8ecc93917710ef296aff42d54ff44ffe3a8c184062c963fa230ff9e932"
+    },
+    "vgdesert": {
+      "license_ref": "lic_bg_vgdesert",
+      "source_file": "https://vgdr.itch.io/desert-background-pack/file/7914753",
+      "source_sha256": "a37d5b4fdd6bc946888d0b45f02fd8f6de6c86cdf327bef66f2a6b5af6382436"
+    }
+  },
+  "output_width": 1472,
+  "assets": [
+    {
+      "file": "bg/alpine_view_01.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 01",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_1.jpg",
+      "source_sha256": "c4e4ab82b5e67ffdd2dd448d606ad221ddba01234af89f0c02d314a5d646215f",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_02.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 02",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_2.jpg",
+      "source_sha256": "6581abba9036ad326904aa3501f2d5ca097c5065dd7d2b2cbaf0cf5bf78990b9",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_03.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 03",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_3.jpg",
+      "source_sha256": "02f8c5f8468ec28b90ba691b0f64860c52f3461df49c692bafbb37029fbc8cfb",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_04.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 04",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_4.jpg",
+      "source_sha256": "fd27734e0725eec7e08f40754409788042792cf14db3b88ac83b6e01418e46dd",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_05.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 05",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_5.jpg",
+      "source_sha256": "ec73753ed1eb5dcf09b61995a16405cf41aae0d8f0dcd9ea4d762b633af4cec4",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_06.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 06",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_6.jpg",
+      "source_sha256": "072049ee85c1938b25ab4d4b0f8e8f119b55cb17474cd3607f327dc71f469901",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_07.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 07",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_7.jpg",
+      "source_sha256": "31247a8c5ecf0378d365a372094355091ba67ce91676dfccab491cd48061565e",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_08.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 08",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_8.jpg",
+      "source_sha256": "61d573147507ae58702389c93629ec1f62823895772a2cbaa16d2b6c4d6aee6d",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_09.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 09",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_9.jpg",
+      "source_sha256": "9ae874a23a24ade353a63f2f65dfebc53e87aca32e64eb7ecd15f19df77175ba",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_10.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 10",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Afternoon/Mountain_Afternoon_10.jpg",
+      "source_sha256": "64d786f71675a3a770be561b2e9848c72da057e9b6d0bd1b3c2072434fbff150",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/alpine_view_11.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 11",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_1.jpg",
+      "source_sha256": "9429bb137d1465bf70bccb7265442629ae98d6ed3c9f035fa91db13ae8981f9f",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_12.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 12",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_2.jpg",
+      "source_sha256": "2aeeeb0ca8dfc265dda15f1d0a7cf6418860badc539a1790b35d949e865e436c",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_13.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 13",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_3.jpg",
+      "source_sha256": "d6b8bcd3f8c736b1fba842a9008e61f142874ec2f6e27545e6113b35f5cb7e59",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_14.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 14",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_4.jpg",
+      "source_sha256": "7dc92e2c575fd1e6461dc8b0fa659285b7602cf8073862800c5590085b3fc110",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_15.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 15",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_5.jpg",
+      "source_sha256": "11cbef10d7c91a7a635555cf7bc8eda30cf4a64364c11d64af808c1133e8e391",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_16.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 16",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_6.jpg",
+      "source_sha256": "b2dff73bb83663c530b42c356e93f1997175bf987faab9e0126bf065e3a35728",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_17.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 17",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_7.jpg",
+      "source_sha256": "afc71a4a3f21e654cccd1ac250a2c4d627746217591bde04f70708aa3fa0dcb4",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_18.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 18",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_8.jpg",
+      "source_sha256": "2fcd821a64dc23440031065765022f1364b8b4db146db66a8761552d7a837eb0",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_19.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 19",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_9.jpg",
+      "source_sha256": "d5b2ced21a54671dc0ce5a497dd693593049339270d99867bbd8f8ab014bd7a8",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_20.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 20",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Morning/Mountain_Morning_10.jpg",
+      "source_sha256": "9242ac2a9a9386b256b098cfe7b8d0434389225e37cda3f841d199be34c173ab",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/alpine_view_21.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 21",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_1.jpg",
+      "source_sha256": "9dea9be4cdb7bab01de33e37da4c917feadb25e391a7cc86940b7ed2c7728c31",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_22.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 22",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_2.jpg",
+      "source_sha256": "6f34d43c690e76c438893f41a006501f4d0b12ff65500dde1ab185dc04055700",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_23.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 23",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_3.jpg",
+      "source_sha256": "af4495b0ffc1e07f2884521cf35ffd238f16d66826b3a1b67875abcb5afa18b5",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_24.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 24",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_4.jpg",
+      "source_sha256": "b17637ed6319d3a110a91e0fa597abd856561ad785cc500c6531dcfeb5c7f471",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_25.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 25",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_5.jpg",
+      "source_sha256": "281b2842033f9b55d4c29f6e245704d5a6e96626f185385eb9b983e6318466d7",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_26.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 26",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_6.jpg",
+      "source_sha256": "0a3b69212e94e7765f4f641978ce545e2bb9449e6e3692252e46269ba1f69f92",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_27.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 27",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_7.jpg",
+      "source_sha256": "a2fcc5936407bb5c7d1732570bf0d07555ece518e248f15fbd996b8a66edc51d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_28.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 28",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_8.jpg",
+      "source_sha256": "57976a4ecdb040f052b4d2c92ea93252c1193160170747d93f01d2c304cdcdbc",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_29.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 29",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_9.jpg",
+      "source_sha256": "b4f8549494fa3614ad24e67fe38d927cb58bba95c7cb7c6f7b7a1986a27ff801",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/alpine_view_30.webp",
+      "kind": "background",
+      "location": "alpine_view",
+      "tags": [
+        "群峰远景 30",
+        "群峰远景",
+        "群峰",
+        "山脉",
+        "高山",
+        "山脊"
+      ],
+      "license_ref": "lic_bg_vgmount",
+      "archive": "vgmount",
+      "member": "Mountain Pack/Night/Mountain_Night_10.jpg",
+      "source_sha256": "ee6fdb7dc8a28a949d1f2db44c56ae789fd1d154f65aace69d16d34092b28d65",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_01.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 01",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_1.jpg",
+      "source_sha256": "48d33b6c4805b85fb006987d6639c202bd023f92f537d514108d2b1d54d8df4c",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_03.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 03",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_3.jpg",
+      "source_sha256": "8fbec0e702386b24065f761ad14fb29606e54c317c4835ed5639a018ad8d2f15",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_04.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 04",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_4.jpg",
+      "source_sha256": "230763b309aefe522ca5a93a819db21f6e9ecbd4a53448a761d7c27f186b3904",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_05.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 05",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_5.jpg",
+      "source_sha256": "08d46c360bda27a429986e14b749edf2ccb91d1f48f217cb73535f7d8080ff1b",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_06.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 06",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_6.jpg",
+      "source_sha256": "cac577ba341db8af1cc91e829a063d0dbde6b1d181712bf4b6c4462b6142dd29",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_07.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 07",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_7.jpg",
+      "source_sha256": "f75cf569b56d64bce8502ae93504dac7a6fd98c99af4338286c93ae6241c3605",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_08.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 08",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_8.jpg",
+      "source_sha256": "bd4a5c8d16c0ab77bdb57212de9a5d893c324d2fdcc9f6bb8f19a2e3540260e9",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_09.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 09",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_9.jpg",
+      "source_sha256": "4fb34b1a3faac926ca3742a75a985a29a50f75b3f8b362dace3b009697d6cb5a",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_10.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 10",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Afternoon/Desert_Afternoon_10.jpg",
+      "source_sha256": "7e0da102c4beeba08ad0f53e7eaf55a393b11f72ca17e166f9b8ad3425953852",
+      "time_of_day": "afternoon"
+    },
+    {
+      "file": "bg/dune_field_11.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 11",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_1.jpg",
+      "source_sha256": "f4fa991ffaeb4264634e1c66e0c4d7d1a586d582ab9bbbf244774d353bcc233a",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_12.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 12",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_2.jpg",
+      "source_sha256": "936d7e1bd963d9c134809aebee0c2226550f09221a067a3e2502a444499892b2",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_13.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 13",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_3.jpg",
+      "source_sha256": "69c926281b1fba932d87ef9f7c6d9490c60f09f356139a65b0dfa8f3495961b1",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_14.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 14",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_4.jpg",
+      "source_sha256": "858de4517cca7b3e0aad7dbf99f691bdfde897879cf216c38c1c3c1fdcdfb9f6",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_15.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 15",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_5.jpg",
+      "source_sha256": "8d5e0067e8f94e9e623cf3a0d696ef20067cf618ebc8d0e453fca8536f31eee3",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_16.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 16",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_6.jpg",
+      "source_sha256": "d34bb928e523cb907c205de9172016f0dc251958861a5338c72de44f2d004303",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_17.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 17",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_7.jpg",
+      "source_sha256": "3296742b5371f8c8a7a35eb07423ecbf462ae7834f928fb2b9fc69fb94fa25b8",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_18.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 18",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_8.jpg",
+      "source_sha256": "9abb0085da290bb300c2c969f1e95d03162ceb1b1e9fd52f0938815ab75617c5",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_19.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 19",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_9.jpg",
+      "source_sha256": "ef394c944d047467a787edbd87e6c931815a5a5e52e584a4c7b87f2f348b7414",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_20.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 20",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Morning/Desert_Morning_10.jpg",
+      "source_sha256": "c31cb00a00329cc1c7364498d588b9ca5745d56975e37bd882b9226e70a9a250",
+      "time_of_day": "morning"
+    },
+    {
+      "file": "bg/dune_field_21.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 21",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_1.jpg",
+      "source_sha256": "d3621f492c1cfeb19a52a19c556e031861bbbe2808da2c6c1046fe46ccb15016",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_22.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 22",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_2.jpg",
+      "source_sha256": "cbc5241f17c4598eac90f06c7d6b57266e59dec0aded1b5d0db598bfee754304",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_25.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 25",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_5.jpg",
+      "source_sha256": "b7e41bc41bee87176d2d354b21112f4d4eb681e63b34d8e5b6dced2c1ab4bf9d",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_26.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 26",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_6.jpg",
+      "source_sha256": "1462bcc6fc26bb7583424f055f9f64abf4e4f9d82b77d55cd6374fdcd9fd2198",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_28.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 28",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_8.jpg",
+      "source_sha256": "757dff836e024c6c29ea0aa601c7c87be7386daf135be5a0c1ae2cbb0d38d50f",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_29.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 29",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_9.jpg",
+      "source_sha256": "3aba37b0cb9c027b0a5115164c1ac6d7e194135f3c1fc44a41ccf722a3bcebed",
+      "time_of_day": "night"
+    },
+    {
+      "file": "bg/dune_field_30.webp",
+      "kind": "background",
+      "location": "dune_field",
+      "tags": [
+        "沙丘 30",
+        "沙丘",
+        "大漠",
+        "黄沙地",
+        "风沙荒野",
+        "无人沙漠"
+      ],
+      "license_ref": "lic_bg_vgdesert",
+      "archive": "vgdesert",
+      "member": "Desert Pack/Night/Desert_Night_10.jpg",
+      "source_sha256": "f91eebee5199acaadeeaec8ef6ab543dbe902aa422f8be4dec544af3cceeca54",
+      "time_of_day": "night"
+    }
+  ]
+}

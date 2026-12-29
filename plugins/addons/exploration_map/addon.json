@@ -1,0 +1,8 @@
+{
+  "id": "exploration_map",
+  "name": "探索地图",
+  "version": "1.0.0",
+  "author": "Novel2Stage",
+  "entry": "entry.gd",
+  "description": "用地点地图呈现作品标记的探索机会，支持拜访、调查并继续原著。"
+}

@@ -1,0 +1,22 @@
+{
+  "characters": [
+    {
+      "aliases": [],
+      "asset_ids": {},
+      "default_anonymous_label": null,
+      "default_expression": "nonexistent_expr",
+      "description": "",
+      "display_name": "闰土",
+      "expressions": [
+        "neutral"
+      ],
+      "first_named_segment_id": null,
+      "id": "char_runtu",
+      "is_narrator": false,
+      "name_color": "#CCCCCC",
+      "variants": [
+        "default"
+      ]
+    }
+  ]
+}

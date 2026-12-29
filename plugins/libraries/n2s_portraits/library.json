@@ -1,0 +1,17 @@
+{
+  "library": {"id": "n2s_portraits", "name": "通用人物立绘"},
+  "default_license": {
+    "spdx": "unknown",
+    "generator": {"model": "OpenAI ImageGen"},
+    "terms_note": "AI 生成的原创角色示例。公开发布前请核实使用授权。",
+    "confirmed_by_user": false
+  },
+  "assets": [
+    {"file": "ch/scholar/neutral.png", "sha256": "444b907e325738a6a8994e35baa81f7cd8afa764a1815d2498f9a7c5e0979f0b", "kind": "portrait", "bank_id": "scholar", "character": "古风书生", "expression": "neutral", "tags": ["古代", "古风", "长衫", "男", "青年", "书生"]},
+    {"file": "ch/scholar/happy.png", "sha256": "d7b55d8869c245308790d731bb3739395cdb8ad90c69d1e3bf406f024276f79c", "kind": "portrait", "bank_id": "scholar", "character": "古风书生", "expression": "happy"},
+    {"file": "ch/scholar/sad.png", "sha256": "0dc6573487cf184f77244e5007b4ad45f119da7eaec653f79da92d341b71f831", "kind": "portrait", "bank_id": "scholar", "character": "古风书生", "expression": "sad"},
+    {"file": "ch/reporter/neutral.png", "sha256": "8d4b0d33dc9d33ab546139efe0527a89f8da953beab6af2fe7705451ba4302a7", "kind": "portrait", "bank_id": "reporter", "character": "现代记者", "expression": "neutral", "tags": ["现代", "职场", "女", "青年", "短发", "记者"]},
+    {"file": "ch/reporter/happy.png", "sha256": "d30d24a44a307695c67138ce5187771796e042c04744151d6497e4beaa1a2bd0", "kind": "portrait", "bank_id": "reporter", "character": "现代记者", "expression": "happy"},
+    {"file": "ch/reporter/sad.png", "sha256": "d84ff138e0d0c80fb0e1e62faaf3b15784af91f4bc08773bd753ab8a6a1b9277", "kind": "portrait", "bank_id": "reporter", "character": "现代记者", "expression": "sad"}
+  ]
+}

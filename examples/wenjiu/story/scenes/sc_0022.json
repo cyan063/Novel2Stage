@@ -1,0 +1,330 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_yuanshaozhangzhong.morning",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_6a79e7fe",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "dissolve"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_yuanshao",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.position": {
+          "depth": 0.49,
+          "x": 0.272
+        }
+      },
+      "facing": "right",
+      "fade": null,
+      "from_position": null,
+      "id": "b_8e10cd22",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.0,
+        "type": "instant"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "stop",
+      "asset": null,
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_0a1cc53e",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "sfx.impact",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_24db003d",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "trigger",
+      "condition": null,
+      "effect": "screen_shake",
+      "extensions": {},
+      "id": "b_d0c47a54",
+      "params": {
+        "amplitude": 5.8,
+        "duration": 0.66
+      },
+      "type": "effect"
+    },
+    {
+      "action": null,
+      "actor": "char_yuanshao",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {
+        "n2s.brief": {
+          "group": "b_8b9906ef",
+          "hold_ms": 2040,
+          "kind": "gesture",
+          "text": ""
+        },
+        "n2s.direction": {
+          "performances": [
+            {
+              "actor": "char_yuanshao",
+              "after_chars": 33,
+              "after_text": "众诸侯听得关外鼓声大振，喊声大举，如天摧地塌，岳撼山崩，众皆失惊。",
+              "steps": [
+                {
+                  "action": "step_back",
+                  "expression": "surprised",
+                  "hold_ms": 2040
+                }
+              ]
+            }
+          ]
+        },
+        "n2s.verbatim_gap": "\n\n",
+        "n2s.verbatim_text": "众诸侯听得关外鼓声大振，喊声大举，如天摧地塌，岳撼山崩，众皆失惊。"
+      },
+      "id": "b_8b9906ef",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2918,
+          "char_start": 2885,
+          "match": "exact",
+          "segment": "p_000092.s01"
+        }
+      ],
+      "target": null,
+      "text": "众诸侯听得关外鼓声大振，喊声大举，如天摧地塌，岳撼山崩，众皆失惊。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_guanyu",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {
+        "n2s.entrance": {
+          "arc": false,
+          "origin": "right",
+          "steps": [
+            {
+              "duration_ms": 550,
+              "easing": "ease_in_out",
+              "progress": 1.0
+            }
+          ]
+        },
+        "n2s.position": {
+          "depth": 0,
+          "x": 0.65
+        }
+      },
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_0c6d377e",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.55,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "sfx.metal_ring",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_d30c4fdb",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": "cg.return",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {
+        "n2s.cg_characters": [
+          "char_guanyu",
+          "char_yuanshao"
+        ],
+        "n2s.cg_id": "return",
+        "n2s.cg_title": "铃响归营",
+        "n2s.cg_turns": 1,
+        "n2s.event_cg": true
+      },
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_55bbf4f9",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.65,
+        "type": "dissolve"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "trigger",
+      "condition": null,
+      "effect": "camera_push",
+      "extensions": {},
+      "id": "b_84a2bda5",
+      "params": {
+        "duration": 2,
+        "zoom": 1.07
+      },
+      "type": "effect"
+    },
+    {
+      "action": "play",
+      "asset": "bgm.legend",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_6229e90e",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_guanyu",
+      "condition": null,
+      "confidence": 1.0,
+      "event_summary": "云长提华雄之头驰入中军掷地",
+      "expression": "neutral",
+      "extensions": {
+        "n2s.verbatim_gap": "\n\n"
+      },
+      "id": "b_3b1ec545",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 2953,
+          "char_start": 2920,
+          "match": "exact",
+          "segment": "p_000093.s01"
+        }
+      ],
+      "target": null,
+      "text": "正欲探听，鸾铃响处，马到中军，云长提华雄之头，掷于地上，其酒当温。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {},
+  "extensions": {
+    "n2s.shot": {
+      "evidence": "众诸侯听得关外鼓声大振"
+    }
+  },
+  "id": "sc_0022",
+  "location_id": "loc_yuanshaozhangzhong",
+  "mood": [
+    "tense"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0023"
+    }
+  ],
+  "source_span": {
+    "from": "p_000092",
+    "to": "p_000093"
+  },
+  "time_of_day": "morning",
+  "timeline": "present",
+  "title": "画鼓",
+  "type": "linear",
+  "weather": "unknown"
+}

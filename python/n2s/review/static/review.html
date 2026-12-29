@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novel2Stage — M4 可视化审核与演出工作台</title>
+  <style>
+    :root {
+      --bg-dark: #0f141d;
+      --bg-panel: #161d2a;
+      --bg-card: #1d2636;
+      --bg-card-active: #24324a;
+      --border: #2a364d;
+      --accent: #e6a85c;
+      --accent-blue: #4ea1ff;
+      --text-main: #e8eef7;
+      --text-muted: #93a3bc;
+      --green: #38c172;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      overflow: hidden;
+    }
+    header {
+      min-height: 50px;
+      padding: 8px 16px;
+      background: #121824;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      overflow-wrap: anywhere;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 12px;
+    }
+    .badge.warn { border-color: var(--yellow); color: #fcd34d; }
+    .badge.ok { border-color: var(--green); color: #86efac; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button, select, input {
+      max-width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #27344b;
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: #2b4a78;
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+    button.danger {
+      border-color: #7f1d1d;
+      color: #fca5a5;
+    }
+    .workspace-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 25fr) minmax(0, 46fr) minmax(0, 29fr);
+      min-height: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      border-right: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .col:last-child { border-right: none; }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #121824;
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 10px 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .scroll-pane {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .list-item {
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .list-item:hover, .list-item.active {
+      background: var(--bg-card-active);
+      border-color: var(--accent);
+    }
+    .list-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .conf-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .conf-high { background: var(--green); }
+    .conf-mid { background: var(--yellow); }
+    .conf-low { background: var(--red); }
+
+    /* 中栏：上方原文对照 + 下方分块精修 */
+    .center-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 36% 64%;
+      min-height: 0;
+    }
+    .source-box {
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .pane-header {
+      padding: 7px 12px;
+      background: #121824;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    #scene-meta-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .para-row {
+      padding: 6px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      line-height: 1.65;
+      font-size: 13px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+    }
+    .para-row.active {
+      border-color: rgba(230, 168, 92, 0.5);
+      background: rgba(230, 168, 92, 0.08);
+    }
+    .para-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .seg-card {
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .seg-card.active {
+      background: var(--bg-card-active);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(230, 168, 92, 0.35);
+    }
+    .seg-card.overridden {
+      border-left: 4px solid var(--accent-blue);
+    }
+    .seg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .seg-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 4px;
+    }
+    .seg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .seg-controls label {
+      display: inline-flex;
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .ai-diff {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #93c5fd;
+    }
+    /* 右栏：内嵌播放器 + 补丁栈 */
+    .right-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 54% 46%;
+      min-height: 0;
+    }
+    #player-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border: none;
+      background: #000;
+    }
+    .kbd {
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--accent);
+    }
+    #toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 12px;
+      display: none;
+      z-index: 999;
+    }
+    @media (max-width: 900px), (max-height: 500px) {
+      body { height: auto; min-height: 100dvh; overflow: auto; }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+      .center-split, .right-split { grid-template-rows: auto auto; }
+      .scroll-pane { max-height: 55dvh; }
+      #player-frame { height: clamp(180px, 55dvh, 540px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Novel2Stage 审核工作台</span>
+      <span id="project-title" class="badge">加载中…</span>
+    </div>
+    <div class="stats-bar">
+      <span id="stat-scenes" class="badge">场景: 0</span>
+      <span id="stat-chars" class="badge">角色: 0</span>
+      <span id="stat-issues" class="badge warn">待复核: 0</span>
+      <span id="stat-overrides" class="badge ok">人工补丁: 0</span>
+      <span>快捷键: <span class="kbd">J</span>/<span class="kbd">K</span> 切块 · <span class="kbd">1-9</span> 秒选说话人 · <span class="kbd">U</span> 撤销当前块补丁 · <span class="kbd">R</span> 增量重建</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-rebuild" class="primary">立即增量重建 (R)</button>
+    </div>
+  </header>
+
+  <div class="workspace-grid">
+    <!-- 左栏：问题队列 / 场景 / 角色实体 -->
+    <div class="col">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="issues">问题队列</button>
+        <button class="tab-btn" data-tab="scenes">场景列表</button>
+        <button class="tab-btn" data-tab="entities">角色实体</button>
+      </div>
+      <div id="left-pane" class="scroll-pane"></div>
+    </div>
+
+    <!-- 中栏：原文对照 + 分块精修 -->
+    <div class="col">
+      <div class="center-split">
+        <div class="source-box">
+          <div class="pane-header">
+            <span id="scene-header-title">原文对照与场景元数据</span>
+            <div id="scene-meta-controls"></div>
+          </div>
+          <div id="source-pane" class="scroll-pane"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; min-height:0;">
+          <div class="pane-header">
+            <span>片段标注列表（点击同步高亮原文与右侧舞台预览）</span>
+            <span id="speaker-quick-bar"></span>
+          </div>
+          <div id="segments-pane" class="scroll-pane"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：实时舞台预览 + 补丁历史栈 -->
+    <div class="col">
+      <div class="right-split">
+        <div style="display:flex; flex-direction:column; min-height:0; border-bottom:1px solid var(--border);">
+          <div class="pane-header">
+            <span>实时舞台预览（保存修改后自动热重载跳块）</span>
+            <button id="btn-sync-player">同步当前块到舞台</button>
+          </div>
+          <iframe id="player-frame" src="/player"></iframe>
+        </div>
+        <div style="display:flex; flex-direction:column; min-height:0;">
+          <div class="pane-header">
+            <span>补丁历史栈（overrides.json · 100% 重跑保留）</span>
+            <span id="override-count-label">0 条</span>
+          </div>
+          <div id="overrides-pane" class="scroll-pane"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    const REVIEW_TOKEN = "__N2S_REVIEW_TOKEN__";
+    let projectData = null;
+    let scenesList = [];
+    let entitiesData = null;
+    let issuesList = [];
+    let overridesList = [];
+    let currentTab = "issues";
+    let currentSceneDetail = null;
+    let activeSegmentIdx = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = Object.assign(
+        { "Content-Type": "application/json", "X-N2S-Token": REVIEW_TOKEN },
+        options.headers || {}
+      );
+      const resp = await fetch(path, Object.assign({}, options, { headers }));
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      return data;
+    }
+
+    function confClass(c) {
+      if (c >= 0.85) return "conf-high";
+      if (c >= 0.65) return "conf-mid";
+      return "conf-low";
+    }
+
+    function getCharacters() {
+      return (entitiesData && entitiesData.effective && entitiesData.effective.characters) || [];
+    }
+
+    function charName(cid) {
+      if (!cid) return "（无 / 旁白）";
+      const found = getCharacters().find(c => c.id === cid);
+      return found ? found.display_name : cid;
+    }
+
+    async function refreshAll(keepSceneKey = null, keepSegId = null) {
+      const [proj, scs, ents, iss, ovrs] = await Promise.all([
+        apiFetch("/api/project"),
+        apiFetch("/api/scenes"),
+        apiFetch("/api/entities"),
+        apiFetch("/api/issues?sort=severity"),
+        apiFetch("/api/overrides")
+      ]);
+      projectData = proj;
+      scenesList = scs.scenes || [];
+      entitiesData = ents;
+      issuesList = iss.issues || [];
+      overridesList = ovrs.entries || [];
+
+      document.getElementById("project-title").textContent = proj.title;
+      document.getElementById("stat-scenes").textContent = `场景: ${proj.stats.scene_count}`;
+      document.getElementById("stat-chars").textContent = `角色: ${proj.stats.character_count}`;
+      document.getElementById("stat-issues").textContent = `待复核: ${issuesList.length}`;
+      document.getElementById("stat-overrides").textContent = `人工补丁: ${overridesList.length}`;
+      document.getElementById("override-count-label").textContent = `${overridesList.length} 条`;
+
+      renderSpeakerQuickBar();
+      renderLeftPane();
+      renderOverridesPane();
+
+      const targetSceneKey = keepSceneKey || (currentSceneDetail && currentSceneDetail.scene_key) || (scenesList[0] && scenesList[0].scene_key);
+      if (targetSceneKey) {
+        await loadScene(targetSceneKey, keepSegId, false);
+      }
+    }
+
+    function renderSpeakerQuickBar() {
+      const chars = getCharacters().slice(0, 9);
+      const bar = document.getElementById("speaker-quick-bar");
+      bar.innerHTML = chars.map((c, idx) =>
+        `<span style="margin-left:6px;"><span class="kbd">${idx + 1}</span> ${c.display_name}</span>`
+      ).join("");
+    }
+
+    function renderLeftPane() {
+      const pane = document.getElementById("left-pane");
+      pane.innerHTML = "";
+      if (currentTab === "issues") {
+        if (!issuesList.length) {
+          pane.innerHTML = `<div style="padding:16px;color:var(--text-muted);text-align:center;">当前无待复核问题</div>`;
+          return;
+        }
+        issuesList.forEach(iss => {
+          const div = document.createElement("div");
+          div.className = "list-item";
+          div.innerHTML = `
+            <div class="list-item-header">
+              <span><span class="conf-dot ${confClass(iss.confidence)}"></span>[${iss.code}]</span>
+              <span style="color:var(--text-muted)">${iss.scene_id || "全局"}</span>
+            </div>
+            <div>${iss.message}</div>
+          `;
+          div.onclick = async () => {
+            if (iss.scene_key) {
+              await loadScene(iss.scene_key, iss.segment_id || null, true);
+            } else if (iss.category === "entity_merge") {
+              switchTab("entities");
+            }
+          };
+          pane.appendChild(div);
+        });
+      } else if (currentTab === "scenes") {
+        scenesList.forEach((sc, idx) => {
+          const div = document.createElement("div");
+          const isCurr = currentSceneDetail && currentSceneDetail.scene_key === sc.scene_key;
+          div.className = "list-item" + (isCurr ? " active" : "");
+          div.innerHTML = `
+            <div class="list-item-header">
+              <span>${sc.scene_id} · ${sc.title}</span>
+              <span class="badge">${sc.timeline}</span>
+            </div>
+            <div style="color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;">
+              <span>${sc.start_paragraph}–${sc.end_paragraph} (${sc.segment_count} 块)</span>
+              ${idx < scenesList.length - 1 ? `<button data-merge="${sc.start_paragraph}">合并下一场</button>` : ""}
+            </div>
+          `;
+          div.onclick = (ev) => {
+            if (ev.target.dataset && ev.target.dataset.merge) {
+              ev.stopPropagation();
+              submitOverride({
+                op: "merge_scene_with_next",
+                anchor: { scene_start: ev.target.dataset.merge },
+                note: `合并场景 ${sc.scene_id} 与下一场景`
+              });
+              return;
+            }
+            loadScene(sc.scene_key, null, true);
+          };
+          pane.appendChild(div);
+        });
+      } else if (currentTab === "entities") {
+        const addBox = document.createElement("div");
+        addBox.className = "list-item";
+        addBox.innerHTML = `
+          <div class="list-item-header"><span>+ 新增角色</span></div>
+          <div style="display:flex;gap:6px;">
+            <input id="new-char-name" placeholder="角色显示名（如：杨二嫂）" style="flex:1;" />
+            <button id="btn-add-char" class="primary">添加</button>
+          </div>
+        `;
+        pane.appendChild(addBox);
+        addBox.querySelector("#btn-add-char").onclick = () => {
+          const name = addBox.querySelector("#new-char-name").value.trim();
+          if (!name) return;
+          submitOverride({
+            op: "add_character",
+            value: { display_name: name },
+            note: `人工新增角色 ${name}`
+          });
+        };
+
+        const chars = getCharacters();
+        chars.forEach(ch => {
+          const div = document.createElement("div");
+          div.className = "list-item";
+          const otherOpts = chars.filter(x => x.id !== ch.id)
+            .map(x => `<option value="${x.id}">${x.display_name} (${x.id})</option>`).join("");
+          div.innerHTML = `
+            <div class="list-item-header">
+              <span style="color:${ch.name_color || '#e6a85c'}">${ch.display_name} (${ch.id})</span>
+              <span>提及 ${ch.mention_count} 次</span>
+            </div>
+            <div style="color:var(--text-muted);margin-bottom:4px;">别名：${(ch.aliases || []).join("、") || "无"}</div>
+            <div style="color:var(--text-muted);margin-bottom:6px;font-size:11px;">
+              揭晓锚点：${ch.first_named_segment_id || ch.first_named_paragraph || "开场即揭晓"} · 匿名代称：${ch.default_anonymous_label || "默认"}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <button data-act="rename">改名</button>
+              <button data-act="alias">+别名</button>
+              <button data-act="reveal" title="在此片段前隐藏立绘并使用匿名代称">设为揭晓锚点</button>
+              <button data-act="anon" title="未揭晓真名前显示的临时称谓">匿名代称</button>
+              ${otherOpts ? `<select data-merge-src><option value="">选择要并入的角色…</option>${otherOpts}</select><button data-act="merge">并入此角色</button>` : ""}
+            </div>
+          `;
+          div.querySelector('[data-act="rename"]').onclick = () => {
+            const nv = prompt(`输入角色 ${ch.display_name} 的新名称：`, ch.display_name);
+            if (nv && nv.trim() && nv.trim() !== ch.display_name) {
+              submitOverride({
+                op: "rename_character",
+                target: ch.id,
+                value: nv.trim(),
+                note: `角色改名 ${ch.display_name} -> ${nv.trim()}`
+              });
+            }
+          };
+          div.querySelector('[data-act="alias"]').onclick = () => {
+            const al = prompt(`为 ${ch.display_name} 添加别名：`);
+            if (al && al.trim()) {
+              submitOverride({
+                op: "set_alias",
+                target: ch.id,
+                value: al.trim(),
+                note: `为 ${ch.display_name} 添加别名 ${al.trim()}`
+              });
+            }
+          };
+          div.querySelector('[data-act="reveal"]').onclick = () => {
+            const segs = (currentSceneDetail && currentSceneDetail.segments) || [];
+            const currSegId = (segs[activeSegmentIdx] && segs[activeSegmentIdx].segment_id) || ch.first_named_segment_id || "p_000001.s01";
+            const segVal = prompt(`输入 ${ch.display_name} 首次揭晓真名的片段 ID（清空表示开场即揭晓）：`, currSegId);
+            if (segVal !== null) {
+              submitOverride({
+                op: "set_character_field",
+                target: ch.id,
+                field: "first_named_segment_id",
+                value: segVal.trim() || null,
+                note: `设置 ${ch.display_name} 首次真名揭晓位置为 ${segVal.trim() || "null"}`
+              });
+            }
+          };
+          div.querySelector('[data-act="anon"]').onclick = () => {
+            const anonVal = prompt(`输入 ${ch.display_name} 揭晓真名前的匿名代称（如：神秘高手）：`, ch.default_anonymous_label || "？？？");
+            if (anonVal !== null) {
+              submitOverride({
+                op: "set_character_field",
+                target: ch.id,
+                field: "default_anonymous_label",
+                value: anonVal.trim() || null,
+                note: `设置 ${ch.display_name} 匿名代称为 ${anonVal.trim() || "null"}`
+              });
+            }
+          };
+          const mergeBtn = div.querySelector('[data-act="merge"]');
+          if (mergeBtn) {
+            mergeBtn.onclick = () => {
+              const srcId = div.querySelector('[data-merge-src]').value;
+              if (!srcId) return;
+              submitOverride({
+                op: "merge_characters",
+                target: ch.id,
+                sources: [srcId],
+                note: `将 ${srcId} 合并入 ${ch.id}`
+              });
+            };
+          }
+          pane.appendChild(div);
+        });
+      }
+    }
+
+    async function loadScene(sceneKey, focusSegId = null, syncPlayer = true) {
+      currentSceneDetail = await apiFetch(`/api/scenes/${sceneKey}`);
+      const segs = currentSceneDetail.segments || [];
+      if (focusSegId) {
+        const foundIdx = segs.findIndex(s => s.segment_id === focusSegId);
+        activeSegmentIdx = foundIdx >= 0 ? foundIdx : 0;
+      } else if (activeSegmentIdx >= segs.length) {
+        activeSegmentIdx = 0;
+      }
+      renderScenePane();
+      if (syncPlayer) {
+        notifyPlayerReload(false);
+      }
+    }
+
+    function renderScenePane() {
+      if (!currentSceneDetail) return;
+      const sc = currentSceneDetail.effective_value;
+      document.getElementById("scene-header-title").textContent =
+        `${currentSceneDetail.scene_id} · ${sc.title} (${sc.start_paragraph}–${sc.end_paragraph})`;
+
+      const metaCtrl = document.getElementById("scene-meta-controls");
+      const timelines = (projectData && projectData.vocab.timelines) || ["present", "flashback", "imagined"];
+      const weathers = (projectData && projectData.vocab.weather) || ["clear", "rain", "snow", "overcast", "fog", "unknown"];
+      metaCtrl.innerHTML = `
+        <label>时空 <select id="sc-timeline">${timelines.map(t => `<option value="${t}" ${sc.timeline===t?'selected':''}>${t}</option>`).join("")}</select></label>
+        <label>天气 <select id="sc-weather">${weathers.map(w => `<option value="${w}" ${sc.weather===w?'selected':''}>${w}</option>`).join("")}</select></label>
+      `;
+      metaCtrl.querySelector("#sc-timeline").onchange = (ev) => {
+        submitOverride({
+          op: "set_scene_field",
+          anchor: { scene_start: sc.start_paragraph },
+          field: "timeline",
+          value: ev.target.value,
+          note: `设置场景 ${currentSceneDetail.scene_id} 时空为 ${ev.target.value}`
+        });
+      };
+      metaCtrl.querySelector("#sc-weather").onchange = (ev) => {
+        submitOverride({
+          op: "set_scene_field",
+          anchor: { scene_start: sc.start_paragraph },
+          field: "weather",
+          value: ev.target.value,
+          note: `设置场景 ${currentSceneDetail.scene_id} 天气为 ${ev.target.value}`
+        });
+      };
+
+      const segs = currentSceneDetail.segments || [];
+      const activeSeg = segs[activeSegmentIdx] || null;
+      const activePid = activeSeg ? activeSeg.paragraph_id : null;
+
+      // 渲染上方原文段落
+      const srcPane = document.getElementById("source-pane");
+      srcPane.innerHTML = "";
+      (currentSceneDetail.paragraphs || []).forEach(p => {
+        const pDiv = document.createElement("div");
+        pDiv.className = "para-row" + (p.id === activePid ? " active" : "");
+        pDiv.innerHTML = `
+          <div class="para-meta">
+            <span>段落 ${p.id}</span>
+            ${p.can_split ? `<button data-split="${p.id}">在此段切分新场景</button>` : `<span>场景起始段</span>`}
+          </div>
+          <div>${p.text}</div>
+        `;
+        const splitBtn = pDiv.querySelector("[data-split]");
+        if (splitBtn) {
+          splitBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            submitOverride({
+              op: "split_scene",
+              anchor: { paragraph: p.id },
+              value: { title: `${sc.title}（分场）` },
+              note: `在段落 ${p.id} 处切分新场景`
+            });
+          };
+        }
+        srcPane.appendChild(pDiv);
+      });
+
+      // 渲染下方分块精修卡片
+      const segPane = document.getElementById("segments-pane");
+      segPane.innerHTML = "";
+      const chars = getCharacters();
+      const exprs = (projectData && projectData.vocab.expressions) || ["neutral"];
+      const actions = (projectData && projectData.vocab.actions) || ["none"];
+      const deliveries = (projectData && projectData.vocab.deliveries) || ["normal"];
+      const effects = (projectData && projectData.vocab.effects) || {};
+      const addEffOptions = '<option value="">+ 触发特效…</option>' +
+        Object.entries(effects).map(([name, spec]) =>
+          new Option([spec.category, spec.label || name].filter(Boolean).join(" · "), name).outerHTML
+        ).join("");
+
+      segs.forEach((item, idx) => {
+        const eff = item.effective_value;
+        const raw = item.ai_value;
+        const card = document.createElement("div");
+        card.className = "seg-card" + (idx === activeSegmentIdx ? " active" : "") + (item.is_overridden ? " overridden" : "");
+
+        const charOptions = `<option value="">（无 / 旁白）</option>` +
+          chars.map(c => `<option value="${c.id}" ${eff.speaker===c.id?'selected':''}>${c.display_name}</option>`).join("");
+        const targetOptions = `<option value="">（无受话人）</option>` +
+          chars.map(c => `<option value="${c.id}" ${eff.target===c.id?'selected':''}>${c.display_name}</option>`).join("");
+        const exprOptions = exprs.map(e => `<option value="${e}" ${(eff.expression||'neutral')===e?'selected':''}>${e}</option>`).join("");
+        const actOptions = actions.map(a => `<option value="${a}" ${(eff.action||'none')===a?'selected':''}>${a}</option>`).join("");
+        const delivOptions = deliveries.map(d => `<option value="${d}" ${(eff.delivery||'normal')===d?'selected':''}>${d}</option>`).join("");
+
+        const diffText = item.is_overridden
+          ? `<div class="ai-diff">已人工修正（AI 原值：类型=${raw.block_type}, 说话人=${charName(raw.speaker)}, 表情=${raw.expression || 'neutral'}）</div>`
+          : "";
+
+        const effectBadges = (item.effects || []).map(ef =>
+          `<span class="badge">${ef.effect} <a href="#" data-rm-eff="${ef.effect}" style="color:#fca5a5;text-decoration:none;">×</a></span>`
+        ).join(" ");
+        const choiceBadges = (item.choices || []).map(ch =>
+          `<span class="badge ok">分支:${(ch.options || []).length + (ch.replace_segment ? 1 : 0)}选 <a href="#" data-rm-choice="${ch.id}" style="color:#fca5a5;text-decoration:none;">×</a></span>`
+        ).join(" ");
+
+        card.innerHTML = `
+          <div class="seg-top">
+            <span>
+              <span class="conf-dot ${confClass(eff.confidence)}"></span>
+              <strong>${item.segment_id}</strong> · <span style="color:var(--text-muted)">${item.kind}</span>
+              · 置信度 ${(eff.confidence * 100).toFixed(0)}%
+            </span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${effectBadges} ${choiceBadges}
+              ${item.overrides && item.overrides.length ? `<button class="danger" data-undo-seg="1">撤销此块补丁 (U)</button>` : ""}
+            </div>
+          </div>
+          <div class="seg-text">${eff.edited_text || item.text}</div>
+          <div class="seg-controls">
+            <label>类型
+              <select data-field="block_type">
+                <option value="dialogue" ${eff.block_type==='dialogue'?'selected':''}>dialogue</option>
+                <option value="thought" ${eff.block_type==='thought'?'selected':''}>thought</option>
+                <option value="narration" ${eff.block_type==='narration'?'selected':''}>narration</option>
+              </select>
+            </label>
+            <label>说话人 <select data-field="speaker">${charOptions}</select></label>
+            <label>受话对象 <select data-field="target">${targetOptions}</select></label>
+            <label>在场
+              <select data-field="presence">
+                <option value="on_stage" ${(eff.presence||'on_stage')==='on_stage'?'selected':''}>on_stage (台上)</option>
+                <option value="offscreen" ${eff.presence==='offscreen'?'selected':''}>offscreen (画外音)</option>
+                <option value="exit" ${eff.presence==='exit'?'selected':''}>exit (演毕退场)</option>
+              </select>
+            </label>
+            <label>表情 <select data-field="expression">${exprOptions}</select></label>
+            <label>动作 <select data-field="action">${actOptions}</select></label>
+            <label>语气 <select data-field="delivery">${delivOptions}</select></label>
+            <label>呈现
+              <select data-presentation="1">
+                <option value="verbatim" ${(eff.presentation||'verbatim')==='verbatim'?'selected':''}>verbatim</option>
+                <option value="excerpt" ${eff.presentation==='excerpt'?'selected':''}>excerpt</option>
+                <option value="condensed" ${eff.presentation==='condensed'?'selected':''}>condensed</option>
+              </select>
+            </label>
+            <select data-add-effect>${addEffOptions}</select>
+            <button data-add-choice="1" title="将此句转为原著线 vs IF改命线双模分支">+ IF分支</button>
+          </div>
+          ${diffText}
+        `;
+
+        card.onclick = (ev) => {
+          if (["SELECT", "BUTTON", "A", "INPUT"].includes(ev.target.tagName)) return;
+          selectSegment(idx, true);
+        };
+
+        card.querySelector('[data-field="block_type"]').onchange = (ev) => {
+          submitOverride({
+            op: "set_block_type",
+            anchor: { segment: item.segment_id },
+            value: ev.target.value,
+            note: `修改 ${item.segment_id} 类型为 ${ev.target.value}`
+          }, item.segment_id);
+        };
+
+        card.querySelector('[data-field="speaker"]').onchange = (ev) => {
+          submitOverride({
+            op: "set_speaker",
+            anchor: { segment: item.segment_id },
+            value: ev.target.value || null,
+            note: `修改 ${item.segment_id} 说话人为 ${charName(ev.target.value)}`
+          }, item.segment_id);
+        };
+
+        card.querySelector('[data-presentation="1"]').onchange = (ev) => {
+          submitOverride({
+            op: "set_presentation",
+            anchor: { segment: item.segment_id },
+            value: ev.target.value,
+            note: `设置 ${item.segment_id} 呈现模式为 ${ev.target.value}`
+          }, item.segment_id);
+        };
+
+        ["target", "presence", "expression", "action", "delivery"].forEach(field => {
+          card.querySelector(`[data-field="${field}"]`).onchange = (ev) => {
+            submitOverride({
+              op: "set_block_field",
+              anchor: { segment: item.segment_id },
+              field: field,
+              value: ev.target.value || null,
+              note: `设置 ${item.segment_id} ${field}=${ev.target.value}`
+            }, item.segment_id);
+          };
+        });
+
+        card.querySelector('[data-add-effect]').onchange = (ev) => {
+          const effName = ev.target.value;
+          if (!effName) return;
+          const action = effects[effName].kind === "persistent" ? "start" : "trigger";
+          submitOverride({
+            op: "add_effect",
+            anchor: { segment: item.segment_id, scene_start: sc.start_paragraph },
+            value: { effect: effName, action, at_segment: item.segment_id, params: {} },
+            note: `在 ${item.segment_id} 触发特效 ${effName}`
+          }, item.segment_id);
+        };
+
+        card.querySelectorAll('[data-rm-eff]').forEach(link => {
+          link.onclick = (ev) => {
+            ev.preventDefault();
+            const effName = link.dataset.rmEff;
+            submitOverride({
+              op: "remove_effect",
+              anchor: { segment: item.segment_id, scene_start: sc.start_paragraph, effect: effName, nth: 0 },
+              note: `移除 ${item.segment_id} 的特效 ${effName}`
+            }, item.segment_id);
+          };
+        });
+
+        card.querySelector('[data-add-choice]').onclick = (ev) => {
+          ev.stopPropagation();
+          const promptTxt = prompt("输入抉择提示语：", "面对这一刻，你决定——");
+          if (promptTxt === null) return;
+          const ifBtnTxt = prompt("输入 IF·改命 选项按钮文案：", "逆天改命：说出另一番话");
+          if (!ifBtnTxt || !ifBtnTxt.trim()) return;
+          const ifLineTxt = prompt("输入选中 IF 选项后演播的内联反应台词：", "“绝不能就这样认命！”");
+          if (!ifLineTxt || !ifLineTxt.trim()) return;
+          const spk = eff.speaker || (chars[0] && chars[0].id) || "char_unknown";
+          submitOverride({
+            op: "insert_choice",
+            target: `b_choice_${item.segment_id.replace(/[^a-zA-Z0-9_]/g, "_")}`,
+            anchor: { segment: item.segment_id, scene_start: sc.start_paragraph },
+            value: {
+              replace_segment: true,
+              prompt: promptTxt.trim() || null,
+              canon_option_text: "遵循原著",
+              options: [
+                {
+                  id: "opt_if_01",
+                  text: ifBtnTxt.trim(),
+                  lineage: "derived",
+                  blocks: [
+                    {
+                      id: `b_if_${item.segment_id.replace(/[^a-zA-Z0-9_]/g, "_")}`,
+                      type: "dialogue",
+                      speaker: spk,
+                      expression: "serious",
+                      text: ifLineTxt.trim()
+                    }
+                  ]
+                }
+              ]
+            },
+            note: `在 ${item.segment_id} 挂载原著 vs IF 改命分支`
+          }, item.segment_id);
+        };
+
+        card.querySelectorAll('[data-rm-choice]').forEach(link => {
+          link.onclick = (ev) => {
+            ev.preventDefault();
+            const choiceId = link.dataset.rmChoice;
+            submitOverride({
+              op: "remove_choice",
+              target: choiceId,
+              anchor: { segment: item.segment_id, scene_start: sc.start_paragraph },
+              note: `移除 ${item.segment_id} 的分支 ${choiceId}`
+            }, item.segment_id);
+          };
+        });
+
+        const undoBtn = card.querySelector('[data-undo-seg]');
+        if (undoBtn) {
+          undoBtn.onclick = async () => {
+            const lastOvr = item.overrides[item.overrides.length - 1];
+            if (lastOvr) await deleteOverrideById(lastOvr.id, item.segment_id);
+          };
+        }
+
+        segPane.appendChild(card);
+      });
+    }
+
+    function selectSegment(idx, syncPlayer = true) {
+      if (!currentSceneDetail) return;
+      const segs = currentSceneDetail.segments || [];
+      if (idx < 0 || idx >= segs.length) return;
+      activeSegmentIdx = idx;
+      renderScenePane();
+      const cards = document.querySelectorAll("#segments-pane .seg-card");
+      if (cards[idx]) cards[idx].scrollIntoView({ block: "nearest" });
+      if (syncPlayer) notifyPlayerJump();
+    }
+
+    function notifyPlayerJump() {
+      if (!currentSceneDetail) return;
+      const seg = (currentSceneDetail.segments || [])[activeSegmentIdx];
+      const frame = document.getElementById("player-frame");
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({
+          type: "n2s:jump",
+          scene_id: currentSceneDetail.scene_id,
+          block_id: seg ? seg.primary_block_id : null
+        }, "*");
+      }
+    }
+
+    function notifyPlayerReload(isReload = true) {
+      if (!currentSceneDetail) return;
+      const seg = (currentSceneDetail.segments || [])[activeSegmentIdx];
+      const frame = document.getElementById("player-frame");
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({
+          type: isReload ? "n2s:reload" : "n2s:jump",
+          scene_id: currentSceneDetail.scene_id,
+          block_id: seg ? seg.primary_block_id : null
+        }, "*");
+      }
+    }
+
+    function renderOverridesPane() {
+      const pane = document.getElementById("overrides-pane");
+      pane.innerHTML = "";
+      if (!overridesList.length) {
+        pane.innerHTML = `<div style="padding:14px;color:var(--text-muted);text-align:center;">暂无人工补丁</div>`;
+        return;
+      }
+      overridesList.slice().reverse().forEach(ovr => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        const anchorLabel = ovr.anchor
+          ? (ovr.anchor.segment || ovr.anchor.paragraph || ovr.anchor.scene_start || "")
+          : (ovr.target || "");
+        div.innerHTML = `
+          <div class="list-item-header">
+            <span><strong>${ovr.id}</strong> · <span class="badge">${ovr.op}</span> ${ovr.orphaned ? '<span class="badge warn">orphaned</span>' : ''}</span>
+            <button class="danger" data-del="${ovr.id}">撤销</button>
+          </div>
+          <div style="color:var(--text-muted)">锚点/目标: ${anchorLabel} · ${ovr.note || ""}</div>
+        `;
+        div.querySelector("[data-del]").onclick = (ev) => {
+          ev.stopPropagation();
+          deleteOverrideById(ovr.id);
+        };
+        pane.appendChild(div);
+      });
+    }
+
+    async function submitOverride(payload, focusSegId = null) {
+      try {
+        const res = await apiFetch("/api/overrides", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        showToast(`已写入补丁 ${res.override.id} 并完成增量重建 (${res.affected_from_stage})`);
+        await refreshAll(
+          currentSceneDetail ? currentSceneDetail.scene_key : null,
+          focusSegId
+        );
+        notifyPlayerReload(true);
+      } catch (err) {
+        showToast(`错误: ${err.message}`);
+      }
+    }
+
+    async function deleteOverrideById(ovrId, focusSegId = null) {
+      try {
+        await apiFetch(`/api/overrides/${ovrId}`, { method: "DELETE" });
+        showToast(`已撤销补丁 ${ovrId}`);
+        await refreshAll(
+          currentSceneDetail ? currentSceneDetail.scene_key : null,
+          focusSegId
+        );
+        notifyPlayerReload(true);
+      } catch (err) {
+        showToast(`撤销失败: ${err.message}`);
+      }
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      renderLeftPane();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("btn-sync-player").onclick = () => notifyPlayerJump();
+    document.getElementById("btn-rebuild").onclick = async () => {
+      const res = await apiFetch("/api/rebuild", { method: "POST", body: "{}" });
+      showToast(`增量重建完成: ${res.run_id}`);
+      await refreshAll();
+      notifyPlayerReload(true);
+    };
+
+    window.addEventListener("keydown", async (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (!currentSceneDetail) return;
+      const segs = currentSceneDetail.segments || [];
+      if (e.key === "j" || e.key === "J") {
+        e.preventDefault();
+        selectSegment(Math.min(segs.length - 1, activeSegmentIdx + 1), true);
+      } else if (e.key === "k" || e.key === "K") {
+        e.preventDefault();
+        selectSegment(Math.max(0, activeSegmentIdx - 1), true);
+      } else if (e.key >= "1" && e.key <= "9") {
+        const idx = parseInt(e.key, 10) - 1;
+        const chars = getCharacters();
+        const seg = segs[activeSegmentIdx];
+        if (chars[idx] && seg) {
+          e.preventDefault();
+          await submitOverride({
+            op: "set_speaker",
+            anchor: { segment: seg.segment_id },
+            value: chars[idx].id,
+            note: `快捷键设定 ${seg.segment_id} 说话人为 ${chars[idx].display_name}`
+          }, seg.segment_id);
+        }
+      } else if (e.key === "u" || e.key === "U") {
+        const seg = segs[activeSegmentIdx];
+        if (seg && seg.overrides && seg.overrides.length) {
+          e.preventDefault();
+          const lastOvr = seg.overrides[seg.overrides.length - 1];
+          await deleteOverrideById(lastOvr.id, seg.segment_id);
+        }
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        document.getElementById("btn-rebuild").click();
+      }
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>

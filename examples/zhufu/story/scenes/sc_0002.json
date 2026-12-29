@@ -1,0 +1,1608 @@
+{
+  "blocks": [
+    {
+      "action": null,
+      "asset": "bg.loc_sishujia.morning",
+      "backstage": false,
+      "character": null,
+      "command": "background",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_c3ae0749",
+      "position": null,
+      "to_position": null,
+      "transition": {
+        "duration": 0.8,
+        "type": "dissolve"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "play",
+      "asset": "bgm.melancholy_slow",
+      "backstage": false,
+      "character": null,
+      "command": "music",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": 1.5,
+      "from_position": null,
+      "id": "b_25104413",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_d43ac0eb",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3043,
+          "char_start": 3015,
+          "match": "exact",
+          "segment": "p_000032.s01"
+        }
+      ],
+      "target": null,
+      "text": "然而先前所见所闻的她的半生事迹的断片，至此也联成一片了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_weilaopozi",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": "SL",
+      "id": "b_8c145597",
+      "position": "L1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_f59163af",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3052,
+          "char_start": 3045,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "她不是鲁镇人。",
+      "type": "narration"
+    },
+    {
+      "action": "enter",
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子带祥林嫂进四叔家",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_2ce9b6f1",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3125,
+          "char_start": 3052,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "有一年的冬初，四叔家里要换女工，做中人的卫老婆子带她进来了，头上扎著白头绳，乌裙，蓝夹袄，月白背心，年纪大约二十六七，脸色青黄，但两颊却还是红的。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_489527bb",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3159,
+          "char_start": 3125,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "卫老婆子叫她祥林嫂，说是自己母家的邻舍，死了当家人，所以出来做工了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_bde1986a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3189,
+          "char_start": 3159,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "四叔皱了皱眉，四婶已经知道了他的意思，是在讨厌她是一个寡妇。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_0e02aced",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3243,
+          "char_start": 3189,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "但是她模样还周正，手脚都壮大，又只是顺著眼，不开一句口，很像一个安分耐劳的人，便不管四叔的皱眉，将她留下了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_03ab942b",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3293,
+          "char_start": 3243,
+          "match": "exact",
+          "segment": "p_000033.s01"
+        }
+      ],
+      "target": null,
+      "text": "试工期内，她整天的做，似乎闲著就无聊，又有力，简直抵得过一个男子，所以第三天就定局，每月工钱五百文。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_fcfd5e9a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3335,
+          "char_start": 3295,
+          "match": "exact",
+          "segment": "p_000034.s01"
+        }
+      ],
+      "target": null,
+      "text": "大家都叫她祥林嫂；没问她姓甚么，但中人是卫家山人，既说是邻居，那大概也就姓卫了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_eca417e2",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3356,
+          "char_start": 3335,
+          "match": "exact",
+          "segment": "p_000034.s01"
+        }
+      ],
+      "target": null,
+      "text": "她不很爱说话，别人问了才回答，答的也不多。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_d6b4f581",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3435,
+          "char_start": 3356,
+          "match": "exact",
+          "segment": "p_000034.s01"
+        }
+      ],
+      "target": null,
+      "text": "直到十几天之后，这才陆续的知道她家里还有严厉的婆婆，一个小叔子，十多岁，能打柴了；她是春天没了丈夫的；他本来也打柴为生，比她小十岁：大家所知道的就只是这一点。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_xianglinsao",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "happy",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_56771ee3",
+      "position": "R1",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": "early_widow"
+    },
+    {
+      "action": null,
+      "actor": "char_xianglinsao",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "祥林嫂勤快工作渐露笑影",
+      "expression": "happy",
+      "extensions": {},
+      "id": "b_b3959310",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3468,
+          "char_start": 3437,
+          "match": "exact",
+          "segment": "p_000035.s01"
+        }
+      ],
+      "target": null,
+      "text": "日子很快的过去了，她的做工却毫没有懈，食物不论，力气是不惜的。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_5b96c723",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3496,
+          "char_start": 3468,
+          "match": "exact",
+          "segment": "p_000035.s01"
+        }
+      ],
+      "target": null,
+      "text": "人们都说鲁四老爷家里雇著了女工，实在比勤快的男人还勤快。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_64150019",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3533,
+          "char_start": 3496,
+          "match": "exact",
+          "segment": "p_000035.s01"
+        }
+      ],
+      "target": null,
+      "text": "到年底，扫尘，洗地，杀鸡，宰鹅，彻夜的煮福礼，全是一人担当，竟没有添短工。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_f0cd4564",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3558,
+          "char_start": 3533,
+          "match": "exact",
+          "segment": "p_000035.s01"
+        }
+      ],
+      "target": null,
+      "text": "然而她反满足，口角边渐渐的有了笑影，脸上也白胖了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_xianglinsao",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "afraid",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_695617d4",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_xianglinsao",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "祥林嫂见可疑男人神色惊慌",
+      "expression": "afraid",
+      "extensions": {},
+      "id": "b_24e76d6d",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3618,
+          "char_start": 3560,
+          "match": "exact",
+          "segment": "p_000036.s01"
+        }
+      ],
+      "target": null,
+      "text": "新年才过，她从河边淘米回来时，忽而失了色，说刚才远远地看见几个男人在对岸徘徊，很像夫家的堂伯，恐怕是正在寻她而来的。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_f2550d26",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3634,
+          "char_start": 3618,
+          "match": "exact",
+          "segment": "p_000036.s01"
+        }
+      ],
+      "target": null,
+      "text": "四婶很惊疑，打听底细，她又不说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_0b8ff3ca",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3648,
+          "char_start": 3634,
+          "match": "exact",
+          "segment": "p_000036.s01"
+        }
+      ],
+      "target": null,
+      "text": "四叔一知道，就皱一皱眉，道：",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishu",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "doubt",
+      "extensions": {},
+      "facing": "right",
+      "fade": null,
+      "from_position": "SL",
+      "id": "b_cded6491",
+      "position": "L2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishen",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_4bed11f5",
+      "position": "R2",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_042181b5",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3665,
+          "char_start": 3650,
+          "match": "exact",
+          "segment": "p_000037.s01"
+        }
+      ],
+      "speaker": "char_sishu",
+      "speaker_evidence": "implicit",
+      "target": "char_sishen",
+      "text": "“这不好。恐怕她是逃出来的。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_d6c7da12",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3688,
+          "char_start": 3667,
+          "match": "exact",
+          "segment": "p_000038.s01"
+        }
+      ],
+      "target": null,
+      "text": "她诚然是逃出来的，不多久，这推想就证实了。",
+      "type": "narration"
+    },
+    {
+      "action": "enter",
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子带祥林嫂婆婆进门",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_e27530b7",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3743,
+          "char_start": 3690,
+          "match": "exact",
+          "segment": "p_000039.s01"
+        }
+      ],
+      "target": null,
+      "text": "此后大约十几天，大家正已渐渐忘却了先前的事，卫老婆子忽而带了一个三十多岁的女人进来了，说那是祥林嫂的婆婆。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_0e187c4c",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3815,
+          "char_start": 3743,
+          "match": "exact",
+          "segment": "p_000039.s01"
+        }
+      ],
+      "target": null,
+      "text": "那女人虽是山里人模样，然而应酬很从容，说话也能干，寒暄之后，就赔罪，说她特来叫她的儿媳回家去，因为开春事务忙，而家中只有老的和小的，人手不够了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_xianglinsaodepopo",
+      "command": "show",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": "left",
+      "fade": null,
+      "from_position": "SR",
+      "id": "b_354e6b8a",
+      "position": "R3",
+      "to_position": null,
+      "transition": {
+        "duration": 0.38,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "normal",
+      "display_name_override": null,
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_55a603de",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3840,
+          "char_start": 3817,
+          "match": "exact",
+          "segment": "p_000040.s01"
+        }
+      ],
+      "speaker": "char_sishu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_xianglinsaodepopo",
+      "text": "“既是她的婆婆要她回去，那有甚么话可说的呢？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_xianglinsaodepopo",
+      "command": "hide",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_f716483d",
+      "position": null,
+      "to_position": "SR",
+      "transition": {
+        "duration": 0.35,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": "leave",
+      "actor": "char_xianglinsaodepopo",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "祥林嫂婆婆取衣道谢离开",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_286fe81f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3844,
+          "char_start": 3840,
+          "match": "exact",
+          "segment": "p_000040.s02"
+        }
+      ],
+      "target": null,
+      "text": "四叔说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_d28b035f",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3887,
+          "char_start": 3844,
+          "match": "exact",
+          "segment": "p_000040.s02"
+        }
+      ],
+      "target": null,
+      "text": "于是算清了工钱，一共一千七百五十文，她全存在主人家，一文也还没有用，便都交给她的婆婆。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_42056fae",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3904,
+          "char_start": 3887,
+          "match": "exact",
+          "segment": "p_000040.s02"
+        }
+      ],
+      "target": null,
+      "text": "那女人又取了衣服，道过谢，出去了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_664e164a",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3912,
+          "char_start": 3904,
+          "match": "exact",
+          "segment": "p_000040.s02"
+        }
+      ],
+      "target": null,
+      "text": "其时已经是正午。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "shout",
+      "display_name_override": null,
+      "expression": "surprised",
+      "extensions": {},
+      "id": "b_97a3092d",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 3935,
+          "char_start": 3914,
+          "match": "exact",
+          "segment": "p_000041.s01"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "explicit_tag",
+      "target": null,
+      "text": "“阿呀，米呢？祥林嫂不是去淘米的么？……”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四婶惊叫起来",
+      "expression": "surprised",
+      "extensions": {},
+      "id": "b_590f6e9b",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3948,
+          "char_start": 3935,
+          "match": "exact",
+          "segment": "p_000041.s02"
+        }
+      ],
+      "target": null,
+      "text": "好一会，四婶这才惊叫起来。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_19e66305",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3961,
+          "char_start": 3948,
+          "match": "exact",
+          "segment": "p_000041.s02"
+        }
+      ],
+      "target": null,
+      "text": "她大约有些饿，记得午饭了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishu",
+      "command": "hide",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_d64e3824",
+      "position": null,
+      "to_position": "SL",
+      "transition": {
+        "duration": 0.35,
+        "type": "slide"
+      },
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_ba323c24",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3973,
+          "char_start": 3963,
+          "match": "exact",
+          "segment": "p_000042.s01"
+        }
+      ],
+      "target": null,
+      "text": "于是大家分头寻淘箩。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_c7265716",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 3998,
+          "char_start": 3973,
+          "match": "exact",
+          "segment": "p_000042.s01"
+        }
+      ],
+      "target": null,
+      "text": "她先到厨下，次到堂前，后到卧房，全不见淘箩的影子。",
+      "type": "narration"
+    },
+    {
+      "action": "leave",
+      "actor": "char_sishu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四叔踱出门外寻淘箩",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_f4bac328",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4035,
+          "char_start": 3998,
+          "match": "exact",
+          "segment": "p_000042.s01"
+        }
+      ],
+      "target": null,
+      "text": "四叔踱出门外，也不见，一直到河边，才见平平正正的放在岸上，旁边还有一株菜。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_c556718d",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4089,
+          "char_start": 4037,
+          "match": "exact",
+          "segment": "p_000043.s01"
+        }
+      ],
+      "target": null,
+      "text": "看见的人报告说，河里面上午就泊了一只白篷船，篷是全盖起来的，不知道甚么人在里面，但事前也没有人去理会他。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_d8c3342e",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4143,
+          "char_start": 4089,
+          "match": "exact",
+          "segment": "p_000043.s01"
+        }
+      ],
+      "target": null,
+      "text": "待到祥林嫂出来淘米，刚刚要跪下去，那船里便突然跳出两个男人来，像是山里人，一个抱住她，一个帮著，拖进船去了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_ae1abfbc",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4175,
+          "char_start": 4143,
+          "match": "exact",
+          "segment": "p_000043.s01"
+        }
+      ],
+      "target": null,
+      "text": "祥林嫂还哭喊了几声，此后便再没有甚么声息，大约给用甚么堵住了罢。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_0005e72d",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4200,
+          "char_start": 4175,
+          "match": "exact",
+          "segment": "p_000043.s01"
+        }
+      ],
+      "target": null,
+      "text": "接著就走上两个女人来，一个不认识，一个就是卫婆子。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_966812d7",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4221,
+          "char_start": 4200,
+          "match": "exact",
+          "segment": "p_000043.s01"
+        }
+      ],
+      "target": null,
+      "text": "窥探舱里，不很分明，她像是捆了躺在船板上。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_97d7c9e6",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4233,
+          "char_start": 4223,
+          "match": "exact",
+          "segment": "p_000044.s01"
+        }
+      ],
+      "speaker": "char_sishu",
+      "speaker_evidence": "explicit_tag",
+      "target": null,
+      "text": "“可恶！然而……。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四叔说话",
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_c1b6431e",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4237,
+          "char_start": 4233,
+          "match": "exact",
+          "segment": "p_000044.s02"
+        }
+      ],
+      "target": null,
+      "text": "四叔说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishen",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "neutral",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_f39665ce",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四婶煮饭阿牛烧火",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_7e128642",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4261,
+          "char_start": 4239,
+          "match": "exact",
+          "segment": "p_000045.s01"
+        }
+      ],
+      "target": null,
+      "text": "这一天是四婶自己煮中饭；他们的儿子阿牛烧火。",
+      "type": "narration"
+    },
+    {
+      "action": "enter",
+      "actor": "char_weilaopozi",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "卫老婆子又来了",
+      "expression": "neutral",
+      "extensions": {},
+      "id": "b_31880ea4",
+      "layout": "center",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4276,
+          "char_start": 4263,
+          "match": "exact",
+          "segment": "p_000046.s01"
+        }
+      ],
+      "target": null,
+      "text": "午饭之后，卫老婆子又来了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "cold",
+      "display_name_override": null,
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_969b0fb5",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4283,
+          "char_start": 4278,
+          "match": "exact",
+          "segment": "p_000047.s01"
+        }
+      ],
+      "speaker": "char_sishu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_weilaopozi",
+      "text": "“可恶！”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四叔对卫老婆子说话",
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_04564bca",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4287,
+          "char_start": 4283,
+          "match": "exact",
+          "segment": "p_000047.s02"
+        }
+      ],
+      "target": "char_weilaopozi",
+      "text": "四叔说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "cold",
+      "display_name_override": null,
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_8ae7f5ad",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4308,
+          "char_start": 4289,
+          "match": "exact",
+          "segment": "p_000048.s01"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "implicit",
+      "target": "char_weilaopozi",
+      "text": "“你是甚么意思？亏你还会再来见我们。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "asset": "sfx.cup_place",
+      "backstage": false,
+      "character": null,
+      "command": "sfx",
+      "condition": null,
+      "duration": null,
+      "expression": null,
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_668e8748",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四婶愤愤地对卫老婆子说话",
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_a0cbc516",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4323,
+          "char_start": 4308,
+          "match": "exact",
+          "segment": "p_000048.s02"
+        }
+      ],
+      "target": "char_weilaopozi",
+      "text": "四婶洗著碗，一见面就愤愤的说，",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "cold",
+      "display_name_override": null,
+      "expression": "angry",
+      "extensions": {},
+      "id": "b_a161be53",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4369,
+          "char_start": 4323,
+          "match": "exact",
+          "segment": "p_000048.s03"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_weilaopozi",
+      "text": "“你自己荐她来，又合伙劫她去，闹得沸反盈天的，大家看了成个甚么样子？你拿我们家里开玩笑么？”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "awkward",
+      "extensions": {},
+      "id": "b_535d42b8",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4489,
+          "char_start": 4371,
+          "match": "exact",
+          "segment": "p_000049.s01"
+        }
+      ],
+      "speaker": "char_weilaopozi",
+      "speaker_evidence": "implicit",
+      "target": "char_sishu",
+      "text": "“阿呀阿呀，我真上当。我这回，就是为此特地来说说清楚的。她来求我荐地方，我那里料得到是瞒著她的婆婆的呢。对不起，四老爷，四太太。总是我老发昏不小心，对不起主顾。幸而府上是向来宽宏大量，不肯和小人计较的。这回我一定荐一个好的来折罪……。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.95,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_97d0b10b",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4498,
+          "char_start": 4491,
+          "match": "exact",
+          "segment": "p_000050.s01"
+        }
+      ],
+      "speaker": "char_sishu",
+      "speaker_evidence": "explicit_tag",
+      "target": "char_weilaopozi",
+      "text": "“然而……。”",
+      "type": "dialogue"
+    },
+    {
+      "action": null,
+      "actor": "char_sishu",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四叔说话",
+      "expression": "doubt",
+      "extensions": {},
+      "id": "b_fd3fd783",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4502,
+          "char_start": 4498,
+          "match": "exact",
+          "segment": "p_000050.s02"
+        }
+      ],
+      "target": "char_weilaopozi",
+      "text": "四叔说。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_574dfc20",
+      "layout": "default",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4524,
+          "char_start": 4504,
+          "match": "exact",
+          "segment": "p_000051.s01"
+        }
+      ],
+      "target": null,
+      "text": "于是祥林嫂事件便告终结，不久也就忘却了。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishen",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "thinking",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_dc5d8cd3",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四嫂因女工不如意想起祥林嫂",
+      "expression": "thinking",
+      "extensions": {},
+      "id": "b_d7be9ca2",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4571,
+          "char_start": 4526,
+          "match": "exact",
+          "segment": "p_000052.s01"
+        }
+      ],
+      "target": null,
+      "text": "只有四嫂，因为后来雇用的女工，大抵非懒即馋，或者馋而且懒，左右不如意，所以也还提起祥林嫂。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_de3bff64",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4588,
+          "char_start": 4571,
+          "match": "exact",
+          "segment": "p_000052.s01"
+        }
+      ],
+      "target": null,
+      "text": "每当这些时候，她往往自言自语的说，",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "condition": null,
+      "confidence": 0.6,
+      "delivery": "hesitant",
+      "display_name_override": null,
+      "expression": "thinking",
+      "extensions": {},
+      "id": "b_2f17b7b2",
+      "presentation": "verbatim",
+      "source_refs": [
+        {
+          "char_end": 4601,
+          "char_start": 4588,
+          "match": "exact",
+          "segment": "p_000052.s02"
+        }
+      ],
+      "speaker": "char_sishen",
+      "speaker_evidence": "explicit_tag",
+      "target": null,
+      "text": "“她现在不知道怎么样了？”",
+      "type": "thought"
+    },
+    {
+      "action": null,
+      "asset": null,
+      "backstage": false,
+      "character": "char_sishen",
+      "command": "expression",
+      "condition": null,
+      "duration": null,
+      "expression": "gloomy",
+      "extensions": {},
+      "facing": null,
+      "fade": null,
+      "from_position": null,
+      "id": "b_4129daeb",
+      "position": null,
+      "to_position": null,
+      "transition": null,
+      "type": "command",
+      "variant": null
+    },
+    {
+      "action": null,
+      "actor": "char_sishen",
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": "四嫂对祥林嫂归来绝望",
+      "expression": "gloomy",
+      "extensions": {},
+      "id": "b_ab726f48",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4610,
+          "char_start": 4601,
+          "match": "exact",
+          "segment": "p_000052.s03"
+        }
+      ],
+      "target": null,
+      "text": "意思是希望她再来。",
+      "type": "narration"
+    },
+    {
+      "action": null,
+      "actor": null,
+      "condition": null,
+      "confidence": 0.85,
+      "event_summary": null,
+      "expression": null,
+      "extensions": {},
+      "id": "b_b8568fda",
+      "layout": "default",
+      "presentation": "excerpt",
+      "source_refs": [
+        {
+          "char_end": 4626,
+          "char_start": 4610,
+          "match": "exact",
+          "segment": "p_000052.s03"
+        }
+      ],
+      "target": null,
+      "text": "但到第二年的新正，她也就绝了望。",
+      "type": "narration"
+    }
+  ],
+  "chapter_id": "ch_0001",
+  "character_variants": {
+    "char_xianglinsao": "early_widow"
+  },
+  "extensions": {},
+  "id": "sc_0002",
+  "location_id": "loc_sishujia",
+  "mood": [
+    "melancholy"
+  ],
+  "next": [
+    {
+      "condition": null,
+      "to": "sc_0003"
+    }
+  ],
+  "source_span": {
+    "from": "p_000032",
+    "to": "p_000052"
+  },
+  "time_of_day": "morning",
+  "timeline": "flashback",
+  "title": "祥林嫂往事回忆",
+  "type": "linear",
+  "weather": "unknown"
+}

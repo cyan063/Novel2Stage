@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "char_count": 252,
+      "embedded_path": "provenance/normalized.txt",
+      "license": {
+        "note": null,
+        "spdx": "LicenseRef-PublicDomain-CN"
+      },
+      "normalized_sha256": "b61f14c0ccf3215938a70f9d2a9f2f3c4884889fb082db1963bc24b06a712565",
+      "normalizer_version": "1",
+      "origin": "source.txt",
+      "paragraph_count": 3,
+      "raw_sha256": "b61f14c0ccf3215938a70f9d2a9f2f3c4884889fb082db1963bc24b06a712565",
+      "source_id": "src_0001",
+      "title": "孔乙己"
+    }
+  ]
+}

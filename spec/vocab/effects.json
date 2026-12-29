@@ -1,0 +1,486 @@
+{
+  "vocab_version": "0.1.0",
+  "density": {"max_instant_per_10_blocks": 2},
+  "effects": {
+    "rain": {
+      "label": "细雨", "category": "自然环境", "kind": "persistent", "cues": ["细雨绵绵", "雨丝飘落"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "downpour": {
+      "label": "暴雨飞溅", "category": "自然环境", "kind": "persistent", "cues": ["大雨倾盆", "暴雨如注", "倾盆大雨"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "snow": {
+      "label": "飘雪", "category": "自然环境", "kind": "persistent", "cues": ["雪花纷飞", "大雪纷飞"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.5, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "lightning": {
+      "label": "闪电", "category": "自然环境", "kind": "instant", "cues": ["闪电", "雷电"], "fallback": "flash", "min_interval_blocks": 3,
+      "params": {"count": {"default": 1, "max": 3, "min": 1, "type": "integer"}, "intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.65}}
+    },
+    "bamboo_leaves": {
+      "label": "风卷竹叶", "category": "自然环境", "kind": "persistent", "cues": ["竹叶纷飞", "竹叶飘落"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "sakura": {
+      "label": "樱花雨", "category": "自然环境", "kind": "persistent", "cues": ["樱花飘落", "樱花雨"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "fireflies": {
+      "label": "萤火虫", "category": "自然环境", "kind": "persistent", "cues": ["萤火虫飞", "漫天萤火"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "embers": {
+      "label": "飞散余烬", "category": "自然环境", "kind": "persistent", "cues": ["火星飘散", "余烬飞舞"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "sandstorm": {
+      "label": "沙尘暴", "category": "自然环境", "kind": "persistent", "cues": ["黄沙漫天", "沙尘暴袭来"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "fog_veil": {
+      "label": "流动薄雾", "category": "自然环境", "kind": "persistent", "cues": ["雾气弥漫", "晨雾缭绕"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"default": 0.6, "max": 1, "min": 0.1, "type": "number"}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "autumn": {
+      "label": "秋叶飘零", "category": "自然环境", "kind": "persistent", "cues": ["落叶纷飞", "秋叶飘落"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "sunbeams": {
+      "label": "林间光尘", "category": "自然环境", "kind": "persistent", "cues": ["阳光穿过树叶", "阳光透过树梢"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "bubbles": {
+      "label": "水下气泡", "category": "自然环境", "kind": "persistent", "cues": ["气泡升起"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "dandelion": {
+      "label": "蒲公英", "category": "自然环境", "kind": "persistent", "cues": ["蒲公英随风"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "meteor": {
+      "label": "流星雨", "category": "自然环境", "kind": "persistent", "cues": ["流星雨划过", "群星陨落"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "aurora": {
+      "label": "极光", "category": "自然环境", "kind": "persistent", "cues": ["极光舞动"], "fallback": null, "max_per_scene": 1,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 60}}
+    },
+    "heartbeat": {
+      "label": "心跳", "category": "情绪表现", "kind": "instant", "cues": ["心跳如鼓", "心脏猛地一跳", "心跳加速"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}}
+    },
+    "pressure": {
+      "label": "重压", "category": "情绪表现", "kind": "instant", "cues": ["压迫感扑面而来", "喘不过气来"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}}
+    },
+    "dizzy": {
+      "label": "目眩", "category": "情绪表现", "kind": "instant", "cues": ["天旋地转", "头晕目眩"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "shock": {
+      "label": "震惊放射线", "category": "情绪表现", "kind": "instant", "cues": ["大惊失色", "骇然失色"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.65}}
+    },
+    "teardrop": {
+      "label": "泪滴滑落", "category": "情绪表现", "kind": "instant", "cues": ["泪水滑落", "泪如雨下"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.4}}
+    },
+    "memory": {
+      "label": "泛黄回忆", "category": "情绪表现", "kind": "instant", "cues": ["陷入了回忆", "回忆如潮水"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.5}}
+    },
+    "anger": {
+      "label": "怒气迸发", "category": "情绪表现", "kind": "instant", "anchor": "body", "cues": ["怒火中烧"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.9}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "fear": {
+      "label": "寒意", "category": "情绪表现", "kind": "instant", "cues": ["不寒而栗", "脊背发凉"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "gloom": {
+      "label": "失落阴影", "category": "情绪表现", "kind": "instant", "cues": ["心如死灰"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.7}}
+    },
+    "confusion": {
+      "label": "迷惑螺旋", "category": "情绪表现", "kind": "instant", "anchor": "body", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "realization": {
+      "label": "灵光一现", "category": "情绪表现", "kind": "instant", "anchor": "body", "cues": ["灵光一闪", "恍然大悟"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.95}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "silence": {
+      "label": "沉默省略号", "category": "情绪表现", "kind": "instant", "anchor": "body", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "camera_push": {
+      "label": "镜头推进", "category": "镜头与转场", "kind": "instant", "fallback": null, "min_interval_blocks": 4,
+      "params": {"duration": {"default": 1, "max": 3, "min": 0.2, "type": "number"}, "zoom": {"default": 1.08, "max": 1.3, "min": 1, "type": "number"}, "intensity": {"type": "number", "min": 0.1, "max": 1}}
+    },
+    "screen_shake": {
+      "label": "震屏", "category": "镜头与转场", "kind": "instant", "cues": ["地动山摇", "剧烈震动"], "fallback": null, "min_interval_blocks": 2,
+      "params": {"amplitude": {"default": 8, "max": 24, "min": 2, "type": "number"}, "duration": {"default": 0.25, "max": 1, "min": 0.1, "type": "number"}, "intensity": {"type": "number", "min": 0.1, "max": 1}}
+    },
+    "flash": {
+      "label": "闪光", "category": "镜头与转场", "kind": "instant", "fallback": null, "min_interval_blocks": 2,
+      "params": {"color": {"default": "white", "type": "enum", "values": ["white", "red", "black"]}, "duration": {"default": 0.2, "max": 1, "min": 0.05, "type": "number"}, "intensity": {"type": "number", "min": 0.1, "max": 1}}
+    },
+    "defocus": {
+      "label": "失焦", "category": "镜头与转场", "kind": "instant", "cues": ["视线模糊"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}}
+    },
+    "blackout": {
+      "label": "渐入黑场", "category": "镜头与转场", "kind": "instant", "cues": ["眼前一黑"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "ink_bloom": {
+      "label": "水墨晕染", "category": "镜头与转场", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}}
+    },
+    "shatter": {
+      "label": "镜面碎裂", "category": "镜头与转场", "kind": "instant", "cues": ["玻璃碎裂", "镜子碎裂"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.3}}
+    },
+    "iris": {
+      "label": "圆形开合", "category": "镜头与转场", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "letterbox": {
+      "label": "宽银幕", "category": "镜头与转场", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.4}}
+    },
+    "shutter": {
+      "label": "百叶窗", "category": "镜头与转场", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}}
+    },
+    "page_turn": {
+      "label": "书页翻转", "category": "镜头与转场", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}}
+    },
+    "speed_zoom": {
+      "label": "径向变焦", "category": "镜头与转场", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.8}}
+    },
+    "impact_slash": {
+      "label": "弧形刀光", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["刀光一闪", "挥刀斩下"], "fallback": "flash", "min_interval_blocks": 2,
+      "params": {"intensity": {"default": 0.8, "max": 1, "min": 0.2, "type": "number"}, "source": {"type": "character_ref"}, "target": {"type": "character_ref"}, "target_point": {"type": "enum", "values": ["body", "guard"]}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.55}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "dust_puff": {
+      "label": "足下扬尘", "category": "武侠", "kind": "instant", "anchor": "feet", "cues": ["尘土飞扬", "扬起一阵尘土"], "fallback": null, "min_interval_blocks": 2,
+      "params": {"intensity": {"default": 0.7, "max": 1, "min": 0.1, "type": "number"}, "target": {"type": "character_ref"}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.85}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "character_hit": {
+      "label": "受击火星", "category": "武侠", "kind": "instant", "anchor": "body", "fallback": "screen_shake", "min_interval_blocks": 2,
+      "params": {"amplitude": {"default": 6, "max": 16, "min": 2, "type": "number"}, "target": {"type": "character_ref"}, "target_point": {"type": "enum", "values": ["body", "guard"]}, "intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.45}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "sword_wave": {
+      "label": "破空剑气", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["剑气破空", "剑气纵横", "剑气激射"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.85}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "needles": {
+      "label": "飞针齐发", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["飞针破空", "银针激射"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "clash": {
+      "label": "兵器相撞", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["刀剑相交", "双剑相交", "金铁交鸣"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.7}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "palm": {
+      "label": "掌风震波", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["一掌拍出", "一掌轰出"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.9}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "afterimage": {
+      "label": "轻功残影", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["身形一晃", "化作残影"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "sword_draw": {
+      "label": "拔剑寒光", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["拔剑出鞘", "长剑出鞘"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "arrow": {
+      "label": "箭矢破空", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["离弦而出", "箭矢破空"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "whirlwind": {
+      "label": "旋风腿", "category": "武侠", "kind": "instant", "anchor": "body", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "cross_cut": {
+      "label": "十字连斩", "category": "武侠", "kind": "instant", "anchor": "body", "cues": ["十字斩"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.75}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "magic_circle": {
+      "label": "八卦法阵", "category": "仙侠玄幻", "kind": "instant", "anchor": "feet", "cues": ["法阵亮起", "阵法启动"], "fallback": null, "min_interval_blocks": 3,
+      "params": {"intensity": {"default": 0.75, "max": 1, "min": 0.1, "type": "number"}, "target": {"type": "character_ref"}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "gather": {
+      "label": "灵气汇聚", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["灵气汇聚", "灵气涌入"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "tribulation": {
+      "label": "紫霄雷劫", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["天雷劈下", "道天雷", "天雷撕裂", "天雷轰", "雷劫降临"], "fallback": "flash", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "qi_barrier": {
+      "label": "护体罡气", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["护体罡气", "护体真气"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "breakthrough": {
+      "label": "境界突破", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["突破瓶颈", "突破境界"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "sword_rain": {
+      "label": "万剑齐落", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["万剑齐发", "万剑归宗"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "lotus": {
+      "label": "莲花绽放", "category": "仙侠玄幻", "kind": "instant", "anchor": "feet", "cues": ["金莲绽放"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "talisman": {
+      "label": "符箓燃起", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["符箓燃烧", "符纸燃起"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.7}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "soul": {
+      "label": "元神出窍", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["元神出窍"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "yin_yang": {
+      "label": "阴阳双鱼", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["阴阳鱼旋转"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "chains": {
+      "label": "锁灵神链", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["锁链缠绕"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.7}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "blade_orbit": {
+      "label": "飞剑环身", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["飞剑环绕"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "rift": {
+      "label": "虚空裂隙", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["虚空裂开", "撕裂虚空"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "ascend": {
+      "label": "飞升光柱", "category": "仙侠玄幻", "kind": "instant", "anchor": "body", "cues": ["羽化飞升"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "fireball": {
+      "label": "火球术", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["火球飞出", "火球术"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "ice_lance": {
+      "label": "冰锥术", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["冰锥刺出", "冰锥术"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.95}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "heal": {
+      "label": "治愈之光", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["治愈术", "治疗之光"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "shield": {
+      "label": "六角魔盾", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["魔法护盾", "魔法盾"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "summon": {
+      "label": "召唤阵", "category": "西方奇幻", "kind": "instant", "anchor": "feet", "cues": ["召唤法阵", "召唤阵"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "portal": {
+      "label": "传送门", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["传送门开启", "传送门打开"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.3}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "vines": {
+      "label": "荆棘缠绕", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["荆棘缠绕", "藤蔓缠绕"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "curse": {
+      "label": "诅咒之眼", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["诅咒之眼"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "fire_pillar": {
+      "label": "烈焰喷涌", "category": "西方奇幻", "kind": "instant", "anchor": "feet", "cues": ["火柱冲天", "烈焰喷涌"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "frost": {
+      "label": "冰封", "category": "西方奇幻", "kind": "instant", "anchor": "body", "cues": ["冰霜蔓延", "瞬间冰封"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "headlights": {
+      "label": "车灯扫过", "category": "现代都市", "kind": "instant", "cues": ["车灯扫过", "车灯照来"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "neon": {
+      "label": "霓虹倒影", "category": "现代都市", "kind": "instant", "cues": ["霓虹闪烁"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "camera_flash": {
+      "label": "相机快门", "category": "现代都市", "kind": "instant", "cues": ["闪光灯亮起", "快门声响起"], "fallback": "flash", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.7}}
+    },
+    "fireworks": {
+      "label": "烟花绽放", "category": "现代都市", "kind": "instant", "anchor": "body", "cues": ["烟花绽放", "烟花升空", "烟花炸开"], "fallback": "flash", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.5}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "siren": {
+      "label": "警灯掠过", "category": "现代都市", "kind": "instant", "cues": ["警灯闪烁"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "confetti": {
+      "label": "彩纸礼花", "category": "现代都市", "kind": "instant", "cues": ["彩纸纷飞", "礼炮响起"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.5}}
+    },
+    "notification": {
+      "label": "消息弹出", "category": "现代都市", "kind": "instant", "anchor": "body", "cues": ["手机震动", "消息提示音"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.7}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "train": {
+      "label": "车窗疾影", "category": "现代都市", "kind": "instant", "cues": ["列车飞驰而过"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "hearts": {
+      "label": "怦然心动", "category": "校园恋爱", "kind": "instant", "anchor": "body", "cues": ["怦然心动"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "soft_light": {
+      "label": "朦胧柔光", "category": "校园恋爱", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "twinkle": {
+      "label": "闪亮星芒", "category": "校园恋爱", "kind": "instant", "anchor": "body", "cues": ["眼里闪着星星"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "comic": {
+      "label": "少女漫画网点", "category": "校园恋爱", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}}
+    },
+    "blush": {
+      "label": "害羞红晕", "category": "校园恋爱", "kind": "instant", "anchor": "body", "cues": ["脸颊泛红", "红了脸"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "envelope": {
+      "label": "情书展开", "category": "校园恋爱", "kind": "instant", "anchor": "body", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "ribbon": {
+      "label": "丝带飞舞", "category": "校园恋爱", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.3}}
+    },
+    "bokeh": {
+      "label": "梦幻散景", "category": "校园恋爱", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.5}}
+    },
+    "distort": {
+      "label": "画面扭曲", "category": "悬疑恐怖", "kind": "instant", "cues": ["空间扭曲"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "shadow": {
+      "label": "黑影掠过", "category": "悬疑恐怖", "kind": "instant", "cues": ["黑影闪过", "黑影掠过"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1}}
+    },
+    "blood": {
+      "label": "血迹飞溅", "category": "悬疑恐怖", "kind": "instant", "anchor": "body", "cues": ["鲜血飞溅", "血花四溅"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "flicker": {
+      "label": "灯光故障", "category": "悬疑恐怖", "kind": "instant", "cues": ["灯光忽明忽暗", "灯光闪烁"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "tunnel": {
+      "label": "视野收窄", "category": "悬疑恐怖", "kind": "instant", "cues": ["视野越来越窄"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "scratches": {
+      "label": "爪痕撕裂", "category": "悬疑恐怖", "kind": "instant", "anchor": "body", "cues": ["爪痕"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.9}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "static_noise": {
+      "label": "电视雪花", "category": "悬疑恐怖", "kind": "instant", "cues": ["满屏雪花", "雪花屏"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}}
+    },
+    "eyes": {
+      "label": "暗中窥视", "category": "悬疑恐怖", "kind": "instant", "cues": ["黑暗中亮起一双眼睛"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "black_mist": {
+      "label": "黑雾吞噬", "category": "悬疑恐怖", "kind": "instant", "cues": ["黑雾笼罩", "黑雾涌来"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.1}}
+    },
+    "haunt": {
+      "label": "鬼影重叠", "category": "悬疑恐怖", "kind": "instant", "cues": ["鬼影重重"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "glitch": {
+      "label": "数字故障", "category": "科幻赛博", "kind": "instant", "cues": ["画面出现乱码", "信号中断"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.1}}
+    },
+    "scan": {
+      "label": "扫描光栅", "category": "科幻赛博", "kind": "instant", "cues": ["扫描光束", "开始扫描"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}}
+    },
+    "hologram": {
+      "label": "全息投影", "category": "科幻赛博", "kind": "instant", "anchor": "body", "cues": ["全息投影"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "laser": {
+      "label": "能量光束", "category": "科幻赛博", "kind": "instant", "anchor": "body", "cues": ["激光束", "能量光束"], "fallback": "flash", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.9}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "warp": {
+      "label": "空间跃迁", "category": "科幻赛博", "kind": "instant", "cues": ["进入跃迁", "空间跃迁"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.5}}
+    },
+    "reticle": {
+      "label": "锁定目标", "category": "科幻赛博", "kind": "instant", "anchor": "body", "cues": ["目标锁定", "锁定目标"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "data_stream": {
+      "label": "数据瀑布", "category": "科幻赛博", "kind": "instant", "cues": ["数据流倾泻"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2}}
+    },
+    "emp": {
+      "label": "电磁脉冲", "category": "科幻赛博", "kind": "instant", "anchor": "body", "cues": ["电磁脉冲"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.3}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "dissolve": {
+      "label": "像素解构", "category": "科幻赛博", "kind": "instant", "anchor": "body", "cues": ["分解成像素"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "circuit": {
+      "label": "电路点亮", "category": "科幻赛博", "kind": "instant", "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.8}}
+    },
+    "explosion": {
+      "label": "爆炸", "category": "战争末世", "kind": "instant", "anchor": "body", "cues": ["轰然爆炸", "发生爆炸", "炸弹爆炸"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.2}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "muzzle": {
+      "label": "枪口焰", "category": "战争末世", "kind": "instant", "anchor": "body", "cues": ["枪口喷出", "枪口火光", "扣动扳机"], "fallback": "flash", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.35}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "bullet": {
+      "label": "弹孔", "category": "战争末世", "kind": "instant", "anchor": "body", "cues": ["子弹击中"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.9}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "smoke": {
+      "label": "浓烟滚滚", "category": "战争末世", "kind": "instant", "anchor": "feet", "cues": ["浓烟滚滚", "浓烟升起"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 2.8}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "debris": {
+      "label": "碎石飞溅", "category": "战争末世", "kind": "instant", "anchor": "body", "cues": ["碎石飞溅", "土石飞溅"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.4}, "target": {"type": "character_ref"}, "x": {"type": "number", "min": 0, "max": 1}, "y": {"type": "number", "min": 0, "max": 1}}
+    },
+    "tracer": {
+      "label": "曳光弹", "category": "战争末世", "kind": "instant", "cues": ["曳光弹"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 0.9}}
+    },
+    "airstrike": {
+      "label": "空袭坠弹", "category": "战争末世", "kind": "instant", "cues": ["炮弹落下"], "fallback": "screen_shake", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 1.6}}
+    },
+    "fallout": {
+      "label": "核尘飘落", "category": "战争末世", "kind": "instant", "cues": ["放射性尘埃"], "fallback": "camera_push", "min_interval_blocks": 3,
+      "params": {"intensity": {"type": "number", "min": 0.1, "max": 1}, "duration": {"type": "number", "min": 0.15, "max": 6, "default": 3}}
+    }
+  }
+}

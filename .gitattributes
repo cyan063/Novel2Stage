@@ -1,0 +1,19 @@
+# Preserve exact LF byte offsets & SHA-256 hashes for StoryPackages, schemas, and gold corpora
+examples/** text eol=lf
+eval/** text eol=lf
+spec/** text eol=lf
+plugins/** text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.onnx binary
+*.pck binary
+*.storypack binary

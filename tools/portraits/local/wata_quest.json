@@ -1,0 +1,122 @@
+{
+  "library": {
+    "id": "wata_quest",
+    "name": "月桂之森 · 奇幻"
+  },
+  "default_license": {
+    "spdx": "LicenseRef-Wataokiba",
+    "author": "わたおび",
+    "source_url": "https://wataokiba.net/%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84/",
+    "terms_note": "わたおきば  https://wataokiba.net/  原作者保留著作权。可按作者条款在游戏内使用。严禁单独再分发、销售或冒署原画。本机已缩放和裁切。"
+  },
+  "assets": [
+    {
+      "bank_id": "f15",
+      "name": "轻甲女骑士",
+      "height_cm": 169,
+      "portrait_facing": "right",
+      "tags": ["奇幻", "fantasy", "女", "青年", "铠甲", "骑士", "披风", "短发", "female", "young_adult", "knight", "armor", "sword", "short_hair"],
+      "page": "https://wataokiba.net/2019/10/08/josei15/",
+      "source_file": "josei_15_kishi_01.zip",
+      "source_sha256": "d83dd9665ff504e81deeffdb5b8c3a4be45c405b5f0b959c98aea32d60d64072",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2019/10/josei_15_kishi_01.zip",
+      "images": {"neutral": "a", "serious": "e", "happy": "g", "sad": "f", "surprised": "b"}
+    },
+    {
+      "bank_id": "m02",
+      "name": "灰金发披风旅人",
+      "height_cm": 180,
+      "portrait_facing": "left",
+      "tags": ["奇幻", "fantasy", "男", "青年", "高领", "披风", "旅人", "male", "young_adult"],
+      "page": "https://wataokiba.net/2018/02/10/7011847/",
+      "source_file": "dansei_02_f.zip",
+      "source_sha256": "bfe776337a83b830f371ed5c2405ad8ec739edb7d7b7bdcc3d23eecdc5a92a96",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_02_f.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "e", "sad": "g", "surprised": "h"}
+    },
+    {
+      "bank_id": "f02",
+      "name": "浅发双辫女学徒",
+      "height_cm": 162,
+      "portrait_facing": "right",
+      "tags": ["奇幻", "fantasy", "女", "少女", "辫子", "学徒", "female", "youth", "apprentice"],
+      "page": "https://wataokiba.net/2018/02/08/7003211/",
+      "source_file": "josei_02_f.zip",
+      "source_sha256": "092c80d31d2a898ab667195ba3c12a8deccffaff1ee01629420139a776ed4d76",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_02_f.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "e", "sad": "h", "surprised": "g"}
+    },
+    {
+      "bank_id": "m08",
+      "name": "红领巾吸血鬼",
+      "height_cm": 178,
+      "portrait_facing": "right",
+      "tags": ["奇幻", "fantasy", "男", "青年", "马甲", "贵族", "吸血鬼", "male", "young_adult", "gentry"],
+      "page": "https://wataokiba.net/2018/10/09/dansei08/",
+      "source_file": "dansei_08_vampire.zip",
+      "source_sha256": "3592eb312cf252215b61c32385587befdf4767b0f679da3cb8f3fd0cea046a46",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/dansei_08_vampire.zip",
+      "images": {"neutral": "a", "serious": "e", "happy": "d", "sad": "f", "surprised": "g"}
+    },
+    {
+      "bank_id": "f08",
+      "name": "银发精灵",
+      "height_cm": 172,
+      "portrait_facing": "right",
+      "tags": ["奇幻", "fantasy", "女", "青年", "精灵", "长发", "白发", "female", "young_adult", "white_hair", "long_hair"],
+      "page": "https://wataokiba.net/2018/05/19/9331637/",
+      "source_file": "josei_08_elf.zip",
+      "source_sha256": "3c88431af52c766206a8b9741d897d42af5decf1e01fa1526aed26d420b5782b",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_08_elf.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "h", "sad": "f", "surprised": "d"}
+    },
+    {
+      "bank_id": "f10",
+      "name": "黑猫耳少女",
+      "height_cm": 156,
+      "portrait_facing": "left",
+      "tags": ["奇幻", "fantasy", "女", "少女", "猫耳", "短发", "黑衣", "female", "youth", "short_hair", "black_garb"],
+      "page": "https://wataokiba.net/2018/10/08/josei10/",
+      "source_file": "josei_10_nekog.zip",
+      "source_sha256": "f5667eeb494cd9923e2827762901f01af277b41afbdc8d31995f4b75bbaa3cd9",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2018/10/josei_10_nekog.zip",
+      "images": {"neutral": "a", "serious": "f", "happy": "e", "sad": "h", "surprised": "b"}
+    },
+    {
+      "bank_id": "f18",
+      "name": "金发白袍少女",
+      "height_cm": 168,
+      "portrait_facing": "left",
+      "tags": ["奇幻", "fantasy", "女", "青年", "天使", "长发", "female", "young_adult", "long_hair"],
+      "page": "https://wataokiba.net/2021/03/16/josei18/",
+      "source_file": "josei_18_tenshi_02.zip",
+      "source_sha256": "629069c0c197f0c56f5a097f67af7b25c6c0aeb3cbe8c158c2936fd52f46fdbb",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2021/03/josei_18_tenshi_02.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "e", "surprised": "b"}
+    },
+    {
+      "bank_id": "f19",
+      "name": "红发蝴蝶结少女",
+      "height_cm": 158,
+      "portrait_facing": "right",
+      "tags": ["奇幻", "fantasy", "女", "少女", "红发", "黑裙", "female", "youth"],
+      "page": "https://wataokiba.net/2021/03/18/josei19/",
+      "source_file": "josei_19_akuma_02.zip",
+      "source_sha256": "1e8a056815f800a830108bcda5d88b2266f9464cfe992800908c59de2b297ce2",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2021/03/josei_19_akuma_02.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "d", "surprised": "e"}
+    },
+    {
+      "bank_id": "m10",
+      "name": "白发少年",
+      "height_cm": 145,
+      "portrait_facing": "left",
+      "tags": ["奇幻", "fantasy", "男", "孩子", "天使", "白发", "male", "child", "white_hair"],
+      "page": "https://wataokiba.net/2019/01/27/dansei10w/",
+      "source_file": "dansei_10_wing_n_w.zip",
+      "source_sha256": "6e71e31abad346f9c2d42036fbb64c5d22ff5d428e3613967fefd653cc4df319",
+      "download_url": "https://wataokiba.net/wp-content/uploads/2019/01/dansei_10_wing_n_w.zip",
+      "images": {"neutral": "a", "serious": "c", "happy": "g", "sad": "d", "surprised": "b"}
+    }
+  ]
+}

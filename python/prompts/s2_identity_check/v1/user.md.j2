@@ -1,0 +1,17 @@
+匿名候选 alias
+{{ labels | join("、") }}
+正式称呼候选 name
+{{ names | join("、") }}
+{% if facts %}原文明示的身份
+{{ facts | join("；") }}
+{% endif %}
+已核实称呼与其他候选同段出现的位置如下。共现本身不能说明关系，请阅读全文。两端必须分别引用同一人不同称呼所在的两段，不能代入未经核实的新别称。
+{% for name, pids in bridge.items() -%}
+{{ name }} {{ pids | join("、") }}
+{% endfor %}
+<source>
+{% for pid, text in source.items() -%}
+[{{ pid }}] {{ text }}
+{% endfor -%}
+</source>
+只返回 {"links":[{"alias":"…","name":"…","alias_ref":"段号","name_ref":"段号","support":"摘录一","corroboration":"摘录二","confidence":0.0}]} 或 {"links":[]}。

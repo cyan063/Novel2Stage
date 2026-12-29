@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "GenerationRun": {
+      "additionalProperties": false,
+      "properties": {
+        "finished_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "issues_summary": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Issues Summary",
+          "type": "object"
+        },
+        "n2s_version": {
+          "default": "0.1.0",
+          "title": "N2S Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/StageRunRecord"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at"
+      ],
+      "title": "GenerationRun",
+      "type": "object"
+    },
+    "StageRunRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_hit_rate": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cache Hit Rate",
+          "type": "number"
+        },
+        "completion_tokens": {
+          "default": 0,
+          "title": "Completion Tokens",
+          "type": "integer"
+        },
+        "cost_cny": {
+          "default": 0.0,
+          "title": "Cost Cny",
+          "type": "number"
+        },
+        "duration_ms": {
+          "default": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "locality": {
+          "default": "deterministic",
+          "enum": [
+            "local",
+            "remote",
+            "deterministic"
+          ],
+          "title": "Locality",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "prompt_tokens": {
+          "default": 0,
+          "title": "Prompt Tokens",
+          "type": "integer"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        }
+      },
+      "required": [
+        "stage"
+      ],
+      "title": "StageRunRecord",
+      "type": "object"
+    }
+  },
+  "$id": "https://novel2stage.org/spec/0.1.0/schema/generation-runs.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "runs": {
+      "items": {
+        "$ref": "#/$defs/GenerationRun"
+      },
+      "title": "Runs",
+      "type": "array"
+    }
+  },
+  "title": "GenerationRunsFile",
+  "type": "object"
+}
