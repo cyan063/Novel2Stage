@@ -1,24 +1,33 @@
-# 从源码运行 Novel2Stage
+# 开发指南
 
-想玩演示或导入自己的小说，直接用 [Windows 便携版](https://github.com/cyan063/Novel2Stage/releases/tag/v0.1.0) 就行。下面用 PowerShell 从源码跑一遍工坊，再拿《温酒斩华雄》的原文做一个能检查的工程。
+[项目首页](../README.md) · [编排流程](#编排流程) · [运行测试](#运行测试) · [打包](#打包-windows-版)
 
-## 启动工坊
+## 从源码启动工坊
 
-需要 Python 3.11 或更高版本、Godot 4.7。把 Godot 编辑器解压到仓库的 `.tools/godot/`。下面的命令用的是 Windows 64 位 4.7.2，如果你的文件名不同，换成实际路径。在仓库根目录运行。
+需要 Python 3.11 或更高版本，以及 Godot 4.7。在仓库根目录打开 PowerShell，运行以下命令。
+
+**安装 Python 依赖**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+**导入资源并启动**
+
+将 Godot 编辑器解压到 `.tools/godot/`。下面以 Godot 4.7.2 为例，其他安装位置请修改第一行的路径。
+
+```powershell
 $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe).Path
 & $env:N2S_GODOT_BIN --headless --path .\runtimes\godot-player --import
 .\.venv\Scripts\n2s.exe app
 ```
 
-`--import` 让 Godot 先处理字体、界面和图片资源。首次检出或换了编辑器版本时跑一次。以后在仓库根目录运行 `.\.venv\Scripts\n2s.exe app` 就能启动。Godot 放在别处也可以，重新打开终端时记得把 `N2S_GODOT_BIN` 指向那个可执行文件。
+首次启动或更换 Godot 版本时，运行一次 `--import` 导入字体和图片。之后可直接运行 `.\.venv\Scripts\n2s.exe app`。如果 Godot 安装在其他目录，重新打开终端后需要再次设置 `N2S_GODOT_BIN`。
 
-## 跟着一段原文看编排过程
+## 离线编排示例
 
-只需要完成上面的 Python 安装。下面三条命令会新建工程、离线生成，然后从头播放到结尾并记录每一步。已经有同名工程时，先换个输出目录，以免混入以前的修正。
+这一步只需要 Python 环境。下面的命令会导入[示例原文](../python/tests/fixtures/wenjiu.txt)，生成故事包并记录播放过程。如果已有 `build/demo.n2s` 工程，请更换输出路径。
 
 ```powershell
 .\.venv\Scripts\n2s.exe init python/tests/fixtures/wenjiu.txt -o build/demo.n2s --title "温酒斩华雄"
@@ -26,29 +35,42 @@ $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe)
 .\.venv\Scripts\n2s.exe play build/demo.n2s --autoplay --trace build/demo.jsonl
 ```
 
-打开 `build/demo.jsonl`，最后一行的 `playback_ended` 表示走到了结尾。想实际看画面，运行 `.\.venv\Scripts\n2s.exe play build/demo.n2s --godot`。
+如果 `build/demo.jsonl` 的最后一行包含 `playback_ended`，说明已播放至结尾。要在 Godot 中查看画面，请先导入资源，再运行以下命令。
 
-这份[原文](../python/tests/fixtures/wenjiu.txt)和书架演示取自同一段小说。我们用以上命令生成了 **2 场**，书架里的成品经过人工分镜，编成了 **25 场**。两边回看都有 202 条记录。自动生成能把故事读完，哪些人该提前入场、哪些对白需要补上说话人，还要作者自己核对。
+```powershell
+.\.venv\Scripts\n2s.exe play build/demo.n2s --godot
+```
 
-### 一句台词放错了人，怎么查
+书架上的《温酒斩华雄》经过人工分镜。即使使用同一段原文，自动生成的场景划分、立绘和配乐也会有所不同。
 
-在工坊里，先用「桌面试玩」停在那句台词上按 `E` 修正。如果你在调试代码，可以在 `build/demo.n2s/build/wenjiu.storypack/story/scenes/` 搜索这句台词，找到它的 `source_refs`。其中的 `segment` 是这段原文的编号，用它往前查。
+## 编排流程
 
-| 要确认的事 | 打开工程里的文件 |
+[编排程序](../python/n2s/pipeline/runner.py)先切分原文并记录每个片段的位置。启用文本模型后，模型会参与人物识别、场景划分和说话人判断，程序负责核对原文引用和编号。离线生成时，归属不明的对白可能标为「待确认」。
+
+示例工程将中间结果保存在 `build/demo.n2s/artifacts/`。
+
+| 文件 | 记录的内容 |
 | --- | --- |
-| 原文有没有切错，引用指向哪段文字 | `artifacts/00_source.json` |
-| 两个称呼是否指向同一个人，台词属于哪一场 | `artifacts/20_entities.json` 和 `30_scenes.json` |
-| 哪一句被当成旁白，哪一句交给了谁 | `artifacts/40_annotations.json` |
-| 人物何时出现、站在哪里，何时切换声音或镜头 | `artifacts/50_staging.json` 和 `60_direction.json` |
-| 最终播放器收到了什么 | `build/wenjiu.storypack/story/scenes/` 和演出的 `build/demo.jsonl` |
+| `00_source.json` | 原文片段、编号和字符位置 |
+| `20_entities.json` | 人物及其不同称呼 |
+| `30_scenes.json` | 场景范围及其包含的原文片段 |
+| `40_annotations.json` | 旁白、对白和对应的说话人 |
+| `50_staging.json` | 人物出入场和站位 |
+| `60_direction.json` | 镜头、声音等演出安排 |
 
-[Python 编排流程](../python/n2s/pipeline/runner.py)把原文、人物、场景和标注依次交给后面的步骤。开启文本模型时，它会参与身份、说话人和场景判断。程序会核对引用的原文与编号。离线时也能生成，对缺少明确署名的连续对白，可能会留下「待确认」。
+[Godot 播放器](../runtimes/godot-player/scripts/stage/interactive_player.gd)按场景执行指令。一句台词之前可能有多条入场或换景指令，因此播放顺序和原文编号并不一一对应。
 
-[Godot 播放器](../runtimes/godot-player/scripts/stage/interactive_player.gd)读取生成好的指令。原文编号和播放顺序可以不同，一句台词前还可能有入场、换背景等多条指令。工坊把人工修正记在 `overrides.json`。直接改生成目录里的 JSON，下次生成时可能被覆盖。
+### 排查台词归属错误
+
+1. 在 `build/demo.n2s/build/wenjiu.storypack/story/scenes/` 中找到这句台词，读取 `source_refs` 里的 `segment` 编号。
+2. 用编号在 `00_source.json` 中核对原文，在 `40_annotations.json` 中核对说话人。若同一人被拆成了多个角色，再检查 `20_entities.json` 中的称呼。
+3. 对照场景指令和 `build/demo.jsonl` 中的播放记录，确认错误最早出现在哪一步。
+
+在工坊的「桌面试玩」中按 <kbd>E</kbd> 修改说话人，修正会保存到工程的 `overrides.json`。如果直接编辑生成目录中的 JSON，下次生成时可能会覆盖这些改动。
 
 ## 运行测试
 
-[测试资料](../python/tests/fixtures/reference.zip)只在跑测试时需要。第一次请在干净的工作目录解压，它会写入 `examples/`、`eval/` 和 `mods/` 下的测试子目录。如果你改过这些文件，先备份。三个正式演示和封面不在这个压缩包内。
+首次测试前，在干净的工作区解压[测试数据](../python/tests/fixtures/reference.zip)。解压会写入 `examples/`、`eval/` 和 `mods/` 下的测试目录。若这些目录中已有本地修改，请先备份。运行工坊和打包都无需解压测试数据。
 
 ```powershell
 .\.venv\Scripts\python.exe -m zipfile -e python/tests/fixtures/reference.zip .
@@ -59,11 +81,11 @@ $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe)
 .\.venv\Scripts\pytest.exe python/tests eval/tests
 ```
 
-修改故事包模型后先运行 `n2s schema export`。修改[词表](../spec/vocab)时同步 [Godot 的副本](../runtimes/godot-player/vocab)。
+修改故事包模型后，先运行 `n2s schema export`，再检查生成的格式文件。修改[词表](../spec/vocab)时，请同步更新 [Godot 使用的副本](../runtimes/godot-player/vocab)。
 
 ## 打包 Windows 版
 
-在 Git 工作区里使用 64 位 Windows 和 Python 3.14。准备同版本的 Godot 编辑器与 Windows x64 发布模板，以及 [Python 3.14.6 的 Windows embeddable package (64-bit)](https://www.python.org/downloads/release/python-3146/)。嵌入式 Python 的 ZIP 保持原样。
+在 64 位 Windows 上使用 Python 3.14 创建虚拟环境，并安装开发依赖。准备版本一致的 Godot 编辑器和 Windows x64 发布模板，以及 [Python 3.14.6 嵌入式发行包](https://www.python.org/downloads/release/python-3146/)（Windows embeddable package，64 位）。保留 Python 压缩包，无需解压。
 
 ```powershell
 .\.venv\Scripts\python.exe tools\build_windows.py `
@@ -73,6 +95,4 @@ $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe)
   --output .\dist\Novel2StageStudio-0.1.0-win64.zip
 ```
 
-[构建脚本](../tools/build_windows.py)从 Git 已跟踪的运行文件和 [三套演示](../examples) 打包。它会核对剧情、配乐和独立存档编号，再实际启动导出的程序，打开三版故事并离线生成一部作品。同名 ZIP 已存在时，换个输出文件名即可。
-
-[返回使用说明](../README.md)
+[打包脚本](../tools/build_windows.py)从 Git 跟踪的文件中收集程序和[三版演示](../examples)。打包时会检查剧情、配乐和存档编号，再启动程序，验证演示播放和离线生成。如果目标 ZIP 已存在，请更换输出文件名。
