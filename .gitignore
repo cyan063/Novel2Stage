@@ -13,14 +13,15 @@ build/
 *.epub
 *.key
 n2s.toml
-# Only the three playable stories and their shelf covers ship with the source.
+# Playable demos, their covers and the companion materials for the original story.
 /examples/*
+!/examples/fourth-key/
+!/examples/fourth-key.storypack
+!/examples/fourth-key.webp
 !/examples/wenjiu.storypack
 !/examples/wenjiu.webp
 !/examples/wenjiu-painterly.storypack
 !/examples/wenjiu-painterly.webp
-!/examples/wenjiu-pixel.storypack
-!/examples/wenjiu-pixel.webp
 /eval/gold/
 /eval/dialogue_cases/
 /eval/quote_probe/

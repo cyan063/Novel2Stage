@@ -41,7 +41,7 @@ $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe)
 .\.venv\Scripts\n2s.exe play build/demo.n2s --godot
 ```
 
-书架上的《温酒斩华雄》经过人工分镜。即使使用同一段原文，自动生成的场景划分、立绘和配乐也会有所不同。
+书架上的《废部前夜的第四把钥匙》和《温酒斩华雄》写实版、卡通版都经过人工分镜。即使使用同一段原文，自动生成的场景划分、立绘和配乐也会有所不同。校园短篇另附[原文、演出剧本与美术资料](../examples/fourth-key/)。
 
 ## 编排流程
 
@@ -77,7 +77,9 @@ $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe)
 .\.venv\Scripts\ruff.exe check python tools/build_windows.py
 .\.venv\Scripts\ruff.exe format --check python tools/build_windows.py
 .\.venv\Scripts\n2s.exe schema check
-.\.venv\Scripts\n2s.exe validate examples/wenjiu-pixel.storypack --strict --public
+.\.venv\Scripts\n2s.exe validate examples/fourth-key.storypack --strict --public
+.\.venv\Scripts\n2s.exe validate examples/wenjiu-painterly.storypack --strict --public
+.\.venv\Scripts\n2s.exe validate examples/wenjiu.storypack --strict --public
 .\.venv\Scripts\pytest.exe python/tests eval/tests
 ```
 
@@ -95,4 +97,4 @@ $env:N2S_GODOT_BIN = (Resolve-Path .\.tools\godot\Godot_v4.7.2-stable_win64.exe)
   --output .\dist\Novel2StageStudio-0.1.0-win64.zip
 ```
 
-[打包脚本](../tools/build_windows.py)从 Git 跟踪的文件中收集程序和[三版演示](../examples)。打包时会检查剧情、配乐和存档编号，再启动程序，验证演示播放和离线生成。如果目标 ZIP 已存在，请更换输出文件名。
+[打包脚本](../tools/build_windows.py)收集 Git 跟踪的程序文件，以及[三个案例](../examples)的故事包和同名封面。构建时会逐个校验公开发行信息和封面，检查存档编号是否互相独立，并比对《温酒斩华雄》两版的正文、跳转和配乐。导出的工坊会依次打开三个案例，再从一段文本离线生成一部作品。如果目标 ZIP 已存在，请更换输出文件名。

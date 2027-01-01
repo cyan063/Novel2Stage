@@ -166,21 +166,28 @@ def test_cli_public_pack_needs_consent_and_private_export_stays_private(tmp_path
 
 
 @pytest.mark.parametrize(
-    ("name", "package_id"),
+    ("name", "package_id", "scene_id", "block_id"),
     [
-        ("wenjiu", "urn:n2s:b03dae4f-1cf6-5cf0-8268-cc6066a07760"),
-        ("wenjiu-painterly", "urn:n2s:e90c73ac-1074-4235-8f70-bd97b314f0b3"),
-        ("wenjiu-pixel", "urn:n2s:c67f808f-22ff-48cb-81bc-9aad6ec761fe"),
+        ("fourth-key", "urn:n2s:c48f36f7-20ea-513c-8a10-0c9eb53275da", "sc_0003", "b_1d549d65"),
+        (
+            "wenjiu-painterly",
+            "urn:n2s:e90c73ac-1074-4235-8f70-bd97b314f0b3",
+            "sc_0017",
+            "b_7b3b6de5",
+        ),
+        ("wenjiu", "urn:n2s:b03dae4f-1cf6-5cf0-8268-cc6066a07760", "sc_0017", "b_7b3b6de5"),
     ],
 )
-def test_public_showcase_keeps_saves_tracks_and_art(name: str, package_id: str) -> None:
-    original = Path("python/tests/fixtures/wenjiu.txt").read_text(encoding="utf-8")
+def test_public_showcase_keeps_saves_tracks_and_art(
+    name: str, package_id: str, scene_id: str, block_id: str
+) -> None:
     packed = Path("examples") / f"{name}.storypack"
+    assert packed.with_suffix(".webp").is_file()
     assert validate_package(packed, strict=True, public=True).ok
     pkg = load_package(packed)
     assert pkg.manifest.package_id == package_id
-    # v0.1.0 的存档应按块 ID 续读，即使前面的演出指令发生了变化。
-    saved = {"package_id": package_id, "scene_id": "sc_0017", "block_id": "b_7b3b6de5"}
+    # 原试玩包和旧发行版的存档都应按块 ID 续读。
+    saved = {"package_id": package_id, "scene_id": scene_id, "block_id": block_id}
     scene, index, mode = SaveSystem.resolve_resume_position(pkg, saved)
     assert mode == "exact_block_id"
     assert pkg.scenes[scene].blocks[index].type == "dialogue"
@@ -192,7 +199,17 @@ def test_public_showcase_keeps_saves_tracks_and_art(name: str, package_id: str) 
         if block.type in ("narration", "dialogue", "thought")
     ]
     assert all(line.source_refs for line in lines)
-    assert "".join(map(reconstruct_verbatim_text, lines)) == original
+    if name == "fourth-key":
+        original = Path("examples/fourth-key/废部前夜的第四把钥匙.txt")
+        assert len(pkg.scenes) == 4
+        assert sum(a.kind == "portrait" for a in pkg.assets) == 12
+        assert sum(a.kind == "background" for a in pkg.assets) == 4
+        assert sum(a.kind == "cg" for a in pkg.assets) == 3
+    else:
+        original = Path("python/tests/fixtures/wenjiu.txt")
+        assert len(pkg.scenes) == 25
+        assert {"bgm", "sfx"} <= {a.kind for a in pkg.assets}
+    assert "".join(map(reconstruct_verbatim_text, lines)) == original.read_text(encoding="utf-8")
     for line in lines:
         if line.type == "dialogue" and line.display_name_override == "？？？":
             assert line.extensions.get("n2s.anonymous"), line.id
@@ -202,9 +219,9 @@ def test_public_showcase_keeps_saves_tracks_and_art(name: str, package_id: str) 
     )
     assert 0 < brief < condensed < full
     assert any(line.extensions.get("n2s.brief", {}).get("hold_ms") for line in lines)
-    assert {"portrait", "background", "bgm", "sfx"} <= {a.kind for a in pkg.assets}
+    assert {"portrait", "background"} <= {a.kind for a in pkg.assets}
     music = {a.id: a.sha256 for a in pkg.assets if a.kind == "bgm"}
-    assert len(set(music.values())) == len(music) == 8
+    assert len(set(music.values())) == len(music) == (0 if name == "fourth-key" else 8)
     assert music.keys() == {
         block.asset
         for scene in pkg.scenes.values()
@@ -212,9 +229,8 @@ def test_public_showcase_keeps_saves_tracks_and_art(name: str, package_id: str) 
         if block.type == "command" and block.command == "music" and block.action == "play"
     }
     cg = {a.id for a in pkg.assets if a.kind == "cg"}
-    if name != "wenjiu-pixel":
-        assert cg
-        assert len({a.request.expression for a in pkg.assets if a.kind == "portrait"}) > 1
+    assert cg
+    assert len({a.request.expression for a in pkg.assets if a.kind == "portrait"}) > 1
     assert cg == {
         block.asset
         for scene in pkg.scenes.values()

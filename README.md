@@ -12,11 +12,11 @@
 </p>
 
 <p align="center">
+  <a href=".github/fourth-key.webp"><img src=".github/fourth-key.webp" width="32%" alt="废部前夜的第四把钥匙，黄昏的天文部"></a>
   <a href=".github/playback.webp"><img src=".github/playback.webp" width="32%" alt="写实版，关羽请战"></a>
   <a href=".github/cartoon.webp"><img src=".github/cartoon.webp" width="32%" alt="卡通版，关羽请战"></a>
-  <a href=".github/pixel.webp"><img src=".github/pixel.webp" width="32%" alt="像素版，关羽请战"></a>
   <br>
-  <sub>《温酒斩华雄》实机画面　·　写实 / 卡通 / 像素</sub>
+  <sub>实机画面　·　第四把钥匙 / 三国写实版 / 三国卡通版</sub>
 </p>
 
 Novel2Stage 是一款视觉小说制作工具。导入小说后，工坊会区分旁白和对白，安排人物出场。你可以边试玩边校对台词，为角色选择立绘，再给场景配上背景和音乐。
@@ -25,7 +25,12 @@ Novel2Stage 是一款视觉小说制作工具。导入小说后，工坊会区�
 
 将下载的 ZIP 完整解压，双击 `Novel2StageStudio.exe`。Windows 64 位便携版支持离线制作和试玩，无需配置 API 密钥。
 
-《温酒斩华雄》三版剧情相同，进度独立。按 <kbd>空格</kbd> 继续，按 <kbd>Shift</kbd> + <kbd>V</kbd> 对照原文。
+当前源码的书架提供三个案例，进度分别保存。已安装便携版时，可点击下方链接下载故事包，在书架选择「导入故事包」。
+
+- [《废部前夜的第四把钥匙》](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/fourth-key.storypack)　夏至前夜，天文部收到废部通知，文件袋里却多了一把钥匙。四场校园短篇，附[演出剧本和美术资料](examples/fourth-key/)。
+- 《温酒斩华雄》　[写实版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu-painterly.storypack) · [卡通版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu.storypack)　两版各有 25 场戏，正文和配乐相同。
+
+按 <kbd>空格</kbd> 继续，按 <kbd>Shift</kbd> + <kbd>V</kbd> 对照原文。
 
 ## 制作游戏
 
@@ -35,7 +40,7 @@ Novel2Stage 是一款视觉小说制作工具。导入小说后，工坊会区�
 4. **校对台词**　按 <kbd>E</kbd> 修正当前台词的说话人。回到「素材」可更换立绘、背景和配乐。
 5. **导出游戏**　从「概览 → 发布游戏」导出 Windows 桌面版、网页版或独立故事包。
 
-> 《温酒斩华雄》采用人工分镜和定制美术。导入自己的小说后，工坊会从素材库匹配立绘，找不到合适的图片时会显示占位图。
+> 三个案例都采用人工分镜和定制美术。导入自己的小说后，工坊会从素材库匹配立绘，找不到合适的图片时会显示占位图。
 
 ## 工作原理
 

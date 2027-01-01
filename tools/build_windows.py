@@ -27,7 +27,7 @@ GODOT = Path("runtimes/godot-player")
 # https://www.python.org/downloads/release/python-3146/ (Windows embeddable, x64).
 PYTHON_SHA256 = "df901e84a896ff1ee720ad03377e0c8d8c2244fda79808aeeaff6316df1cb75c"
 NAME = "Novel2StageStudio"
-DEMO_EDITIONS = ("wenjiu-painterly", "wenjiu", "wenjiu-pixel")
+DEMO_GROUPS = (("fourth-key",), ("wenjiu-painterly", "wenjiu"))
 
 
 def copy_runtime(engine: Path, python_zip: Path) -> None:
@@ -122,29 +122,35 @@ def _story_content(pkg: StoryPackage) -> tuple:
     return pkg.manifest.entry_scene, pkg.chapters, scenes, music
 
 
+def _stage_demo(source: Path, examples: Path, edition: str) -> StoryPackage:
+    story = examples / f"{edition}.storypack"
+    poster = examples / f"{edition}.webp"
+    for target in (story, poster):
+        path = source / target.name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"缺少示例文件或文件是符号链接：{path}")
+        shutil.copyfile(path, target)
+    with Image.open(poster, formats=["WEBP"]) as image:
+        image.load()
+    pkg = load_package(story)
+    check_playback_package(pkg, public=True)
+    return pkg
+
+
 def stage_demos(source: Path, examples: Path) -> None:
     examples.mkdir(parents=True, exist_ok=True)
     ids = set()
-    reference = None
-    for edition in DEMO_EDITIONS:
-        story = examples / f"{edition}.storypack"
-        poster = examples / f"{edition}.webp"
-        for target in (story, poster):
-            path = source / target.name
-            if path.is_symlink() or not path.is_file():
-                raise ValueError(f"缺少示例文件或文件是符号链接：{path}")
-            shutil.copyfile(path, target)
-        with Image.open(poster, formats=["WEBP"]) as image:
-            image.load()
-        pkg = load_package(story)
-        check_playback_package(pkg, public=True)
-        if pkg.manifest.package_id in ids:
-            raise ValueError(f"{edition} 与其他示例共用存档编号")
-        ids.add(pkg.manifest.package_id)
-        content = _story_content(pkg)
-        if reference is not None and content != reference:
-            raise ValueError(f"{edition} 与其他示例的剧情或配乐不一致")
-        reference = content
+    for editions in DEMO_GROUPS:
+        reference = None
+        for edition in editions:
+            pkg = _stage_demo(source, examples, edition)
+            if pkg.manifest.package_id in ids:
+                raise ValueError(f"{edition} 与其他示例共用存档编号")
+            ids.add(pkg.manifest.package_id)
+            content = _story_content(pkg)
+            if reference is not None and content != reference:
+                raise ValueError(f"{edition} 与 {editions[0]} 的剧情或配乐不一致")
+            reference = content
 
 
 def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
@@ -201,7 +207,8 @@ def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
         (out / "使用说明.txt").write_text(
             f"Novel2Stage {__version__} · Windows x64\n\n"
             "1. 把压缩包完整解压到可写文件夹，双击 Novel2StageStudio.exe。\n"
-            "2. 在书架上选《温酒斩华雄》的写实版、卡通版或像素版。三版分别存档。\n"
+            "2. 在书架上选《废部前夜的第四把钥匙》或《温酒斩华雄》的写实版、卡通版。"
+            "三个案例分别存档。\n"
             "3. 想做自己的游戏，点「导入小说」。手边没文件可以点「试试示例小说」。\n"
             "4. 在「概览」点「快速试玩」看开头约 3000 字。试玩不会保存到正式作品。\n"
             "5. 在「章节」勾选要做的章节，点「完整生成」，完成后点「桌面试玩」。\n\n"

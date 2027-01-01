@@ -12,9 +12,9 @@ signal project_meta_saved(project_id: String, patch: Dictionary)
 signal project_cover_picked(project_id: String, source_path: String)
 
 const DEMO_EDITIONS := {
-	"wenjiu-painterly": "观看写实版",
-	"wenjiu": "观看卡通版",
-	"wenjiu-pixel": "观看像素版",
+	"fourth-key": "第四把钥匙",
+	"wenjiu-painterly": "三国写实版",
+	"wenjiu": "三国卡通版",
 }
 const LIST_COLUMNS: Array[Dictionary] = [
 	{"label": "作品名称", "width": 230, "minimum": 96},
@@ -692,10 +692,10 @@ func _build_showcase() -> void:
 	_showcase.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_showcase.alignment = BoxContainer.ALIGNMENT_CENTER
 	_showcase.add_theme_constant_override("separation", UITheme.space(3))
-	var title := UITheme.label("三国演义 · 温酒斩华雄", "text_primary", "font_size_dialogue", true, "title")
+	var title := UITheme.label("选一部故事试玩", "text_primary", "font_size_dialogue", true, "title")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_showcase.add_child(title)
-	var intro := UITheme.label("两员猛将接连败亡。帐下，一名马弓手请战。", "text_muted")
+	var intro := UITheme.label("《废部前夜的第四把钥匙》与《温酒斩华雄》均可离线观看，进度分别保存。", "text_muted")
 	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_showcase.add_child(intro)
@@ -706,7 +706,7 @@ func _build_showcase() -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_showcase.add_child(hint)
 	_demo_links.add_theme_constant_override("h_separation", UITheme.space(2))
-	var caption := UITheme.label("示例 · 温酒斩华雄", "text_muted", "font_size_hud")
+	var caption := UITheme.label("示例", "text_muted", "font_size_hud")
 	caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_demo_links.add_child(caption)
 	for edition: String in DEMO_EDITIONS:

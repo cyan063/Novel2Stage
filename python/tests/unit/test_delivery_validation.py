@@ -252,22 +252,27 @@ def test_portable_studio_includes_style_dependencies_without_unrelated_plugins(
         ("missing_book", "缺少示例"),
         ("missing_poster", "缺少示例"),
         ("same_id", "存档编号"),
+        ("same_id_across_stories", "存档编号"),
         ("shortened", "剧情或配乐不一致"),
         ("music_changed", "剧情或配乐不一致"),
         ("private", "PRIVATE_PACKAGE"),
+        ("private_standalone", "PRIVATE_PACKAGE"),
         ("extra_file", "PRIVATE_FILE"),
     ],
 )
-def test_portable_studio_requires_three_complete_public_editions(tmp_path, variant, error):
+def test_portable_studio_checks_all_demos_and_compares_editions_within_story(
+    tmp_path, variant, error
+):
     root = Path(__file__).resolve().parents[3]
     stage = runpy.run_path(str(root / "tools/build_windows.py"))["stage_demos"]
-    source = shutil.copytree(root / "examples/minimal", tmp_path / "source")
     inputs = tmp_path / "release"
     demos = tmp_path / "studio/examples"
-    editions = ("wenjiu-painterly", "wenjiu", "wenjiu-pixel")
-    manifest = json.loads((source / "manifest.json").read_bytes())
+    editions = ("fourth-key", "wenjiu-painterly", "wenjiu")
     for number, edition in enumerate(editions, start=1):
-        if edition == "wenjiu-pixel":
+        fixture = "guxiang" if edition == "fourth-key" else "minimal"
+        source = shutil.copytree(root / "examples" / fixture, tmp_path / edition)
+        manifest = json.loads((source / "manifest.json").read_bytes())
+        if edition == "wenjiu":
             ending = source / "story/scenes/sc_0003.json"
             scene = json.loads(ending.read_bytes())
             scene["blocks"][0]["position"] = "left"
@@ -278,12 +283,12 @@ def test_portable_studio_requires_three_complete_public_editions(tmp_path, varia
                     {"id": "b_00000000", "type": "command", "command": "music", "action": "stop"}
                 )
             atomic_write_json(ending, scene)
-        if variant != "same_id" or number != 3:
-            manifest["package_id"] = f"urn:n2s:00000000-0000-4000-8000-{number:012d}"
+        duplicate = (variant, number) in {("same_id", 3), ("same_id_across_stories", 2)}
+        save_id = number - 1 if duplicate else number
+        manifest["package_id"] = f"urn:n2s:00000000-0000-4000-8000-{save_id:012d}"
         atomic_write_json(source / "manifest.json", manifest)
-        book = pack_storypack(
-            source, inputs / f"{edition}.storypack", public=variant != "private" or number != 2
-        )
+        public = (variant, number) not in {("private", 2), ("private_standalone", 1)}
+        book = pack_storypack(source, inputs / f"{edition}.storypack", public=public)
         Image.new("RGB", (16, 9)).save(book.with_suffix(".webp"))
     if variant == "extra_file":
         with ZipFile(book, "a") as archive:
