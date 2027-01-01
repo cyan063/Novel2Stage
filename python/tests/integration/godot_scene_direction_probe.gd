@@ -248,6 +248,7 @@ func _run() -> void:
 	_check_reading_tracks(player)
 	_check_identity(player)
 	_check_continuity(player)
+	await _check_dialogue_height(player)
 	await _check_dialogue_layout(player.dialogue_ui)
 	root.size = Vector2i(960, 540)
 	player.settings_modal.prefs.ui_scale = 1.4
@@ -583,7 +584,7 @@ func _check_group_motion(player: Control) -> void:
 	var walker: Control = canvas.slots_by_char.char_su
 	canvas._move_tweens.char_su.custom_step(0.4)
 	var end := canvas._slot_target_pos("L1", 0.0, point)
-	_check(target.x < walker.position.x and walker.position.x < end.x and walker.position.y < target.y, "Continuous motion inside one slot")
+	_check(target.x < walker.position.x and walker.position.x < end.x and is_equal_approx(walker.position.y, target.y), "Depth changes scale without lifting a portrait off the bottom edge")
 	_check(walker.scale.x < 1.0 and walker.scale.x > 0.846 and player.dialogue_ui.visible, "Depth interpolates during the move")
 	player.step_forward()
 	var replay := StoryRunner.new()
@@ -980,6 +981,30 @@ func _check_word_performance(player: Control) -> void:
 	player._finish_typing()
 
 
+func _check_dialogue_height(player: Control) -> void:
+	var ui: UIDialogue = player.dialogue_ui
+	var slider: UISlider = player.settings_modal._slider_refs["dialogue_height"]
+	var text := ui.body.text
+	ui.body.visible_characters = 2
+	slider.value = slider.min_value
+	await process_frame
+	await process_frame
+	var compact := ui.panel.get_rect()
+	var body_height := ui.body.size.y
+	slider.value = slider.max_value
+	await process_frame
+	await process_frame
+	var expanded := ui.panel.get_rect()
+	_check(expanded.size.y > compact.size.y and ui.body.size.y > body_height, "The height slider resizes the current reading area")
+	_check(is_equal_approx(expanded.end.y, compact.end.y), "Dialogue grows upward from a fixed bottom edge")
+	slider.value = slider.min_value
+	await process_frame
+	await process_frame
+	_check(ui.panel.get_rect().is_equal_approx(compact), "The slider can shrink the dialogue again")
+	_check(ui.body.text == text and ui.body.visible_characters == 2, "Resizing preserves the current line and reveal progress")
+	ui.body.visible_characters = -1
+
+
 func _check_dialogue_layout(ui: UIDialogue) -> void:
 	ui.present("dialogue", "老师", Color.WHITE)
 	ui.set_text("早。")
@@ -991,7 +1016,7 @@ func _check_dialogue_layout(ui: UIDialogue) -> void:
 	for sample in [
 		["dialogue", "陌生的成年女性", "“希望我们能好好相处，共同努力，同赴高考。”"],
 		["narration", "", "雨点慢慢敲着窗户。".repeat(60)],
-		["thought", "老师 · 心声", "明天见。"],
+		["thought", "老师 · 心声", "晚安。\n明天见。"],
 	]:
 		ui.present(sample[0], sample[1], Color.WHITE)
 		ui.set_read_state(sample[0] == "thought")
@@ -1011,4 +1036,4 @@ func _check_dialogue_layout(ui: UIDialogue) -> void:
 			root.push_input(wheel, true)
 			_check(bar.is_visible_in_tree() and bar.value > 0, "Overflowing narration must remain scrollable")
 		if sample[0] == "thought":
-			_check(ui.body.get_content_height() <= ui.body.size.y, "A short line must be fully readable")
+			_check(ui.body.get_content_height() <= ui.body.size.y, "Compact dialogue must fit two full lines even with large text")

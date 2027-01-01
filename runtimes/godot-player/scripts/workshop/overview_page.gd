@@ -31,7 +31,7 @@ var next_detail: Label
 var next_btn: UIButton
 var quick_start: UIButton
 var quick_trial: UIButton
-var art_plan: UIButton
+var project_settings: UIButton
 var quick_play: UIButton
 var quick_web: UIButton
 var quick_publish: UIButton
@@ -41,7 +41,6 @@ var inbox_box: VBoxContainer
 var inbox_count_chip: UIChip
 var _plan_panel: UIPanel
 var plan_box: VBoxContainer
-var auto_exploration: CheckBox
 var publish_section: Control
 var _load_view: LoadingView
 var _scroll: ScrollContainer
@@ -96,8 +95,9 @@ func _build() -> void:
 	_quick_row.add_child(quick_trial)
 	quick_start = UIButton.new("完整生成", "primary", "sparkles")
 	_quick_row.add_child(quick_start)
-	art_plan = UIButton.new("美术制作计划", "secondary", "image")
-	_quick_row.add_child(art_plan)
+	project_settings = UIButton.new("作品设置", "secondary", "settings")
+	project_settings.tooltip_text = "修改标题、生成档位、舞台文本、分章与高级设置。"
+	_quick_row.add_child(project_settings)
 	_quick_row.add_theme_constant_override("v_separation", UITheme.space(2))
 	quick_play = UIButton.new("桌面试玩", "secondary", "monitor")
 	_quick_row.add_child(quick_play)
@@ -212,13 +212,6 @@ func _build() -> void:
 	plan_box = VBoxContainer.new()
 	plan_box.add_theme_constant_override("separation", UITheme.space(1))
 	plan_col.add_child(plan_box)
-	auto_exploration = CheckBox.new()
-	auto_exploration.text = "自动编排探索"
-	auto_exploration.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	auto_exploration.tooltip_text = "生成章节时根据剧情安排地图入口和可选对话。关闭后保留已生成的探索。"
-	auto_exploration.custom_minimum_size.y = UITheme.px(40)
-	UIInputStyle.apply(auto_exploration)
-	plan_col.add_child(auto_exploration)
 	_plan_panel.hide()
 
 
@@ -315,11 +308,10 @@ func set_busy(busy: bool) -> void:
 	_busy = busy
 	quick_start.disabled = busy
 	quick_trial.disabled = busy
-	art_plan.disabled = busy
+	project_settings.disabled = busy
 	quick_play.disabled = busy
 	quick_web.disabled = busy
 	quick_publish.disabled = busy
-	auto_exploration.disabled = busy
 	_update_brief_save()
 
 
@@ -468,6 +460,4 @@ func _make_item_row(it: Dictionary) -> Control:
 
 func refresh_theme() -> void:
 	UIInputStyle.apply(_brief_edit)
-	UIInputStyle.apply(auto_exploration)
-	auto_exploration.custom_minimum_size.y = UITheme.px(40)
 	_layout_sections()

@@ -376,7 +376,7 @@ static func _detect_bundled_storypack() -> String:
 func _apply_local_settings_before_first_frame() -> void:
 	var info: Dictionary = StudioViewScript.DaemonClientScript._find_python_and_root()
 	var root_dir: String = str(info.get("root", ""))
-	var cfg_path: String = root_dir.path_join("workspaces/.studio_settings.json")
+	var cfg_path := StudioViewScript.DaemonClientScript.workspace_root(root_dir).path_join(".studio_settings.json")
 	var active_tid: String = "default_ink_dark"
 	var sc: float = 1.0
 	var res_str: String = ""
@@ -395,19 +395,7 @@ func _apply_local_settings_before_first_frame() -> void:
 	if plugin_host != null and plugin_host.themes_by_id.has(active_tid):
 		spec = plugin_host.themes_by_id[active_tid]
 	UITheme.apply(spec, sc)
-	if DisplayServer.get_name() != "headless" and res_str != "":
-		if res_str == "fullscreen":
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		elif res_str == "maximized":
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
-		elif "x" in res_str:
-			var parts: PackedStringArray = res_str.split("x")
-			if parts.size() == 2 and parts[0].is_valid_int() and parts[1].is_valid_int():
-				var target_sz: Vector2i = Vector2i(parts[0].to_int(), parts[1].to_int())
-				if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
-					DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-				if DisplayServer.window_get_size() != target_sz:
-					DisplayServer.window_set_size(target_sz)
+	StudioViewScript.apply_window_resolution(res_str)
 
 
 func _enter_studio_mode(ext_url: String, ext_token: String, smoke_test: bool) -> void:
@@ -541,9 +529,7 @@ func _build_home(engine_ok: bool, start_hidden: bool) -> void:
 	studio_view.library_back_requested.connect(func() -> void: _close_library())
 	studio_view.packs_back_requested.connect(func() -> void: _close_packs())
 	studio_view.fx_packs_requested.connect(func() -> void: _open_packs("workshop", "fx"))
-	studio_view.model_state_changed.connect(func(ok: bool, demo: bool) -> void:
-		home_view.set_model_state(ok, "演示模式" if demo else "")
-	)
+	studio_view.model_state_changed.connect(home_view.set_model_state)
 	studio_view.project_imported.connect(func(_pid: String) -> void:
 		_enter_workshop()
 		_refresh_home()
@@ -726,7 +712,7 @@ func _capture_packs(shot_path: String, project_id: String) -> void:
 	_set_studio_visible(true)
 	await studio_view.open_project_by_id(project_id, "overview")
 	await studio_view.open_packs_view()
-	for kind in ["theme", "fx", "tools"]:
+	for kind in ["theme", "fx"]:
 		studio_view.packs_view.select_kind(kind)
 		await get_tree().create_timer(0.5).timeout
 		await RenderingServer.frame_post_draw
@@ -830,7 +816,6 @@ func _run_workshop_roundtrip() -> int:
 	if pid == "":
 		return 11
 	await studio_view.open_page("overview")
-	await studio_view._on_auto_exploration_changed(true)
 	await studio_view._on_select_story_chapters(true)
 	var rows: Array = studio_view.chapters_page._rows
 	if rows.size() != 2:
@@ -880,9 +865,6 @@ func _run_workshop_roundtrip() -> int:
 		if not states.is_empty() and not states.has("queued") and not states.has("running"):
 			break
 	await studio_view.open_page("overview")
-	if not studio_view.overview_page.auto_exploration.button_pressed:
-		push_error("automatic exploration setting did not survive chapter generation")
-		return 13
 	var checks: Array = []
 	for c in studio_view.overview_page.publish_section.checks_box.get_children():
 		checks.append(c)
@@ -1028,7 +1010,7 @@ func _refresh_home() -> void:
 		home_view.set_recent(cur)
 	if studio_view.project_catalog_loaded:
 		home_view.set_catalog_status("")
-	home_view.set_model_state(studio_view.model_configured, "")
+	home_view.set_model_state(studio_view.model_configured, studio_view.model_detail)
 
 
 func _load_home_extensions() -> void:
@@ -1091,7 +1073,7 @@ func _on_home_action(action: String, payload: Dictionary) -> void:
 		"mods":
 			_open_packs()
 		"settings":
-			await studio_view.open_settings_dialog()
+			await studio_view.open_settings_dialog(str(payload.get("section", "")))
 		"quit":
 			_request_quit.call_deferred()
 
@@ -1193,24 +1175,32 @@ func _run_studio_smoke_test(boot_ok: bool) -> int:
 
 	show_home()
 	home_view.set_projects([])
-	if home_view.empty_state == null or home_view._demo_poster == null:
-		push_error("Missing showcase on the empty shelf")
+	var demos: Array = home_view._demo_cards.get_children()
+	if not home_view._showcase.visible or demos.is_empty() or (not OS.has_feature("editor") and demos.size() != HomeViewScript.DEMO_EDITIONS.size()):
+		push_error("Missing bundled showcase on the empty shelf")
 		return 17
-	home_view.empty_state.action_pressed.emit()
-	await get_tree().process_frame
-	if interactive_player == null or interactive_player.pkg.is_empty() or not interactive_player.title_overlay.visible:
-		push_error("Cannot open the bundled story from Home")
-		return 18
-	var brief_count := 0
-	for scene in interactive_player.pkg.scenes.values():
-		for block in scene.blocks:
-			if block.get("extensions", {}).has("n2s.brief"):
-				brief_count += 1
-	if brief_count == 0 or interactive_player.pkg.manifest.get("visibility") != "public":
-		push_error("Expected a public showcase with stage briefs")
-		return 19
-	print("SHOWCASE_OK briefs=%d" % brief_count)
-	interactive_player._on_exit_pressed()
+	var demo_ids: Array[String] = []
+	for demo: UIEmptyState in demos:
+		if demo._icon != null:
+			push_error("Missing showcase poster")
+			return 17
+		demo._action.pressed.emit()
+		await get_tree().process_frame
+		if interactive_player == null or interactive_player.pkg.is_empty() or not interactive_player.title_overlay.visible:
+			push_error("Cannot open the bundled story from Home")
+			return 18
+		var brief_count := 0
+		for scene in interactive_player.pkg.scenes.values():
+			for block in scene.blocks:
+				if block.get("extensions", {}).has("n2s.brief"):
+					brief_count += 1
+		var demo_id: String = interactive_player.pkg.manifest.get("package_id", "")
+		if demo_id.is_empty() or demo_id in demo_ids or brief_count == 0 or interactive_player.pkg.manifest.get("visibility") != "public":
+			push_error("Expected independent public showcases with stage briefs")
+			return 19
+		demo_ids.append(demo_id)
+		print("SHOWCASE_OK package=%s briefs=%d" % [demo_id, brief_count])
+		interactive_player._on_exit_pressed()
 	_enter_workshop()
 
 	var dlg: Control = studio_view.import_dialog
@@ -1240,6 +1230,9 @@ func _run_studio_smoke_test(boot_ok: bool) -> int:
 	await studio_view.open_page("stage")
 	var stage_serial: int = studio_view._stage_refresh_serial
 	show_home()
+	if home_view._showcase.visible or not home_view._demo_links.visible or home_view._demo_links.get_child_count() != demos.size() + 1:
+		push_error("Expected compact showcase links on the populated shelf")
+		return 17
 	home_view.next_btn.pressed.emit()
 	await get_tree().process_frame
 	if studio_view._stage_refresh_serial != stage_serial:

@@ -3,6 +3,7 @@ examples/** text eol=lf
 eval/** text eol=lf
 spec/** text eol=lf
 plugins/** text eol=lf
+python/tests/fixtures/wenjiu.txt text eol=lf
 
 # Binary assets
 *.png binary
@@ -17,3 +18,4 @@ plugins/** text eol=lf
 *.onnx binary
 *.pck binary
 *.storypack binary
+*.zip binary

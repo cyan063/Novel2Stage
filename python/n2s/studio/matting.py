@@ -4,7 +4,7 @@
 1. 桌面生产通道：通过独立子进程调用 ``.tools/matting/``（或 ``N2S_MATTING_PYTHON``）中的
    ``onnxruntime + isnet-anime.onnx`` 执行 1024x1024 二次元语义分割，叠加发丝分叉微孔洞抑制、
    解析反解混（Color Unmixing）与 4px 内部纯前景真色向外形态学传播，消除女性发叉白边并保护白衣；
-2. 零依赖兜底通道：未安装外部 ONNX 环境或处理小尺寸测试图时，平滑降级至纯标准库抗溢色色幕抠图。
+2. 内置通道：未安装外部 ONNX 环境时，用 Pillow 抠除与画布边缘连通的纯色背景。
 """
 
 import os
@@ -51,7 +51,8 @@ alpha_im = (
     .resize((side, side), Image.Resampling.LANCZOS)
     .crop((0, 0, ow, oh))
 )
-alpha = np.array(alpha_im, dtype=np.float32) / 255.0
+# Segmentation confidence is not physical opacity. Only blend uncertain boundary pixels.
+alpha = np.clip((np.array(alpha_im, dtype=np.float32) / 255.0 - 0.35) / 0.30, 0.0, 1.0)
 
 bg_dist = np.max(np.abs(arr - bg_med[None, None, :]), axis=2)
 hair_zone = np.zeros_like(alpha, dtype=bool)
@@ -79,10 +80,9 @@ for _ in range(4):
 
 fw = np.clip((0.88 - alpha) / 0.35, 0.0, 1.0)[:, :, None]
 clean_rgb = unmixed * (1.0 - fw) + prop * fw
-a_out = np.clip((alpha - 0.05) / 0.92, 0.0, 1.0) ** 1.25
 out = np.zeros((oh, ow, 4), dtype=np.uint8)
 out[:, :, :3] = np.clip(clean_rgb, 0, 255).astype(np.uint8)
-out[:, :, 3] = np.clip(a_out * 255.0, 0, 255).astype(np.uint8)
+out[:, :, 3] = (alpha * 255.0).astype(np.uint8)
 Image.fromarray(out, "RGBA").save(out_path, format="PNG")
 """
 

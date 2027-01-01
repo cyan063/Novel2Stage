@@ -1,13 +1,13 @@
 """Background art direction and requests for the shared image candidate pipeline."""
 
-from n2s.core.story_brief import story_brief_context
 from n2s.studio.image_gen import ImageRequest
 
 DEFAULT_BACKGROUND_STYLE = "清晰的细暗墨轮廓，低饱和色块，克制的软边过渡，概括表现材质。"
 BACKGROUND_LAYOUT = (
-    "绘制一张16:9横向二维视觉小说背景。平视对话机位，自然透视，门窗、家具等使用可信的人体尺度。"
-    "画面左、中、右的人物头肩区域宜用低对比的大色块。保留开阔的中景和简洁的下沿。"
-    "柔和的中性环境光，方便在舞台切换昼夜。只画环境，不画人物、文字、水印或界面。"
+    "绘制一张 16:9 横向二维场景空镜，整个画面只呈现无人环境。"
+    "按地点描述表现空间结构、材质和陈设，平视广角，自然透视。"
+    "中景开阔，前景简洁，使用柔和的中性环境光。"
+    "画面各处均不出现人物、剪影、文字、水印或界面。"
 )
 
 
@@ -17,21 +17,11 @@ def background_request(
     description: str,
     style: str,
     *,
-    reference: bytes | None,
-    reference_kind: str = "",
-    story_brief: str = "",
+    reference: bytes | None = None,
 ) -> ImageRequest:
-    parts = [f"地点：{name}。{description}", style or DEFAULT_BACKGROUND_STYLE, BACKGROUND_LAYOUT]
-    if story_brief:
-        parts.insert(0, story_brief_context(story_brief))
+    parts = [BACKGROUND_LAYOUT, f"地点：{name}。{description}", style or DEFAULT_BACKGROUND_STYLE]
     if reference:
-        subject = {"portrait": "定妆照", "background": "另一张背景"}.get(
-            reference_kind, "外部参考图"
-        )
-        parts.append(
-            f"输入图是一张{subject}，仅参考它的线条、色块、笔触和材质处理。"
-            "按当前地点重新构图，不沿用参考图的人物、布景、门窗和家具。"
-        )
+        parts.append("参考图仅提供配色、线条和笔触。按当前地点重新构图，不沿用图中的主体。")
     return ImageRequest(
         prompt="\n".join(parts),
         negative="people, characters, portrait, text, watermark, frame, fisheye, photorealism",
@@ -50,17 +40,14 @@ def item_popup_request(
     style: str = "",
     *,
     reference: bytes | None = None,
-    story_brief: str = "",
 ) -> ImageRequest:
     """构建关键叙事信物特写（``item_popup``）1:1 暗底陈列插画生成请求。"""
     parts = [
         f"叙事关键信物特写：{label}。{description}",
         style or DEFAULT_BACKGROUND_STYLE,
         "绘制一张 1:1 居中陈列的器物/信物特写原画。暗墨柔光底色衬托器物质感与岁月痕迹，"
-        "构图干净克制，留出四周呼吸暗角，不画人物手掌、文字标签、水印或 UI 边框。",
+        "画面只呈现物件，四周留白，不画人物、手部、文字标签、水印或 UI 边框。",
     ]
-    if story_brief:
-        parts.insert(0, story_brief_context(story_brief))
     if reference:
         parts.append("输入图只提供色彩、线条和质感参考，器物形制与构图以当前描述为准。")
     return ImageRequest(

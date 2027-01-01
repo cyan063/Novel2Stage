@@ -1,6 +1,6 @@
 """预算、预估与隐私确认（设计文档 6.16.4）。
 
-- 所有金额均为“估算”：单价由作者手填，不内置价格表；真实用量由任务完成后回填。
+- 生图单价由作者手填，缺少单价时保留未知状态；任务完成后优先采用人民币回执。
 - 预算分全局月预算与作品预算；任一超限即阻止新任务提交，已在运行的任务由
   ``LLMClient.max_cost_cny`` 作硬上限兜底，两者互不替代。
 - 隐私：向 locality=remote 的后端首次发送内容前必须有确认记录；作品可锁定“仅本地”，
@@ -12,9 +12,9 @@ from datetime import UTC, datetime
 from typing import Any
 
 CURRENCY = "CNY"
-DEFAULT_UNIT_PRICES: dict[str, float] = {
+DEFAULT_UNIT_PRICES: dict[str, float | None] = {
     "text": 2.0,
-    "image": 0.1,
+    "image": None,
     "music": 0.3,
     "voice": 0.02,
 }
@@ -54,8 +54,8 @@ class Estimate:
 
     capability: str
     units: float
-    unit_price: float
-    amount: float
+    unit_price: float | None
+    amount: float | None
     cached_units: float = 0.0
     note: str = "估算"
 
@@ -64,7 +64,7 @@ class Estimate:
             "capability": self.capability,
             "units": round(self.units, 3),
             "unit_price": self.unit_price,
-            "amount": round(self.amount, 4),
+            "amount": round(self.amount, 4) if self.amount is not None else None,
             "cached_units": round(self.cached_units, 3),
             "note": self.note,
             "currency": CURRENCY,
@@ -82,15 +82,17 @@ def estimate_cost(
 
     文本能力的 ``units`` 为字数，单价按“元/百万字”折算；其余按个数。
     """
-    price = float(unit_prices.get(capability, DEFAULT_UNIT_PRICES.get(capability, 0.0)))
+    price = unit_prices.get(capability, DEFAULT_UNIT_PRICES.get(capability, 0.0))
     billable = max(0.0, float(units) - max(0.0, float(cached_units)))
     divisor = TEXT_CHARS_PER_UNIT if capability == "text" else 1.0
+    amount = billable * price / divisor if price is not None else None
     return Estimate(
         capability=capability,
         units=float(units),
         unit_price=price,
-        amount=billable * price / divisor,
+        amount=amount if billable else 0.0,
         cached_units=float(cached_units),
+        note="未设置生图单价，费用未知" if billable and price is None else "估算",
     )
 
 

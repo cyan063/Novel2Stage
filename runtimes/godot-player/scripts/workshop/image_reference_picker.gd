@@ -29,27 +29,26 @@ func _init(choices: Array, auto_label: String = "自动参考", file_label: Stri
 	_options.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_options)
-	_add_option("自动参考", {})
-	_add_option("不使用参考图", {"kind": "none"})
-	add_project_references(choices, auto_label)
+	_set_choices(choices, auto_label)
 	_options.item_selected.connect(_request_preview)
 	_file_button = UIButton.new(_file_label, "secondary", "folder-open")
 	_file_button.pressed.connect(_browse)
 	row.add_child(_file_button)
 
 
-func add_project_references(choices: Array, auto_label: String) -> void:
-	_options.set_item_text(0, auto_label)
-	_options.get_popup().set_item_tooltip(0, auto_label)
+func _set_choices(choices: Array, auto_label: String) -> void:
+	_options.clear()
+	if not auto_label.is_empty():
+		_add_option(auto_label, {})
+		_options.get_popup().set_item_tooltip(0, auto_label)
+	_add_option("不使用参考图", {"kind": "none"})
 	for choice: Dictionary in choices:
 		_add_option(str(choice.get("label", "")), choice)
 
 
 func update_project_references(choices: Array, auto_label: String) -> void:
 	var selected: Dictionary = _options.get_selected_metadata()
-	while _options.item_count > 2:
-		_options.remove_item(_options.item_count - 1)
-	add_project_references(choices, auto_label)
+	_set_choices(choices, auto_label)
 	if not _local_image.is_empty():
 		_add_option("本地 · " + str(_local_image["id"]), {"kind": "file"})
 	for index in _options.item_count:
@@ -82,7 +81,7 @@ func selection() -> Dictionary:
 
 
 func _request_preview(_index: int) -> void:
-	automatic_changed.emit(_options.selected == 0)
+	automatic_changed.emit(selection().is_empty())
 	_revision += 1
 	_set_thumbnail(null)
 	_options.tooltip_text = _options.get_item_text(_options.selected)

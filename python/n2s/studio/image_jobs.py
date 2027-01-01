@@ -26,6 +26,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from threading import Lock
 from typing import Any, TypeVar
+from uuid import uuid4
 
 from n2s.core.expression_fallback import EXPRESSION_FALLBACK_CHAIN
 from n2s.core.io import atomic_write_json, file_sha256
@@ -38,8 +39,9 @@ from n2s.studio.image_gen import (
     ImageResult,
     normalize_portrait_framing,
     png_size,
+    prepare_candidate_matte,
 )
-from n2s.studio.matting import infer_character_height_cm
+from n2s.studio.matting import SLATE_BACKDROP_HEX, infer_character_height_cm
 from n2s.studio.portrait_framing import (
     FaceEdit,
     FramingMarks,
@@ -76,8 +78,13 @@ DEFAULT_STYLE_LOCK = (
     "dark ink lineart, minimalist clean luminous facial planes with only a tiny delicate dot nose "
     "shadow (NO realistic nostrils, NO muddy cheek contour, NO cross-hatching on skin), muted "
     "sophisticated color palette, natural expressive asymmetric body attitude (hands low near hip "
-    "or side, never blocking face), isolated on a flat uniform solid muted slate-indigo (#4B5262) "
-    "studio backdrop with zero shadows or gradients"
+    "or side, never blocking face)"
+)
+PORTRAIT_BACKDROP = (
+    "Isolate this single opaque character for compositing. Use story context only for the "
+    "character design. No scenery, floor, props in the background, shadows or gradients. "
+    "Keep the background transparent if supported, otherwise fill the entire background with "
+    f"one flat solid color ({SLATE_BACKDROP_HEX}). Keep the character distinct from this color."
 )
 STYLE_REFERENCE_GUIDE = (
     " Use the supplied image as a style reference for linework, palette and rendering. "
@@ -88,8 +95,8 @@ STYLE_REFERENCE_GUIDE = (
 )
 REFERENCE_FRAMING_LOCK = (
     "preserve the reference image's exact framing, knees-up crop, camera angle, character scale, "
-    "screen position{rendering}. Keep the exact margins and crop and the flat slate "
-    "backdrop (#4B5262). Return the complete single portrait, with no text or panels"
+    "screen position{rendering}. Keep the exact margins and crop. "
+    "Return the complete single portrait, with no text or panels"
 )
 EXPRESSION_ACTION_PHRASES: dict[str, str] = {
     "neutral": (
@@ -350,19 +357,18 @@ def build_prompt(
                 rendering="" if style_override else ", linework and colors"
             ),
         )
-        return ", ".join(filter(None, parts))
+        return ", ".join(filter(None, parts)) + ". " + PORTRAIT_BACKDROP
 
     if visual_style:
         style_tail = (
             "single standing character, KNEES-UP three-quarter view, full head through mid-thighs, "
             "clear margin above the head and hands away from the face. Apply the specified medium "
             "and level of detail consistently to facial features, skin, hair and clothing across "
-            "the cast. Flat uniform solid muted slate-indigo (#4B5262) studio backdrop"
+            "the cast"
         )
     elif base_prompt.strip():
         style_tail = (
-            "commercial 2D visual novel knees-up character sprite, clean minimalist facial planes, "
-            "flat uniform solid muted slate-indigo (#4B5262) studio backdrop"
+            "commercial 2D visual novel knees-up character sprite, clean minimalist facial planes"
         )
     else:
         style_tail = DEFAULT_STYLE_LOCK
@@ -383,7 +389,7 @@ def build_prompt(
         )
         if p
     ]
-    return ", ".join(parts)
+    return ", ".join(parts) + ". " + PORTRAIT_BACKDROP
 
 
 def _read_manifest(root: Path) -> dict[str, Any]:
@@ -610,8 +616,6 @@ def _publish_generated(
     ]
     if isinstance(target, BackgroundTarget):
         fields = {"kind": target.kind, "location": target.location, "selected": True}
-        if target.kind == "background":
-            manifest.setdefault("background_reference", target.location)
     else:
         fields = {
             "kind": "portrait",
@@ -868,6 +872,12 @@ def _calibrate_against_project(
     return png, {"reference_id": entry["id"], "marks": marks.to_dict()}
 
 
+def _prepare_candidate(data: bytes, candidate_id: str, item: dict[str, Any]) -> bytes:
+    if item.get("framing_deferred") and not candidate_id.startswith("web-"):
+        return prepare_candidate_matte(data, legacy="matting_pending" not in item)
+    return data
+
+
 def preview_portrait_framing(
     workspace_dir: Path,
     target: GenTarget,
@@ -884,6 +894,8 @@ def preview_portrait_framing(
             if item["expression"] != "neutral" or item["variant"] != (target.variant or "default"):
                 raise ValueError("请选择当前造型的定妆照候选")
             data = path.read_bytes() if path.is_file() else None
+        if data is not None:
+            data = _prepare_candidate(data, candidate_id, item)
         height_cm = item.get("height_cm") or height_cm
     else:
         data = read_reference(workspace_dir, target.character, variant=target.variant)
@@ -1124,6 +1136,7 @@ def generate_targets(
                     label=target.key,
                     height_cm=eff_cm,
                     expression_edit=expression_edit,
+                    defer_framing=not expression_edit,
                     on_stage=lambda label: stage(f"{name} · {label}"),
                 ),
                 _master_framing(workspace_dir, target, reference_sha256)
@@ -1131,6 +1144,22 @@ def generate_targets(
                 else None,
             )
             item.charges.append(result.cost_cny)
+            if not expression_edit and result.extra.get("framing_deferred"):
+                if result.extra.get("matting_pending"):
+                    folder = candidate_dir(workspace_dir, target.character)
+                    folder.mkdir(parents=True, exist_ok=True)
+                    saved = _save_generated_candidate(
+                        folder / f"pending-{uuid4().hex}.png",
+                        result,
+                        declared_license,
+                        {"variant": slot[1], "expression": target.expression, "height_cm": eff_cm},
+                    )
+                    raise ImageGenError(
+                        saved.get("error", "未能分离背景，原图已保留在「人物立绘」候选中"),
+                        kind="output",
+                    )
+                stage(f"{name} · 应用身高标尺")
+                result.png = normalize_portrait_framing(result.png, height_cm=eff_cm)
             stage(f"保存 {name}")
             with _generated_lock:
                 if (
@@ -1399,20 +1428,10 @@ def generate_candidate_batch(
                 "spent": exc.spent,
                 "cost_cny": exc.cost_cny,
             }
-        path = out_dir / f"{cid}.png"
-        item = {
-            "id": cid,
-            "seed": seed,
-            "file": path.name,
-            "model": result.model,
-            "workflow": result.workflow,
-            "declared_license": declared_license,
-            **metadata,
-        }
-        if not request.expression_edit and result.extra.get("framing_deferred"):
-            item["framing_deferred"] = True
         report_stage("正在保存成图")
-        saved = save_candidate(path, result.png, item)
+        saved = _save_generated_candidate(
+            out_dir / f"{cid}.png", result, declared_license, metadata
+        )
         if "error" in saved:
             saved["spent"] = True
         if result.cost_cny is not None:
@@ -1423,6 +1442,24 @@ def generate_candidate_batch(
     for item in run_image_batch(range(eff_count), _gen_one, concurrency, on_progress):
         (failed if "error" in item else made).append(item)
     return {"candidates": made, "failed": failed}
+
+
+def _save_generated_candidate(
+    path: Path, result: ImageResult, declared_license: str, metadata: dict[str, Any]
+) -> dict[str, Any]:
+    item = {
+        "id": path.stem,
+        "seed": result.seed,
+        "file": path.name,
+        "model": result.model,
+        "workflow": result.workflow,
+        "declared_license": declared_license,
+        **metadata,
+    }
+    if result.extra.get("framing_deferred"):
+        item["framing_deferred"] = True
+        item["matting_pending"] = result.extra.get("matting_pending", False)
+    return save_candidate(path, result.png, item)
 
 
 def save_candidate(path: Path, png: bytes, item: dict[str, Any]) -> dict[str, Any]:
@@ -1577,6 +1614,7 @@ def adopt_candidate(
     )
     if (locked_files or set()).intersection((target.asset_id, target.rel_file, target.key)):
         raise ValueError("该素材已锁定，请先解除素材锁定")
+    data = _prepare_candidate(data, candidate_id, item)
     reference_sha256 = item.get("reference_sha256")
     with _generated_lock:
         framing = None

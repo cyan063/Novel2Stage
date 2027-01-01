@@ -1,13 +1,15 @@
 class_name StudioImportDialog
 extends UIModal
-## 导入向导：① 选择来源（文件 / 粘贴文本，附示例入口）→ ② 切分与演出设置（高级项默认折叠）。
-## 为兼容冒烟测试与截图脚本，保留 mode_tabs / title_edit / chapter_mode_opt / text_edit /
-## build_payload() / open_modal() / error_label / set_available_themes() 与 submitted 信号。
+## 导入与概览共用切分、生成设置。编辑已有作品时只提交改动，不发送原文。
 
 signal submitted(payload: Dictionary)
 signal preview_requested(payload: Dictionary, revision: int)
 
 const ReadingTracks = preload("res://scripts/core/reading_tracks.gd")
+const ENCODINGS := ["auto", "utf-8", "gb18030"]
+const CHAPTER_MODES := ["auto", "single", "custom", "length"]
+const POV_HINTS := ["auto", "first_person", "third_person"]
+const QUALITY_TIERS := ["balanced", "fast", "fine"]
 const SAMPLE_TITLE: String = "风雪夜归录（示例）"
 const SAMPLE_TEXT: String = (
 	"第一章 断桥客栈\n\n"
@@ -32,7 +34,6 @@ var custom_regex_edit: LineEdit
 var chapter_target: SpinBox
 var sentence_max_spin: SpinBox
 var pov_opt: OptionButton
-var theme_opt: OptionButton
 var preset_opt: OptionButton
 var quality_opt: OptionButton
 var adaptation_opt: OptionButton
@@ -41,7 +42,9 @@ var error_label: Label
 var file_dialog: FileDialog
 var dir_dialog: FileDialog
 
-var _theme_ids: Array[String] = []
+var _initial: Dictionary = {}
+var _other_library_dirs: Array = []
+var _copy_required := false
 var _preset_ids: Array[String] = []
 var _preview_label: Label
 var _preview_revision := 0
@@ -52,8 +55,6 @@ var _collapsed_scroll: int
 var _fields: Array[UIField] = []
 var _regex_field: UIField
 var _submit_btn: UIButton
-var _trial_btn: UIButton
-var _full_btn: UIButton
 var _cancel_btn: UIButton
 var _progress_box: VBoxContainer
 var _progress_label: Label
@@ -61,9 +62,11 @@ var _progress_bar: UIProgress
 var importing: bool = false
 
 
-func _init() -> void:
-	super._init("导入小说", "选择原文来源，并按需调整切分与演出设置", "file-plus", Vector2(940, 820))
+func _init(settings: Dictionary = {}) -> void:
+	super._init("导入小说", "导入只在本机整理原文。完成后可在概览试玩，或在章节页勾选要生成的章节。", "file-plus", Vector2(940, 820))
 	_build_ui()
+	if not settings.is_empty():
+		_edit_settings(settings)
 
 
 func _build_ui() -> void:
@@ -147,9 +150,10 @@ func _build_ui() -> void:
 	basic_grid.add_theme_constant_override("v_separation", UITheme.space(3))
 	body.add_child(basic_grid)
 	quality_opt = OptionButton.new()
-	quality_opt.add_item("均衡（默认推荐）", 0)
-	quality_opt.add_item("快速试水（省流优先）", 1)
-	quality_opt.add_item("精细打磨（高质量）", 2)
+	quality_opt.add_item("均衡（兼顾速度与细节）", 0)
+	quality_opt.add_item("快速（每次分析更多原文）", 1)
+	quality_opt.add_item("精细（分小段识别人物）", 2)
+	quality_opt.tooltip_text = "档位影响模型每次分析的文本量。快速通常请求更少，精细可能耗时更长、费用更高。"
 	adaptation_opt = ReadingTracks.selector()
 	_add_field(basic_grid, "作品标题", title_edit)
 	if WorkshopPages.work_plan_enabled():
@@ -159,7 +163,9 @@ func _build_ui() -> void:
 	_add_field(basic_grid, "生成档位", quality_opt)
 	_add_field(basic_grid, "舞台文本呈现", adaptation_opt)
 	_add_field(basic_grid, "分章方式", chapter_mode_opt)
-	_add_field(basic_grid, "舞台默认主题", _make_theme_opt())
+	var hint := UITheme.label("按章选择生成范围。分章方式决定每章包含哪些内容，生成档位影响每次模型分析的文本量。", "text_muted", "font_size_hud")
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(hint)
 
 	custom_regex_edit = UIField.line("^第[一二三四五六七八九十百0-9]+[章节回]")
 	custom_regex_edit.editable = false
@@ -255,14 +261,8 @@ func _build_ui() -> void:
 	_progress_box.add_child(_progress_bar)
 	_cancel_btn = add_footer_button("取消", "ghost")
 	_cancel_btn.pressed.connect(close)
-	_submit_btn = add_footer_button("仅导入", "ghost")
+	_submit_btn = add_footer_button("导入", "primary", "file-plus")
 	_submit_btn.pressed.connect(_on_submit_pressed)
-	_trial_btn = add_footer_button("快速试玩", "primary", "zap")
-	_trial_btn.tooltip_text = "导入后，只用首章开篇约 3000 字生成临时试玩。"
-	_trial_btn.pressed.connect(_on_submit_pressed.bind(false, "trial"))
-	_full_btn = add_footer_button("完整生成", "secondary", "wand-2")
-	_full_btn.tooltip_text = "导入后前往章节页，选择要完整生成的章节并查看费用。"
-	_full_btn.pressed.connect(_on_submit_pressed.bind(false, "chapters"))
 
 	file_dialog = FileDialog.new()
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -281,9 +281,47 @@ func _build_ui() -> void:
 	_refresh_inputs()
 
 
-func _make_theme_opt() -> OptionButton:
-	theme_opt = OptionButton.new()
-	return theme_opt
+func _edit_settings(settings: Dictionary) -> void:
+	set_title("作品设置", "生成档位、视角和素材库用于后续生成。舞台文本呈现会同步到现有故事包。")
+	card_size.y = 660
+	source_seg.hide()
+	mode_tabs.hide()
+	_preview_label.get_parent().hide()
+	title_edit.text = settings.title
+	quality_opt.select(maxi(0, QUALITY_TIERS.find(settings.quality_tier)))
+	adaptation_opt.select(maxi(0, ReadingTracks.MODES.find(settings.adaptation_mode)))
+	pov_opt.select(maxi(0, POV_HINTS.find(settings.pov_hint)))
+	encoding_opt.select(maxi(0, ENCODINGS.find(settings.encoding)))
+	var mode: int = maxi(0, CHAPTER_MODES.find(settings.chapter_mode))
+	chapter_mode_opt.select(mode)
+	chapter_mode_opt.item_selected.emit(mode)
+	if not settings.custom_chapter_patterns.is_empty():
+		custom_regex_edit.text = settings.custom_chapter_patterns[0]
+	chapter_target.step = 1
+	chapter_target.value = settings.chapter_target_chars
+	sentence_max_spin.max_value = 1000
+	sentence_max_spin.step = 1
+	sentence_max_spin.value = settings.sentence_max_chars
+	if not settings.library_dirs.is_empty():
+		lib_dir_edit.text = settings.library_dirs[0]
+		_other_library_dirs = settings.library_dirs.slice(1)
+	_copy_required = settings.copy_required
+	_initial = _form_values()
+	_submit_btn.text = "保存设置"
+	if _copy_required:
+		var warning := UITheme.label("已有生成记录或修订。调整分章、单句字数或编码时，将用完整原文新建作品，原作品和已有成果保留在书架。", "warning", "font_size_hud")
+		warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(warning)
+		body.move_child(warning, 2)
+		chapter_mode_opt.item_selected.connect(_refresh_save_label)
+		custom_regex_edit.text_changed.connect(_refresh_save_label)
+		chapter_target.value_changed.connect(_refresh_save_label)
+		sentence_max_spin.value_changed.connect(_refresh_save_label)
+		encoding_opt.item_selected.connect(_refresh_save_label)
+
+
+func _refresh_save_label(_change: Variant) -> void:
+	_submit_btn.text = "新建作品" if build_payload().has("create_copy") else "保存设置"
 
 
 func _add_field(grid: GridContainer, label_txt: String, ctrl: Control) -> void:
@@ -301,7 +339,7 @@ func _refresh_inputs() -> void:
 	if body == null:
 		return
 	for ctrl in [title_edit, encoding_opt, chapter_mode_opt, custom_regex_edit, chapter_target, sentence_max_spin, pov_opt,
-			theme_opt, preset_opt, quality_opt, adaptation_opt, lib_dir_edit, file_path_edit, text_edit]:
+			preset_opt, quality_opt, adaptation_opt, lib_dir_edit, file_path_edit, text_edit]:
 		if ctrl != null:
 			UIInputStyle.apply(ctrl)
 		if ctrl is OptionButton:
@@ -385,17 +423,6 @@ func show_preview(result: Dictionary, revision: int) -> void:
 		_preview_label.text += "（包含全文）"
 
 
-func set_available_themes(themes: Array) -> void:
-	theme_opt.clear()
-	_theme_ids.clear()
-	for t in themes:
-		if typeof(t) == TYPE_DICTIONARY and bool(t.get("valid", true)):
-			var tid: String = str(t.get("id", ""))
-			theme_opt.add_item(str(t.get("name", tid)))
-			_theme_ids.append(tid)
-	UIInputStyle.apply(theme_opt)
-
-
 func set_available_presets(presets: Array) -> void:
 	if preset_opt == null:
 		return
@@ -431,15 +458,13 @@ func close() -> void:
 func set_importing(active: bool) -> void:
 	importing = active
 	_submit_btn.disabled = active
-	_trial_btn.visible = not active
-	_full_btn.visible = not active
 	_cancel_btn.disabled = active
 	_close_btn.disabled = active
 	_progress_box.visible = active
 	_progress_bar.indeterminate = active
 	if active:
 		set_error("")
-		update_import_progress("正在提交导入任务", 0.0, true, 0.0)
+		update_import_progress("正在提交导入任务" if _initial.is_empty() else "正在保存设置", 0.0, true, 0.0)
 
 
 func update_import_progress(stage: String, progress: float, indeterminate: bool, elapsed: float) -> void:
@@ -461,35 +486,40 @@ func _on_paste_clipboard() -> void:
 	_on_text_changed()
 
 
-func build_payload() -> Dictionary:
-	var enc_vals: Array[String] = ["auto", "utf-8", "gb18030"]
-	var chap_vals: Array[String] = ["auto", "single", "custom", "length"]
-	var pov_vals: Array[String] = ["auto", "first_person", "third_person"]
+func _form_values() -> Dictionary:
 	var payload: Dictionary = {
-		"encoding": enc_vals[clampi(encoding_opt.selected, 0, 2)],
-		"chapter_mode": chap_vals[clampi(chapter_mode_opt.selected, 0, 3)],
+		"encoding": ENCODINGS[maxi(0, encoding_opt.selected)],
+		"chapter_mode": CHAPTER_MODES[maxi(0, chapter_mode_opt.selected)],
 		"sentence_max_chars": int(sentence_max_spin.value),
-		"pov_hint": pov_vals[clampi(pov_opt.selected, 0, 2)],
+		"pov_hint": POV_HINTS[maxi(0, pov_opt.selected)],
+		"quality_tier": QUALITY_TIERS[maxi(0, quality_opt.selected)],
+		"adaptation_mode": ReadingTracks.MODES[maxi(0, adaptation_opt.selected)],
+		"library_dirs": _other_library_dirs.duplicate(),
 	}
+	if not lib_dir_edit.text.strip_edges().is_empty():
+		payload.library_dirs.push_front(lib_dir_edit.text.strip_edges())
 	if title_edit.text.strip_edges() != "":
 		payload["title"] = title_edit.text.strip_edges()
 	if payload["chapter_mode"] == "custom":
 		payload["custom_chapter_patterns"] = [custom_regex_edit.text.strip_edges()]
 	elif payload["chapter_mode"] == "length":
 		payload["chapter_target_chars"] = int(chapter_target.value)
-	if lib_dir_edit.text.strip_edges() != "":
-		payload["library_dirs"] = [lib_dir_edit.text.strip_edges()]
-	if theme_opt.selected >= 0 and theme_opt.selected < _theme_ids.size():
-		payload["ui_theme"] = _theme_ids[theme_opt.selected]
 	if preset_opt != null and preset_opt.selected > 0 and preset_opt.selected < _preset_ids.size():
 		var chosen_preset: String = _preset_ids[preset_opt.selected]
 		if chosen_preset != "":
 			payload["genre_preset"] = chosen_preset
-	if quality_opt != null:
-		var q_vals: Array[String] = ["balanced", "fast", "fine"]
-		payload["quality_tier"] = q_vals[clampi(quality_opt.selected, 0, 2)]
-	if adaptation_opt != null:
-		payload["adaptation_mode"] = ReadingTracks.MODES[maxi(0, adaptation_opt.selected)]
+	return payload
+
+
+func build_payload() -> Dictionary:
+	var payload := _form_values()
+	if not _initial.is_empty():
+		for key in payload.keys():
+			if payload[key] == _initial.get(key):
+				payload.erase(key)
+			elif _copy_required and key in ["chapter_mode", "custom_chapter_patterns", "chapter_target_chars", "sentence_max_chars", "encoding"]:
+				payload["create_copy"] = true
+		return payload
 	if mode_tabs.current_tab == 0:
 		payload["source_path"] = file_path_edit.text.strip_edges()
 	else:
@@ -497,17 +527,20 @@ func build_payload() -> Dictionary:
 	return payload
 
 
-func _on_submit_pressed(preview := false, after_import := "") -> void:
+func _on_submit_pressed(preview := false) -> void:
 	if importing:
 		return
 	var payload: Dictionary = build_payload()
-	if mode_tabs.current_tab == 0 and str(payload.get("source_path", "")) == "":
+	if not _initial.is_empty() and title_edit.text.strip_edges().is_empty():
+		set_error("请填写作品标题。")
+		return
+	if _initial.is_empty() and mode_tabs.current_tab == 0 and str(payload.get("source_path", "")) == "":
 		set_error("请先选择本地小说文件，或切换到「粘贴文本」。")
 		return
-	if mode_tabs.current_tab == 1 and str(payload.get("text_content", "")).strip_edges() == "":
+	if _initial.is_empty() and mode_tabs.current_tab == 1 and str(payload.get("text_content", "")).strip_edges() == "":
 		set_error("请先粘贴小说正文内容，或点击「试试示例小说」。")
 		return
-	if payload.get("chapter_mode", "") == "custom" and custom_regex_edit.text.strip_edges() == "":
+	if chapter_mode_opt.selected == 2 and custom_regex_edit.text.strip_edges() == "":
 		set_error("已选择自定义章回，请填写章回标题正则。")
 		return
 	set_error("")
@@ -517,6 +550,4 @@ func _on_submit_pressed(preview := false, after_import := "") -> void:
 		preview_requested.emit(payload, _preview_revision)
 	else:
 		_preview_label.text = ""
-		if after_import != "":
-			payload["after_import"] = after_import
 		submitted.emit(payload)

@@ -482,6 +482,7 @@ class PortraitService:
             "local_only": work.privacy.local_only,
             "demo_mode": self.state._settings.demo_mode,
             "backend": assets["backend"],
+            "image_unit_price": self.connections.estimate_job("image", 1)["unit_price"],
             "can_list_image_models": assets["backend"] == "image_cloud",
             "active_model": str(values.get("model", "")),
             "visual_style": str(work.asset_plan.get("visual_style") or ""),
@@ -790,7 +791,7 @@ class PortraitService:
         self.connections.preflight(
             project_id,
             "image",
-            float(est["amount"]),
+            est["amount"],
             local_only=work.privacy.local_only,
             work_budget=work.budget.limit,
             backend_id=backend_id,
@@ -811,7 +812,6 @@ class PortraitService:
         )
         declared = self.connections._declared_image_license()
         locked = self._locked_files(ws_dir)
-        unit_price = float(est["unit_price"])
         style_reference = None
         if any(t.expression == "neutral" for t in targets):
             style_reference = read_style_reference(
@@ -836,7 +836,7 @@ class PortraitService:
                 on_progress=on_progress,
             )
             summary = self.connections.record_image_spend(
-                project_id, report, unit_price, on_progress
+                project_id, report, est["unit_price"], on_progress
             )
             if report.failed and not report.generated:
                 error = report.failed[0]
@@ -949,7 +949,7 @@ class PortraitService:
             self.connections.preflight(
                 project_id,
                 "image",
-                float(est["amount"]),
+                est["amount"],
                 local_only=work.privacy.local_only,
                 work_budget=work.budget.limit,
                 backend_id=backend_id,

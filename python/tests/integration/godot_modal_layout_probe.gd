@@ -57,6 +57,10 @@ func _check_background_form(window: Vector2i) -> void:
 	var inventory := {
 		"prompt": "客栈有一扇木门",
 		"unit_price": 0.1,
+		"preview_character": "actor",
+		"preview_character_name": "旅人",
+		"reference_kind": "portrait",
+		"reference_name": "旧参考",
 		"style_references": [{"kind": "background", "id": "loc_bridge", "label": "断桥"}],
 	}
 	background.show_inventory(inventory)
@@ -64,8 +68,21 @@ func _check_background_form(window: Vector2i) -> void:
 	if opening_rects != _background_rects(background):
 		_errors.append("The background modal moved when the inventory loaded at %s." % window)
 	var texture := GradientTexture2D.new()
-	background.show_preview(texture, null, background._revision)
+	var portrait := GradientTexture2D.new()
+	background.show_preview(texture, portrait, background._revision)
 	await _settle()
+	if background._frame.texture != texture or background._dialogue.visible or background._stage.visible:
+		_errors.append("Backgrounds must open on the original texture even with an available portrait.")
+	background._mode.get_popup().index_pressed.emit(1)
+	await _settle()
+	if not background._dialogue.visible or not background._stage.stage_state.has("preview"):
+		_errors.append("Selecting a stage preview must display the separate portrait and dialogue.")
+	elif background._stage.slots_by_char.preview.get_node("BreathPivot/Sprite").texture != portrait:
+		_errors.append("The stage preview must use the supplied portrait.")
+	background._mode.get_popup().index_pressed.emit(0)
+	await _settle()
+	if background._frame.texture != texture or not background._stage.stage_state.is_empty() or background._dialogue.visible:
+		_errors.append("Switching back to the original must remove the stage preview.")
 	if opening_rects != _background_rects(background):
 		_errors.append("The background modal moved when the preview loaded at %s." % window)
 
@@ -87,6 +104,12 @@ func _check_background_form(window: Vector2i) -> void:
 	_click(background._generate)
 	if generate_requests.size() != 1:
 		_errors.append("The background generate button is unreachable at %s." % window)
+	elif generate_requests[0].reference != {"kind": "none"}:
+		_errors.append("Previewing a character must not make it a generation reference.")
+	background._reference._options.get_popup().index_pressed.emit(1)
+	background._generate.pressed.emit()
+	if generate_requests.back().reference != inventory.style_references[0]:
+		_errors.append("The explicitly selected reference must reach the single background request.")
 	var generating_rects := _background_rects(background)
 	background.set_status("正在生成 · 已用时 5 秒", true)
 	await _settle()
@@ -243,16 +266,22 @@ func _check_portrait_search(spec: Dictionary) -> void:
 	await _check_reachable(assets._insp_adopt_btn, "Compact portrait adoption")
 	if not assets._insp_redraw_btn.disabled:
 		_errors.append("Redrawing a web image needs an image backend.")
+	if "费用未知" not in assets._insp_count.text:
+		_errors.append("An unpriced portrait must not show a fixed price.")
 	inventory.backend = "comfyui"
+	inventory.image_unit_price = 0.32
 	assets.set_portraits(inventory)
 	await _settle()
 	await _switch_portrait_tab(assets, "API 生成")
+	assets._insp_count.select(1)
+	if "0.6400" not in assets._insp_count.text:
+		_errors.append("A refreshed portrait inspector must quote the selected image count.")
 	if assets._insp_search_btn.is_visible_in_tree() or assets._insp_search_query.is_visible_in_tree():
 		_errors.append("Search controls should be hidden on the generation tab.")
 	var description: TextEdit = assets.inspector_modal.find_children("*", "TextEdit", true, false)[0]
 	description.text = "素色长裙"
 	for picker in assets.inspector_modal.find_children("*", "OptionButton", true, false):
-		if picker.text == "沿用项目画风":
+		if picker.text == "不附加画风":
 			await _check_reachable(picker, "Portrait style")
 			for index in picker.item_count:
 				if picker.get_item_text(index) in ["油画", "黑白素描"]:
@@ -274,6 +303,8 @@ func _check_portrait_search(spec: Dictionary) -> void:
 		await _settle()
 	if requests.size() != 3 or requests.back().get("reference") != {"kind": "web", "id": "web-1_0", "purpose": "identity", "confirmed": true}:
 		_errors.append("A confirmed redraw should use the scoped local web candidate.")
+	if requests.back().get("count") != 2:
+		_errors.append("A confirmed redraw must submit the quoted count.")
 	if requests.back().get("prompt") != "素色长裙" or requests.back().get("style_override") != "黑白素描" or requests.back().has("query"):
 		_errors.append("Redraw must keep the description and only the last selected style across tabs.")
 	var path := "user://portrait_probe.png"
@@ -380,6 +411,9 @@ func _check_exploration_map_form(spec: Dictionary) -> void:
 	root.add_child(assets)
 	assets.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	assets.set_project("layout_probe")
+	for label in assets.nav_row.find_children("*", "Label", true, false):
+		if label.text == "探索地图":
+			_errors.append("The unpublished exploration workspace appeared in asset navigation.")
 	var opened: Array[Control] = []
 	assets.exploration_map_ready.connect(opened.append)
 	assets.select_subpage("exploration_map")
@@ -538,6 +572,13 @@ func _check_exploration_map_form(spec: Dictionary) -> void:
 	if not inspector._cast.get_child(2).disabled or inspector._mode.visible:
 		_errors.append("CG preview must exclude missing portraits and stage overlays.")
 	inspector.free()
+	var item := BackgroundInspector.new("layout_probe", "item.medal", "勋章")
+	root.add_child(item)
+	item.show_inventory({"style_references": [{"kind": "portrait", "id": "a"}]})
+	item.show_preview(texture, texture, item._revision)
+	if item._mode.visible or item._frame.texture != texture or item._reference.selection() != {"kind": "none"}:
+		_errors.append("Item previews must preserve the original artwork and default to no reference.")
+	item.free()
 	assets.select_subpage("exploration_map")
 	if assets.exploration_map_workspace() != editor or opened.size() != 1:
 		_errors.append("Switching asset tabs rebuilt the map workspace.")
@@ -620,7 +661,8 @@ func _check_reachable(control: Control, label: String) -> void:
 
 func _check_direction_controls(panel: StoryboardPanel) -> void:
 	var overview := {"chapters":[{"id":"chapter-1", "index":0, "title":"第一章"}],
-		"scenes":[{"scene_id":"s1", "chapter_id":"chapter-1", "title":"会面"}],
+		"scenes":[{"scene_id":"s1", "chapter_id":"chapter-1", "title":"会面",
+			"exploration_candidates":[{"after_segment_id":"p1.s1"}]}],
 		"vocab":{"music_tags":["warm"]}}
 	var line := {"segment_id":"p1.s1", "text":"一句。两句。",
 		"sentences":["一句。", "一条较长的旁白，".repeat(15) + "两句。"],
@@ -633,6 +675,8 @@ func _check_direction_controls(panel: StoryboardPanel) -> void:
 	var collect := func(edit: Dictionary) -> void: edits.append(edit)
 	panel.override_submitted.connect(collect)
 	panel.set_scenes_overview(overview, true)
+	if panel._exploration_button.visible or panel._exploration_details.visible:
+		_errors.append("Existing candidates should not expose exploration editing.")
 	panel.set_scene_detail(detail)
 	if panel._beat_opt.is_item_disabled(3) or not panel._beat_opt.is_item_disabled(4) or panel._music_line.visible:
 		_errors.append("An addressed dialogue should offer listener focus with no sentence submenu.")
@@ -769,6 +813,27 @@ func _check_import_transition() -> void:
 		_errors.append("Reopening advanced options after switching to paste left fields offscreen.")
 	UITheme.reduce_motion = true
 	wizard.free()
+	var edit := StudioImportDialog.new({
+		"title": "海上记录", "quality_tier": "fast", "adaptation_mode": "faithful",
+		"chapter_mode": "length", "chapter_target_chars": 2531, "custom_chapter_patterns": [],
+		"sentence_max_chars": 89, "pov_hint": "third_person", "encoding": "utf-8",
+		"library_dirs": ["art"], "copy_required": true,
+	})
+	root.add_child(edit)
+	edit.open_modal()
+	await _settle()
+	if edit.mode_tabs.visible or not edit.build_payload().is_empty() or edit.chapter_target.value != 2531:
+		_errors.append("Opening project settings must preserve the current import parameters.")
+	edit.quality_opt.select(2)
+	if edit.build_payload() != {"quality_tier": "fine"}:
+		_errors.append("Updating the quality tier must not re-import the book.")
+	edit.chapter_target.value = 2560
+	if not edit.build_payload().get("create_copy", false) or edit._submit_btn.text != "新建作品":
+		_errors.append("Re-splitting generated work needs a visible separate project action.")
+	edit.chapter_target.value = 2531
+	if edit.build_payload().has("create_copy") or edit._submit_btn.text != "保存设置":
+		_errors.append("Restoring the chapter size should cancel the copy action.")
+	edit.free()
 
 
 func _check_chapter_redo(page) -> void:
@@ -841,6 +906,8 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 	if not studio.import_dialog.visible:
 		_errors.append("The overview action did not open the import dialog.")
 	var wizard: StudioImportDialog = studio.import_dialog
+	if wizard.footer.get_child_count() != 3 or wizard._submit_btn.text != "导入" or wizard.build_payload().has("ui_theme"):
+		_errors.append("Import must only offer cancel and import, without selecting a theme.")
 	if "*.epub" not in wizard.file_dialog.filters[0] or "*.docx" not in wizard.file_dialog.filters[0]:
 		_errors.append("Document filters missing from import.")
 	wizard._on_submit_pressed()
@@ -896,7 +963,7 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 	overview.set_progress_links({}, true)
 	await _settle()
 	await _check_reachable(overview.quick_start, "Quick generation")
-	await _check_reachable(overview.art_plan, "Art plan from overview")
+	await _check_reachable(overview.project_settings, "Project settings from overview")
 	var plan := {
 		"art_plan": _art_quote(),
 		"total_chapters": 1, "total_chars": 1000, "starter_title": "未分章",
@@ -967,6 +1034,14 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 		_errors.append("The selected art subtotal must include only the current selections.")
 	if quick.chapters.visible or quick.chapters.button_pressed or not quick.chapters.disabled or quick.selected_plan().chapter_ids != ["chosen"]:
 		_errors.append("A scoped art plan must never include a text rebuild or lose the selected IDs.")
+	scoped.masters.estimate.unit_price = null
+	quick._update()
+	if "费用未知" not in quick.total.text or "¥" in quick.total.text:
+		_errors.append("An unpriced batch must show unknown cost.")
+	scoped.masters.estimate.unit_price = 0.0
+	quick._update()
+	if "¥0.0000" not in quick.total.text:
+		_errors.append("An explicit zero rate must remain distinct from an unknown rate.")
 	quick.free()
 	plan.redo_chapters = {"chapter_indices": [0], "text": plan.text}
 	plan.chapter_indices = []
@@ -1012,7 +1087,10 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 	overview.set_plan([["题材", "未选择"]])
 	await _settle()
 	await _check_reachable(overview._brief_draft, "Story brief draft")
-	await _check_reachable(overview.auto_exploration, "Work exploration setting")
+	overview.set_busy(true)
+	if not overview.project_settings.disabled:
+		_errors.append("Project settings must wait for the active generation job.")
+	overview.set_busy(false)
 	overview.show_story_brief_draft("初稿")
 	overview.show_story_brief_draft("迟到的结果")
 	if overview._brief_edit.text != "初稿" or overview._brief_save.disabled or not overview._brief_draft.disabled:
@@ -1097,6 +1175,14 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 	studio._set_text_model_state({"locality": "remote", "allow_remote": false})
 	if not studio._offline_text:
 		_errors.append("Chapter generation without a model must use local rules.")
+	var remote_model := {"base_url":"https://example.invalid", "api_key_configured":true, "allow_remote":false}
+	studio._set_text_model_state(remote_model)
+	if not studio._offline_text or studio.model_configured or not studio._text_setup.visible or "未授权" not in studio._text_setup.text:
+		_errors.append("Credentials alone must not imply permission to analyze a novel.")
+	remote_model.allow_remote = true
+	studio._set_text_model_state(remote_model)
+	if studio._offline_text or not studio.model_configured or studio._text_setup.visible:
+		_errors.append("Authorizing a remote model should clear the offline reminder.")
 	studio.step_tabs.current_tab = studio.storyboard_panel.get_index()
 	studio.storyboard_panel.set_scenes_overview({"chapters": [{"id": "chapter-1", "index": 0, "title": "第一章"}]}, false)
 	await _settle()
@@ -1125,6 +1211,24 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 	settings.open()
 	await _settle()
 	await _check_reachable(settings._section_picker, "Settings section picker")
+	await _check_reachable(settings.allow_remote_chk, "Text model privacy control")
+	if settings.collect_patch().allow_remote or settings.collect_patch().has("window_resolution"):
+		_errors.append("Initial settings should not authorize analysis or resize the window.")
+	settings.allow_remote_chk.button_pressed = true
+	if not settings.collect_patch().allow_remote or settings.collect_patch().has("window_resolution"):
+		_errors.append("Changing privacy must leave the current window alone.")
+	settings.scale_opt.get_popup().index_pressed.emit(3)
+	if settings.collect_patch().get("ui_scale") != 1.15 or settings.collect_patch().has("window_resolution"):
+		_errors.append("UI scaling must not restore a preset window size.")
+	settings.resolution_opt.get_popup().index_pressed.emit(0)
+	if settings.collect_patch().get("window_resolution") != "maximized":
+		_errors.append("Selecting a display mode should send it on save.")
+	settings.select_section("global")
+	await _settle()
+	if not settings.allow_remote_chk.is_visible_in_tree() or not settings.allow_remote_chk.button_pressed:
+		_errors.append("Global privacy must share the text model switch.")
+	settings.select_section("text")
+	await _settle()
 	var key_edit: LineEdit = settings.api_key_edit
 	await _check_reachable(key_edit, "Settings API key field")
 	_click(key_edit)
@@ -1179,6 +1283,12 @@ func _check_compact_workshop(spec: Dictionary) -> void:
 		_errors.append("Image API controls must have concurrency and a multiline portrait description.")
 	if "0.3750" not in settings._sandbox_run_btn.text:
 		_errors.append("Sandbox must quote the stored rate before submitting.")
+	var unpriced: Dictionary = settings._catalog.duplicate(true)
+	unpriced.image_unit_price = null
+	settings.set_catalog(unpriced)
+	settings.show_budget_status({"month_spent": 0.0, "month_unpriced_images": 2})
+	if "费用未知" not in settings._sandbox_run_btn.text or "2 张图片费用未知" not in settings._budget_label.text:
+		_errors.append("Unknown image prices must be visible in both the sandbox and the budget.")
 	var remote: UIButton = settings._remote_buttons["image/image_cloud"]
 	var address: LineEdit = settings._backend_edits.image.base_url
 	address.text = "https://approved.invalid"
@@ -1329,6 +1439,11 @@ func _check_art_plan() -> void:
 	for term in ["合计约 ¥1.15", "回执 2 张 ¥0.65", "估算 1 张 ¥0.50", "缓存 3 张", "预计省 ¥1.50"]:
 		if term not in receipt:
 			_errors.append("Mixed receipt missing: " + term)
+	receipt = preload("res://scripts/workshop/art_plan.gd").receipt_text([
+		{"unpriced_units": 2, "cached_units": 1, "saved_cny": null}
+	])
+	if "2 张费用未知" not in receipt or "¥" in receipt:
+		_errors.append("A missing rate cannot imply free images or savings.")
 	var dialog := preload("res://scripts/workshop/art_plan.gd").new(_art_quote())
 	root.add_child(dialog)
 	var events := []
@@ -1420,8 +1535,25 @@ func _run() -> void:
 	await _settle()
 	if _delete_requests != ["layout_probe"] or modal.visible:
 		_errors.append("Confirm button did not close the modal and emit the selected project.")
+	var demos: Array[String] = []
+	home.project_play_requested.connect(demos.append)
+	var button_y := -1.0
+	for card: UIEmptyState in home._demo_cards.get_children():
+		if button_y >= 0 and absf(card._action.global_position.y - button_y) > 1.0:
+			_errors.append("Different cover proportions must not shift the showcase buttons.")
+		button_y = card._action.global_position.y
+		_click(card._action)
+	if demos.size() != home._demo_cards.get_child_count():
+		_errors.append("A showcase card is not reachable on the empty shelf.")
+	var expected := demos.duplicate()
+	demos.clear()
 	home.set_projects([{"project_id": "test", "title": "风雪断剑录".repeat(16), "playable": true}])
 	await _settle()
+	for link in home._demo_links.get_children():
+		if link is UIButton:
+			_click(link)
+	if demos != expected:
+		_errors.append("The populated shelf must open the same examples in the same order.")
 	var previews: Array[String] = []
 	home.web_play_requested.connect(previews.append)
 	_click(home.next_web_btn)
@@ -1439,6 +1571,8 @@ func _run() -> void:
 	await _check_exploration_map_form(spec)
 	root.size = Vector2i(1280, 720)
 	var background := BackgroundInspector.new("layout_probe", "断桥客栈")
+	if background._style != null or background.footer.get_child_count() != 3:
+		_errors.append("Project style controls should be absent from the background editor.")
 	root.add_child(background)
 	background.open()
 	await _settle()

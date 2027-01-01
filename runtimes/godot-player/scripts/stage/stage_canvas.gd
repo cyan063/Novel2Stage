@@ -12,7 +12,6 @@ const StageFX = preload("res://scripts/stage/stage_fx.gd")
 
 const SLOT_W_RATIO: float = 0.3800
 const SLOT_H_RATIO: float = 0.9100
-const SLOT_BOTTOM_RATIO: float = -0.0120
 const STEP_OFFSET_RATIO: float = 0.04
 const CAMERA_REST_ZOOM: float = 1.015
 const SPEAKER_FOCUS_SCALE: float = 1.012
@@ -398,9 +397,10 @@ func _slot_target_pos(pos_code: String, step_offset_x: float = 0.0, point: Dicti
 				step_offset_x = 0.0
 				break
 	rx += step_offset_x
-	var baseline: float = STAGE_FLOOR_RATIO if _wide_framing else 1.0 - SLOT_BOTTOM_RATIO
-	baseline -= 0.065 * float(point.get("depth", 0.0))
-	return sr.position + sr.size * Vector2(rx, baseline) - Vector2(sz.x * 0.5, sz.y)
+	var baseline := _vp_size().y
+	if _wide_framing:
+		baseline = sr.position.y + sr.size.y * (STAGE_FLOOR_RATIO - 0.065 * float(point.get("depth", 0.0)))
+	return Vector2(sr.position.x + sr.size.x * rx - sz.x * 0.5, baseline - sz.y)
 
 
 var ui_vignette: float = 0.35
@@ -618,11 +618,8 @@ func set_camera_focus(focus_cid: String) -> void:
 func _ensure_char_node(cid: String) -> Control:
 	if slots_by_char.has(cid) and is_instance_valid(slots_by_char[cid]):
 		return slots_by_char[cid]
-	var sz: Vector2 = _slot_size()
 	var wrap: Control = Control.new()
 	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	wrap.size = sz
-	wrap.pivot_offset = Vector2(sz.x * 0.5, sz.y * 0.92)
 
 	var bp: Control = Control.new()
 	bp.name = "BreathPivot"
@@ -633,7 +630,6 @@ func _ensure_char_node(cid: String) -> Control:
 	var ghost: TextureRect = TextureRect.new()
 	ghost.name = "GhostSprite"
 	ghost.visible = false
-	ghost.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ghost.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -641,7 +637,6 @@ func _ensure_char_node(cid: String) -> Control:
 
 	var spr: TextureRect = TextureRect.new()
 	spr.name = "Sprite"
-	spr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	spr.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -705,32 +700,22 @@ func _swap_sprite_texture(node: Control, new_tex: Texture2D, flip_left: bool, cr
 		ghost.texture_filter = tf
 
 
-func _layout_slot_children(node: Control, cid: String) -> void:
+func _layout_slot_children(node: Control) -> void:
 	var sz: Vector2 = _slot_size()
 	node.size = sz
-	node.pivot_offset = Vector2(sz.x * 0.5, sz.y * 0.92)
+	node.pivot_offset = Vector2(sz.x * 0.5, sz.y)
 	var bp: Control = node.get_node("BreathPivot")
-	var st_cur: Dictionary = stage_state.get(cid, {})
-	var sm: Dictionary = {}
-	if loader != null and not bool(st_cur.get("backstage", false)) and loader.has_method("resolve_portrait_metrics"):
-		sm = loader.resolve_portrait_metrics(
-			pkg, cid, str(st_cur.get("expression", "neutral")), str(st_cur.get("variant", "default"))
-		)
-	var v_scale: float = clampf(float(sm.get("visual_scale", 1.0)), 0.75, 1.25)
-	var bot_pct: float = clampf(float(sm.get("bottom_offset_pct", 0.0)), 0.0, 35.0)
-	var spr_w: float = sz.x * v_scale
-	var spr_h: float = sz.y * v_scale
-	var spr_pos: Vector2 = Vector2((sz.x - spr_w) * 0.5, sz.y - spr_h + (bot_pct / 100.0) * spr_h)
-	for s_name in ["Sprite", "GhostSprite"]:
-		if bp.has_node(s_name):
-			var s_rect: TextureRect = bp.get_node(s_name)
-			s_rect.set_anchors_preset(Control.PRESET_TOP_LEFT)
-			s_rect.position = spr_pos
-			s_rect.size = Vector2(spr_w, spr_h)
-	var sprite: TextureRect = bp.get_node("Sprite")
-	# 焦点缩放以等比绘制后的立绘底边为支点。
-	var drawn_height: float = _portrait_drawn_size(sprite).y
-	bp.pivot_offset = spr_pos + Vector2(spr_w * 0.5, (spr_h + drawn_height) * 0.5)
+	bp.pivot_offset = node.pivot_offset
+	for sprite: TextureRect in [bp.get_node("Sprite"), bp.get_node("GhostSprite")]:
+		if sprite.texture == null:
+			continue
+		var metrics: Dictionary = sprite.texture.get_meta("sprite_metrics", {})
+		sprite.size = sz * clampf(float(metrics.get("visual_scale", 1.0)), 0.75, 1.25)
+		var padding := clampf(float(metrics.get("bottom_offset_pct", 0.0)), 0.0, 35.0) / 100.0
+		# 透明留白相对于等比绘制后的纹理，居中产生的空隙另计。
+		var drawn_height := _portrait_drawn_size(sprite).y
+		var bottom := (sprite.size.y - drawn_height) * 0.5 + drawn_height * (1.0 - padding)
+		sprite.position = node.pivot_offset - Vector2(sprite.size.x * 0.5, bottom)
 
 
 func show_or_update_character(
@@ -778,7 +763,7 @@ func show_or_update_character(
 		if pr_u.has_method("update_portrait_node"):
 			pr_u.call("update_portrait_node", bp.get_node("CustomPortrait"), cid, final_expr, final_var, final_facing == "left")
 	spr.self_modulate = Color.WHITE
-	_layout_slot_children(node, cid)
+	_layout_slot_children(node)
 	if not is_new and not slot_changed:
 		return
 
@@ -818,7 +803,8 @@ func show_or_update_character(
 					# 先向后让一步，交错后再回到原来的景深。
 					var depth := smoothstep(0.0, 0.32, t) * (1.0 - smoothstep(0.68, 1.0, t))
 					node.scale *= 1.0 - 0.14 * depth
-					node.position.y -= node.size.y * 0.065 * depth
+					if _wide_framing:
+						node.position.y -= node.size.y * 0.065 * depth
 				if t >= 0.92:
 					spr.flip_h = (stage_state[cid].facing == "left") != _portrait_native_left(spr.texture)
 			, 0.0, 1.0, dur)
@@ -991,7 +977,7 @@ func set_character_expression(cid: String, expression: String) -> void:
 		if not bool(st.get("backstage", false)):
 			var texture: Texture2D = loader.resolve_portrait_texture(pkg, cid, expression, variant, bool(st.get("anonymous", false)))
 			_swap_sprite_texture(node, texture, flip_left)
-	_layout_slot_children(node, cid)
+	_layout_slot_children(node)
 
 
 func focus_character(focus_cid: String, new_expr: String = "") -> void:
@@ -1490,7 +1476,7 @@ func _reposition_all_characters() -> void:
 		var node: Control = slots_by_char[cid]
 		if is_instance_valid(node) and stage_state.has(cid):
 			var st: Dictionary = stage_state[cid]
-			_layout_slot_children(node, cid)
+			_layout_slot_children(node)
 			_reset_look(node.get_node("BreathPivot"))
 			_face(node.get_node("BreathPivot/Sprite"), st.facing == "left", false)
 			node.position = _slot_target_pos(str(st.get("position", "M")), float(st.get("step_offset_x", 0.0)), st.get("placement", {}))

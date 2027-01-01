@@ -246,11 +246,6 @@ class ChapterService:
                     from_stage=from_st,
                     to_stage=to_st,
                     scenes=req.scenes,
-                    auto_exploration=(
-                        req.kind in {"build_story", "full_build"}
-                        and not scene_rebuild
-                        and load_work(ws_dir).auto_exploration
-                    ),
                     on_progress=on_progress,
                     prepare_story_brief=(
                         self._brief_callback(ws, llm_client, on_progress)
@@ -649,7 +644,6 @@ class ChapterService:
             for cid in ids:
                 work.set_chapter_state(cid, "queued")
             save_work(ws_dir, work)
-        auto_exploration = work.auto_exploration
 
         def _task(on_progress: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
             completed: set[str] = set()
@@ -687,7 +681,6 @@ class ChapterService:
                         preview_seed=preview_seed,
                         reuse_preview_only=reuse_preview_only,
                         prepare_story_brief=prepare_brief,
-                        auto_exploration=auto_exploration,
                         expected_source_sha256=src["full_source_sha256"],
                         on_progress=on_progress,
                     )
@@ -713,7 +706,6 @@ class ChapterService:
                         force=force,
                         chapter_ids=chapter_ids,
                         prepare_story_brief=prepare_brief if index == 0 else None,
-                        auto_exploration=auto_exploration,
                         expected_source_sha256=src["full_source_sha256"],
                         on_progress=lambda event, i=index: on_progress(
                             {**event, "range_index": i, "range_count": len(chapter_ranges)}

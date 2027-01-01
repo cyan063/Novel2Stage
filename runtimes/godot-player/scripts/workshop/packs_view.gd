@@ -127,6 +127,8 @@ func set_back_target(label: String, icon_name: String = "home") -> void:
 
 
 func select_kind(kind: String) -> void:
+	if kind == "tools" and not WorkshopPages.EXPLORATION_ENABLED:
+		return
 	if _kind != kind and KIND_HINT.has(kind):
 		_kind = kind
 		_render()
@@ -163,6 +165,8 @@ func _render() -> void:
 	_side.add_child(UITheme.label("分类", "text_muted", "font_size_hud"))
 	for m in KIND_META:
 		var id: String = str(m["id"])
+		if id == "tools" and not WorkshopPages.EXPLORATION_ENABLED:
+			continue
 		var btn: UIButton = UIButton.new("%s  %d" % [str(m["label"]), _rows(id).size()], "primary" if id == _kind else "ghost", str(m["icon"]))
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.pressed.connect(select_kind.bind(id))

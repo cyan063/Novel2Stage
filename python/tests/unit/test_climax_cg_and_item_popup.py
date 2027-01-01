@@ -406,6 +406,12 @@ def test_planned_media_only_fills_missing_images_and_checks_quote(tmp_path):
         )["project_id"]
         job = studio.generate_chapters(pid, [0], cumulative=True, offline=True)
         assert studio.jobs.wait(job.job_id, timeout=30).status == "succeeded"
+        brief = "巡检员柯宁和船长在舷梯两侧争执。"
+        studio.update_work(pid, {"story_brief": brief})
+        image = base64.b64encode(_solid_png(32, 48, (10, 80, 120))).decode()
+        studio.set_asset_plan_content(
+            pid, {"style_reference": {"kind": "file", "id": "crew.png", "image": image}}
+        )
         plan = studio.quick_start_plan(pid)
         masters = plan["masters"]
         make = studio.backgrounds.make_background_candidates
@@ -417,6 +423,7 @@ def test_planned_media_only_fills_missing_images_and_checks_quote(tmp_path):
                 backend=masters["backend"],
                 model=masters["model"],
                 unit_price=masters["estimate"]["unit_price"],
+                style_reference=masters["style_reference"],
                 count=len(targets) if kind == "background" else 1,
             )
             with pytest.raises(ValueError, match="费用"):
@@ -424,6 +431,11 @@ def test_planned_media_only_fills_missing_images_and_checks_quote(tmp_path):
             job = make(pid, keys, production=quote)
             result = studio.jobs.wait(job.job_id, timeout=30)
             assert result.status == "succeeded", result.error
+            for req in backend.calls[-quote["count"] :]:
+                assert req.reference is None and not req.extra_references
+                assert brief not in req.prompt
+                if kind == "item":
+                    assert "只呈现物件" in req.prompt
             with pytest.raises(ValueError, match="素材已变更"):
                 make(pid, keys, production=quote)
         assert studio.jobs.wait(studio.rebuild_assets(pid).job_id, timeout=30).summary[

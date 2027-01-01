@@ -165,12 +165,26 @@ def test_cli_public_pack_needs_consent_and_private_export_stays_private(tmp_path
     assert validate_package(out, strict=True, public=True).ok
 
 
-def test_public_showcase_keeps_three_tracks_and_expression_art(tmp_path: Path) -> None:
-    source = Path("examples/wenjiu")
-    original = (source / "provenance/normalized.txt").read_text(encoding="utf-8")
-    packed = pack_storypack(source, tmp_path / "showcase.storypack", public=True)
+@pytest.mark.parametrize(
+    ("name", "package_id"),
+    [
+        ("wenjiu", "urn:n2s:b03dae4f-1cf6-5cf0-8268-cc6066a07760"),
+        ("wenjiu-painterly", "urn:n2s:e90c73ac-1074-4235-8f70-bd97b314f0b3"),
+        ("wenjiu-pixel", "urn:n2s:c67f808f-22ff-48cb-81bc-9aad6ec761fe"),
+    ],
+)
+def test_public_showcase_keeps_saves_tracks_and_art(name: str, package_id: str) -> None:
+    original = Path("python/tests/fixtures/wenjiu.txt").read_text(encoding="utf-8")
+    packed = Path("examples") / f"{name}.storypack"
     assert validate_package(packed, strict=True, public=True).ok
     pkg = load_package(packed)
+    assert pkg.manifest.package_id == package_id
+    # v0.1.0 的存档应按块 ID 续读，即使前面的演出指令发生了变化。
+    saved = {"package_id": package_id, "scene_id": "sc_0017", "block_id": "b_7b3b6de5"}
+    scene, index, mode = SaveSystem.resolve_resume_position(pkg, saved)
+    assert mode == "exact_block_id"
+    assert pkg.scenes[scene].blocks[index].type == "dialogue"
+
     lines = [
         block
         for scene in sorted(pkg.scenes.values(), key=lambda s: s.source_span.from_)
@@ -188,8 +202,20 @@ def test_public_showcase_keeps_three_tracks_and_expression_art(tmp_path: Path) -
     )
     assert 0 < brief < condensed < full
     assert any(line.extensions.get("n2s.brief", {}).get("hold_ms") for line in lines)
-    assert {"portrait", "background", "cg", "bgm", "sfx"} <= {a.kind for a in pkg.assets}
-    assert {a.id for a in pkg.assets if a.kind == "cg"} == {
+    assert {"portrait", "background", "bgm", "sfx"} <= {a.kind for a in pkg.assets}
+    music = {a.id: a.sha256 for a in pkg.assets if a.kind == "bgm"}
+    assert len(set(music.values())) == len(music) == 8
+    assert music.keys() == {
+        block.asset
+        for scene in pkg.scenes.values()
+        for block in scene.blocks
+        if block.type == "command" and block.command == "music" and block.action == "play"
+    }
+    cg = {a.id for a in pkg.assets if a.kind == "cg"}
+    if name != "wenjiu-pixel":
+        assert cg
+        assert len({a.request.expression for a in pkg.assets if a.kind == "portrait"}) > 1
+    assert cg == {
         block.asset
         for scene in pkg.scenes.values()
         for block in scene.blocks

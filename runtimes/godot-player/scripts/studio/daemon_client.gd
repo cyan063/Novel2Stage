@@ -45,6 +45,14 @@ static func _find_python_and_root() -> Dictionary:
 	return {"python": "python", "root": repo_root}
 
 
+static func workspace_root(root_dir: String) -> String:
+	var args := OS.get_cmdline_user_args()
+	var index := args.find("--workspace-root")
+	if index >= 0 and index + 1 < args.size() and args[index + 1].is_absolute_path():
+		return args[index + 1].simplify_path()
+	return root_dir.path_join("workspaces")
+
+
 func connect_or_spawn(ext_url: String = "", ext_token: String = "") -> bool:
 	if ext_url != "":
 		base_url = ext_url.trim_suffix("/")
@@ -60,7 +68,7 @@ func connect_or_spawn(ext_url: String = "", ext_token: String = "") -> bool:
 	var info: Dictionary = _find_python_and_root()
 	var py_bin: String = str(info["python"])
 	var root_dir: String = str(info["root"])
-	var ws_dir: String = root_dir.path_join("workspaces")
+	var ws_dir := workspace_root(root_dir)
 	var plug_dir: String = root_dir.path_join("plugins")
 	var hs_path: String = ProjectSettings.globalize_path("user://studio_handshake_%d.json" % Time.get_ticks_msec())
 	if FileAccess.file_exists(hs_path):

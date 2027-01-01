@@ -17,7 +17,7 @@ class PreviewTextures extends Node:
 	func load_texture_by_asset_id(_pkg: Dictionary, _id: String) -> Texture2D:
 		return background
 
-	func resolve_portrait_texture(_pkg: Dictionary, _cid: String, _expr: String, _var: String) -> Texture2D:
+	func resolve_portrait_texture(_pkg: Dictionary, _cid: String, _expr: String, _var: String, _anonymous: bool) -> Texture2D:
 		return portrait
 
 var location: String
@@ -26,10 +26,8 @@ var preview_character: String
 var _busy: bool
 var _locked: bool
 var _pending: bool
-var _reference_active: bool
-var _has_selected: bool
 var _inventory_loaded: bool
-var _unit_price: float
+var _unit_price: Variant
 var _initial_style: String
 var _revision: int
 var _choices: OptionButton
@@ -38,6 +36,7 @@ var _mode: OptionButton
 var _reference: ReferencePicker
 var _cast: VBoxContainer
 var _is_cg: bool
+var _is_item: bool
 var _description: TextEdit
 var _style: TextEdit
 var _estimate: Label
@@ -50,7 +49,6 @@ var _stage: StageCanvas
 var _dialogue: UIDialogue
 var _generate: UIButton
 var _adopt: UIButton
-var _pin: UIButton
 var _delete: UIButton
 var _apply: UIButton
 
@@ -60,6 +58,7 @@ func _init(pid: String, loc: String, location_name: String = "") -> void:
 	project_id = pid
 	location = loc
 	_is_cg = location.begins_with("cg.")
+	_is_item = location.begins_with("item.")
 	var columns := BoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", UITheme.space(4))
@@ -74,15 +73,15 @@ func _init(pid: String, loc: String, location_name: String = "") -> void:
 	_choices.fit_to_longest_item = false
 	_choices.clip_text = true
 	_choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_choices.add_item("当前 CG" if _is_cg else "当前背景")
+	_choices.add_item(_current_label())
 	_choices.set_item_metadata(0, "")
 	_choices.item_selected.connect(func(_index: int) -> void: _request_preview())
 	toolbar.add_child(_choices)
 	_mode = OptionButton.new()
 	for mode in ["背景底图", "同框 · 白天", "同框 · 夜雨"]:
 		_mode.add_item(mode)
-	_mode.select(0 if _is_cg else 1)
-	_mode.visible = not _is_cg
+	_mode.select(0)
+	_mode.visible = not _is_cg and not _is_item
 	_mode.item_selected.connect(func(_index: int) -> void: _render_stage())
 	toolbar.add_child(_mode)
 	_frame = TextureRect.new()
@@ -122,11 +121,13 @@ func _init(pid: String, loc: String, location_name: String = "") -> void:
 	var settings := VBoxContainer.new()
 	settings.add_theme_constant_override("separation", UITheme.space(2))
 	settings_margin.add_child(settings)
-	settings.add_child(UITheme.label("CG 画面描述 · 16∶9" if _is_cg else "地点描述", "text_primary", "font_size_hud", true))
+	var description_label := "CG 画面描述 · 16∶9" if _is_cg else ("信物描述 · 1∶1" if _is_item else "地点描述 · 无人背景")
+	settings.add_child(UITheme.label(description_label, "text_primary", "font_size_hud", true))
 	_description = _edit(settings, 150)
-	settings.add_child(UITheme.label("项目画风", "text_primary", "font_size_hud", true))
-	_style = _edit(settings, 112)
-	_reference = ReferencePicker.new([])
+	if WorkshopPages.work_plan_enabled():
+		settings.add_child(UITheme.label("项目画风", "text_primary", "font_size_hud", true))
+		_style = _edit(settings, 112)
+	_reference = ReferencePicker.new([], _reference_label())
 	_reference.set_enabled(false)
 	_reference.preview_requested.connect(style_reference_preview_requested.emit.bind(_reference))
 	settings.add_child(_reference)
@@ -156,7 +157,7 @@ func _init(pid: String, loc: String, location_name: String = "") -> void:
 				if child is CheckBox and child.button_pressed:
 					ids.append(child.get_meta("character"))
 			params.reference = {"kind": "cast", "ids": ids}
-		if _style.text != _initial_style:
+		if _style != null and _style.text != _initial_style:
 			params["style"] = _style.text
 		generate_requested.emit(params)
 	)
@@ -173,11 +174,17 @@ func _init(pid: String, loc: String, location_name: String = "") -> void:
 	settings.add_child(_message)
 
 	_delete = _action("删除候选", "secondary", "delete")
-	_pin = _action("用作项目画风参考", "secondary", "reference")
-	_pin.visible = not location.begins_with("item.") and not location.begins_with("cg.")
 	_adopt = _action("选用候选", "primary", "adopt")
 	_apply = _action("应用到故事包", "secondary", "apply")
 	set_status("", true)
+
+
+func _current_label() -> String:
+	return "当前 CG" if _is_cg else ("当前信物" if _is_item else "当前背景")
+
+
+func _reference_label() -> String:
+	return "登场角色定妆照（可多选）" if _is_cg else ""
 
 
 func _edit(parent: VBoxContainer, height: int) -> TextEdit:
@@ -208,14 +215,11 @@ func _build_stage() -> void:
 	_dialogue.z_index = 14
 	_dialogue.hide()
 	viewport.add_child(_dialogue)
-	_frame.texture = viewport.get_texture()
 
 
 func show_inventory(data: Dictionary, preferred: String = "") -> void:
 	_locked = bool(data.get("locked", false))
 	_pending = bool(data.get("pending", false))
-	_reference_active = bool(data.get("is_style_reference", false))
-	_has_selected = data.get("selected") is Dictionary
 	preview_character = str(data.get("preview_character", ""))
 	var name: String = str(data.get("preview_character_name", ""))
 	_stage.bind_package(_textures, {"characters_by_id": {"preview": {"display_name": name}}})
@@ -223,16 +227,13 @@ func show_inventory(data: Dictionary, preferred: String = "") -> void:
 	_dialogue.body.text = "前面就是这里了。"
 	_dialogue.hint_row.hide()
 	_description.text = str(data.get("prompt", ""))
-	_style.text = str(data.get("visual_style", ""))
-	_initial_style = _style.text
-	_unit_price = float(data.get("unit_price", 0.0))
+	if _style != null:
+		_style.text = str(data.get("visual_style", ""))
+		_initial_style = _style.text
+	_unit_price = data.get("unit_price")
 	_update_estimate()
 	if not _inventory_loaded:
-		var source: String = str(data.get("reference_name", ""))
-		var reference_label: String = {"background": "背景", "project": "作品画风"}.get(data.get("reference_kind"), "定妆照")
-		var automatic: String = "自动 · %s %s" % [reference_label, source] if source != "" else "自动参考"
 		if _is_cg:
-			automatic = "登场角色定妆照（可多选）"
 			if data.get("cast", []).is_empty():
 				_cast.add_child(UITheme.label("未标注登场角色，可手动选择参考图。", "text_muted", "font_size_hud"))
 			for member in data.get("cast", []):
@@ -250,18 +251,18 @@ func show_inventory(data: Dictionary, preferred: String = "") -> void:
 					style_reference_preview_requested.emit({
 						"kind": "portrait", "id": member.id, "variant": member.get("variant", "default")
 					}, 0, check)
-		_reference.add_project_references(data.get("style_references", []), automatic)
+		_reference.update_project_references(data.get("style_references", []), _reference_label())
 		_reference.set_enabled(true)
 		_inventory_loaded = true
 	_choices.clear()
-	_choices.add_item("当前 CG" if _is_cg else "当前背景")
+	_choices.add_item(_current_label())
 	_choices.set_item_metadata(0, "")
 	var candidates: Array = data.get("candidates", [])
 	var index: int = 0
 	for candidate in candidates:
 		var id: String = str(candidate.get("id", ""))
 		var kind: String = str(candidate.get("reference_kind", ""))
-		var source_label: String = str({"background": "参考背景", "portrait": "参考立绘", "file": "本地参考"}.get(kind, "纯文字"))
+		var source_label: String = str({"background": "参考背景", "portrait": "参考立绘", "file": "本地参考", "project": "作品参考图"}.get(kind, "纯文字"))
 		if kind == "cast":
 			source_label = "定妆照 · " + "、".join(candidate.get("reference_names", []))
 		_choices.add_item("候选 %d · %s" % [_choices.item_count, source_label])
@@ -279,14 +280,14 @@ func _selected_candidate() -> String:
 
 
 func _update_estimate() -> void:
-	var cost: float = _unit_price * _count.get_selected_id()
-	_estimate.text = "约 ¥%.2f" % cost if cost > 0 else ""
-	_estimate.tooltip_text = _estimate.text
+	_estimate.text = "费用未知" if _unit_price == null else "约 ¥%.4f" % (_unit_price * _count.get_selected_id())
+	_estimate.tooltip_text = "可在连接中心的「预算与单价」填写每张价格。" if _unit_price == null else _estimate.text
 
 
 func _request_preview() -> void:
 	_revision += 1
 	_textures.background = null
+	_frame.texture = null
 	_stage.bg_front.texture = null
 	_stage.hide()
 	_dialogue.hide()
@@ -312,22 +313,25 @@ func show_preview(background: Texture2D, portrait: Texture2D, revision: int) -> 
 	_set_preview_loading(false)
 	_textures.background = background
 	_textures.portrait = portrait
-	_empty.text = "还没有可预览的 CG" if _is_cg else "还没有可预览的背景"
+	_empty.text = "还没有可预览的画面"
 	_empty.visible = background == null
 	_render_stage()
 	_refresh_buttons()
 
 
 func _render_stage() -> void:
-	var raw: bool = _mode.selected == 0
+	var together := _mode.selected != 0 and _textures.background != null
+	_stage.visible = together
+	_dialogue.visible = together
+	if not together:
+		_stage.hide_character("preview", "", "cut", 0.0)
+		_frame.texture = _textures.background
+		return
+	_frame.texture = _stage.get_viewport().get_texture()
 	var night: bool = _mode.selected == 2
-	_stage.apply_scene_atmosphere({"time_of_day": "night" if night else "afternoon", "weather": "rain" if night else "clear"})
-	_stage.visible = _textures.background != null
-	_stage.bottom_scrim.visible = not raw
-	_stage.vignette_rect.visible = not raw
+	_stage.apply_scene_atmosphere({"time_of_day": "night" if night else "noon", "weather": "rain" if night else "clear"})
 	_stage.set_background("preview", 0.0, "cut")
-	_dialogue.visible = _stage.visible and not raw
-	if _dialogue.visible and _textures.portrait != null:
+	if _textures.portrait != null:
 		_stage.show_or_update_character("preview", "L2", "neutral", "default", "right", false, "", "cut", 0.0)
 		_stage.focus_character("preview")
 	else:
@@ -351,5 +355,4 @@ func _refresh_buttons() -> void:
 	_generate.disabled = _busy or _locked
 	_delete.disabled = _busy or not candidate
 	_adopt.disabled = _busy or _locked or not candidate or _textures.background == null
-	_pin.disabled = _busy or not _has_selected or _reference_active
 	_apply.disabled = _busy or not _pending

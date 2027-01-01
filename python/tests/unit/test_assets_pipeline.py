@@ -299,6 +299,9 @@ def test_fake_backend_is_deterministic_and_validates_png() -> None:
     [
         ({"usage": {"cost_cny": "0.2179"}}, 0.2179),
         ({"cost_cny": 0}, 0),
+        ({"usage": {"cost": "0.32", "currency": "CNY"}}, 0.32),
+        ({"cost": 0.6, "currency": "CNY"}, 0.6),
+        ({"usage": {"cost": 0.32}}, None),
         ({"usage": {"cost": 9, "currency": "USD"}}, None),
         ({"cost_cny": -2}, None),
         ({"cost_cny": True}, None),
@@ -315,6 +318,34 @@ def test_image_receipt_requires_explicit_cny(monkeypatch, fields, expected):
     result = backend.generate(req)
     assert result.cost_cny == expected
     assert not result.extra
+
+
+def test_missing_image_price_keeps_unreported_units_out_of_charges(env, monkeypatch):
+    _, svc, fake, _ = env
+    pid = "kongyiji"
+    svc.update_settings({"backends": {"image": "comfyui"}})
+    art = svc.quick_start_plan(pid)["art_plan"]
+    assert art["missing"] and art["estimate"]["amount"] is None
+    assert art["full_amount"] is None
+    original = fake.generate
+
+    def draw(req):
+        result = original(req)
+        result.cost_cny = 0.32 if req.label.endswith("_0") else None
+        return result
+
+    monkeypatch.setattr(fake, "generate", draw)
+    key = svc.get_media(pid)["backgrounds"][0]["location"]
+    job = svc.make_background_candidates(pid, key, count=2)
+    done = svc.jobs.wait(job.job_id, timeout=15)
+    receipt = done.summary["receipt"]
+    assert receipt["reported_units"] == receipt["unpriced_units"] == 1
+    assert receipt["estimated_units"] == 0 and receipt["unit_price"] is None
+    assert done.cost_cny == svc.ledger.work_spent(pid) == 0.32
+    assert svc.get_budget_status()["month_unpriced_images"] == 1
+    totals = svc.quick_start_plan(pid)["art_plan"]["image_totals"]
+    assert totals["unpriced_units"] == 1
+    assert json.loads(svc.ledger_path.read_bytes())["image_totals"][pid] == totals
 
 
 def test_mixed_image_receipts_survive_postprocessing_failure_and_reuse(env, monkeypatch):
@@ -1454,7 +1485,15 @@ def test_project_reference_is_local_and_separate_from_identity(env, monkeypatch)
         key = next(iter(plan["art_plan"]["targets"][kind]))
         job = svc.make_background_candidates(pid, key, count=1)
         assert svc.jobs.wait(job.job_id, timeout=20).status == "succeeded"
+        assert fake.calls[-1].reference is None and not fake.calls[-1].extra_references
+        job = svc.make_background_candidates(pid, key, count=1, reference_choice=choice)
+        assert svc.jobs.wait(job.job_id, timeout=20).status == "succeeded"
         assert fake.calls[-1].reference == image
+    job = svc.make_background_candidates(
+        pid, key, count=1, reference_choice=choice, use_reference=False
+    )
+    assert svc.jobs.wait(job.job_id, timeout=20).status == "succeeded"
+    assert fake.calls[-1].reference is None
     job = svc.make_background_candidates(pid, key, count=1, reference_choice={"kind": "none"})
     assert svc.jobs.wait(job.job_id, timeout=20).status == "succeeded"
     assert fake.calls[-1].reference is None
@@ -1498,6 +1537,9 @@ def test_work_style_applies_across_cast_and_scenery_without_stale_paid_requests(
     assert len(fake.calls) == 2
     assert all(req.prompt.count(style) == 1 for req in fake.calls)
     assert "muted sophisticated color palette" not in fake.calls[0].prompt
+    background = fake.calls[1]
+    assert background.reference is None and not background.extra_references
+    assert "无人环境" in background.prompt
 
 
 def test_quick_start_only_generates_confirmed_missing_masters(env, monkeypatch) -> None:
@@ -2123,7 +2165,11 @@ def test_framing_preview_and_adoption_keep_the_same_head_scale(env, monkeypatch)
     code, bad = _call(base, "POST", f"{path}/framing-preview", payload)
     assert code == 400 and "截断线" in bad["error"]
     assert read_reference(ws_dir, cid) == source
-    raw.write_bytes(source)
+    uncut = encode_png_rgba(180, 260, bytearray((30, 40, 50, 255)) * (180 * 260))
+    raw.write_bytes(uncut)
+    info = raw.with_suffix(".json")
+    info.write_text(json.dumps({**json.loads(info.read_bytes()), "framing_deferred": True}))
+    monkeypatch.setattr("n2s.studio.image_gen.run_neural_matting", lambda _: source)
     code, preview = _call(base, "POST", f"{path}/framing-preview", payload)
     assert code == 200
     assert (
@@ -2139,7 +2185,7 @@ def test_framing_preview_and_adoption_keep_the_same_head_scale(env, monkeypatch)
     assert png == base64.b64decode(preview["image"]) and png_size(png) == (176, 272)
     _, _, rgba = decode_png_rgba(png)
     assert rgba[((272 - 1) * 176 + 88) * 4 + 3] == 255
-    assert raw.read_bytes() == source
+    assert raw.read_bytes() == uncut
     neutral = next(
         item
         for item in json.loads((generated_root(ws_dir) / "library.json").read_bytes())["assets"]
@@ -2182,7 +2228,8 @@ def test_framing_preview_and_adoption_keep_the_same_head_scale(env, monkeypatch)
 
 
 def test_background_batch_uses_saved_limit_and_charges_successes(env, monkeypatch):
-    base, svc, fake, _ = env
+    base, svc, fake, ws_dir = env
+    generate_targets(ws_dir, FakeImageBackend(), [GenTarget("char_kongyiji", "neutral")])
     settings = "/api/studio/settings"
     assert _call(base, "GET", settings)[1]["image_concurrency"] == 4
     for invalid in (0, 9, 1.5, True):
@@ -2224,6 +2271,7 @@ def test_background_batch_uses_saved_limit_and_charges_successes(env, monkeypatc
     assert done.status == "succeeded" and len(threads) == 2
     assert [row["location"] for row in done.summary["candidates"]] == ["inn", "park", "gate"]
     assert done.summary["failed"][0]["location"] == "lake"
+    assert all(r.reference is None and not r.extra_references for r in fake.calls)
     assert done.summary["receipt"]["estimated_units"] == 3
     assert svc.ledger.work_spent("kongyiji") == 3
     assert len(svc.get_background_editor("kongyiji", "inn")["candidates"]) == 1
@@ -2243,7 +2291,9 @@ def test_background_candidates_switch_reference_and_rebuild(env) -> None:
     generate_targets(ws_dir, fake, [GenTarget("char_kongyiji", "neutral")])
     location = svc.get_media(pid)["backgrounds"][0]["location"]
     route = f"{project}/backgrounds/{location}"
-    assert _call(base, "GET", route)[1]["reference_kind"] == "portrait"
+    editor = _call(base, "GET", route)[1]
+    assert editor["preview_character"] == "char_kongyiji"
+    assert not editor["reference_kind"] and not editor["reference_name"]
 
     status, job = _call(
         base,
@@ -2255,25 +2305,36 @@ def test_background_candidates_switch_reference_and_rebuild(env) -> None:
     result = svc.jobs.wait(job["job_id"], timeout=10)
     assert result is not None and result.status == "succeeded", result
     first, second = result.summary["candidates"]
-    assert first["reference_kind"] == "portrait"
-    assert fake.calls[-1].reference is not None
+    assert not first.get("reference_kind") and not second.get("reference_kind")
+    assert all(req.reference is None and brief not in req.prompt for req in fake.calls[-2:])
     assert "木梁与纸窗" in fake.calls[-1].prompt and "低饱和软边" in fake.calls[-1].prompt
-    assert brief in fake.calls[-1].prompt
     assert not (ws_dir / "generated" / "bg" / f"{location}.png").exists()
 
     adopt_status, selected = _call(base, "POST", f"{route}/adopt", {"candidate_id": first["id"]})
     assert adopt_status == 200
     png = (ws_dir / "generated" / selected["file"]).read_bytes()
     assert svc.get_media(pid)["backgrounds"][0]["pending"]
-    assert svc.get_background_editor(pid, location)["reference_kind"] == "background"
+    assert not svc.get_media(pid)["background_reference"]
     assert svc.quick_start_plan(pid)["art_plan"]["categories"]["background"]["missing"] == 0
 
+    svc.choose_background_reference(pid, location)
+    assert svc.get_media(pid)["background_reference"] == location
+    assert not svc.get_background_editor(pid, location)["reference_kind"]
     status, job = _call(base, "POST", f"{route}/candidates", {"count": 1})
     assert status == 202
     background_trial = svc.jobs.wait(job["job_id"], timeout=10)
     assert background_trial is not None and background_trial.status == "succeeded"
-    assert background_trial.summary["candidates"][0]["reference_id"] == location
+    assert not background_trial.summary["candidates"][0].get("reference_id")
+    assert fake.calls[-1].reference is None
     assert "木梁与纸窗" in fake.calls[-1].prompt
+    selected_ref = {"kind": "background", "id": location}
+    status, job = _call(
+        base, "POST", f"{route}/candidates", {"count": 1, "reference": selected_ref}
+    )
+    assert status == 202
+    explicit = svc.jobs.wait(job["job_id"], timeout=10)
+    assert explicit.summary["candidates"][0]["reference_id"] == location
+    assert fake.calls[-1].reference == prepare_style_reference(png)
     status, _ = _call(base, "DELETE", f"{route}/candidates/{second['id']}")
     assert status == 200 and svc.read_background_preview(pid, location) == png
 
@@ -2733,6 +2794,88 @@ def test_remove_solid_background_and_noise_resistant_metrics() -> None:
     flattened = flatten_png_on_white(cleaned_png)
     dec_flat = decode_png_rgba(flattened)
     assert dec_flat is not None and dec_flat[2][0:4] == b"\xff\xff\xff\xff"
+
+
+@pytest.mark.parametrize("gap", [0, 2])
+def test_color_key_preserves_enclosed_clothing_and_weak_contours(gap):
+    from PIL import Image, ImageDraw
+
+    from n2s.studio.image_gen import remove_solid_background_and_pad_edges
+
+    image = Image.new("RGBA", (100, 160), (70, 88, 104, 255))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((24, 30, 75, 139), fill=(180, 102, 50))
+    draw.rectangle((42, 68, 58, 88), fill=(72, 90, 102))
+    if gap:
+        draw.rectangle((24, 70, 42, 70 + gap - 1), fill=(72, 90, 102))
+    draw.rectangle((24, 94, 55, 113), fill=(72, 90, 102))
+    draw.rectangle((25, 116, 56, 126), fill=(72, 90, 102))
+    source = encode_png_rgba(*image.size, bytearray(image.tobytes()))
+    _, _, rgba = decode_png_rgba(remove_solid_background_and_pad_edges(source))
+    assert rgba[(78 * 100 + 50) * 4 + 3] == 255
+    assert rgba[(100 * 100 + 50) * 4 + 3] == 0
+    assert rgba[(120 * 100 + 25) * 4 + 3] == 255
+
+
+def test_unusable_matte_keeps_paid_candidate_and_retries_locally(tmp_path, monkeypatch):
+    import base64
+
+    width, height = 96, 120
+    raw = bytearray((40, 80, 120, 255)) * (width * height)
+    raw[:4] = bytes((210, 190, 130, 255))
+    original = encode_png_rgba(width, height, raw)
+    response = {"data": [{"b64_json": base64.b64encode(original).decode()}], "cost_cny": 0.5}
+    calls = []
+
+    def render(*args, **kwargs):
+        calls.append(args)
+        return json.dumps(response).encode()
+
+    monkeypatch.setattr("n2s.studio.image_gen._http", render)
+    monkeypatch.setattr("n2s.studio.image_gen.run_neural_matting", lambda _: None)
+    backend = HttpImageBackend("https://example.invalid", TOKEN, "test-model")
+    target = GenTarget("actor", "neutral")
+    report = generate_targets(tmp_path, backend, [target])
+    assert report.failed[0]["kind"] == "output" and report.charges == [0.5]
+    assert not read_reference(tmp_path, "actor")
+    [pending] = list_candidates(tmp_path, "actor")
+    assert pending["matting_pending"] and pending["expression"] == "neutral"
+    assert read_candidate(tmp_path, "actor", pending["id"]) == original
+    result = make_candidates(tmp_path, backend, "actor", appearance="", count=1)
+    [candidate] = result["candidates"]
+    assert candidate["matting_pending"] and candidate["cost_cny"] == 0.5
+    with pytest.raises(ValueError, match="无法分离"):
+        adopt_candidate(tmp_path, "actor", candidate["id"])
+    assert not read_reference(tmp_path, "actor")
+    clean = make_debug_portrait_png((197, 133, 50), width=width, height=height)
+    monkeypatch.setattr("n2s.studio.image_gen.run_neural_matting", lambda _: clean)
+    assert adopt_candidate(tmp_path, "actor", pending["id"]) == target
+    assert adopt_candidate(tmp_path, "actor", candidate["id"]) == target
+    assert read_reference(tmp_path, "actor") == clean
+    assert read_candidate(tmp_path, "actor", candidate["id"]) == original
+    assert len(calls) == 2
+
+
+def test_legacy_candidate_recovers_merged_color_without_recutting_native_alpha(monkeypatch):
+    from n2s.studio.image_gen import prepare_candidate_matte
+
+    width, height = 80, 100
+    old = bytearray((70, 80, 90, 0)) * (width * height)
+    for y in range(20, 92):
+        for x in range(24, 56):
+            idx = (y * width + x) * 4
+            old[idx : idx + 4] = bytes((160, 110, 180, 255))
+    hole = (50 * width + 35) * 4
+    old[hole : hole + 4] = bytes((70, 80, 90, 0))
+    old[hole + 4 : hole + 8] = bytes((116, 80, 90, 127))
+    source = encode_png_rgba(width, height, old)
+    monkeypatch.setattr("n2s.studio.image_gen.run_neural_matting", lambda _: None)
+    repaired = prepare_candidate_matte(source, legacy=True)
+    assert decode_png_rgba(repaired)[2][hole + 3] == 255
+    assert prepare_candidate_matte(source, legacy=False) == source
+    old[hole + 4] = 210
+    native = encode_png_rgba(width, height, old)
+    assert prepare_candidate_matte(native, legacy=True) == native
 
 
 def test_http_backend_supports_vertex_gemini_with_reference_and_auto_matting() -> None:

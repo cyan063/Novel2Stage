@@ -579,6 +579,10 @@ func _refresh_current_dialogue_text(p: Dictionary) -> void:
 
 
 func _apply_prefs(p: Dictionary, changed_key: String = "") -> void:
+	if changed_key in ["init", "reset", "dialogue_height"]:
+		dialogue_ui.height_ratio = p["dialogue_height"]
+		if changed_key == "dialogue_height":
+			return
 	if changed_key in ["init", "reset", "stage_density"]:
 		_performance.density = p.get("stage_density", "standard")
 		_performance.recent.clear()

@@ -934,7 +934,7 @@ static func _recipe(selector: String) -> Dictionary:
 			props["border_width"] = maxf(bw, 1.0) if str(lay("border_style")) != "none" else 0.0
 			props["radius"] = 0.0 if str(lay("button_shape")) == "square" else rad + 18.0
 			props["pad_h"] = float(space(10))
-			props["pad_v"] = float(space(6))
+			props["pad_v"] = float(space(3))
 			props["shadow"] = _alpha(shadow_col, 0.55)
 			props["shadow_size"] = num("shadow_size") * 1.4
 			props["texture"] = "dialogue_box"

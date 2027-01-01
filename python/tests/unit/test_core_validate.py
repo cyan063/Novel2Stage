@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import tempfile
 import zipfile
 from pathlib import Path
@@ -453,7 +454,7 @@ def test_cli_validate_and_schema_check() -> None:
     assert '"ok": false' in res_json.stdout
 
 
-def test_m5_kongyiji_demo_and_release_docs() -> None:
+def test_public_reference_stories_validate() -> None:
     repo_root = MINIMAL_PACK.parents[1]
     for demo_name in ("kongyiji", "guxiang", "zhufu"):
         demo_pack = repo_root / "examples" / demo_name
@@ -461,15 +462,16 @@ def test_m5_kongyiji_demo_and_release_docs() -> None:
         assert report.ok is True
         assert len(report.issues) == 0
 
-    for doc_rel in (
-        "README.md",
-        "CONTRIBUTING.md",
-        "spec/docs/README.md",
-        "docs/guides/quickstart.md",
-        "docs/guides/plugins.md",
-        "eval/GUIDELINES.md",
-    ):
-        assert (repo_root / doc_rel).is_file(), f"Missing M5 document: {doc_rel}"
+
+def test_readme_local_links_and_images() -> None:
+    root = Path(__file__).resolve().parents[3]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    targets = re.findall(r'\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"', readme)
+    assert targets
+    for markdown, html in targets:
+        path = (markdown or html).split("#", 1)[0]
+        if path and "://" not in path:
+            assert (root / path).exists(), f"Broken README link: {path}"
 
 
 def test_validator_branching_choice_inline_blocks_and_conditions() -> None:

@@ -709,7 +709,7 @@ func _rebuild_scene_cards() -> void:
 			var chip: UIChip = UIChip.new("%d 处待核" % low_c, "warning", "alert-triangle")
 			chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			meta.add_child(chip)
-		if not (sc.get("exploration_candidates", []) as Array).is_empty():
+		if WorkshopPages.EXPLORATION_ENABLED and not (sc.get("exploration_candidates", []) as Array).is_empty():
 			var tag := UITheme.label("地图候选", "info", "font_size_hud")
 			tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			meta.add_child(tag)
@@ -751,7 +751,7 @@ func _on_scene_idx_selected(idx: int) -> void:
 	_review_done.disabled = true
 	_cur_start_para = str(sc.get("start_paragraph", ""))
 	scene_title_edit.text = str(sc.get("title", ""))
-	var candidates: Array = sc.get("exploration_candidates", [])
+	var candidates: Array = sc.get("exploration_candidates", []) if WorkshopPages.EXPLORATION_ENABLED else []
 	_exploration_button.visible = not candidates.is_empty()
 	_exploration_details.hide()
 	_exploration_picker.clear()

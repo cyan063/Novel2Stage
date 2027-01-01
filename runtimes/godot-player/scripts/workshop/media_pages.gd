@@ -126,17 +126,15 @@ func _render_backgrounds() -> void:
 					picked.erase(location)
 				batch.disabled = picked.is_empty()
 				batch.text = "批量生成 (%d)" % picked.size()
-				var price := float(_data.get("image_unit_price", 0))
-				if price > 0 and not picked.is_empty():
-					batch.text += " · 预计 %.2f 元" % (price * picked.size())
+				var price: Variant = _data.get("image_unit_price")
+				if not picked.is_empty():
+					batch.text += " · 费用未知" if price == null else " · 预计 %.4f 元" % (price * picked.size())
 			)
 			row.add_child(check)
 		row.add_child(name_lbl)
 		row.add_child(_state_chip(str(r.get("state", "missing"))))
 		if bool(r.get("pending", false)):
 			row.add_child(UIChip.new("待应用", "warning"))
-		if bool(r.get("is_style_reference", false)):
-			row.add_child(UIChip.new("画风参考", "accent"))
 		var combos: Variant = r.get("combos", [])
 		var parts: PackedStringArray = PackedStringArray()
 		if typeof(combos) == TYPE_ARRAY:

@@ -129,6 +129,7 @@ var _insp_facing: OptionButton
 var _insp_delete_btn: UIButton = null
 var _insp_gen_btn: UIButton = null
 var _insp_backend_hint: Label
+var _insp_count: OptionButton
 var _insp_redraw_btn: UIButton
 var _insp_search_btn: UIButton
 var _insp_search_source: OptionButton
@@ -165,9 +166,12 @@ func _build() -> void:
 	nav_row.add_theme_constant_override("h_separation", UITheme.space(2))
 	nav_row.add_theme_constant_override("v_separation", UITheme.space(2))
 	head_panel.add_child(nav_row)
+	art_plan.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	nav_row.add_child(art_plan)
 	cov_lbl = UITheme.label("", "text_muted", "font_size_hud")
 	cov_lbl.size_flags_horizontal = SIZE_EXPAND_FILL
 	cov_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	nav_row.add_child(cov_lbl)
 	_rebuild_nav_tabs()
 	body_box = VBoxContainer.new()
 	body_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -185,12 +189,15 @@ func _build() -> void:
 func _rebuild_nav_tabs() -> void:
 	if nav_row == null or not is_instance_valid(nav_row):
 		return
+	# 常驻控件离开场景树会错过本轮主题广播。
 	for ch in nav_row.get_children():
-		nav_row.remove_child(ch)
 		if ch != cov_lbl and ch != art_plan:
+			nav_row.remove_child(ch)
 			ch.queue_free()
 	for s in SUBPAGES:
 		var sid: String = str(s["id"])
+		if sid == "exploration_map" and not WorkshopPages.EXPLORATION_ENABLED:
+			continue
 		var active: bool = sid == _subpage
 		var btn: Button = Button.new()
 		btn.custom_minimum_size = Vector2(UITheme.px(128), UITheme.px(44))
@@ -226,9 +233,7 @@ func _rebuild_nav_tabs() -> void:
 		row.add_child(lbl)
 		btn.pressed.connect(select_subpage.bind(sid))
 		nav_row.add_child(btn)
-	art_plan.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	nav_row.add_child(art_plan)
-	nav_row.add_child(cov_lbl)
+		nav_row.move_child(btn, art_plan.get_index())
 
 
 func select_subpage(id: String) -> void:
@@ -380,7 +385,10 @@ func set_source_busy(busy: bool) -> void:
 func set_estimate(est: Dictionary) -> void:
 	if estimate_lbl == null or not is_instance_valid(estimate_lbl):
 		return
-	estimate_lbl.text = "预计 %.2f %s（%s）" % [
+	if est.get("amount") == null:
+		estimate_lbl.text = str(est.get("note", "生图费用未知"))
+		return
+	estimate_lbl.text = "预计 %.4f %s（%s）" % [
 		float(est.get("amount", 0.0)), str(est.get("currency", "元")), str(est.get("note", "估算"))]
 
 
@@ -1460,13 +1468,14 @@ func _open_inspector(c: Dictionary, cid: String, expr: String, is_variant_base: 
 	count_row.add_theme_constant_override("separation", UITheme.space(2))
 	form.add_child(count_row)
 	count_row.add_child(UITheme.label("每轮生成", "text_muted", "font_size_hud"))
-	var cnt_opt := OptionButton.new()
-	for count_label in ["1 张", "2 张", "4 张"]:
-		cnt_opt.add_item(count_label)
-	count_row.add_child(cnt_opt)
+	_insp_count = OptionButton.new()
+	for count in [1, 2, 4]:
+		_insp_count.add_item("", count)
+	_insp_count.tooltip_text = "按连接中心的生图单价估算，切换模型后请核对单价。"
+	count_row.add_child(_insp_count)
 	if is_variant_base:
 		style_opt = OptionButton.new()
-		style_opt.add_item("沿用项目画风")
+		style_opt.add_item("不附加画风")
 		style_opt.add_item("自定义")
 		for category in PORTRAIT_STYLES:
 			style_opt.add_separator(category)
@@ -1620,10 +1629,9 @@ func _open_inspector(c: Dictionary, cid: String, expr: String, is_variant_base: 
 	actions.add_child(_insp_redraw_btn)
 	_insp_gen_btn = UIButton.new("生成候选", "primary", "sparkles")
 	var submit := func(use_web: bool) -> void:
-		var counts: Array[int] = [1, 2, 4]
 		var params: Dictionary = {
 			"variant": open_variant, "expression": expr, "prompt": p_edit.text.strip_edges(),
-			"count": counts[cnt_opt.selected], "model_override": str(mdl_opt.get_selected_metadata()),
+			"count": _insp_count.get_selected_id(), "model_override": str(mdl_opt.get_selected_metadata()),
 		}
 		if is_variant_base:
 			params["height_cm"] = int(h_spin.value)
@@ -2049,12 +2057,19 @@ func _show_inspector_image(candidate_id: String) -> void:
 		_insp_label.text += " · 形象重绘，授权待核实"
 	elif _insp_source_btn.visible:
 		_insp_label.text += " · 网络图片，授权待核实"
+	if source.get("matting_pending", false):
+		_insp_label.text += " · 选用时在本机重试抠图"
 	_sync_candidate_actions()
 
 
 func _refresh_inspector_live() -> void:
 	if not is_instance_valid(inspector_modal) or not is_instance_valid(_insp_film_row):
 		return
+	var price: Variant = _data.get("image_unit_price")
+	for index in _insp_count.item_count:
+		var count := _insp_count.get_item_id(index)
+		var cost := "费用未知" if price == null else "预计 ¥%.4f" % (price * count)
+		_insp_count.set_item_text(index, "%d 张 · %s" % [count, cost])
 	for ch in _insp_film_row.get_children():
 		_insp_film_row.remove_child(ch)
 		ch.queue_free()

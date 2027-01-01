@@ -19,9 +19,10 @@ func _init(p_icon: String = "inbox", p_title: String = "", p_desc: String = "", 
 		var cover := TextureRect.new()
 		cover.texture = poster
 		cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		cover.resized.connect(func() -> void:
-			cover.custom_minimum_size.y = minf(UITheme.px(420), cover.size.x / poster.get_size().aspect())
+			# 同排封面按 2:1 显示，避免原图比例影响下方按钮的位置。
+			cover.custom_minimum_size.y = minf(UITheme.px(420), roundf(cover.size.x / 2.0))
 		)
 		add_child(cover)
 	else:
@@ -30,6 +31,7 @@ func _init(p_icon: String = "inbox", p_title: String = "", p_desc: String = "", 
 		add_child(_icon)
 	_title = Label.new()
 	_title.text = p_title
+	_title.visible = p_title != ""
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_title)
 	_desc = Label.new()

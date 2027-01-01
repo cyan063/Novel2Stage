@@ -5,7 +5,7 @@ extends Panel
 signal play_package_requested(pack_path: String, start_scene: String)
 signal home_requested
 signal library_requested
-signal model_state_changed(configured: bool, demo: bool)
+signal model_state_changed(configured: bool, detail: String)
 signal project_imported(project_id: String)
 
 const ThemeRegistryScript = preload("res://scripts/core/theme_registry.gd")
@@ -96,6 +96,8 @@ var _control_pending: String = ""
 var _control_epoch: int = 0
 var _character_merge_pending: bool = false
 var model_configured: bool = false
+var model_detail := ""
+var _text_setup := UIButton.new("", "secondary", "shield")
 var _offline_text: bool = true
 var pages: RefCounted
 var page_bar: HFlowContainer
@@ -185,6 +187,9 @@ func _build_layout() -> void:
 	status_chip = UIChip.new("正在启动本地引擎…", "warning", "loader")
 	status_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top_h.add_child(status_chip)
+	_text_setup.hide()
+	_text_setup.pressed.connect(_open_settings.bind("text"))
+	top_h.add_child(_text_setup)
 
 	var spacer: Control = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -263,7 +268,7 @@ func _build_layout() -> void:
 	overview_page.next_step_requested.connect(_on_overview_next_step)
 	overview_page.quick_start.pressed.connect(_open_quick_start)
 	overview_page.quick_trial.pressed.connect(_start_quick_trial.bind([0]))
-	overview_page.art_plan.pressed.connect(_open_art_plan.bind(overview_page.art_plan))
+	overview_page.project_settings.pressed.connect(_open_project_settings)
 	overview_page.quick_play.pressed.connect(_on_play_pressed)
 	overview_page.quick_web.pressed.connect(preview_web)
 	overview_page.quick_publish.pressed.connect(_show_export_dialog)
@@ -271,7 +276,6 @@ func _build_layout() -> void:
 	overview_page.inbox_action_requested.connect(_on_inbox_action)
 	overview_page.story_brief_saved.connect(_on_save_story_brief)
 	overview_page.story_brief_requested.connect(_confirm_story_brief)
-	overview_page.auto_exploration.toggled.connect(_on_auto_exploration_changed)
 	overview_page.publish_section.play_requested.connect(_on_play_pressed)
 	overview_page.publish_section.web_requested.connect(preview_web)
 	overview_page.publish_section.export_requested.connect(_show_export_dialog)
@@ -428,6 +432,7 @@ func _build_layout() -> void:
 
 	open_pack_dialog = FileDialog.new()
 	open_pack_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	open_pack_dialog.title = "导入故事包"
 	open_pack_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	open_pack_dialog.use_native_dialog = true
 	open_pack_dialog.filters = PackedStringArray(["*.storypack, manifest.json ; 故事包文件"])
@@ -665,7 +670,6 @@ func _refresh_overview() -> bool:
 	_sync_inbox_badges_and_panels(ib)
 	_inbox_current = true
 	overview_page.set_plan(_plan_rows(wk))
-	overview_page.auto_exploration.set_pressed_no_signal(bool(wk.get("auto_exploration", false)))
 	overview_page.set_story_brief(wk.get("story_brief"))
 	overview_page.publish_section.set_checks(checks)
 	overview_page.set_progress_links(_overview_status(ch, {"_status": -1}, playable), true)
@@ -682,6 +686,10 @@ func _refresh_overview_coverage(path: String, serial: int, chapters: Dictionary)
 
 
 func _confirm_story_brief() -> void:
+	if _offline_text:
+		await _open_settings("text")
+		settings_dialog.set_status("自动提炼简介需要可用的文本模型。离线时可以手动填写简介。", "warning")
+		return
 	var pid := current_project_id()
 	var dialog := UIModal.new("使用全书提炼简介？", "向文本模型发送内容", "wand-2", Vector2(480, 296))
 	var detail := UITheme.label("这会发送全书选段、目录和已有角色与地点，可能含未选章节，短篇可能发送全文。模型服务可能收费。也可以取消并手写简介。", "text_primary")
@@ -786,6 +794,8 @@ func _open_quick_start(previous: Dictionary = {}, chapter_ids: Array = []) -> vo
 
 
 func _add_art_style(dialog: UIModal, masters: Dictionary) -> void:
+	if not WorkshopPagesScript.work_plan_enabled():
+		return
 	var pid := current_project_id()
 	var serial := _project_selection_serial
 	var button := UIButton.new("", "secondary", "image")
@@ -892,6 +902,47 @@ func _generate_art(pid: String, masters: Dictionary, portraits: bool, batches: A
 	activity.finish(result + ArtPlan.receipt_text(receipts), error.is_empty())
 
 
+func _open_project_settings() -> void:
+	var pid := current_project_id()
+	if pid.is_empty() or _job_busy or daemon == null or not daemon.is_ready:
+		return
+	var url := "/api/studio/projects/%s/import-settings" % pid.uri_encode()
+	overview_page.project_settings.disabled = true
+	var settings: Dictionary = await daemon.request_json("GET", url)
+	overview_page.project_settings.disabled = _job_busy
+	if current_project_id() != pid or _job_busy or not overview_page.is_visible_in_tree():
+		return
+	if settings.get("_status") != 200:
+		activity.finish(str(settings.get("error", "读取作品设置失败")), false)
+		return
+	var dialog := ImportDialogScript.new(settings)
+	import_dialog.get_parent().add_child(dialog)
+	dialog.closed.connect(dialog.queue_free)
+	dialog.submitted.connect(func(changes: Dictionary) -> void:
+		if changes.is_empty():
+			dialog.close()
+			return
+		if current_project_id() != pid or _job_busy:
+			dialog.set_error("作品或任务已变化，请稍后重新打开设置。")
+			return
+		dialog.set_importing(true)
+		var result: Dictionary = await daemon.request_json("POST", url, changes)
+		dialog.set_importing(false)
+		if result.get("_status") != 200:
+			dialog.set_error(str(result.get("error", "保存作品设置失败")))
+			return
+		dialog.close()
+		if current_project_id() == pid:
+			_set_current_project(result)
+			_invalidate_pages()
+			await refresh_projects()
+			if result.project_id != pid:
+				project_imported.emit(result.project_id)
+			activity.finish("已新建作品，原作品仍在书架" if result.project_id != pid else "已保存作品设置")
+	)
+	dialog.open_modal()
+
+
 func _on_save_story_brief(brief: String) -> void:
 	var pid: String = current_project_id()
 	if pid == "" or daemon == null or not daemon.is_ready:
@@ -954,7 +1005,7 @@ static func _asset_progress(coverage: Dictionary, kinds: Array, playable: bool, 
 func _plan_rows(work: Dictionary) -> Array:
 	var privacy: Dictionary = work.get("privacy", {}) if typeof(work.get("privacy")) == TYPE_DICTIONARY else {}
 	var tier: Variant = work.get("quality_tier", null)
-	var tier_cn: String = {"fast": "快速试水", "balanced": "均衡", "fine": "精细"}.get(str(tier), "沿用全局设置")
+	var tier_cn: String = {"fast": "快速", "fine": "精细"}.get(str(tier), "均衡")
 	var rows := [
 		["档位", tier_cn],
 		["隐私", "仅本地" if bool(privacy.get("local_only", false)) else "按全局设置"],
@@ -1658,7 +1709,7 @@ func _background_action(action: String, candidate: String, editor: BackgroundIns
 		else:
 			result = await daemon.request_json("POST", path + "/" + action, {"candidate_id": candidate})
 		success = int(result.get("_status", 0)) == 200
-		var messages: Dictionary = {"delete": "已删除候选", "reference": "已设为项目画风参考", "adopt": "已选用画面，可应用到故事包"}
+		var messages: Dictionary = {"delete": "已删除候选", "adopt": "已选用画面，可应用到故事包"}
 		message = str(messages.get(action, "")) if success else str(result.get("error", "操作失败"))
 	if pid != current_project_id():
 		return
@@ -2007,6 +2058,8 @@ func _on_make_variant_candidates_debug(character: String, params: Dictionary) ->
 	var candidates: Array = res.get("candidates", [])
 	var failed: Array = res.get("failed", [])
 	var message: String = ("找到 %d 张网络候选，选用前请核实授权" if searching else "本轮生成 %d 张候选") % candidates.size()
+	if candidates.any(func(item: Dictionary) -> bool: return item.get("matting_pending", false)):
+		message += "，未能分离背景的候选已保留原图，选用时在本机重试抠图"
 	message += ArtPlan.receipt_text([res.get("receipt", {})])
 	if not failed.is_empty():
 		message += "，%d 张失败（%s）" % [failed.size(), str(failed[0].get("error", ""))]
@@ -2448,25 +2501,6 @@ func _on_select_story_chapters(offline: Variant = null) -> void:
 	await open_page("chapters")
 
 
-func _on_auto_exploration_changed(enabled: bool) -> void:
-	var pid: String = current_project_id()
-	if pid == "" or daemon == null or not daemon.is_ready or _job_busy:
-		overview_page.auto_exploration.set_pressed_no_signal(not enabled)
-		return
-	_set_job_busy(true)
-	var path: String = "/api/studio/projects/%s/work" % pid.uri_encode()
-	var result: Dictionary = await daemon.request_json("PUT", path, {"auto_exploration": enabled})
-	_set_job_busy(false)
-	if pid != current_project_id():
-		return
-	var saved: bool = int(result.get("_status", 0)) == 200
-	overview_page.auto_exploration.set_pressed_no_signal(enabled if saved else not enabled)
-	if not saved:
-		activity.finish("保存自动探索设置失败", false)
-	elif _page_requests.has("overview"):
-		_load_page_data("overview", null, true)
-
-
 func _start_quick_trial(indices: Array) -> void:
 	if indices.is_empty() or _job_busy or current_project_id().is_empty():
 		return
@@ -2727,8 +2761,8 @@ func open_import_dialog() -> void:
 	import_dialog.open_modal()
 
 
-func open_settings_dialog() -> void:
-	await _open_settings()
+func open_settings_dialog(section: String = "") -> void:
+	await _open_settings(section)
 
 
 func open_pack_file_dialog() -> void:
@@ -2812,7 +2846,7 @@ func boot_studio(p_host: Node, ext_url: String = "", ext_token: String = "") -> 
 	status_chip.set_icon("check-circle")
 	status_chip.tooltip_text = daemon.base_url
 	activity.set_idle("空闲就绪 · 引擎 " + daemon.base_url)
-	await _sync_plugins_and_settings()
+	await _sync_plugins_and_settings(not ext_url.is_empty())
 	await refresh_projects(false)
 	return true
 
@@ -2829,11 +2863,10 @@ func apply_theme_by_id(tid: String) -> void:
 	UITheme.apply(spec)
 
 
-func _sync_plugins_and_settings() -> void:
+func _sync_plugins_and_settings(external_startup := false) -> void:
 	var plug_res: Dictionary = await daemon.request_json("GET", "/api/studio/plugins")
 	extensions_panel.set_plugins_data(plug_res)
 	_themes = plug_res.get("themes", []) if typeof(plug_res.get("themes")) == TYPE_ARRAY else []
-	import_dialog.set_available_themes(_themes)
 	if plan_page != null:
 		var packs_res: Dictionary = await daemon.request_json("GET", "/api/studio/packs")
 		var preset_list: Variant = packs_res.get("preset", [])
@@ -2852,7 +2885,9 @@ func _sync_plugins_and_settings() -> void:
 
 	var st_res: Dictionary = await daemon.request_json("GET", "/api/studio/settings")
 	_set_text_model_state(st_res)
-	_apply_display_settings(st_res)
+	_apply_ui_scale(st_res)
+	if external_startup:
+		apply_window_resolution(str(st_res.get("window_resolution", "")))
 	var active_tid: String = str(st_res.get("active_theme", "default_ink_dark"))
 	var idx: int = _theme_ids.find(active_tid)
 	if idx >= 0:
@@ -2864,7 +2899,13 @@ func _set_text_model_state(settings: Dictionary) -> void:
 	var demo := bool(settings.get("demo_mode", false))
 	var endpoint := not str(settings.get("base_url", "")).is_empty()
 	var allowed: bool = settings.get("locality") == "local" or bool(settings.get("allow_remote", false))
-	model_configured = demo or bool(settings.get("api_key_configured", false)) or (endpoint and allowed)
+	model_configured = demo or (endpoint and allowed)
+	model_detail = "演示模式" if demo else ""
+	_text_setup.visible = endpoint and not allowed and not demo
+	if _text_setup.visible:
+		model_detail = "远程分析未授权" if settings.get("api_key_configured", false) else "离线模式"
+		_text_setup.text = model_detail + " · 设置文本模型"
+		_text_setup.tooltip_text = "可直接离线生成。使用远程模型时，请先开启「允许远程文本分析」并保存。"
 	_offline_text = demo or not model_configured
 	chapters_page.offline_text = _offline_text
 
@@ -2872,8 +2913,7 @@ func _set_text_model_state(settings: Dictionary) -> void:
 func _refresh_model_state() -> void:
 	var st: Dictionary = await daemon.request_json("GET", "/api/studio/settings")
 	_set_text_model_state(st)
-	_apply_display_settings(st)
-	model_state_changed.emit(model_configured, bool(st.get("demo_mode", false)))
+	model_state_changed.emit(model_configured, model_detail)
 	_invalidate_pages(["overview", "chapters", "assets"], false)
 	await refresh_current_page()
 
@@ -3052,8 +3092,6 @@ func _on_import_submitted(payload: Dictionary) -> void:
 	activity.start("导入小说")
 	var started: int = Time.get_ticks_msec()
 	var request: Dictionary = payload.duplicate()
-	var after_import: String = request.get("after_import", "")
-	request.erase("after_import")
 	request["async"] = true
 	var res: Dictionary = await daemon.request_json("POST", "/api/studio/projects/import", request)
 	var status: int = int(res.get("_status", 0))
@@ -3089,11 +3127,6 @@ func _on_import_submitted(payload: Dictionary) -> void:
 	import_dialog.set_importing(false)
 	import_dialog.close()
 	project_imported.emit(str(project["project_id"]))
-	if project["project_id"] == current_project_id():
-		if after_import == "trial":
-			_start_quick_trial([0])
-		elif after_import == "chapters":
-			open_page("chapters")
 
 
 func _start_job(kind: String, offline: bool, force: bool, target_scenes: Variant = null) -> void:
@@ -3361,6 +3394,10 @@ func _on_save_settings(patch: Dictionary) -> void:
 	if int(res.get("_status", 0)) == 200:
 		settings_dialog.set_status("配置已保存", "success")
 		settings_dialog.close()
+		if patch.has("window_resolution"):
+			apply_window_resolution(str(res.window_resolution))
+		if patch.has("ui_scale"):
+			_apply_ui_scale(res)
 		await _refresh_model_state()
 	else:
 		settings_dialog.set_status("保存失败：" + str(res.get("error", res)), "danger")
@@ -3546,15 +3583,17 @@ func load_project_cover(project_id: String) -> Texture2D:
 				return ImageTexture.create_from_image(img)
 	return await daemon.request_texture("/api/studio/projects/%s/cover" % project_id.uri_encode())
 
-func _apply_display_settings(st: Dictionary) -> void:
-	var sc: float = float(st.get("ui_scale", 1.0))
+func _apply_ui_scale(st: Dictionary) -> void:
+	var sc: float = float(st.get("ui_scale", UITheme.user_scale))
 	if sc >= 0.7 and sc <= 2.2 and absf(UITheme.user_scale - sc) > 0.01:
 		UITheme.user_scale = sc
 		var cur_tid: String = _theme_ids[theme_selector.selected] if theme_selector != null and theme_selector.selected >= 0 and theme_selector.selected < _theme_ids.size() else "default_ink_dark"
 		apply_theme_by_id(cur_tid)
+
+
+static func apply_window_resolution(res_str: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	var res_str: String = str(st.get("window_resolution", ""))
 	if res_str == "fullscreen":
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif res_str == "maximized":

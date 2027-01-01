@@ -16,6 +16,7 @@ from n2s.core.loader import load_package
 from n2s.core.validate import validate_package
 from n2s.llm import LLMClient
 from n2s.llm.models import LLMEndpoint
+from n2s.pipeline.runner import build_workspace
 from n2s.pipeline.workspace import load_workspace
 from n2s.studio import StudioService, StudioSettings, create_studio_server
 
@@ -240,6 +241,118 @@ def test_preview_uses_final_chapter_rules_without_creating_a_project(studio_env)
         assert preview["first_chars"] == plan["text"]["units"] - plan["brief_chars"]
     invalid = {"text_content": text, "chapter_mode": "custom", "custom_chapter_patterns": ["["]}
     assert _http_json(base, "POST", route + "-preview", body=invalid)[0] == 400
+
+
+def test_overview_edits_import_settings_without_replacing_source(studio_env) -> None:
+    base, svc, tmp, _ = studio_env
+    text = "第一章 海岸\n莉莉的第一份观测记录。\n第二章 港口\n小船回来了。"
+    _, project = _http_json(
+        base,
+        "POST",
+        "/api/studio/projects/import",
+        body={"text_content": text, "chapter_mode": "single", "pov_hint": "third_person"},
+    )
+    pid = project["project_id"]
+    route = f"/api/studio/projects/{pid}/import-settings"
+    root = Path(project["workspace_dir"])
+    with (root / "n2s.toml").open("a", encoding="utf-8") as f:
+        f.write("\n[stages.s4_annotate]\nwindow_paragraphs = 4\n[privacy]\nallow_remote = false\n")
+    original = (root / "n2s.toml").read_bytes()
+    code, current = _http_json(base, "GET", route)
+    assert code == 200 and not current["copy_required"] and current["chapter_mode"] == "single"
+    assert current["pov_hint"] == "third_person" and "text_content" not in current
+    code, _ = _http_json(base, "POST", route, body={"chapter_mode": "custom"})
+    assert code == 400 and (root / "n2s.toml").read_bytes() == original
+    text += "\n补记：已收到回信。"
+    load_workspace(root).source_file.write_text(text, encoding="utf8")
+    values = {
+        "title": r"海上\记录",
+        "chapter_mode": "auto",
+        "quality_tier": "fine",
+        "sentence_max_chars": 80,
+        "pov_hint": "auto",
+        "adaptation_mode": "faithful",
+        "encoding": "utf-8",
+        "library_dirs": [str(tmp / "art")],
+    }
+    code, result = _http_json(base, "POST", route, body=values)
+    assert code == 200 and result["project_id"] == pid and result["source_stats"]["chapters"] == 2
+    _, saved = _http_json(base, "GET", route)
+    assert {k: saved[k] for k in values} == values
+    assert not saved["copy_required"] and len(svc.list_projects()) == 1
+    ws = load_workspace(root)
+    assert ws.source_file.read_text(encoding="utf8") == text
+    assert ws.stages_config["s4_annotate"]["window_paragraphs"] == 4
+    assert "allow_remote = false" in (root / "n2s.toml").read_text(encoding="utf-8")
+    assert not (root / "artifacts" / "10_entities_raw.json").exists()
+
+
+def test_overview_pov_change_reuses_extraction_but_refreshes_cast(studio_env) -> None:
+    base, svc, _, _ = studio_env
+    _, project = _http_json(
+        base,
+        "POST",
+        "/api/studio/projects/import",
+        body={"text_content": "第一章 深空\n我写下了观测报告。\n我把数据传回基地。"},
+    )
+    root = Path(project["workspace_dir"])
+    pid = project["project_id"]
+
+    def build() -> tuple[str, str, bool]:
+        build_workspace(load_workspace(root), to_stage="s2")
+        cache = json.loads((root / "artifacts" / ".stage_cache.json").read_bytes())
+        cast = json.loads((root / "artifacts" / "20_entities.json").read_bytes())
+        return (
+            cache["s1_entities"]["raw_key"],
+            cache["s2_merge"]["raw_key"],
+            any(c.get("is_narrator") for c in cast["characters"]),
+        )
+
+    extraction, merge, narrator = build()
+    assert narrator and svc.projects.import_settings(pid)["copy_required"]
+    svc.projects.save_import_settings(pid, {"pov_hint": "third_person"})
+    changed = build()
+    assert changed[0] == extraction and changed[1] != merge and not changed[2]
+    assert build() == changed
+    svc.projects.save_import_settings(pid, {"pov_hint": "auto"})
+    assert build()[2]
+
+
+def test_overview_protects_generated_work_and_uses_full_source_for_copy(studio_env) -> None:
+    base, svc, _, _ = studio_env
+    _, project = _http_json(
+        base, "POST", "/api/studio/projects/import", body={"text_content": PASTE_NOVEL}
+    )
+    pid = project["project_id"]
+    route = f"/api/studio/projects/{pid}"
+    _http_json(base, "POST", route + "/reingest", body={"selected_chapter_indices": [1]})
+    svc.update_work(pid, {"privacy": {"local_only": True}, "budget": {"limit": 5}})
+    route += "/import-settings"
+    _, settings = _http_json(base, "GET", route)
+    assert settings["copy_required"]
+    code, original = _http_json(base, "POST", route, body={"quality_tier": "fast"})
+    assert code == 200 and original["project_id"] == pid and original["quality_tier"] == "fast"
+    root = Path(project["workspace_dir"])
+    snapshot = {
+        p: p.read_bytes()
+        for p in (
+            root / "overrides.json",
+            root / "n2s.toml",
+            root / "artifacts" / "00_source.json",
+            root / "work.json",
+        )
+    }
+    changes = {"chapter_mode": "single"}
+    code, _ = _http_json(base, "POST", route, body=changes)
+    assert code == 400 and len(svc.list_projects()) == 1
+    code, copy = _http_json(base, "POST", route, body={**changes, "create_copy": True})
+    assert code == 200 and copy["project_id"] != pid and copy["source_stats"]["chapters"] == 1
+    assert copy["local_only"] and svc.get_work(copy["project_id"])["budget"]["limit"] == 5
+    assert (
+        load_workspace(Path(copy["workspace_dir"])).source_file.read_text(encoding="utf8")
+        == PASTE_NOVEL
+    )
+    assert all(path.read_bytes() == data for path, data in snapshot.items())
 
 
 def test_epub_import_uses_spine_and_keeps_editable_full_source(studio_env) -> None:

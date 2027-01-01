@@ -30,6 +30,7 @@ var prefs: Dictionary = {
 	"ui_scale": 1.0,
 	"dialogue_font_family": "",
 	"dialogue_font_color": "",
+	"dialogue_height": UIDialogue.DEFAULT_HEIGHT_RATIO,
 	"dialogue_opacity": 0.91,
 	"reading_track": "stage_condensed",
 	"line_spacing": 6,
@@ -179,6 +180,11 @@ func _load_prefs_disk() -> void:
 				prefs[k] = d[k]
 	prefs["dialogue_font_family"] = UITheme.valid_font_family(prefs["dialogue_font_family"])
 	prefs["dialogue_font_color"] = UITheme.valid_font_color(prefs["dialogue_font_color"])
+	var height: Variant = prefs["dialogue_height"]
+	prefs["dialogue_height"] = (
+		clampf(height, UIDialogue.MIN_HEIGHT_RATIO, UIDialogue.MAX_HEIGHT_RATIO)
+		if typeof(height) in [TYPE_INT, TYPE_FLOAT] else UIDialogue.DEFAULT_HEIGHT_RATIO
+	)
 	prefs["fps_limit"] = normalize_fps_limit(prefs["fps_limit"])
 	if prefs["title_cards"] not in TITLE_CARD_MODES:
 		prefs["title_cards"] = "off"
@@ -413,7 +419,9 @@ static func _make_page_scroll(parent: Control) -> VBoxContainer:
 
 func _build_display_page(parent: Control) -> Control:
 	var vb: VBoxContainer = _make_page_scroll(parent)
-	_add_slider_card(vb, "对话框底板不透明度", "调节底部对话框背景磨砂浓淡，兼顾立绘通透感与文字可读性", 0.55, 0.98, 0.03, "dialogue_opacity")
+	_add_slider_card(vb, "对话框高度", "按画面高度调整，至少保留两行正文。",
+		UIDialogue.MIN_HEIGHT_RATIO, UIDialogue.MAX_HEIGHT_RATIO, 0.01, "dialogue_height")
+	_add_slider_card(vb, "对话框不透明度", "调低后能透过对话框看到更多画面。", 0.55, 0.98, 0.03, "dialogue_opacity")
 	_add_aspect_card(vb)
 	_add_toggle_card(vb, "窗口显示模式", "切换窗口化或无边框全屏沉浸阅读（与主窗口实时同步）", "fullscreen", "全屏沉浸", "窗口模式")
 	_add_fps_limit_card(vb)
@@ -726,6 +734,7 @@ func _reset_defaults() -> void:
 	prefs["dialogue_font_family"] = ""
 	prefs["dialogue_font_color"] = ""
 	_dialogue_font_options.set_values(1.0, "", "")
+	prefs["dialogue_height"] = UIDialogue.DEFAULT_HEIGHT_RATIO
 	prefs["dialogue_opacity"] = 0.91
 	_saved_track = ""
 	set_package_track(_package_track)

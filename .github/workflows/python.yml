@@ -13,23 +13,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Unpack offline test data
+        run: python -m zipfile -e python/tests/fixtures/reference.zip .
       - name: Install package and dev dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Ruff lint and format check
         run: |
-          ruff check python
-          ruff format --check python
+          ruff check python tools/build_windows.py
+          ruff format --check python tools/build_windows.py
       - name: Verify JSON Schemas in sync
         run: n2s schema check
       - name: Validate reference StoryPackages
         run: |
           n2s validate examples/minimal --strict
           n2s validate examples/effects-showcase --strict
-          n2s validate examples/wenjiu --strict --public
+          n2s validate examples/full-eval-showcase --strict
+          n2s validate examples/ferry-lantern --strict
+          n2s validate examples/wenjiu.storypack --strict --public
+          n2s validate examples/wenjiu-painterly.storypack --strict --public
+          n2s validate examples/wenjiu-pixel.storypack --strict --public
           n2s validate examples/kongyiji --strict --public
           n2s validate examples/guxiang --strict --public
           n2s validate examples/zhufu --strict --public
       - name: Run unit and integration tests
-        run: pytest
+        run: pytest python/tests eval/tests

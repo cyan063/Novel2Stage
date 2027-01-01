@@ -26,6 +26,9 @@ func _run() -> void:
 	UITheme.apply(dark)
 	var layer := CanvasLayer.new()
 	root.add_child(layer)
+	var assets := preload("res://scripts/workshop/assets_page.gd").new()
+	layer.add_child(assets)
+	var plan := assets.art_plan
 	var list := ItemList.new()
 	layer.add_child(list)
 	var picker := OptionButton.new()
@@ -41,6 +44,11 @@ func _run() -> void:
 	UITheme.apply(host.themes_by_id["xuanzhi_light"])
 	await process_frame
 	var paper := UITheme.col("bg_panel")
+	if plan != assets.art_plan or not plan.is_inside_tree():
+		failures.append("Refreshing the assets navigation replaced the connected art plan button.")
+	_readable("art plan", plan.get_theme_stylebox("normal"), plan.get_theme_color("font_color"), paper)
+	if assets.cov_lbl.get_theme_color("font_color") != UITheme.col("text_muted"):
+		failures.append("The assets summary kept its previous theme.")
 	if list.get_theme_stylebox("panel").bg_color == dark_panel:
 		failures.append("A mounted list kept its dark panel.")
 	var dark_backdrop := UITheme.preview_backdrop("dark")
@@ -63,6 +71,8 @@ func _run() -> void:
 	await process_frame
 	if list.get_theme_stylebox("panel").bg_color != dark_panel:
 		failures.append("A mounted list kept its light palette after switching back.")
+	if plan.get_theme_stylebox("normal").bg_color != UITheme.style("button.secondary").bg_color:
+		failures.append("The art plan button kept its light palette after switching back.")
 	layer.free()
 	host.free()
 	UITheme.shutdown()

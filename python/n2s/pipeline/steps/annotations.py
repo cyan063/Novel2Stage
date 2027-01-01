@@ -14,7 +14,6 @@ from n2s.core.models_internal import (
 )
 from n2s.pipeline.cache import (
     ANNOTATION_REVISION,
-    MERGE_REVISION,
     _file_sha256,
     _overrides_hash,
 )
@@ -28,7 +27,7 @@ from n2s.pipeline.overrides import (
     relocate_segment_anchor,
 )
 from n2s.pipeline.source import SourceScope
-from n2s.pipeline.steps.entities import refresh_cast_cues
+from n2s.pipeline.steps.entities import merge_input_key, refresh_cast_cues
 from n2s.pipeline.steps.scenes import SceneSelection, scene_effective_key, scene_input_key
 from n2s.stages.ai.s4_annotate import (
     S4Config,
@@ -229,10 +228,7 @@ def build_annotations(
                 refresh_cast_cues(build, source, updated, raw_entities)
                 atomic_write_json(s2_path, selection.entities)
                 atomic_write_json(reg_path, selection.entities.id_registry)
-                s2_raw_key = sha256_text(
-                    f"{MERGE_REVISION}:{_file_sha256(s1_path)}:{source.scope_key}:"
-                    f"{build.llm_fp}:{sorted(build.ws_vocab.expressions)}"
-                )
+                s2_raw_key = merge_input_key(build, source)
                 build.cache.state["s2_merge"] = {
                     "raw_key": s2_raw_key,
                     "identity_review": bool(build.llm and build.options.identity_review),

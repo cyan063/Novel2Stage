@@ -94,7 +94,7 @@ class StudioService(StudioRuntime):
         self,
         project_id: str,
         capability: str,
-        projected_amount: float,
+        projected_amount: float | None,
         *,
         local_only: bool = False,
         work_budget: float | None = None,

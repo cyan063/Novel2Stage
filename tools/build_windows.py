@@ -1,6 +1,7 @@
 """Build a relocatable Windows x64 Studio from a clean set of tracked resources."""
 
 import argparse
+import configparser
 import hashlib
 import importlib.metadata
 import os
@@ -14,12 +15,19 @@ import zipfile
 from pathlib import Path
 
 from packaging.requirements import Requirement
+from PIL import Image
+
+from n2s import __version__
+from n2s.core.loader import load_package
+from n2s.core.models import StoryPackage
+from n2s.player.archive import check_playback_package
 
 ROOT = Path(__file__).resolve().parents[1]
 GODOT = Path("runtimes/godot-player")
 # https://www.python.org/downloads/release/python-3146/ (Windows embeddable, x64).
 PYTHON_SHA256 = "df901e84a896ff1ee720ad03377e0c8d8c2244fda79808aeeaff6316df1cb75c"
 NAME = "Novel2StageStudio"
+DEMO_EDITIONS = ("wenjiu-painterly", "wenjiu", "wenjiu-pixel")
 
 
 def copy_runtime(engine: Path, python_zip: Path) -> None:
@@ -96,6 +104,49 @@ def stage_files(out: Path, project: Path) -> None:
     shutil.copyfile(project / "ui/icons/LICENSE", out / "Icons-LICENSE.txt")
 
 
+def _story_content(pkg: StoryPackage) -> tuple:
+    # 不同画风可以重新安排镜头和站位，正文、跳转和音乐切换点必须一致。
+    scenes = {}
+    for key, scene in pkg.scenes.items():
+        blocks = []
+        for block in scene.blocks:
+            if block.type == "command":
+                if block.command == "music":
+                    blocks.append((block.action, block.asset, block.fade))
+            elif block.type != "effect":
+                blocks.append(
+                    block.model_dump(exclude={"action", "expression", "layout", "extensions"})
+                )
+        scenes[key] = (scene.chapter_id, scene.next, blocks)
+    music = {a.id: a.sha256 for a in pkg.assets if a.kind == "bgm"}
+    return pkg.manifest.entry_scene, pkg.chapters, scenes, music
+
+
+def stage_demos(source: Path, examples: Path) -> None:
+    examples.mkdir(parents=True, exist_ok=True)
+    ids = set()
+    reference = None
+    for edition in DEMO_EDITIONS:
+        story = examples / f"{edition}.storypack"
+        poster = examples / f"{edition}.webp"
+        for target in (story, poster):
+            path = source / target.name
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"缺少示例文件或文件是符号链接：{path}")
+            shutil.copyfile(path, target)
+        with Image.open(poster, formats=["WEBP"]) as image:
+            image.load()
+        pkg = load_package(story)
+        check_playback_package(pkg, public=True)
+        if pkg.manifest.package_id in ids:
+            raise ValueError(f"{edition} 与其他示例共用存档编号")
+        ids.add(pkg.manifest.package_id)
+        content = _story_content(pkg)
+        if reference is not None and content != reference:
+            raise ValueError(f"{edition} 与其他示例的剧情或配乐不一致")
+        reference = content
+
+
 def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
     if target.exists():
         raise FileExistsError(f"请为本次构建选择新文件名：{target}")
@@ -104,6 +155,7 @@ def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
         temp = Path(scratch)
         out = temp / NAME
         project = temp / "godot"
+        stage_demos(ROOT / "examples", out / "examples")
         stage_files(out, project)
         copy_runtime(out / "engine", python_zip)
         env = {
@@ -112,14 +164,25 @@ def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
             "LOCALAPPDATA": str(temp / "profile"),
         }
         command = [str(godot.resolve()), "--headless", "--path", str(project)]
+        # Let Godot embed the project icon in the EXE, keeping Studio's PCK separate.
+        preset_file = project / "export_presets.cfg"
+        presets = configparser.ConfigParser(interpolation=None)
+        presets.read(preset_file, encoding="utf-8")
+        windows = next(s for s in presets.values() if s.get("name") == '"Windows Desktop"')
+        options = presets[f"{windows.name}.options"]
+        options["custom_template/release"] = f'"{template.resolve(strict=True).as_posix()}"'
+        options["binary_format/embed_pck"] = "false"
+        with preset_file.open("w", encoding="utf-8") as stream:
+            presets.write(stream)
         subprocess.run([*command, "--import"], check=True, env=env, timeout=240)
         subprocess.run(
-            [*command, "--export-pack", "Windows Desktop", str(out / f"{NAME}.pck")],
+            [*command, "--export-release", "Windows Desktop", str(out / f"{NAME}.exe")],
             check=True,
             env=env,
             timeout=240,
         )
-        shutil.copyfile(template, out / f"{NAME}.exe")
+        if not (out / f"{NAME}.pck").is_file():
+            raise RuntimeError("便携版缺少独立的 PCK 文件")
         subprocess.run(
             [
                 str(out / "engine/python.exe"),
@@ -135,35 +198,21 @@ def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
             env=env,
             timeout=90,
         )
-        (out / "examples").mkdir()
-        shutil.copyfile(ROOT / "examples/wenjiu.webp", out / "examples/wenjiu.webp")
-        subprocess.run(
-            [
-                str(out / "engine/python.exe"),
-                "-B",
-                "-m",
-                "n2s.cli.main",
-                "pack",
-                str(ROOT / "examples/wenjiu"),
-                "--public",
-                "--confirm-rights",
-                "-o",
-                str(out / "examples/wenjiu.storypack"),
-            ],
-            check=True,
-            cwd=temp,
-            env=env,
-            timeout=90,
-        )
         (out / "使用说明.txt").write_text(
-            "完整解压到可写目录，双击 Novel2StageStudio.exe。请勿在压缩包内运行。\n"
-            "空书架点「立即观看《温酒斩华雄》」即可离线观看。也可打开 examples/wenjiu.storypack。\n"
-            "按 V 切换逐字原著、舞台凝练和舞台精简，Shift+V 原位对照原著。\n"
-            "导入 TXT、EPUB 或粘贴原文。快速试玩在临时工程中生成所选章节的开篇约 3,000 字。\n"
-            "回到原工程选择「完整生成」。正式作品从工坊试玩时可按 E 快修当前段落。\n"
-            "作品和设置保存在 workspaces。升级前请备份此目录，切勿分享工程或设置。\n"
-            "个人试玩包仅供自己使用。对外分发前请检查作品全文、回看、素材和封面授权。\n"
-            "0.1.0 版本。Godot Engine 许可与署名见 https://godotengine.org/license/ 。\n",
+            f"Novel2Stage {__version__} · Windows x64\n\n"
+            "1. 把压缩包完整解压到可写文件夹，双击 Novel2StageStudio.exe。\n"
+            "2. 在书架上选《温酒斩华雄》的写实版、卡通版或像素版。三版分别存档。\n"
+            "3. 想做自己的游戏，点「导入小说」。手边没文件可以点「试试示例小说」。\n"
+            "4. 在「概览」点「快速试玩」看开头约 3000 字。试玩不会保存到正式作品。\n"
+            "5. 在「章节」勾选要做的章节，点「完整生成」，完成后点「桌面试玩」。\n\n"
+            "空格翻页，V 切换阅读模式，Shift + V 对照原文。可在设置里调整对话框高度。\n"
+            "从工坊试玩正式作品时，停在分错人的台词上按 E 可以改说话人。\n"
+            "收到 .storypack 文件，回书架点「导入故事包」即可打开。\n\n"
+            "打不开时先检查是否完整解压，确认同目录有 .pck 文件和 engine 文件夹。\n"
+            "升级前退出工坊，备份 workspaces 文件夹，再把它复制到新版本的程序旁。\n"
+            "这里有你的原文和设置。请只分享导出的作品，先确认正文和素材的分发权。\n"
+            "帮助与常见问题 https://github.com/cyan063/Novel2Stage#readme\n"
+            "Godot 许可 https://godotengine.org/license/\n",
             encoding="utf-8-sig",
         )
         staged = temp / "studio.zip"

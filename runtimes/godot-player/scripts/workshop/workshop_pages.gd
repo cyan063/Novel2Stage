@@ -9,6 +9,8 @@ const CORE_OWNER: String = "core"
 const MAX_EXTENSION_PAGES: int = 6
 const FALLBACK_ICON: String = "package"
 const CORE_PAGES: Array[String] = ["overview", "plan", "chapters", "characters", "assets", "stage"]
+# 暂停发布探索编辑入口，旧作品仍可回放。
+const EXPLORATION_ENABLED := false
 
 var _pages: Dictionary = {}
 var _order: Array[String] = []

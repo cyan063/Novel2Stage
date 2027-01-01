@@ -283,39 +283,14 @@ func resolve_portrait_texture(pkg: Dictionary, char_id: String, expr: String, va
 			var tex: Texture2D = load_texture_by_asset_id(pkg, aid)
 			if tex != null:
 				var extensions: Variant = by_id[aid].get("extensions")
+				var metrics: Variant = extensions.get("sprite_metrics") if extensions is Dictionary else null
+				tex.set_meta("sprite_metrics", metrics if metrics is Dictionary else {})
 				if extensions is Dictionary and extensions.get("stage_anchors") is Dictionary:
 					tex.set_meta("stage_anchors", extensions["stage_anchors"])
 				var native_facing: Variant = extensions.get("portrait_facing") if extensions is Dictionary else null
 				tex.set_meta("portrait_facing", "left" if native_facing == "left" else "right")
 				return tex
 	return null
-
-
-func resolve_portrait_metrics(pkg: Dictionary, char_id: String, expr: String = "neutral", variant: String = "default") -> Dictionary:
-	var by_id: Dictionary = pkg.get("assets_by_id", {})
-	var prefix_var: String = "ch.%s.%s." % [char_id, variant] if (variant != "" and variant != "default") else ""
-	var probe_ids: Array[String] = []
-	if prefix_var != "":
-		probe_ids.append(prefix_var + "neutral")
-		probe_ids.append(prefix_var + expr)
-	probe_ids.append("ch.%s.neutral" % char_id)
-	probe_ids.append("ch.%s.%s" % [char_id, expr])
-	var links: Dictionary = pkg.get("characters_by_id", {}).get(char_id, {}).get("asset_ids", {})
-	for slot in [expr, "neutral"]:
-		var key: String = str(slot) if prefix_var == "" else variant + "." + str(slot)
-		if links.has(key):
-			probe_ids.append(links[key])
-	for aid_k in by_id.keys():
-		if str(aid_k).begins_with("ch." + char_id + "."):
-			probe_ids.append(str(aid_k))
-	for aid in probe_ids:
-		if by_id.has(aid):
-			var entry: Dictionary = by_id[aid] if typeof(by_id[aid]) == TYPE_DICTIONARY else {}
-			var ext: Dictionary = entry.get("extensions", {}) if typeof(entry.get("extensions")) == TYPE_DICTIONARY else {}
-			var sm: Variant = ext.get("sprite_metrics")
-			if typeof(sm) == TYPE_DICTIONARY and not (sm as Dictionary).is_empty():
-				return sm as Dictionary
-	return {}
 
 
 func load_audio_by_asset_id(pkg: Dictionary, asset_id: String) -> AudioStream:

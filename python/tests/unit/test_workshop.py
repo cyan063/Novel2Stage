@@ -782,6 +782,29 @@ def test_quick_trial_respects_local_only(env, monkeypatch):
     assert result.status == "failed" and not messages
 
 
+@pytest.mark.parametrize("cumulative", [True, False])
+def test_studio_keeps_legacy_exploration_without_scheduling_new_calls(env, monkeypatch, cumulative):
+    from n2s.pipeline.steps import performance
+
+    _, svc, pid, _ = env
+    svc.update_settings({"locality": "local"})
+    svc.update_work(pid, {"auto_exploration": True})
+    messages, _ = _brief_model(svc, monkeypatch, "")
+    calls = []
+    plan = performance.plan_automatic_exploration
+
+    def observe(*args, **kwargs):
+        calls.append(kwargs["llm"])
+        return plan(*args, **kwargs)
+
+    monkeypatch.setattr(performance, "plan_automatic_exploration", observe)
+    job = svc.generate_chapters(pid, [0], cumulative=cumulative)
+    result = svc.jobs.wait(job.job_id, timeout=30)
+    assert result.status == "succeeded" and messages
+    assert calls and all(client is None for client in calls)
+    assert svc.get_work(pid)["auto_exploration"]
+
+
 def test_generate_chapters_offline_updates_state_and_cost_in_work_json(env) -> None:
     base, svc, pid, _ = env
     code, job = _call(

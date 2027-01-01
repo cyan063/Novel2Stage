@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import re
 import shutil
 import tempfile
 from collections.abc import Callable
@@ -23,6 +22,7 @@ from n2s.ingest.paragraphs import split_paragraphs
 from n2s.ingest.pipeline import read_source
 from n2s.ingest.segments import SEGMENTER_VERSION
 from n2s.pipeline.cache import _load_stage_cache
+from n2s.pipeline.context import load_build_overrides
 from n2s.pipeline.runner import (
     Workspace,
     build_workspace,
@@ -40,12 +40,21 @@ from n2s.studio.operations.project_files import (
     _project_phase,
     _sanitize_filename,
     _sync_toml_adaptation_mode,
+    _sync_toml_settings,
 )
 from n2s.studio.operations.runtime import StudioRuntime
 from n2s.studio.progress import describe_phase
-from n2s.studio.work import load_work, patch_work
+from n2s.studio.work import WorkConfig, load_work, patch_work
 
 _MAX_PROJECT_SLUG_LENGTH = 48
+_POV_THRESHOLDS = {"auto": None, "first_person": 1, "third_person": 999999}
+_SPLIT_KEYS = {
+    "chapter_mode",
+    "chapter_target_chars",
+    "custom_chapter_patterns",
+    "sentence_max_chars",
+    "encoding",
+}
 
 
 @dataclass
@@ -179,16 +188,7 @@ class ProjectService:
         ws_dir = self._project_dir(project_id)
         new_title = str(patch.get("title", "")).strip()
         if new_title:
-            toml_p = ws_dir / "n2s.toml"
-            if toml_p.is_file():
-                raw_toml = toml_p.read_text(encoding="utf-8")
-                updated_toml = re.sub(
-                    r"(?m)^title\s*=\s*.*$",
-                    f"title = {json.dumps(new_title, ensure_ascii=False)}",
-                    raw_toml,
-                    count=1,
-                )
-                atomic_write_text(toml_p, updated_toml)
+            _sync_toml_settings(ws_dir, {"project": {"title": new_title}})
         mode_changed = False
         work_patch: dict[str, Any] = {}
         if patch.get("adaptation_mode") in ADAPTATION_MODES:
@@ -212,6 +212,83 @@ class ProjectService:
                     to_stage="s9_validate",
                 )
         return self.summarize_project(ws_dir)
+
+    def import_settings(self, project_id: str) -> dict[str, Any]:
+        ws = load_workspace(self._project_dir(project_id))
+        work = load_work(ws.root)
+        index = self._chapter_index(ws)
+        config = dict(index["ingest_config"])
+        config.pop("selected_chapter_indices")
+        threshold = (ws.stages_config or {}).get("s2_merge", {}).get("first_person_threshold")
+        manual = self.library_dirs_for_plan(ws.root, ws.library_dirs or [], [])
+        protected = (
+            work.chapters
+            or work.characters
+            or ws.chapter_selection()
+            or index["uses_full_backup"]
+            or (ws.default_pack_dir / "manifest.json").is_file()
+            or (ws.artifacts_dir / "previews").exists()
+            or any(ws.artifacts_dir.glob("[1-9]*.json"))
+            or any((ws.root / "generated").glob("*"))
+            or (ws.root / "outfits.json").is_file()
+            or load_build_overrides(ws)[0].entries
+        )
+        return {
+            **config,
+            "title": ws.title,
+            "quality_tier": work.quality_tier or "balanced",
+            "adaptation_mode": ws.adaptation_mode,
+            "encoding": ws.encoding,
+            "pov_hint": next((k for k, v in _POV_THRESHOLDS.items() if v == threshold), "auto"),
+            "library_dirs": [str(p) for p in manual if p != ws.root / "generated"],
+            "copy_required": bool(protected),
+        }
+
+    def save_import_settings(self, project_id: str, patch: dict[str, Any]) -> dict[str, Any]:
+        if self.state.jobs.active_job_for_project(project_id) is not None:
+            raise ValueError("请等待当前作品的任务完成后再修改设置")
+        ws = load_workspace(self._project_dir(project_id))
+        current = self.import_settings(project_id)
+        protected = current.pop("copy_required")
+        changes = {k: patch[k] for k in current.keys() & patch.keys() if patch[k] != current[k]}
+        split = bool(changes.keys() & _SPLIT_KEYS)
+        if split and protected and patch.get("create_copy") is not True:
+            raise ValueError("已有生成记录或修订，请重新打开作品设置并确认新建作品")
+        req = ImportProjectRequest.model_validate(
+            {
+                **current,
+                **changes,
+                "source_path": str(ws.source_file),
+                "license_spdx": ws.license_spdx,
+                "max_heading_chars": (ws.ingest_config or {}).get("max_heading_chars", 30),
+            }
+        )
+        work = load_work(ws.root)
+        if split and patch.get("create_copy") is True:
+            if self._chapter_index(ws)["uses_full_backup"]:
+                req.source_path = str(sync_full_source(ws))
+            if req.title == ws.title:
+                req.title = ws.title + "（重新切分）"
+            return self.import_project(req, inherit=work)
+        if split:
+            self._resplit(
+                replace(ws, encoding=req.encoding),
+                ReingestRequest.model_validate(req.model_dump()),
+                ws.source_file,
+            )
+        updates: dict[str, dict[str, Any]] = {}
+        if "pov_hint" in changes:
+            updates["stages.s2_merge"] = {"first_person_threshold": _POV_THRESHOLDS[req.pov_hint]}
+        if "library_dirs" in changes:
+            dirs = self.library_dirs_for_plan(
+                ws.root,
+                [Path(d).expanduser().resolve() for d in req.library_dirs],
+                work.asset_plan.get("libraries", []),
+            )
+            updates["assets"] = {"library_dirs": [d.as_posix() for d in dirs]}
+        if updates:
+            _sync_toml_settings(ws.root, updates)
+        return self.update_project_meta(project_id, changes)
 
     @staticmethod
     def preview_import(req: ImportProjectRequest) -> dict[str, int]:
@@ -246,6 +323,7 @@ class ProjectService:
         req: ImportProjectRequest,
         *,
         on_progress: Callable[[dict[str, Any]], None] | None = None,
+        inherit: WorkConfig | None = None,
     ) -> dict[str, Any]:
         def report(stage: str) -> None:
             if on_progress is not None:
@@ -294,6 +372,9 @@ class ProjectService:
                     staged.rename(ws_dir)
                 try:
                     init_work_patch: dict[str, Any] = {"adaptation_mode": req.adaptation_mode}
+                    if inherit is not None:
+                        init_work_patch["privacy"] = inherit.privacy.model_dump()
+                        init_work_patch["budget"] = inherit.budget.model_dump()
                     if req.quality_tier:
                         init_work_patch["quality_tier"] = req.quality_tier
                     patch_work(ws_dir, init_work_patch)
@@ -341,10 +422,8 @@ class ProjectService:
             ingest_lines.append(f"{key} = {json.dumps(value, ensure_ascii=False)}")
 
         stage_lines: list[str] = []
-        if req.pov_hint == "first_person":
-            stage_lines.extend(["[stages.s2_merge]", "first_person_threshold = 1"])
-        elif req.pov_hint == "third_person":
-            stage_lines.extend(["[stages.s2_merge]", "first_person_threshold = 999999"])
+        if threshold := _POV_THRESHOLDS[req.pov_hint]:
+            stage_lines.extend(["[stages.s2_merge]", f"first_person_threshold = {threshold}"])
 
         theme_line = f'ui_theme = "{req.ui_theme}"\n' if req.ui_theme else ""
         toml_body = (
@@ -641,8 +720,13 @@ class ProjectService:
         ws = load_workspace(ws_dir)
         if ws.chapter_selection():
             raise ValueError("作品已按当前分章生成，请在章节页勾选要补充的章节")
-        backup_path = self._ensure_full_source_backup(ws_dir, ws.source_file)
+        self._resplit(ws, req, self._ensure_full_source_backup(ws_dir, ws.source_file))
+        out = self.get_project_source_view(project_id)
+        out["project"] = self.summarize_project(ws_dir)
+        return out
 
+    def _resplit(self, ws: Workspace, req: ReingestRequest, backup_path: Path) -> None:
+        ws_dir = ws.root
         options = req.chapter_settings()
         options["max_heading_chars"] = int((ws.ingest_config or {}).get("max_heading_chars", 30))
         full_cfg = IngestConfig(
@@ -652,7 +736,6 @@ class ProjectService:
             chapters=ChapterConfig.from_workspace(options),
         )
         full_doc = ingest(backup_path, full_cfg)
-        para_map = {p.id: p.text for p in full_doc.paragraphs}
 
         total_ch = len(full_doc.chapters)
         sel = (
@@ -667,6 +750,7 @@ class ProjectService:
             if backup_path != ws.source_file:
                 shutil.copy2(backup_path, ws.source_file)
         else:
+            para_map = {p.id: p.text for p in full_doc.paragraphs}
             picked_lines: list[str] = []
             for ci in sel:
                 ch = full_doc.chapters[ci]
@@ -675,58 +759,34 @@ class ProjectService:
                         picked_lines.append(para_map[pid])
             atomic_write_text(ws.source_file, "\n\n".join(picked_lines) + "\n")
 
-        import tomllib
-
-        toml_path = ws_dir / "n2s.toml"
-        raw_toml = toml_path.read_text(encoding="utf-8") if toml_path.is_file() else ""
-        parsed_toml = tomllib.loads(raw_toml) if raw_toml else {}
-        proj_sec = parsed_toml.get("project", {})
-        assets_sec = parsed_toml.get("assets", {})
-        stages_sec = parsed_toml.get("stages", {})
-
-        ingest_sec_lines = [
-            "[ingest]",
-            "allow_long = true",
-            f'encoding = "{ws.encoding}"',
-            f"sentence_max_chars = {req.sentence_max_chars}",
-        ]
-        for key, value in options.items():
-            ingest_sec_lines.append(f"{key} = {json.dumps(value, ensure_ascii=False)}")
-
-        proj_lines = ["[project]"]
-        for k, v in proj_sec.items():
-            proj_lines.append(f"{k} = {json.dumps(v, ensure_ascii=False)}")
-
-        stage_lines: list[str] = []
-        if "s2_merge" in stages_sec and isinstance(stages_sec["s2_merge"], dict):
-            stage_lines.append("[stages.s2_merge]")
-            for k, v in stages_sec["s2_merge"].items():
-                stage_lines.append(f"{k} = {json.dumps(v, ensure_ascii=False)}")
-
-        asset_lines = ["[assets]"]
-        for k, v in assets_sec.items():
-            asset_lines.append(f"{k} = {json.dumps(v, ensure_ascii=False)}")
-
-        sections = ["\n".join(proj_lines), "\n".join(ingest_sec_lines)]
-        if stage_lines:
-            sections.append("\n".join(stage_lines))
-        sections.append("\n".join(asset_lines))
-        atomic_write_text(toml_path, "\n\n".join(sections) + "\n")
-
-        self._write_studio_meta(
+        _sync_toml_settings(
             ws_dir,
             {
-                "chapter_mode": req.chapter_mode,
-                "custom_chapter_patterns": req.custom_chapter_patterns,
-                "sentence_max_chars": req.sentence_max_chars,
-                "selected_chapter_indices": sel,
-                "active_source_sha256": hashlib.sha256(ws.source_file.read_bytes()).hexdigest(),
-                "full_source_sha256": hashlib.sha256(backup_path.read_bytes()).hexdigest(),
+                "project": {"encoding": full_cfg.encoding},
+                "ingest": {
+                    "allow_long": True,
+                    "encoding": full_cfg.encoding,
+                    "sentence_max_chars": req.sentence_max_chars,
+                    "chapter_patterns": None,
+                    "chapter_target_chars": None,
+                    "chapter_rules": None,
+                    **options,
+                },
             },
         )
 
+        if backup_path != ws.source_file or (ws_dir / ".studio_ingest.json").exists():
+            self._write_studio_meta(
+                ws_dir,
+                {
+                    **self._read_studio_meta(ws_dir),
+                    "chapter_mode": req.chapter_mode,
+                    "custom_chapter_patterns": req.custom_chapter_patterns,
+                    "sentence_max_chars": req.sentence_max_chars,
+                    "selected_chapter_indices": sel if backup_path != ws.source_file else None,
+                    "active_source_sha256": hashlib.sha256(ws.source_file.read_bytes()).hexdigest(),
+                    "full_source_sha256": hashlib.sha256(backup_path.read_bytes()).hexdigest(),
+                },
+            )
         ws_reloaded = load_workspace(ws_dir)
         build_workspace(ws_reloaded, force=True, to_stage="s0_ingest")
-        out = self.get_project_source_view(project_id)
-        out["project"] = self.summarize_project(ws_dir)
-        return out

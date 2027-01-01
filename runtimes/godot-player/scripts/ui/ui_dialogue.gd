@@ -11,6 +11,9 @@ extends Control
 signal hud_layout_changed
 
 const DESIGN_SIZE: Vector2 = Vector2(1920, 1080)
+const MIN_HEIGHT_RATIO := 0.15
+const DEFAULT_HEIGHT_RATIO := 0.17
+const MAX_HEIGHT_RATIO := 0.32
 
 var panel: PanelContainer
 var body: RichTextLabel
@@ -33,6 +36,10 @@ var _show_hint: bool = true
 var _pulse: float = 0.0
 var _seal_lbl: Label
 var _top_spacer: Control
+var height_ratio := DEFAULT_HEIGHT_RATIO:
+	set(value):
+		height_ratio = value
+		_relayout()
 var reading_scale: float = 1.0
 var _reading_family: String = ""
 var _reading_color: String = ""
@@ -311,7 +318,7 @@ func _relayout() -> void:
 			var plate_padding := name_plate.get_theme_stylebox("panel").get_minimum_size().y
 			name_row_height = ceilf((name_row_height + plate_padding) * 0.45)
 			_top_spacer.custom_minimum_size.y = name_row_height
-	var panel_h := maxf(view.y * 0.226, _minimum_panel_height(name_row_height))
+	var panel_h := maxf(view.y * height_ratio, _minimum_panel_height(name_row_height))
 	var hint_width: float = hint_lbl.get_theme_font("font").get_string_size(
 		hint_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint_lbl.get_theme_font_size("font_size")
 	).x

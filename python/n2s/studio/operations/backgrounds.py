@@ -30,7 +30,6 @@ from n2s.studio.models import JobRecord
 from n2s.studio.operations.art_references import (
     _chosen_style_reference,
     _style_reference_options,
-    read_style_reference,
 )
 from n2s.studio.operations.catalog import LibraryService
 from n2s.studio.operations.connections import ConnectionService
@@ -84,8 +83,8 @@ class BackgroundService:
             raise KeyError("找不到该作品的地点")
         return row
 
-    def _background_portrait(self, project_id: str, ws_dir: Path) -> tuple[str, str]:
-        """Pick an approved neutral sprite, preferring the leading cast."""
+    def _preview_portrait(self, project_id: str, ws_dir: Path) -> tuple[str, str]:
+        """Choose a local overlay for the optional stage preview only."""
         importance, names, _ = self.portraits._character_info(project_id)
         rank = {name: index for index, name in enumerate(IMPORTANCE_POLICY)}
         assets = self.portraits.get_assets(project_id, cast=(importance, names))
@@ -105,14 +104,10 @@ class BackgroundService:
     def get_background_editor(self, project_id: str, location: str) -> dict[str, Any]:
         ws_dir, target, row, data = self._background_location(project_id, location)
         is_cg = target.kind == "cg"
-        anchor = data["style_reference"] if not is_cg else {}
-        cid, name = ("", "") if is_cg or anchor else self._background_portrait(project_id, ws_dir)
-        candidates = list_candidates(ws_dir, target)
-        reference = "" if is_cg else data["background_reference"]
-        ref_name = next(
-            (item["name"] for item in data["backgrounds"] if item["location"] == reference),
-            reference,
+        cid, name = (
+            self._preview_portrait(project_id, ws_dir) if target.kind == "background" else ("", "")
         )
+        candidates = list_candidates(ws_dir, target)
         references = _style_reference_options(
             ws_dir, self.portraits._character_info(project_id)[1], data["backgrounds"]
         )
@@ -121,14 +116,8 @@ class BackgroundService:
             "candidates": candidates,
             "visual_style": data["visual_style"],
             "unit_price": self.connections.estimate_job("image", 1)["unit_price"],
-            "reference_name": anchor.get("label") or ref_name or name,
-            "reference_kind": "project"
-            if anchor
-            else "background"
-            if reference
-            else "portrait"
-            if cid
-            else "",
+            "reference_name": "",
+            "reference_kind": "",
             "preview_character": cid,
             "preview_character_name": name,
             "style_references": [
@@ -254,7 +243,7 @@ class BackgroundService:
 
         def render(on_progress: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
             preflight()
-            media, current_rows = checked_media()
+            _, current_rows = checked_media()
             concurrency = self.state._settings.image_concurrency
             reference = None
             portraits = []
@@ -292,49 +281,11 @@ class BackgroundService:
                         reference_names=[ready[cid]["name"] for cid in selected_ids],
                         reference_hashes=[hashlib.sha256(p).hexdigest() for p in portraits],
                     )
-            elif reference_choice:
+            elif use_reference and reference_choice:
                 reference, selected = _chosen_style_reference(ws_dir, backend, reference_choice)
                 metadata.update(selected)
                 if reference:
                     metadata["reference_sha256"] = selected["style_reference_sha256"]
-            if (
-                not reference_choice
-                and use_reference
-                and not portraits
-                and media["style_reference"]
-            ):
-                entry = media["style_reference"]
-                reference = read_style_reference(ws_dir, entry, backend)
-                metadata.update(reference_kind="project", reference_sha256=entry["sha256"])
-            elif (
-                not cg
-                and not reference_choice
-                and use_reference
-                and getattr(backend, "supports_reference_images", True)
-            ):
-                report_image_progress(on_progress, "准备画风参考图")
-                ref_loc = media["background_reference"]
-                if ref_loc:
-                    ref_path = ws_dir / "generated" / BackgroundTarget(ref_loc).rel_file
-                    source = ref_path.read_bytes()
-                    ref_kind, ref_id = "background", ref_loc
-                else:
-                    ref_id, _ = self._background_portrait(project_id, ws_dir)
-                    source = (
-                        self.portraits.read_character_portrait_preview(
-                            project_id, ref_id, exact=True
-                        )
-                        if ref_id
-                        else None
-                    )
-                    ref_kind = "portrait"
-                if source:
-                    reference = prepare_style_reference(source)
-                    metadata.update(
-                        reference_kind=ref_kind,
-                        reference_id=ref_id,
-                        reference_sha256=hashlib.sha256(source).hexdigest(),
-                    )
             plan_patch: dict[str, Any] = {}
             if style is not None:
                 plan_patch["visual_style"] = visual_style
@@ -342,7 +293,6 @@ class BackgroundService:
                 plan_patch["background_prompts"] = prompts
             if plan_patch:
                 patch_work(ws_dir, {"asset_plan": plan_patch})
-            brief = load_work(ws_dir).story_brief or ""
 
             def draw(location: str, progress: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
                 row = rows[location]
@@ -355,7 +305,6 @@ class BackgroundService:
                         location_description,
                         visual_style,
                         reference=reference,
-                        story_brief=brief,
                     )
                 elif target.kind == "cg":
                     request = event_cg_request(
@@ -374,8 +323,6 @@ class BackgroundService:
                         location_description,
                         visual_style,
                         reference=reference,
-                        reference_kind=metadata.get("reference_kind", ""),
-                        story_brief=brief,
                     )
                 return generate_candidate_batch(
                     candidate_dir(ws_dir, target),

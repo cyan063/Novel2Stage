@@ -1,7 +1,10 @@
 """Project file and adaptation settings."""
 
+import json
 import re
+import tomllib
 from pathlib import Path
+from typing import Any
 
 from n2s.core.io import atomic_write_text
 from n2s.core.stage_adaptation import ADAPTATION_MODES
@@ -14,29 +17,48 @@ def _sanitize_filename(name: str) -> str:
 
 
 def _sync_toml_adaptation_mode(ws_dir: Path, mode: str) -> bool:
-    toml_p = ws_dir / "n2s.toml"
-    if not toml_p.is_file() or mode not in ADAPTATION_MODES:
+    if mode not in ADAPTATION_MODES:
         return False
-    raw_toml = toml_p.read_text(encoding="utf-8")
-    if re.search(r"(?m)^adaptation_mode\s*=", raw_toml):
-        updated = re.sub(
-            r"(?m)^adaptation_mode\s*=\s*.*$",
-            f'adaptation_mode = "{mode}"',
-            raw_toml,
-            count=1,
-        )
-    elif "[project]" in raw_toml:
-        updated = raw_toml.replace(
-            "[project]\n",
-            f'[project]\nadaptation_mode = "{mode}"\n',
-            1,
-        )
-    else:
-        updated = f'[project]\nadaptation_mode = "{mode}"\n\n' + raw_toml
-    if updated != raw_toml:
-        atomic_write_text(toml_p, updated)
-        return True
-    return False
+    return _sync_toml_settings(ws_dir, {"project": {"adaptation_mode": mode}})
+
+
+def _sync_toml_settings(ws_dir: Path, changes: dict[str, dict[str, Any]]) -> bool:
+    """Only edit the Studio-owned keys. Verify custom TOML sections survive unchanged."""
+    path = ws_dir / "n2s.toml"
+    if not path.is_file():
+        return False
+    raw = path.read_text(encoding="utf-8")
+    expected = tomllib.loads(raw)
+    lines = raw.splitlines()
+    for section, patch in changes.items():
+        data = expected
+        for part in section.split("."):
+            data = data.setdefault(part, {})
+        start = next((i for i, line in enumerate(lines) if line.strip() == f"[{section}]"), None)
+        if start is None:
+            lines.extend(["", f"[{section}]"])
+            start = len(lines) - 1
+        for key, value in patch.items():
+            if data.get(key) == value:
+                continue
+            for i in range(start + 1, len(lines)):
+                if lines[i].lstrip().startswith("["):
+                    break
+                if lines[i].partition("=")[0].strip() == key:
+                    lines.pop(i)
+                    break
+            if value is None:
+                data.pop(key, None)
+            else:
+                data[key] = value
+                lines.insert(start + 1, f"{key} = {json.dumps(value, ensure_ascii=False)}")
+    updated = "\n".join(lines) + "\n"
+    if tomllib.loads(updated) != expected:
+        raise ValueError("无法安全更新手工编辑过的工程配置，请检查 n2s.toml")
+    if updated == raw:
+        return False
+    atomic_write_text(path, updated)
+    return True
 
 
 def _project_phase(ws: Workspace) -> str:

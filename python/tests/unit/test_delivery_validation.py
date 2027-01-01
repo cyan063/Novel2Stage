@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
+from PIL import Image
 from typer.testing import CliRunner
 
 from n2s.cli.main import app
@@ -242,3 +243,63 @@ def test_portable_studio_includes_style_dependencies_without_unrelated_plugins(
         )
         assert staged.read_bytes() == (root / path).read_bytes()
     assert not validate(out / "plugins", "--strict")
+
+
+@pytest.mark.parametrize(
+    ("variant", "error"),
+    [
+        ("restaged", None),
+        ("missing_book", "缺少示例"),
+        ("missing_poster", "缺少示例"),
+        ("same_id", "存档编号"),
+        ("shortened", "剧情或配乐不一致"),
+        ("music_changed", "剧情或配乐不一致"),
+        ("private", "PRIVATE_PACKAGE"),
+        ("extra_file", "PRIVATE_FILE"),
+    ],
+)
+def test_portable_studio_requires_three_complete_public_editions(tmp_path, variant, error):
+    root = Path(__file__).resolve().parents[3]
+    stage = runpy.run_path(str(root / "tools/build_windows.py"))["stage_demos"]
+    source = shutil.copytree(root / "examples/minimal", tmp_path / "source")
+    inputs = tmp_path / "release"
+    demos = tmp_path / "studio/examples"
+    editions = ("wenjiu-painterly", "wenjiu", "wenjiu-pixel")
+    manifest = json.loads((source / "manifest.json").read_bytes())
+    for number, edition in enumerate(editions, start=1):
+        if edition == "wenjiu-pixel":
+            ending = source / "story/scenes/sc_0003.json"
+            scene = json.loads(ending.read_bytes())
+            scene["blocks"][0]["position"] = "left"
+            if variant == "shortened":
+                scene["blocks"].pop()
+            if variant == "music_changed":
+                scene["blocks"].append(
+                    {"id": "b_00000000", "type": "command", "command": "music", "action": "stop"}
+                )
+            atomic_write_json(ending, scene)
+        if variant != "same_id" or number != 3:
+            manifest["package_id"] = f"urn:n2s:00000000-0000-4000-8000-{number:012d}"
+        atomic_write_json(source / "manifest.json", manifest)
+        book = pack_storypack(
+            source, inputs / f"{edition}.storypack", public=variant != "private" or number != 2
+        )
+        Image.new("RGB", (16, 9)).save(book.with_suffix(".webp"))
+    if variant == "extra_file":
+        with ZipFile(book, "a") as archive:
+            archive.writestr("personal.txt", b"private")
+    if variant == "missing_book":
+        book.unlink()
+    if variant == "missing_poster":
+        book.with_suffix(".webp").unlink()
+    (inputs / "private.storypack").write_bytes(b"private")
+    if error:
+        with pytest.raises(ValueError, match=error):
+            stage(inputs, demos)
+    else:
+        stage(inputs, demos)
+        assert {p.name for p in demos.iterdir()} == {
+            f"{name}.{ext}" for name in editions for ext in ("storypack", "webp")
+        }
+        for path in demos.iterdir():
+            assert file_sha256(path) == file_sha256(inputs / path.name)

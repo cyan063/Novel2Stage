@@ -22,11 +22,13 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
-from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from io import BytesIO
 from pathlib import Path
 from typing import Any, Protocol
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 from n2s.studio.matting import (
     RULER_CANVAS_HEIGHT,
@@ -102,6 +104,11 @@ def _reported_cost(data: Any) -> float | None:
         return None
     usage = data.get("usage")
     value = data.get("cost_cny", usage.get("cost_cny") if isinstance(usage, dict) else None)
+    if value is None:
+        for source in (data, usage):
+            if isinstance(source, dict) and source.get("currency") == "CNY" and "cost" in source:
+                value = source["cost"]
+                break
     if isinstance(value, bool) or not isinstance(value, (float, int, str)):
         return None
     try:
@@ -373,142 +380,96 @@ def remove_portrait_background(png: bytes) -> bytes:
     return run_neural_matting(png) or remove_solid_background_and_pad_edges(png)
 
 
+def _usable_matte(hist: list[int]) -> bool:
+    # Use the same minimum coverage as the web portrait importer, before framing adds padding.
+    minimum = sum(hist) * 0.05
+    return sum(hist[:32]) >= minimum and sum(hist[128:]) >= minimum
+
+
+def _cutout_or_none(png: bytes) -> bytes | None:
+    cutout = remove_portrait_background(png)
+    with Image.open(BytesIO(cutout)) as image:
+        hist = image.convert("RGBA").getchannel("A").histogram()
+    return cutout if _usable_matte(hist) else None
+
+
+def _backdrop_distance(rgba: Image.Image) -> Image.Image | None:
+    width, height = rgba.size
+    corners = [rgba.getpixel((x, y)) for x in (0, width - 1) for y in (0, height - 1)]
+    bg = tuple(sum(pixel[i] for pixel in corners) // 4 for i in range(3))
+    if any(abs(pixel[i] - bg[i]) > 24 for pixel in corners for i in range(3)):
+        return None
+    dr, dg, db = ImageChops.difference(rgba.convert("RGB"), Image.new("RGB", rgba.size, bg)).split()
+    return ImageChops.lighter(dr, ImageChops.lighter(dg, db))
+
+
+def prepare_candidate_matte(png: bytes, *, legacy: bool) -> bytes:
+    """Retry failed local cutouts only when the author chooses the candidate."""
+    with Image.open(BytesIO(png)) as image:
+        rgba = image.convert("RGBA")
+    alpha = rgba.getchannel("A")
+    hist = alpha.histogram()
+    # Legacy color-key outputs kept RGB under the mask. Verify the old curve on every soft pixel.
+    if _usable_matte(hist):
+        if not legacy or not hist[0] or not any(hist[1:255]):
+            return png
+        distance = _backdrop_distance(rgba)
+        if distance is None:
+            return png
+        expected = distance.point(lambda d: max(0, min(255, (d - 20) * 255 // 52)))
+        soft = alpha.point(lambda a: 255 if 0 < a < 255 else 0)
+        if ImageChops.darker(ImageChops.difference(expected, alpha), soft).getbbox():
+            return png
+        buf = BytesIO()
+        rgba.convert("RGB").save(buf, "PNG")
+        png = buf.getvalue()
+    cutout = _cutout_or_none(png)
+    if cutout is None:
+        raise ValueError("无法分离人物与背景。请启用本地抠图模型后重新选用，或换一张纯底候选")
+    return cutout
+
+
 def remove_solid_background_and_pad_edges(png_bytes: bytes) -> bytes:
-    """纯标准库边界泛洪软色键抠图 + 透明边缘 RGB 外扩（仅对 >=64x64 图像生效）。
-
-    若四角像素不透明且颜色一致（如纯白/纯灰/色幕底），从画布四边向内泛洪抠除背景，
-    由于仅移除与外框连通的背景区，人物闭合线稿内部的眼白与浅色衣领不会被误伤；
-    随后对前景轮廓外侧透明像素填充内侧 RGB，消除双线性缩放时的白边毛刺。
-    """
+    """Remove only flat backdrop connected to the border, preserving enclosed colors."""
     sz = png_size(png_bytes)
-    if sz is None or sz[0] < 64 or sz[1] < 64:
+    if sz is None or min(sz) < 64:
         return png_bytes
-    decoded = decode_png_rgba(png_bytes)
-    if decoded is None:
-        return png_bytes
-    width, height, rgba = decoded
-    corners = [
-        0,
-        (width - 1) * 4,
-        (height - 1) * width * 4,
-        ((height - 1) * width + width - 1) * 4,
-    ]
-    if any(rgba[c + 3] < 32 for c in corners):
-        return png_bytes
-    bg_r = sum(rgba[c] for c in corners) // 4
-    bg_g = sum(rgba[c + 1] for c in corners) // 4
-    bg_b = sum(rgba[c + 2] for c in corners) // 4
-    if any(
-        max(abs(rgba[c] - bg_r), abs(rgba[c + 1] - bg_g), abs(rgba[c + 2] - bg_b)) > 24
-        for c in corners
-    ):
+    with Image.open(BytesIO(png_bytes)) as image:
+        rgba = image.convert("RGBA")
+    if rgba.getchannel("A").getextrema()[0] < 32:
         return png_bytes
 
-    n = width * height
-    lut_r = bytes(abs(i - bg_r) for i in range(256))
-    lut_g = bytes(abs(i - bg_g) for i in range(256))
-    lut_b = bytes(abs(i - bg_b) for i in range(256))
-    dr = rgba[0::4].translate(lut_r)
-    dg = rgba[1::4].translate(lut_g)
-    db = rgba[2::4].translate(lut_b)
+    distance = _backdrop_distance(rgba)
+    if distance is None:
+        return png_bytes
+    # Only fully background-colored tiles carry the flood through a break in the contour.
+    near = distance.point(lambda d: 255 if d <= 28 else 0)
+    tile = max(3, min(8, min(sz) // 200))
+    seed = near.reduce(tile).point(lambda v: 255 if v == 255 else 0)
+    bordered = ImageOps.expand(seed, 1, fill=255)
+    ImageDraw.floodfill(bordered, (0, 0), 128)
+    outside = bordered.crop((1, 1, seed.width + 1, seed.height + 1))
+    outside = outside.point(lambda v: 255 if v == 128 else 0)
+    expanded = outside.resize((seed.width * tile, seed.height * tile), Image.Resampling.NEAREST)
+    outside = expanded.crop((0, 0, *sz))
+    # Refine the boundary at full resolution without jumping over a one-pixel outline.
+    for _ in range(tile):
+        outside = ImageChops.darker(near, outside.filter(ImageFilter.MaxFilter(3)))
+    edge = ImageChops.subtract(outside.filter(ImageFilter.MaxFilter(3)), outside)
+    alpha = rgba.getchannel("A")
+    alpha.paste(0, mask=outside)
+    alpha.paste(distance.point(lambda d: max(0, min(255, (d - 28) * 255 // 44))), mask=edge)
 
-    bg_mask = bytearray(n)
-    q: deque[int] = deque()
-    for x in range(width):
-        for idx in (x, (height - 1) * width + x):
-            if not bg_mask[idx] and dr[idx] <= 28 and dg[idx] <= 28 and db[idx] <= 28:
-                bg_mask[idx] = 1
-                q.append(idx)
-    for y in range(1, height - 1):
-        for idx in (y * width, y * width + width - 1):
-            if not bg_mask[idx] and dr[idx] <= 28 and dg[idx] <= 28 and db[idx] <= 28:
-                bg_mask[idx] = 1
-                q.append(idx)
-
-    w = width
-    while q:
-        idx = q.popleft()
-        x = idx % w
-        if x > 0:
-            nb = idx - 1
-            if not bg_mask[nb] and dr[nb] <= 28 and dg[nb] <= 28 and db[nb] <= 28:
-                bg_mask[nb] = 1
-                q.append(nb)
-        if x + 1 < w:
-            nb = idx + 1
-            if not bg_mask[nb] and dr[nb] <= 28 and dg[nb] <= 28 and db[nb] <= 28:
-                bg_mask[nb] = 1
-                q.append(nb)
-        if idx >= w:
-            nb = idx - w
-            if not bg_mask[nb] and dr[nb] <= 28 and dg[nb] <= 28 and db[nb] <= 28:
-                bg_mask[nb] = 1
-                q.append(nb)
-        if idx + w < n:
-            nb = idx + w
-            if not bg_mask[nb] and dr[nb] <= 28 and dg[nb] <= 28 and db[nb] <= 28:
-                bg_mask[nb] = 1
-                q.append(nb)
-
-    # Pass 2: 穿透被发丝、系带或叉腰手臂封闭的纯背景色孔洞（Interior Background Hole Piercing）
-    hole_vis = bytearray(n)
-    max_hole_px = max(64, (n // 20))
-    for i in range(n):
-        if not bg_mask[i] and not hole_vis[i] and dr[i] <= 14 and dg[i] <= 14 and db[i] <= 14:
-            comp = [i]
-            hole_vis[i] = 1
-            hq: deque[int] = deque([i])
-            while hq:
-                cur = hq.popleft()
-                cx = cur % w
-                for nb in (
-                    cur - 1 if cx > 0 else -1,
-                    cur + 1 if cx + 1 < w else -1,
-                    cur - w if cur >= w else -1,
-                    cur + w if cur + w < n else -1,
-                ):
-                    if (
-                        nb >= 0
-                        and not bg_mask[nb]
-                        and not hole_vis[nb]
-                        and dr[nb] <= 26
-                        and dg[nb] <= 26
-                        and db[nb] <= 26
-                    ):
-                        hole_vis[nb] = 1
-                        comp.append(nb)
-                        hq.append(nb)
-            if 36 <= len(comp) <= max_hole_px:
-                for ci in comp:
-                    bg_mask[ci] = 1
-
-    a_ch = bytearray(rgba[3::4])
-    for idx in range(n):
-        if not bg_mask[idx]:
-            continue
-        a_ch[idx] = 0
-        x = idx % w
-        for nb in (
-            idx - 1 if x > 0 else -1,
-            idx + 1 if x + 1 < w else -1,
-            idx - w if idx >= w else -1,
-            idx + w if idx + w < n else -1,
-        ):
-            if nb >= 0 and not bg_mask[nb]:
-                dmax = max(dr[nb], dg[nb], db[nb])
-                if dmax < 72:
-                    new_a = max(0, (dmax - 20) * 255 // 52)
-                    if new_a < a_ch[nb]:
-                        a_ch[nb] = new_a
-                # 邻接透明像素复制前景边界 RGB（pad_transparent_rgb，消除白边）
-                src_pi = nb * 4
-                dst_pi = idx * 4
-                rgba[dst_pi] = rgba[src_pi]
-                rgba[dst_pi + 1] = rgba[src_pi + 1]
-                rgba[dst_pi + 2] = rgba[src_pi + 2]
-
-    rgba[3::4] = a_ch
-    return encode_png_rgba(width, height, rgba)
+    # Extend the nearest foreground color by one pixel for bilinear sampling.
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        source = Image.new("L", sz)
+        source.paste(edge, (dx, dy))
+        mask = ImageChops.darker(outside, source)
+        rgba.paste(ImageChops.offset(rgba, dx, dy), mask=mask)
+    rgba.putalpha(alpha)
+    buf = BytesIO()
+    rgba.save(buf, "PNG")
+    return buf.getvalue()
 
 
 def _solid_png(width: int, height: int, rgb: tuple[int, int, int]) -> bytes:
@@ -872,7 +833,15 @@ class HttpImageBackend:
             validated = validate_output(ensure_png_bytes(image))
             if matte:
                 req.report("正在抠图")
-                validated = remove_portrait_background(validated)
+                cutout = _cutout_or_none(validated)
+                if cutout:
+                    validated = cutout
+                elif req.defer_framing:
+                    extra["matting_pending"] = True
+                else:
+                    raise ImageGenError(
+                        "无法分离人物与背景，请启用本地抠图模型或使用纯色背景", kind="output"
+                    )
                 if req.defer_framing:
                     extra["framing_deferred"] = True
                 else:

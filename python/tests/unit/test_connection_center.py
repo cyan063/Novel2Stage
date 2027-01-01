@@ -126,6 +126,32 @@ def test_estimate_uses_default_price_for_unknown_capability() -> None:
     assert estimate_cost("something_new", 5, {}).amount == 0.0
 
 
+def test_missing_image_price_is_distinct_from_cached_or_zero_rate(env) -> None:
+    base, svc, _ = env
+    unknown = svc.estimate_job("image", 3, cached_units=1)
+    assert unknown["unit_price"] is None and unknown["amount"] is None
+    assert "未知" in unknown["note"]
+    assert svc.backend_catalog()["image_unit_price"] is None
+    assert svc.estimate_job("image", 2, cached_units=2)["amount"] == 0
+    svc.preflight("p", "image", None)
+    with pytest.raises(ValueError, match="生图单价"):
+        svc.preflight("p", "image", None, work_budget=3)
+    svc.update_settings({"monthly_budget_cny": 5})
+    status, error = _call(
+        base,
+        "POST",
+        "/api/studio/settings/test-image-render",
+        {"backend": "comfyui", "unit_price": None},
+    )
+    assert status == 400 and "生图单价" in error["error"]
+    svc.update_settings({"unit_prices": {"image": 0.0}})
+    zero = svc.estimate_job("image", 3)
+    assert zero["amount"] == zero["unit_price"] == 0
+    svc.preflight("p", "image", zero["amount"], work_budget=3)
+    svc.update_settings({"unit_prices": {}, "backends": {"image": "debug_placeholder"}})
+    assert svc.estimate_job("image", 3)["amount"] == 0
+
+
 def test_ledger_roundtrip_keeps_unknown_fields() -> None:
     ledger = Ledger.from_dict({"months": {"2026-12": 1.5}, "works": {"a": 0.5}, "future": {"x": 1}})
     ledger.record("a", 1.0, datetime(2026, 12, 3, tzinfo=UTC))

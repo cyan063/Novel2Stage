@@ -32,6 +32,34 @@ func _sample_speaker_motion(stage: Control, pivot: Control, fps: int) -> Vector4
 	return Vector4(stage.camera_rig.scale.x, stage.camera_rig.position.x, pivot.scale.x, portrait.self_modulate.r)
 
 
+func _check_portrait_layout(stage: StageCanvas) -> bool:
+	for pose in ["neutral", "happy"]:
+		var texture := GradientTexture2D.new()
+		texture.width = 200 if pose == "happy" else 40
+		texture.height = 100
+		stage.loader._tex_cache[pose] = texture
+		stage.pkg.assets_by_id["ch.actor." + pose] = {
+			"file": pose, "extensions": {"sprite_metrics": {
+				"visual_scale": 0.75, "bottom_offset_pct": 20.0 if pose == "happy" else 0.0,
+			}},
+		}
+	var point := {"x": 0.5, "depth": 0.8}
+	stage.show_or_update_character("actor", "M", "neutral", "default", "right", false, "", "cut", 0, false, point)
+	var sprite: TextureRect = stage.slots_by_char.actor.get_node("BreathPivot/Sprite")
+	var floor_y := (stage.char_layer.get_global_transform() * Vector2(0, stage._vp_size().y)).y
+	for pose in ["neutral", "happy"]:
+		stage.set_character_expression("actor", pose)
+		var edge := Vector2(0.5, 0.8 if pose == "happy" else 1.0)
+		if not _require(is_equal_approx(stage._portrait_uv_to_global(sprite, edge).y, floor_y),
+			"The visible bottom stays anchored across depth, aspect ratios and per-expression padding."):
+			return false
+	stage.apply_scene_atmosphere({"extensions": {"n2s.stage_framing": "wide"}})
+	var near := stage._slot_target_pos("M")
+	var far := stage._slot_target_pos("M", 0.0, point)
+	return _require(far.y < near.y and near.y + stage._slot_size().y < stage._vp_size().y,
+		"Wide shots retain perspective on the stage floor.")
+
+
 func _run() -> void:
 	var player := ProbePlayer.new()
 	root.add_child(player)
@@ -131,6 +159,8 @@ func _run() -> void:
 		return
 	jump.custom_step(0.12)
 	if not _require(is_equal_approx(pivot.position.y, -26.0), "A scripted jump should still move the portrait."):
+		return
+	if not _check_portrait_layout(stage):
 		return
 	prefs["fps_limit"] = 0
 	player.settings_modal.prefs_changed.emit(prefs, "fps_limit")

@@ -26,10 +26,10 @@ from n2s.studio.backends import (
     missing_required_fields,
 )
 from n2s.studio.budget import (
-    DEFAULT_UNIT_PRICES,
     check_budget,
     check_privacy,
     estimate_cost,
+    month_key,
     remaining_for_client,
 )
 from n2s.studio.image_gen import (
@@ -234,9 +234,7 @@ class ConnectionService:
         return {
             "capabilities": self.state.backends.describe(),
             "selected": selected,
-            "image_unit_price": self.state._settings.unit_prices.get(
-                "image", DEFAULT_UNIT_PRICES["image"]
-            ),
+            "image_unit_price": self.state._settings.unit_prices.get("image"),
         }
 
     def _backend_values(self, capability: str, backend_id: str) -> dict[str, Any]:
@@ -250,11 +248,14 @@ class ConnectionService:
         return {
             "currency": "CNY",
             "month_spent": round(self.state.ledger.month_spent(), 4),
+            "month_unpriced_images": self.state.ledger.extra.get("unpriced_images", {}).get(
+                month_key(), 0
+            ),
             "monthly_budget": s.monthly_budget_cny,
             "work_spent": round(self.state.ledger.work_spent(project_id), 4)
             if project_id
             else None,
-            "note": "生图优先使用人民币回执，无回执时按单价估算。请以服务商账单为准。",
+            "note": "生图优先使用人民币回执，缺少回执和单价的图片未计入金额。",
         }
 
     def estimate_job(
@@ -271,7 +272,7 @@ class ConnectionService:
         self,
         project_id: str,
         capability: str,
-        projected_amount: float,
+        projected_amount: float | None,
         *,
         local_only: bool = False,
         work_budget: float | None = None,
@@ -293,11 +294,14 @@ class ConnectionService:
                 local_only=local_only,
                 confirmed=confirmed,
             )
+        monthly_budget = self.state._settings.monthly_budget_cny
+        if projected_amount is None and ((monthly_budget or 0) > 0 or (work_budget or 0) > 0):
+            raise ValueError("已设置预算上限，请先在连接中心的「预算与单价」填写生图单价")
         check_budget(
             self.state.ledger,
             project_id,
-            projected_amount,
-            global_limit=self.state._settings.monthly_budget_cny,
+            projected_amount or 0.0,
+            global_limit=monthly_budget,
             work_limit=work_budget,
         )
         return {"ok": True, "capability": capability, "backend": selected_backend}
@@ -311,7 +315,7 @@ class ConnectionService:
         self,
         project_id: str,
         result: GenReport | dict[str, Any],
-        unit_price: float,
+        unit_price: float | None,
         on_progress: Callable[[dict[str, Any]], None] | None,
     ) -> dict[str, Any]:
         if isinstance(result, GenReport):
@@ -323,16 +327,19 @@ class ConnectionService:
             charges = [row.get("cost_cny") for row in result["candidates"]]
             charges.extend(row.get("cost_cny") for row in result["failed"] if row.get("spent"))
             cached = 0
-        estimates = charges.count(None)
+        missing = charges.count(None)
+        estimates = missing if unit_price is not None else 0
         reported = sum(value for value in charges if value is not None)
-        amount = round(reported + estimates * unit_price, 6)
+        estimated = estimates * unit_price if unit_price is not None else 0.0
+        amount = round(reported + estimated, 6)
         receipt = {
-            "reported_units": len(charges) - estimates,
+            "reported_units": len(charges) - missing,
             "reported_cny": round(reported, 6),
             "estimated_units": estimates,
-            "estimated_cny": round(estimates * unit_price, 6),
+            "estimated_cny": round(estimated, 6),
+            "unpriced_units": missing - estimates,
             "cached_units": cached,
-            "saved_cny": round(cached * unit_price, 6),
+            "saved_cny": round(cached * unit_price, 6) if unit_price is not None else None,
             "unit_price": unit_price,
             "amount": amount,
         }
@@ -341,6 +348,11 @@ class ConnectionService:
             totals = ledger.extra.setdefault("image_totals", {}).setdefault(project_id, {})
             for key in ("reported_units", "reported_cny", "estimated_units", "estimated_cny"):
                 totals[key] = round(totals.get(key, 0) + receipt[key], 6)
+            if receipt["unpriced_units"]:
+                totals["unpriced_units"] = totals.get("unpriced_units", 0) + missing
+                months = ledger.extra.setdefault("unpriced_images", {})
+                month = month_key()
+                months[month] = months.get(month, 0) + missing
             ledger.record(project_id, amount)
             self._save_ledger()
         summary.update(receipt=receipt, spent=amount)
@@ -442,14 +454,14 @@ class ConnectionService:
     ) -> dict[str, Any]:
         return self._list_remote_models("image", override_patch or {})
 
-    def _sandbox_plan(self, body: dict[str, Any]) -> tuple[str, float]:
+    def _sandbox_plan(self, body: dict[str, Any]) -> tuple[str, float | None]:
         settings = self.state._settings
         backend_id = str(body.get("backend") or settings.backends.get("image", "image_cloud"))
         if backend_id == "debug_placeholder":
             return backend_id, 0.0
         if backend_id not in ("comfyui", "image_cloud"):
             raise ValueError("请选择可试生的图像服务")
-        price = settings.unit_prices.get("image", DEFAULT_UNIT_PRICES["image"])
+        price = settings.unit_prices.get("image")
         if body.get("unit_price", price) != price:
             raise ValueError("生图单价已变化，请重新打开连接中心核对")
         if backend_id == "image_cloud":

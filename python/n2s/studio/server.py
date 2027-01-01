@@ -354,6 +354,8 @@ def create_studio_server(
                         self._send_json(HTTPStatus.OK, svc.get_diagnostics(pid))
                     elif parts[1] == "chapters" and len(parts) == 2:
                         self._send_json(HTTPStatus.OK, svc.get_chapters(pid))
+                    elif parts[1] == "import-settings" and len(parts) == 2:
+                        self._send_json(HTTPStatus.OK, svc.projects.import_settings(pid))
                     elif parts[1] == "source" and len(parts) == 2:
                         ch_id = (qp.get("chapter_id") or [None])[0]
                         self._send_json(
@@ -495,7 +497,9 @@ def create_studio_server(
                         if p
                     ]
                     pid = parts[0]
-                    if len(parts) == 2 and parts[1] == "reingest":
+                    if len(parts) == 2 and parts[1] == "import-settings":
+                        self._send_json(HTTPStatus.OK, svc.projects.save_import_settings(pid, body))
+                    elif len(parts) == 2 and parts[1] == "reingest":
                         rreq = ReingestRequest.model_validate(body)
                         self._send_json(HTTPStatus.OK, svc.reingest_project(pid, rreq))
                     elif len(parts) == 2 and parts[1] == "jobs":

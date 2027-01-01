@@ -16,12 +16,6 @@ class Catalog extends Node:
 		data["tools"] = [{"id": "exploration_map", "tool_kind": "addon", "valid": true}]
 		return data
 
-class Host extends PluginHost:
-	func set_addon_enabled(addon_id: String, enabled: bool) -> void:
-		assert(enabled and addon_id == "exploration_map")
-		disabled_addons.erase(addon_id)
-
-
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -51,7 +45,7 @@ func _run() -> void:
 	assert(studio.import_dialog.build_payload().adaptation_mode == "stage_brief")
 	studio.daemon = Catalog.new()
 	studio.add_child(studio.daemon)
-	studio.plugin_host = Host.new()
+	studio.plugin_host = PluginHost.new()
 	studio.add_child(studio.plugin_host)
 	studio.plugin_host.scan_local_plugins(OS.get_cmdline_user_args()[0].get_base_dir().path_join("empty"))
 	var packs: Array = studio.plugin_host.fx_packs_list
@@ -96,7 +90,7 @@ func _run() -> void:
 	var page = studio.packs_view
 	await process_frame
 	assert(page._rows("fx").size() == 1 and page._rows("fx")[0].id == "sample")
-	assert(page.KIND_META.map(func(m): return m.id) == ["theme", "fx", "tools"])
+	assert(page._side.get_child_count() == 3)
 	var kinds := {}
 	for card in materials._grid.get_children() + page._grid.get_children():
 		var button: UIButton = card.get_child(0).get_child(-1)
@@ -177,11 +171,7 @@ func _run() -> void:
 	panel.queue_free()
 	page.select_kind("tools")
 	await process_frame
-	var toggle: UIToggle = page._grid.get_child(0).get_child(0).get_child(0).get_child(-1)
-	assert(not toggle.disabled and not toggle.button_pressed)
-	toggle.button_pressed = true
-	await studio.refresh_packs()
-	assert(page._rows("tools")[0]["in_plan"])
+	assert(page._kind == "fx" and studio.plugin_host.disabled_addons.has("exploration_map"))
 	studio._set_current_project({"project_id": "second"})
 	await studio.open_packs_view("fx", true)
 	assert(page._has_project and not page._side_panel.visible and page._kind == "fx")

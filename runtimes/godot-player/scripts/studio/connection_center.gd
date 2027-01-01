@@ -76,13 +76,13 @@ const TOKEN_RATES := {"price_per_mtok_in": "模型输入", "price_per_mtok_out":
 var status_label: Label
 var base_url_edit: LineEdit
 var model_edit: LineEdit
-var map_vision_model_edit: LineEdit
 var api_key_edit: LineEdit
 var allow_remote_chk: UIToggle
 var player_exe_edit: LineEdit
 
 var tier_seg: UISegmented
 var resolution_opt: OptionButton
+var _display_changes: Dictionary = {}
 var scale_opt: OptionButton
 var _text_test_lbl: Label
 var _status_seq: int = 0
@@ -281,6 +281,9 @@ func rebuild(data: Dictionary) -> void:
 	if typeof(cfg) == TYPE_DICTIONARY:
 		_backend_values = (cfg as Dictionary).duplicate(true)
 
+	var c_prv: Control = _build_privacy_card(data)
+	c_prv.set_meta("sec_id", "privacy")
+	_cards_box.add_child(c_prv)
 	var c_text: Control = _build_text_card(data)
 	c_text.set_meta("sec_id", "text")
 	_cards_box.add_child(c_text)
@@ -312,9 +315,6 @@ func rebuild(data: Dictionary) -> void:
 	var c_glb: Control = _build_global_card(data)
 	c_glb.set_meta("sec_id", "global")
 	_cards_box.add_child(c_glb)
-	var c_prv: Control = _build_privacy_card(data)
-	c_prv.set_meta("sec_id", "global")
-	_cards_box.add_child(c_prv)
 	_rebuild_overview_table(data)
 	_apply_section_filter()
 	_refresh_inputs()
@@ -372,7 +372,12 @@ func _build_display_card(data: Dictionary) -> Control:
 		if str(RESOLUTION_OPTIONS[i]["id"]) == res_id:
 			res_sel = i
 	resolution_opt.select(res_sel)
-	resolution_opt.item_selected.connect(func(_i: int) -> void: _rebuild_overview_table(_loaded))
+	_display_changes.clear()
+	resolution_opt.allow_reselect = true
+	resolution_opt.item_selected.connect(func(i: int) -> void:
+		_display_changes.window_resolution = RESOLUTION_OPTIONS[i].id
+		_rebuild_overview_table(_loaded)
+	)
 	col.add_child(_field("窗口分辨率与显示模式（含 2K / 4K / 带鱼屏）", resolution_opt, "点击右下角「保存设置」后立即切换窗口尺寸或最大化/全屏状态。"))
 
 	scale_opt = OptionButton.new()
@@ -387,7 +392,10 @@ func _build_display_card(data: Dictionary) -> Control:
 		if absf(float(UI_SCALE_OPTIONS[i]["val"]) - cur_sc) < 0.05:
 			sc_sel = i
 	scale_opt.select(sc_sel)
-	scale_opt.item_selected.connect(func(_i: int) -> void: _rebuild_overview_table(_loaded))
+	scale_opt.item_selected.connect(func(i: int) -> void:
+		_display_changes.ui_scale = UI_SCALE_OPTIONS[i].val
+		_rebuild_overview_table(_loaded)
+	)
 	col.add_child(_field("界面缩放（75% ~ 200%）", scale_opt, "等比缩放界面文字和控件。"))
 	return parts[0]
 
@@ -498,14 +506,17 @@ func _build_text_card(data: Dictionary) -> Control:
 	col.add_child(_model_price_lbl)
 	_update_model_price_hint()
 
-	map_vision_model_edit = _line("留空使用当前模型", str(data.get("map_vision_model", "")))
-	col.add_child(_field("地图定位模型", map_vision_model_edit, "可填写同一接口中支持图像输入的模型。"))
 	col.add_child(_field("独立客户端壳路径", player_exe_edit, "导出独立作品时复用的播放器可执行文件。"))
 
 	var test_row: HBoxContainer = HBoxContainer.new()
 	test_row.add_theme_constant_override("separation", UITheme.space(3))
 	var test_btn: UIButton = UIButton.new("测试文本模型连接", "secondary", "zap")
 	test_btn.pressed.connect(func() -> void:
+		if data.get("locality", "remote") == "remote" and not allow_remote_chk.button_pressed:
+			_detail_scroll.scroll_vertical = 0
+			allow_remote_chk.grab_focus()
+			set_status("测试远程模型需要先开启「允许远程文本分析」。离线生成无需开启。", "warning")
+			return
 		if model_edit.text.strip_edges().is_empty():
 			set_status("请先选择模型，或手动填写模型 ID", "danger")
 			return
@@ -730,7 +741,7 @@ func _build_library_card(data: Dictionary) -> Control:
 
 
 func _build_budget_card(data: Dictionary) -> Control:
-	var parts: Array = _card_shell("预算与单价", "wallet", "生图优先使用服务商返回的人民币金额，缺少回执时按单价估算。请以服务商账单为准。")
+	var parts: Array = _card_shell("预算与单价", "wallet", "生图按手填单价估算，收到人民币回执后以回执为准。未填单价且无回执的图片不计入金额。设置预算上限后，生图前需先填单价。")
 	var col: VBoxContainer = parts[1]
 	var limit: Variant = data.get("monthly_budget_cny", null)
 	budget_edit = _line("留空表示不限", "" if limit == null else str(limit))
@@ -744,7 +755,7 @@ func _build_budget_card(data: Dictionary) -> Control:
 		var val: String = ""
 		if typeof(prices) == TYPE_DICTIONARY and (prices as Dictionary).has(cap):
 			val = str((prices as Dictionary)[cap])
-		var edit: LineEdit = _line("默认", val)
+		var edit: LineEdit = _line("留空表示未知" if cap == "image" else "默认", val)
 		price_edits[cap] = edit
 		_price_grid.add_child(_field("%s（%s）" % [str(CAPABILITY_META[cap]["title"]), str(PRICE_UNITS[cap])], edit))
 	for key in TOKEN_RATES:
@@ -786,19 +797,23 @@ func remote_result(cap: String, backend_id: String, result: Dictionary) -> void:
 
 
 func _build_privacy_card(data: Dictionary) -> Control:
-	var parts: Array = _card_shell("远程调用", "shield", "生图、音乐和配音的发送权限在各自服务下单独确认。")
+	var parts: Array = _card_shell("远程调用", "shield", "")
 	var col: VBoxContainer = parts[1]
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", UITheme.space(3))
 	col.add_child(row)
 	var txt: VBoxContainer = VBoxContainer.new()
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	txt.add_child(UITheme.label("允许远程文本分析", "text_primary", "font_size_base", true))
-	var hint: Label = UITheme.label("开启后可向所选文本模型发送小说内容。作品的「仅本地」限制仍然有效。", "text_muted", "font_size_hud")
+	var title := UITheme.label("允许远程文本分析", "text_primary", "font_size_base", true)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	txt.add_child(title)
+	var hint: Label = UITheme.label("使用远程模型需开启并保存，分析时会向该服务发送小说内容。导入和离线生成无需开启。仅本地作品仍受保护，生图、音乐和配音需单独授权。", "text_muted", "font_size_hud")
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	txt.add_child(hint)
 	row.add_child(txt)
 	allow_remote_chk = UIToggle.new(bool(data.get("allow_remote", false)))
+	allow_remote_chk.accessibility_name = "允许远程文本分析"
+	allow_remote_chk.toggled.connect(_reset_text_test.unbind(1))
 	allow_remote_chk.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(allow_remote_chk)
 	return parts[0]
@@ -874,6 +889,9 @@ func show_budget_status(st: Dictionary) -> void:
 	var limit: Variant = st.get("monthly_budget", null)
 	_budget_label.visible = true
 	_budget_label.text = "本月已记账 %.4f 元（含估算）%s" % [float(st.get("month_spent", 0.0)), "" if limit == null else " / 预算 %.2f 元" % float(limit)]
+	var unpriced := int(st.get("month_unpriced_images", 0))
+	if unpriced:
+		_budget_label.text += "，另有 %d 张图片费用未知" % unpriced
 
 
 func load_from_dict(data: Dictionary) -> void:
@@ -920,7 +938,6 @@ func collect_patch() -> Dictionary:
 	var patch: Dictionary = {
 		"base_url": base_url_edit.text.strip_edges(),
 		"model": model_edit.text.strip_edges(),
-		"map_vision_model": map_vision_model_edit.text.strip_edges(),
 		"api_key": api_key_edit.text.strip_edges(),
 		"allow_remote": allow_remote_chk.button_pressed,
 		"player_executable": player_exe_edit.text.strip_edges() if player_exe_edit.text.strip_edges() != "" else null,
@@ -931,10 +948,7 @@ func collect_patch() -> Dictionary:
 		patch["quality_tier"] = str(TIER_OPTIONS[tier_seg.current_index]["id"])
 	if is_instance_valid(_image_concurrency):
 		patch["image_concurrency"] = _image_concurrency.get_selected_id()
-	if resolution_opt != null and resolution_opt.selected >= 0 and resolution_opt.selected < RESOLUTION_OPTIONS.size():
-		patch["window_resolution"] = str(RESOLUTION_OPTIONS[resolution_opt.selected]["id"])
-	if scale_opt != null and scale_opt.selected >= 0 and scale_opt.selected < UI_SCALE_OPTIONS.size():
-		patch["ui_scale"] = float(UI_SCALE_OPTIONS[scale_opt.selected]["val"])
+	patch.merge(_display_changes)
 	var prices: Dictionary = {}
 	for cap in price_edits.keys():
 		var parsed: Variant = _parse_number((price_edits[cap] as LineEdit).text)
@@ -1071,9 +1085,15 @@ func _section_summary(sec_id: String, data: Dictionary) -> Array:
 			s_val = float(UI_SCALE_OPTIONS[scale_opt.selected]["val"])
 		var r_disp: String = {"maximized": "最大化", "fullscreen": "全屏"}.get(r_txt, r_txt.replace("x", "×"))
 		return ["%s · %d%%" % [r_disp, int(round(s_val * 100.0))], "", ""]
+	var allow_r: bool = allow_remote_chk.button_pressed if is_instance_valid(allow_remote_chk) else bool(data.get("allow_remote", false))
+	var demo_on: bool = demo_toggle.button_pressed if is_instance_valid(demo_toggle) else bool(data.get("demo_mode", false))
 	if sec_id == "text":
 		var m: String = model_edit.text.strip_edges() if model_edit != null and is_instance_valid(model_edit) else str(data.get("model", ""))
 		var key_ok: bool = bool(data.get("api_key_configured", false)) or (api_key_edit != null and is_instance_valid(api_key_edit) and api_key_edit.text.strip_edges() != "")
+		if demo_on:
+			return ["演示模式", "离线", "info"]
+		if data.get("locality", "remote") == "remote" and not allow_r:
+			return [m if not m.is_empty() else "远程分析", "待授权", "warning"]
 		if _probe_state.has("text"):
 			return [m if m != "" else "未填模型", _probe_state["text"][0], _probe_state["text"][1]]
 		if m == "":
@@ -1096,8 +1116,6 @@ func _section_summary(sec_id: String, data: Dictionary) -> Array:
 		if _probe_state.has(sec_id):
 			return [label_s, _probe_state[sec_id][0], _probe_state[sec_id][1]]
 		return [label_s, "已启用", "info"]
-	var allow_r: bool = allow_remote_chk.button_pressed if allow_remote_chk != null and is_instance_valid(allow_remote_chk) else bool(data.get("allow_remote", false))
-	var demo_on: bool = demo_toggle.button_pressed if demo_toggle != null and is_instance_valid(demo_toggle) else bool(data.get("demo_mode", false))
 	var tier_lbl: String = "标准"
 	if tier_seg != null and tier_seg.current_index >= 0 and tier_seg.current_index < TIER_OPTIONS.size():
 		tier_lbl = str(TIER_OPTIONS[tier_seg.current_index]["label"]).split("（")[0]
@@ -1222,8 +1240,7 @@ func _rebuild_overview_table(data: Dictionary) -> void:
 
 
 func select_section(section: String) -> void:
-	if _active_sec != section:
-		_detail_scroll.scroll_vertical = 0
+	_detail_scroll.scroll_vertical = 0
 	_active_sec = section
 	_show_all_cards = false
 	_apply_section_filter()
@@ -1240,7 +1257,8 @@ func _apply_section_filter() -> void:
 	for child in _cards_box.get_children():
 		if child is Control:
 			var c_sec: String = str(child.get_meta("sec_id", ""))
-			child.visible = _show_all_cards or c_sec == "" or c_sec == _active_sec
+			var privacy: bool = c_sec == "privacy" and (_active_sec == "global" or (_active_sec == "text" and _loaded.get("locality", "remote") == "remote"))
+			child.visible = _show_all_cards or c_sec == "" or c_sec == _active_sec or privacy
 
 
 func _inject_image_convenience_controls(spec: Dictionary, edits: Dictionary, form: VBoxContainer) -> void:
@@ -1393,8 +1411,8 @@ func _build_image_sandbox_panel(backend_id: String, form: VBoxContainer) -> void
 	stature.add_child(UITheme.label("身高", "text_muted", "font_size_hud"))
 	stature.add_child(h_spin)
 	run_row.add_child(stature)
-	var price: float = 0.0 if backend_id == "debug_placeholder" else float(_catalog.get("image_unit_price", -1))
-	var text := "试生 1 张定妆照" if price < 0.0 else "试生 1 张 · 约 ¥%.4f" % price
+	var price: Variant = 0.0 if backend_id == "debug_placeholder" else _catalog.get("image_unit_price")
+	var text := "试生 1 张 · 费用未知" if price == null else "试生 1 张 · 约 ¥%.4f" % price
 	_sandbox_run_btn = UIButton.new(text, "primary", "sparkles")
 	_sandbox_run_btn.disabled = _sandbox_running
 	_sandbox_run_btn.pressed.connect(func() -> void:
@@ -1402,8 +1420,7 @@ func _build_image_sandbox_panel(backend_id: String, form: VBoxContainer) -> void
 		if cur_vals.has("model") and str(cur_vals.model).strip_edges().is_empty():
 			set_status("请先选择或填写生图模型", "danger")
 			return
-		if price >= 0.0:
-			cur_vals["unit_price"] = price
+		cur_vals["unit_price"] = price
 		update_sandbox_progress("正在提交试生任务")
 		cur_vals["backend"] = backend_id
 		cur_vals["appearance"] = p_input.text.strip_edges()
@@ -1417,7 +1434,7 @@ func _build_image_sandbox_panel(backend_id: String, form: VBoxContainer) -> void
 	)
 	run_row.add_child(_sandbox_run_btn)
 
-	var sandbox_status: String = _sandbox_status_text if not _sandbox_status_text.is_empty() else "试生会使用上方模型和此处描述生成一张图片，按已保存单价预估。可在「预算与单价」调整。"
+	var sandbox_status: String = _sandbox_status_text if not _sandbox_status_text.is_empty() else "试生使用上方模型。请按服务商和模型在「预算与单价」核对每张价格，切换模型不会自动更新单价。"
 	_sandbox_status_lbl = UITheme.label(sandbox_status, "text_muted", "font_size_hud")
 	_sandbox_status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ctrl_col.add_child(_sandbox_status_lbl)

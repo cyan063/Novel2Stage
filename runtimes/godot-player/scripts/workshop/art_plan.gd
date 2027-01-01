@@ -54,8 +54,11 @@ static func breakdown(plan: Dictionary) -> UIPanel:
 		var missing := int(item.missing)
 		_row(grid, [CATEGORIES[kind], total, total - missing, missing, _money(item.amount)])
 	box.add_child(HSeparator.new())
-	var source := "默认参考单价" if plan.default_price else "已设单价"
-	box.add_child(_note("%s %s / 张  ·  从零制作 %s  ·  复用 %d 张，预计省 %s" % [source, _money(plan.estimate.unit_price), _money(plan.full_amount), int(plan.total) - int(plan.missing), _money(plan.get("saved_amount", float(plan.full_amount) - float(plan.estimate.amount)))]))
+	if plan.estimate.unit_price == null:
+		box.add_child(_note("未设置生图单价，无法估算费用。可在连接中心的「预算与单价」填写每张价格。"))
+	else:
+		var saved: float = plan.get("saved_amount", float(plan.full_amount) - float(plan.estimate.amount))
+		box.add_child(_note("估算单价 %s / 张  ·  从零制作 %s  ·  复用 %d 张，预计省 %s" % [_money(plan.estimate.unit_price), _money(plan.full_amount), int(plan.total) - int(plan.missing), _money(saved)]))
 	if plan.get("image_totals", {}):
 		box.add_child(_note("本作已记录的生图费用" + receipt_text([plan.image_totals])))
 	var edits: Dictionary = plan.get("expressions", {})
@@ -97,23 +100,33 @@ static func receipt_text(receipts: Array) -> String:
 	var saved := 0.0
 	var actual_units := 0
 	var estimated_units := 0
+	var unpriced_units := 0
 	var cached_units := 0
+	var savings_known := true
 	for receipt in receipts:
 		reported += float(receipt.get("reported_cny", 0))
 		estimated += float(receipt.get("estimated_cny", 0))
-		saved += float(receipt.get("saved_cny", 0))
+		if receipt.get("saved_cny") != null:
+			saved += float(receipt.saved_cny)
+		elif receipt.get("cached_units", 0):
+			savings_known = false
 		actual_units += int(receipt.get("reported_units", 0))
 		estimated_units += int(receipt.get("estimated_units", 0))
+		unpriced_units += int(receipt.get("unpriced_units", 0))
 		cached_units += int(receipt.get("cached_units", 0))
 	var message := ""
-	if actual_units and estimated_units:
+	if actual_units and estimated_units and not unpriced_units:
 		message += " · 合计约 " + _money(reported + estimated)
 	if actual_units:
 		message += " · 回执 %d 张 %s" % [actual_units, _money(reported)]
 	if estimated_units:
 		message += " · 估算 %d 张 %s" % [estimated_units, _money(estimated)]
+	if unpriced_units:
+		message += " · %d 张费用未知，请核对服务商账单" % unpriced_units
 	if cached_units:
-		message += " · 缓存 %d 张，预计省 %s" % [cached_units, _money(saved)]
+		message += " · 缓存 %d 张" % cached_units
+		if savings_known:
+			message += "，预计省 " + _money(saved)
 	return message
 
 
@@ -129,7 +142,9 @@ static func _row(grid: GridContainer, cells: Array, header: bool = false) -> voi
 		grid.add_child(cell)
 
 
-static func _money(amount: float) -> String:
+static func _money(amount: Variant) -> String:
+	if amount == null:
+		return "未知"
 	return "¥%.2f" % amount if is_equal_approx(amount, snappedf(amount, 0.01)) else "¥%.4f" % amount
 
 

@@ -11,6 +11,11 @@ signal project_delete_requested(project_id: String)
 signal project_meta_saved(project_id: String, patch: Dictionary)
 signal project_cover_picked(project_id: String, source_path: String)
 
+const DEMO_EDITIONS := {
+	"wenjiu-painterly": "观看写实版",
+	"wenjiu": "观看卡通版",
+	"wenjiu-pixel": "观看像素版",
+}
 const LIST_COLUMNS: Array[Dictionary] = [
 	{"label": "作品名称", "width": 230, "minimum": 96},
 	{"label": "规模（章 / 字）", "width": 200, "minimum": 96},
@@ -23,8 +28,8 @@ const HomeRegistryScript = preload("res://scripts/home/home_registry.gd")
 const LoadingView = preload("res://scripts/ui/ui_workshop_loading.gd")
 const ReadingTracks = preload("res://scripts/core/reading_tracks.gd")
 
-const BRAND_TITLE: String = "小说成戏"
-const BRAND_SUB: String = "NOVEL · TO · STAGE"
+const BRAND_TITLE: String = "Novel2Stage"
+const BRAND_SUB: String = "视觉小说创作工坊"
 const SORT_OPTIONS: Array = [
 	{"id": "recent", "label": "按最近修改"},
 	{"id": "title", "label": "按名称排序"},
@@ -79,8 +84,9 @@ var _cover_textures: Dictionary = {}
 var _cover_zoom: float = 1.0
 
 var empty_state: UIEmptyState
-var _demo_path := ""
-var _demo_poster: Texture2D
+var _showcase := VBoxContainer.new()
+var _demo_cards := HBoxContainer.new()
+var _demo_links := HFlowContainer.new()
 var _project_fields: VBoxContainer
 var _hint_footer: Label
 var context_menu: PopupMenu
@@ -109,11 +115,6 @@ var _workshop_loading_dismiss: UIButton
 
 func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var demo := OS.get_executable_path().get_base_dir().path_join("examples/wenjiu.storypack")
-	if OS.has_feature("editor"):
-		demo = ProjectSettings.globalize_path("res://").path_join("../../examples/wenjiu").simplify_path()
-	if FileAccess.file_exists(demo) or FileAccess.file_exists(demo.path_join("manifest.json")):
-		_demo_path = demo
 	registry = HomeRegistryScript.new()
 	UITheme.ensure_initialized()
 	_build_layout()
@@ -255,7 +256,7 @@ func _build_layout() -> void:
 	var logo: VBoxContainer = VBoxContainer.new()
 	logo.add_theme_constant_override("separation", UITheme.space(0.5))
 	menu_col.add_child(logo)
-	var title: Label = UITheme.label(BRAND_TITLE, "text_primary", "font_size_title", true, "title")
+	var title: Label = UITheme.label(BRAND_TITLE, "text_primary", "font_size_dialogue", true, "title")
 	logo.add_child(title)
 	logo.add_child(UITheme.label(BRAND_SUB, "text_muted", "font_size_hud"))
 	var gap: Control = Control.new()
@@ -337,7 +338,7 @@ func _build_layout() -> void:
 		chip.gui_input.connect(func(event: InputEvent) -> void:
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 				UITheme.play_sfx("ui_click")
-				action_requested.emit("settings", {})
+				action_requested.emit("settings", {"section": "text"} if chip == status_model else {})
 		)
 		top_bar.add_child(chip)
 
@@ -391,6 +392,10 @@ func _build_layout() -> void:
 	project_list_box.add_theme_constant_override("separation", UITheme.space(1.5))
 	project_list_box.visible = false
 	list_holder.add_child(project_list_box)
+
+	_build_showcase()
+	list_holder.add_child(_showcase)
+	center_col.add_child(_demo_links)
 
 	_hint_footer = UITheme.label(
 		"单击作品在右侧查看与修改属性 · 双击直接进入作品工坊 · 右键更多操作",
@@ -680,10 +685,55 @@ func _set_list_column_width(column: int, requested_width: float) -> void:
 		(row.get_child(column) as Control).custom_minimum_size.x = width
 
 
+func _build_showcase() -> void:
+	var folder := OS.get_executable_path().get_base_dir().path_join("examples")
+	if OS.has_feature("editor"):
+		folder = ProjectSettings.globalize_path("res://").path_join("../../examples").simplify_path()
+	_showcase.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_showcase.alignment = BoxContainer.ALIGNMENT_CENTER
+	_showcase.add_theme_constant_override("separation", UITheme.space(3))
+	var title := UITheme.label("三国演义 · 温酒斩华雄", "text_primary", "font_size_dialogue", true, "title")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_showcase.add_child(title)
+	var intro := UITheme.label("两员猛将接连败亡。帐下，一名马弓手请战。", "text_muted")
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_showcase.add_child(intro)
+	_demo_cards.add_theme_constant_override("separation", UITheme.space(3))
+	_showcase.add_child(_demo_cards)
+	var hint := UITheme.label("V 切换阅读模式 · Shift + V 对照原著", "text_muted", "font_size_hud")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_showcase.add_child(hint)
+	_demo_links.add_theme_constant_override("h_separation", UITheme.space(2))
+	var caption := UITheme.label("示例 · 温酒斩华雄", "text_muted", "font_size_hud")
+	caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_demo_links.add_child(caption)
+	for edition: String in DEMO_EDITIONS:
+		var base := folder.path_join(edition)
+		var path := base + ".storypack"
+		if not FileAccess.file_exists(path):
+			continue
+		var poster: Texture2D
+		if FileAccess.file_exists(base + ".webp"):
+			var img := Image.load_from_file(base + ".webp")
+			if img != null and not img.is_empty():
+				poster = ImageTexture.create_from_image(img)
+		var play := func() -> void: project_play_requested.emit(path)
+		var card := UIEmptyState.new("book-open", "", "", DEMO_EDITIONS[edition], poster)
+		card._action.font_key = "font_size_hud"
+		card.action_pressed.connect(play)
+		_demo_cards.add_child(card)
+		var link := UIButton.new(DEMO_EDITIONS[edition], "link", "play")
+		link.font_key = "font_size_hud"
+		link.pressed.connect(play)
+		_demo_links.add_child(link)
+
+
 func _register_core_entries() -> void:
 	registry.register({"id": "continue", "label": "继续创作", "icon": "play", "action": "continue", "section": HomeRegistryScript.SECTION_MAIN, "order": 10, "hint": "进入当前选中作品"})
 	registry.register({"id": "import", "label": "导入小说", "icon": "file-plus", "action": "import", "section": HomeRegistryScript.SECTION_MAIN, "order": 20})
-	registry.register({"id": "play_pack", "label": "游玩故事包", "icon": "gamepad-2", "action": "play_pack", "section": HomeRegistryScript.SECTION_MAIN, "order": 40})
+	registry.register({"id": "play_pack", "label": "导入故事包", "icon": "folder-open", "action": "play_pack", "section": HomeRegistryScript.SECTION_MAIN, "order": 40, "hint": "选择 .storypack 文件直接阅读"})
 	registry.register({"id": "library", "label": "素材库", "icon": "library", "action": "library", "section": HomeRegistryScript.SECTION_LIBRARY, "order": 10, "hint": "导入和预览图像、音频，浏览内置舞台特效"})
 	registry.register({"id": "mods", "label": "主题与扩展", "icon": "package", "action": "mods", "section": HomeRegistryScript.SECTION_LIBRARY, "order": 20, "hint": "管理界面主题、特效扩展和功能插件"})
 	registry.register({"id": "settings", "label": "设置", "icon": "settings", "action": "settings", "section": HomeRegistryScript.SECTION_SYSTEM, "order": 10})
@@ -711,11 +761,12 @@ func set_engine_state(ok: bool, detail: String = "") -> void:
 
 func set_model_state(ok: bool, detail: String = "") -> void:
 	model_ok = ok
-	status_model.text = ("模型已就绪 · " + detail if detail != "" else "模型已连接") if ok else "模型未配置（点击设置）"
+	status_model.text = detail if not detail.is_empty() else ("模型已配置" if ok else "模型未配置")
+	if not ok:
+		status_model.text += " · 去设置"
 	status_model.tone = "success" if ok else "warning"
 	status_model.set_icon("cpu")
-	if detail != "":
-		status_model.tooltip_text = detail
+	status_model.tooltip_text = detail if ok else "可离线使用。要用远程模型，请在文本模型设置中开启「允许远程文本分析」并保存。"
 	var entry: Dictionary = registry.get_entry("settings")
 	if not entry.is_empty():
 		registry.update_entry("settings", {"badge": 0 if ok else 1})
@@ -803,7 +854,7 @@ func _update_next_card() -> void:
 		_recent_id = ""
 		next_title.text = "制作第一部作品"
 		next_title.tooltip_text = ""
-		next_desc.text = "导入 TXT、EPUB 或粘贴原文，选好起始章节。\n\n快速试玩会在临时工程里生成开篇约 3,000 字。满意后再回到原工程，选择「完整生成」。\n\n没有模型密钥也能离线体验。"
+		next_desc.text = "导入 TXT、EPUB 或粘贴原文，先在本机分章。\n\n导入后，在概览点「快速试玩」体验开篇，或到章节页勾选章节，再点「完整生成」。\n\n没有模型密钥也能离线体验。"
 		prop_title_edit.text = ""
 		next_btn.text = "导入我的小说"
 		next_play_btn.visible = false
@@ -895,6 +946,10 @@ func _filtered_and_sorted_projects() -> Array[Dictionary]:
 
 
 func _render_projects() -> void:
+	var has_demos := _demo_cards.get_child_count() > 0
+	_showcase.visible = has_demos and _projects.is_empty()
+	_demo_links.visible = has_demos and not _projects.is_empty()
+	_hint_footer.visible = not _projects.is_empty()
 	if _catalog_loading.visible:
 		_catalog_loading.set_layout(LoadingView.Layout.MEDIA_LIST if _layout_mode == "list" else LoadingView.Layout.BOOKS)
 		_list_header_wrap.hide()
@@ -914,22 +969,13 @@ func _render_projects() -> void:
 	_list_header_wrap.visible = is_list
 	_project_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if is_list else ScrollContainer.SCROLL_MODE_DISABLED
 	if items.is_empty():
-		var showcase := _projects.is_empty() and _demo_path != ""
-		if showcase:
-			if _demo_poster == null:
-				var path := _demo_path.get_basename() + ".webp"
-				if FileAccess.file_exists(path):
-					var poster := Image.load_from_file(path)
-					if poster != null and not poster.is_empty():
-						_demo_poster = ImageTexture.create_from_image(poster)
-			empty_state = UIEmptyState.new("book-open", "三国演义 · 温酒斩华雄", "两员猛将接连败亡。帐下，一名马弓手请战。\nV 切换阅读模式 · Shift + V 原位对照原著", "立即观看《温酒斩华雄》", _demo_poster)
-			empty_state.action_pressed.connect(func() -> void: project_play_requested.emit(_demo_path))
-		elif _projects.is_empty():
+		if _showcase.visible:
+			return
+		if _projects.is_empty():
 			empty_state = UIEmptyState.new("library", "从一章小说开始", "先离线生成和试玩，再到设置中配置 AI 服务。", "导入我的小说")
 		else:
 			empty_state = UIEmptyState.new("library", "没有匹配的作品", "可点击左侧「导入小说」新建作品，或清空搜索框。", "导入小说")
-		if not showcase:
-			empty_state.action_pressed.connect(func() -> void: action_requested.emit("import", {}))
+		empty_state.action_pressed.connect(func() -> void: action_requested.emit("import", {}))
 		project_box.get_parent().add_child(empty_state)
 		return
 	for p in items:

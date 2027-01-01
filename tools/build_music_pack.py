@@ -75,28 +75,30 @@ def build(manifest: Path, output: Path, cache: Path) -> None:
     vocab = Path(__file__).resolve().parents[1] / "spec/vocab/music_tags.json"
     tags = json.loads(vocab.read_text(encoding="utf-8"))["music_tags"]
     cache.mkdir(parents=True, exist_ok=True)
-    lines = [
-        "# " + data["library"]["name"],
-        "",
-        "CC0 1.0 · Ogg Vorbis · 固定增益向 −20 LUFS 对齐，保留峰值余量。",
-        "「循环版」表示来源提供循环版本。仅明确声明无缝的曲目标注「无缝循环」。",
-        "「估算 BPM」供筛选参考，速度档按曲目风格和剧情节奏分类。",
-        "",
-        "| 主标签 | 曲名 | 风格与场景 | 时长 | 作者与发布页 |",
-        "| --- | --- | --- | ---: | --- |",
-    ]
+    lines = ["# " + data["library"]["name"], ""]
     if data["library"]["id"] == "n2s_story_music":
-        lines[2:2] = [
-            f"{len(data['assets'])} 首内置配乐覆盖 15 个主题。作者指定曲目和作品素材库优先。"
-            "`silence` 表示停曲，不对应文件。",
-            "主标签记录主题与速度。风格栏里的英文主题是兼用标签，带速度后缀的兼用标签只适用于该档。"
-            "缺少同速曲目时优先选相邻速度，按风格偏好在同一档内选曲。",
-            "同等匹配的曲目可按章轮换。重逢母题和连续场次可沿用原录音。"
-            "可在工坊「配乐音效 → 从库选用」试听、搜索和换曲。",
-            "工程 n2s.toml 的 [assets] 下设置 bundled_music = false 可关闭内置补齐。",
-            "其他曲库可从大厅「导入素材包」选择 ZIP 或文件夹，再加入作品素材方案。",
+        lines.extend(
+            [
+                "在「素材 → 配乐音效」点「从库选用」，搜「钢琴」或「慢速」就能试听。"
+                "点「应用到作品」后，同一主题会一直用你选的曲子。",
+                "",
+                "工坊会先用作品库里的配乐。找不到合适的曲子时，"
+                f"才会从内置的 {len(data['assets'])} 首里选。想只用自己的音乐，"
+                "可以在工程的 `n2s.toml` 文件里找到 `[assets]`，加上 `bundled_music = false`。",
+                "",
+                "## 曲目与来源",
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "以下曲目均采用 CC0 1.0，格式为 Ogg Vorbis。标明「循环版」的曲目可重复播放，"
+            "只有注明「无缝循环」的才保证首尾衔接。表中的估算 BPM 仅供选曲参考。",
             "",
+            "| 主标签 | 曲名 | 风格与场景 | 时长 | 作者与发布页 |",
+            "| --- | --- | --- | ---: | --- |",
         ]
+    )
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         root = Path(temp) / "pack"
         (root / "bgm").mkdir(parents=True)

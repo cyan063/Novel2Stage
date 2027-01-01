@@ -8,7 +8,6 @@ var portraits := CheckBox.new()
 var total := UITheme.label("", "text_primary", "font_size_base", true)
 var submit: UIButton
 var _text_quote: String
-var _image_cost: float
 var _chapter_action: String
 var _portrait_action: String
 var _masters: Dictionary
@@ -74,7 +73,7 @@ func _init(plan: Dictionary, offline: bool, follow_up: bool) -> void:
 			_hint("先看这一章的演出效果。可在「章节」页选其他章节或批量生成。")
 
 	if has_plan:
-		var label := "美术制作计划 · 所选 %d 章" if scoped else "美术制作计划 · 当前作品 %d 章"
+		var label := "配图估算 · 所选 %d 章" if scoped else "配图估算 · 当前作品 %d 章"
 		var heading := UITheme.label(label % art.chapter_count, "text_primary", "font_size_base", true)
 		heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(heading)
@@ -135,13 +134,13 @@ func _init(plan: Dictionary, offline: bool, follow_up: bool) -> void:
 		UIInputStyle.apply(box)
 		choices.add_child(box)
 		_cg_choices[key] = box
-	_hint("背景和插图每项生成 1 张。建议先做定妆照，确认画风后再补其余素材。")
+	_hint("背景与信物只用文字生成，剧情 CG 可参考登场角色的定妆照。每项生成 1 张。")
 	if not images and plan.chapter_indices.is_empty():
 		_hint("当前没有可生成的定妆照")
 	elif masters.needs_framing:
 		_hint("作品已设置构图参考，请到「素材 → 人物立绘」逐张校准并选用。")
 	elif needs_setup:
-		_hint("参考单价 ¥%.4f / 张。先在连接中心配置生图服务。" % masters.estimate.unit_price)
+		_hint("先在连接中心配置生图服务和单价。")
 	elif images:
 		_breakdown = UITheme.label("", "text_muted", "font_size_hud")
 		_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -149,7 +148,7 @@ func _init(plan: Dictionary, offline: bool, follow_up: bool) -> void:
 		if _tier.disabled and (looks or _tier.visible):
 			_hint("当前后端不支持参考图，换装后人脸可能有差异，表情差分已停用。")
 	else:
-		_hint("章节完成后按角色和实际出场的造型重新估算，约 ¥%.4f / 张。" % masters.estimate.unit_price)
+		_hint("章节完成后按角色和实际出场的造型重新估算。")
 	total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	total.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_layout.add_child(total)
@@ -271,7 +270,6 @@ func _update() -> void:
 			item_count += 1
 	var cg_count := batches.size() - int(bg_count > 0) - item_count
 	var image_count := (_count if portraits.button_pressed else 0) + bg_count + cg_count + item_count
-	_image_cost = image_count * float(_masters.estimate.unit_price)
 	var action := "仅补表情" if edits_only else ("重新生成" if _redo else "补齐")
 	_portrait_action = "%s · 默认 %d + 造型 %d + 表情 %d" % [action, base, variants, edits] if portraits.button_pressed else "仅补缺项"
 	_portrait_action += " · 背景 %d + CG %d + 信物 %d，共 %d 张" % [bg_count, cg_count, item_count, image_count]
@@ -286,5 +284,9 @@ func _update() -> void:
 		total.text = _text_quote + "，章节完成后再确认素材费用。"
 	elif submit.disabled:
 		total.text = "请先生成章节，识别角色后再补图。" if art else "请选择要生成的内容"
+	elif story:
+		total.text = _text_quote
+	elif _masters.estimate.unit_price == null:
+		total.text = "本次选择 %d 张 · 未设置单价，费用未知" % image_count
 	else:
-		total.text = _text_quote if story else "本次选择 %d 张 · 预计 ¥%.4f" % [image_count, _image_cost]
+		total.text = "本次选择 %d 张 · 预计 ¥%.4f" % [image_count, image_count * float(_masters.estimate.unit_price)]

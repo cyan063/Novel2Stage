@@ -298,11 +298,20 @@ def _refresh_cast(
         table.id_registry[name] = cid
 
 
+def merge_input_key(build: BuildContext, source: SourceScope) -> str:
+    s1_path = build.art / "10_entities_raw.json"
+    cfg = build.settings.st_cfg.get("s2_merge")
+    return sha256_text(
+        f"{MERGE_REVISION}:{_file_sha256(s1_path)}:{source.scope_key}:"
+        f"{build.llm_fp}:{sorted(build.ws_vocab.expressions)}"
+        + (f":{dump_canonical_json(cfg)}" if cfg is not None else "")
+    )
+
+
 def merge_cast(
     build: BuildContext, source: SourceScope, raw_entities: EntitiesRawDocument, merge_entities
 ) -> tuple[EntityTable, list[str]]:
     s2_raw_cfg = build.settings.st_cfg.get("s2_merge", {})
-    s1_path = build.art / "10_entities_raw.json"
     reg_path = build.art / "id_registry.json"
     read_reg_path = (
         build.ws.artifacts_dir / "id_registry.json"
@@ -324,10 +333,7 @@ def merge_cast(
         and s2_path.is_file()
         else []
     )
-    s2_raw_key = sha256_text(
-        f"{MERGE_REVISION}:{_file_sha256(s1_path)}:{source.scope_key}:"
-        f"{build.llm_fp}:{sorted(build.ws_vocab.expressions)}"
-    )
+    s2_raw_key = merge_input_key(build, source)
     s2_eff_key = sha256_text(f"{s2_raw_key}:{_overrides_hash(build.overrides, ENTITY_OPS)}")
     s2_trk = _StageMetricsTracker(
         "s2_merge", build.llm, prompt_version="v1", on_progress=build.on_progress

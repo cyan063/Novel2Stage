@@ -1,138 +1,105 @@
-# Novel2Stage (`n2s`)
+# <img src="runtimes/godot-player/ui/icon.png" width="40" align="top" alt=""> Novel2Stage
 
-**Novel2Stage（n2s）** 将中文小说或剧本转换为可交互播放的视觉小说故事包（`.storypack`）。可以在 Godot 创作工坊里导入、生成、观看和修订，也可以用 Python 命令行批量构建。离线即可开始。
+把中文小说编排成 Galgame 风格的游戏。导入一章小说，工坊会把旁白和对白分开，安排人物出场，再配上背景和声音。你可以边读边改，给角色换立绘、加选项，最后导出一份能独立运行的游戏。
 
-[快速开始](docs/guides/quickstart.md) · [项目流程与伪代码](docs/guides/project_flow.md) · [实施进度与待验收项](SOUL_IMPLEMENTATION_PLAN.md#进度总览) · [人物识别评测](eval/reports/phase1_quality.md) · [双端播放实测](eval/reports/phase1_playback.md)
+**[下载 Windows 64 位便携版](https://github.com/cyan063/Novel2Stage/releases/download/v0.1.0/Novel2StageStudio-0.1.0-win64.zip)**　·　[版本说明和校验值](https://github.com/cyan063/Novel2Stage/releases/tag/v0.1.0)　·　[从源码运行](.github/CONTRIBUTING.md)
 
-> **📦 免安装桌面版下载**：普通读者与创作者请前往 **[GitHub Releases](https://github.com/cyan063/Novel2Stage/releases/latest)** 下载 `Novel2StageStudio-0.1.0-win64.zip`，完整解压后双击 `Novel2StageStudio.exe` 即可离线体验（请勿下载仅有源码的 `Source code`）。
+![写实版《温酒斩华雄》实机画面，关羽在帐前请战](.github/playback.webp)
 
----
+## 先玩一段
 
-## 核心特性
+把下载的 ZIP **完整解压**到自己的文件夹，双击 `Novel2StageStudio.exe`。离线试玩和制作都不需要 API 密钥，也不用另装 Python 或 Godot。
 
-- **人物与对白**　按章提取人物，核验别名和局部简称。配角补录后，只复核相关对话中仍未知的应答。追加章节会沿用有依据的身份和揭名进度。
-- **舞台与原文**　Godot 和网页都可按 `V` 切换逐字原著、舞台凝练和舞台精简。按 `Shift+V` 或点「原著」在当前页对照，按同一键返回。默认凝练保留正文叙述，精简把已演出的铺垫留给舞台，用原句交代长过场。
-- **通用舞台特效库**　Godot 内置 [11 类 120 种特效](docs/guides/quickstart.md#通用舞台特效库)。可按剧情自动编排，也可在演出页搜索、预览并插入。
-- **素材与声音**　没有外部素材时可用占位图、内置配乐和[剧情音效](plugins/libraries/cc0_fx_foley/README.md)。工坊可按题材统一[作品画风、参考图和美术预算](docs/guides/quickstart.md#先试一张再批量制作)，支持生成、预览和采纳信物及事件插画。Godot 支持离线合成语气词、录音播放和人声期间自动压低背景音乐。
-- **观看与审校**　新作品默认关闭自动探索。可直接观看，在工坊完整预览中按 `E` 快修，或用 `n2s review` 对照原文集中审校。修订保存在 `overrides.json`。
-- **交付**　可打包单文件故事包，也可从工坊导出 Windows 独立作品和静态网页目录。
+书架上有三版《温酒斩华雄》。从平原相会到诸侯散帐，都是 25 场戏，用同一套配乐，各自保存进度。点封面下的按钮就能看。
 
----
+| [写实版](examples/wenjiu-painterly.storypack) | [卡通版](examples/wenjiu.storypack) | [像素版](examples/wenjiu-pixel.storypack) |
+| :---: | :---: | :---: |
+| ![写实版](examples/wenjiu-painterly.webp) | ![卡通版](examples/wenjiu.webp) | ![像素版](examples/wenjiu-pixel.webp) |
 
-## 快速开始
+按空格看下一句。按 `V` 在「逐字原著」「舞台凝练」「舞台精简」之间切换。想知道刚才那段在书里怎么写，按 `Shift + V` 看原文，再按一次返回。
 
-将 Windows x64 便携包完整解压到可写目录，双击 `Novel2StageStudio.exe`。在空书架可以直接体验[《三国演义 · 温酒斩华雄》](examples/wenjiu.md)，也可以导入 TXT 或 EPUB，点「⚡ 快速试玩」先看所选章节的开篇（最多 3,000 字）。无需另装 Python 或 Godot，也可以不配置模型密钥。升级前请备份解压目录中的 `workspaces/`，其中包含原文、创作工程和本机设置。
+> 以前下载过 v0.1.0，书架上只有卡通版？这次更新沿用了版本号。退出工坊，备份旧目录的 `workspaces/`，把新包解压到另一个文件夹，再将备份复制到新程序旁边。
 
-从源码运行时，在仓库根目录打开 PowerShell。构建需要 Python 3.11 或更高版本，桌面工坊与播放器使用 Godot 4.7。
+## 把自己的小说做成游戏
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\pip install -e ".[dev]"
-```
+1. 点 **「导入小说」**，选择 TXT、EPUB、Markdown、DOCX 或 HTML 文件，也可以粘贴正文。手边没文件，点「试试示例小说」就会填入一段《风雪夜归录》。
+2. 点「预览分章」，确认章节划分后点「导入」。在「概览」点 **「快速试玩」**，先看所选首章开头约 3,000 字。试玩用临时工程，退出后回原作品继续。
+3. 在「章节」勾选要做的章节，点 **「完整生成」**。完成后点「桌面试玩」。遇到说话人分错的台词，停在那一句按 `E`，选对人物后保存。
+4. 在 **「素材」** 里选「人物立绘」「场景背景」或「配乐音效」。换完素材，按页面提示应用到故事包，再回到同一场看看效果。
 
-### 启动桌面工坊
+演示里的分镜、立绘和插画是专门做的。第一次导入自己的小说，角色可能只有占位图，几个人连续说话时也可能有台词待确认。建议先把一章调到满意，再做整本。
 
-将 Godot 放入 `.tools/godot/`，或让系统能通过 `godot4`、`godot` 找到它。也可将环境变量 `N2S_GODOT_BIN` 设为可执行文件的完整路径。
+### 怎么发给别人
 
-```powershell
-.\.venv\Scripts\n2s app
-```
+在「概览」点「发布游戏」。自己看选「个人试玩」。要发给别人，请先确认正文、原文回看、封面、主题和素材都允许分发，再选择相应的「公开发行」选项。
 
-### 直接试玩《三国演义 · 温酒斩华雄》
+| 对方想怎么打开 | 选择 | 发给对方 |
+| --- | --- | --- |
+| 在 Windows 上直接玩 | Windows 桌面版 | 把导出的 `windows/` 整个文件夹压缩后发送 |
+| 已经装了 Novel2Stage | 独立故事包 | 发 `game.storypack`，对方在书架点「导入故事包」 |
+| 用浏览器阅读 | 网页版 | 把整个 `web/` 目录部署到静态网站，再分享网址 |
 
-无需模型密钥。工坊空书架可直接观看[内置展演本](examples/wenjiu.md)，已有作品时可打开随包的 `examples/wenjiu.storypack`。从源码运行可用以下命令。
+**只分享导出的作品。** 工坊目录里的 `workspaces/` 包含原文、工程和本机设置。
 
-```powershell
-.\.venv\Scripts\n2s play examples/wenjiu --godot
-```
+## 常见问题
 
-[快速开始指南](docs/guides/quickstart.md)以《孔乙己》为例，演示离线构建、原文对照、审校、校验和打包。
+<details>
+<summary>下载后找不到程序，或者双击没反应</summary>
 
----
+在[发布页](https://github.com/cyan063/Novel2Stage/releases/tag/v0.1.0)下载文件名以 `-win64.zip` 结尾的附件。`Source code` 是源码，`.sha256` 是校验文件。
 
-## 工坊快修与独立导出
+先把 ZIP 解压到一个可写的新目录。检查 `Novel2StageStudio.exe` 旁边是否有 `Novel2StageStudio.pck`、`engine/python.exe` 和 `examples/`。缺文件就重新解压。若提示「等待本地引擎握手超时」，退出工坊，检查安全软件的拦截记录，并按发布页的校验值核对下载，再重试。
 
-从工坊打开当前作品的完整预览，按 `E` 或点“快修此句”，遇到多句同页，先选要修订的原句。可以改说话人、标为暂不确认，或在对白和心声之间切换。修改写入工程的 `overrides.json`。刷新会清空旧版本的回退记录。独立播放器和其他工程的预览不提供写入入口。
+</details>
 
-生成可玩章节后，在首页选中作品或进入作品概览，点击“桌面试玩”或“网页试玩”。网页试玩会打开默认浏览器，使用仅本机可访问的地址。试玩期间请保持工坊运行。修改后刷新网页可加载最新生成的故事包。重启工坊后端口可能变化，旧地址的浏览器存档不会迁移到新地址。
+<details>
+<summary>导入后是乱码，或者整本书只有一章</summary>
 
-在作品概览点“发布游戏”，选择用途、平台和导出位置，然后点“开始导出”。默认“个人试玩”仅供自己使用。对外分享时选择“公开发行”，核实原著和素材授权后勾选确认。每次导出会新建作品文件夹，已有版本会保留。导出只生成本地文件，不会上传。
+TXT 乱码时，回到「导入小说 → 高级设置 → 文本编码」，分别试 UTF-8 和 GB18030 / GBK，再点「预览分章」。正文正常但目录不对，可以把「分章方式」改为「按字数分章（保留整段）」。短篇可选「整篇作为单章」。
 
-新导出仅打包播放文件，保留已制作章节的台词与原文回看。旧包可能携带全书原文和生成记录，分享前请重新导出并检查成品。只分发下表对应的文件，勿分享工程和设置目录。许可检查不能代替权利人授权。
+</details>
 
-| 勾选项 | 交付内容 |
-| --- | --- |
-| Windows 桌面版 | 分发整个 `windows/` 目录，保留应用程序、配套文件和 `game.storypack` |
-| 网页版 | 将整个 `web/` 目录部署到静态 HTTP 服务器。作品页入口是 `index.html`，直接游玩入口是 `play.html` |
-| 两端同时勾选 | 作品页同时提供“在线游玩”和“下载桌面版”。`web/windows.zip` 包含完整的桌面版和故事包，玩家解压后运行应用程序 |
-| 独立故事包 | 在作品文件夹中另存一份 `game.storypack`，供已有播放器的用户载入 |
+<details>
+<summary>试玩完找不到作品，或者按 E 没反应</summary>
 
-本机验收发布页时，在导出的 `web/` 目录运行 `python -m http.server 8080 --bind 127.0.0.1`，再用浏览器打开 `http://127.0.0.1:8080/`。网页和桌面版的存档各自独立。
+「快速试玩」只生成临时片段。回书架打开原工程，勾选章节并「完整生成」，然后从工坊点「桌面试玩」。直接打开演示或导出的故事包时，播放器没有可写回的工程。
 
-### 网页游玩
+升级后书架空了，检查新程序旁是否有旧版的 `workspaces/`。播放存档另存在 `%APPDATA%\Godot\app_userdata\Novel2Stage Reference Player\saves`，换电脑时记得一起备份。
 
-网页版默认静音，点击画面或按空格推进。右上角菜单可切换剧场、轻演出和纯文字，三种模式共享剧情与选择进度。纯文字模式用列表呈现已解锁的探索选项。按 `V` 单独切换舞台文本与原著全文。按 `M` 切换声音，按 `H` 隐藏或恢复画面，切到其他标签页时自动暂停。按 `B` 回看，按 `S` 存读档，按 `Esc` 打开或关闭菜单。
+</details>
 
-每页和选项处都会自动保存，下次在同一浏览器、同一站点打开同一作品时自动续读。重要分支建议另存到手动槽位。看到事件插画或信物后，菜单会出现相册。清理站点数据会同时删除存档与相册记录，网页与 Godot 的进度各自独立。审校工作台保留场景跳转和原句定位。
+<details>
+<summary>角色没有立绘，或者对话框挡住人物</summary>
 
-安装项目依赖后，工坊导出时会尝试用 Pillow 将较大的静态图片压成 WebP，保留更小的版本，不改原故事包。长篇的首场随 `package.json` 加载，后续按章节分块。发布和更新时请一并部署 `index.html`、`package.json` 和所有资源子目录，避免缓存混用不同版本。
+在「素材 → 人物立绘」选中角色，点「从库选用」。库里没有合适的图时，可以先保留占位图。播放时打开「设置 → 画面与排版」，调低「对话框高度」或「对话框不透明度」。字号较大时，工坊会留出至少两行正文的空间。
 
-### Windows 独立版
+</details>
 
-Windows 播放器优先使用已配置的路径。便携版会自动使用随包的 Godot 运行程序。源码版会查找程序旁的 `Novel2StagePlayer.exe` 和仓库预设的产物。源码开发者可在安装与本机 Godot 匹配的导出模板后，于仓库根目录运行一次以下命令。
+<details>
+<summary>小说会上传吗？模型连不上怎么办？</summary>
 
-```powershell
-New-Item -ItemType Directory -Force runtimes/godot-player/build/windows
-godot --headless --path runtimes/godot-player --export-release "Windows Desktop" build/windows/Novel2StagePlayer.exe
-```
+导入和离线生成在本机完成。开启「允许远程文本分析」后，相关原文会发到你选择的服务。云端生图、音乐和配音要分别授权，可能产生费用。
 
-之后从工坊导出时无需填写路径。分发时把作品的 exe、同名 pck（如有）和 `game.storypack` 放在同一目录。如果找不到播放器，工坊仍会导出故事包和网页。
+使用远程分析时，在「设置」核对服务地址、模型名和密钥，点「测试文本模型连接」。连接成功后仍提示未授权，检查是否已保存授权，以及作品是否设为仅本地。只想离线试玩可以跳过模型配置。
 
-## CLI 命令一览
+</details>
 
-| 命令 | 说明 |
-|---|---|
-| `n2s ingest <file.txt> -o 00_source.json` | 运行 S0 确定性文本规范化与切分 |
-| `n2s init <source.txt> [-o <dir>.n2s]` | 初始化 `.n2s` 工程目录 |
-| `n2s build [project] [--offline] [--from S] [--to S] [--scene KEY]` | 运行 S0–S9 流水线，支持按阶段或场景重建 |
-| `n2s build [project] --quick-trial 2 --offline` | 从第 2 章开篇取最多 3000 字，在独立临时工程中试玩，输出工程和故事包路径 |
-| `n2s import <source.txt> [-o <dir>]` | 一键完成 `init` + `build` + `validate` |
-| `n2s review [project] [--port 8765]` | 启动三栏可视化审核工作台与内嵌实时播放器 |
-| `n2s app [--godot-bin PATH]` | 启动桌面创作工坊和本地服务 |
-| `n2s play <pack\|project> [--godot\|--web\|--autoplay]` | 启动 Godot、浏览器播放器或无头回放，回放可配合 `--trace PATH` |
-| `n2s validate <pack> [--strict] [--public]` | 校验故事包 Schema、资产哈希、特效降级链与许可证 |
-| `n2s pack <pack-dir> [-o out.storypack] [--public --confirm-rights]` | 默认打包个人试玩版，公开发行需同时确认授权并通过校验 |
-| `n2s eval draft\|annotate\|predict\|run` | 金标草稿生成、标注服务、LLM 预测与多维指标评测 |
-| `n2s schema export\|check` | 导出或检查 `spec/schema/*.schema.json` 与代码模型同步 |
+还没解决？可以[提交问题](https://github.com/cyan063/Novel2Stage/issues)，写清系统版本、点了哪个按钮、预期看到什么和实际报错。启动日志在 `%APPDATA%\Godot\app_userdata\Novel2Stage Reference Player\logs\godot.log`。只贴报错附近几行，先隐去密钥、私人路径和小说原文。
 
----
+## 一段小说是怎么演出来的
 
-## 仓库目录结构
+工坊先给原文片段编号，记录它在书里的位置，再判断人物、地点和说话人。编排时，一句对白前面可能多出几条指令，比如换背景、让角色入场、把音乐调低。对白仍然能按编号找到原文，所以播放时可以随时对照。
 
-- [项目设计](docs/PROJECT_DESIGN.md)记录架构约束。[开发计划](SOUL_IMPLEMENTATION_PLAN.md)列出当前优先级和验收顺序。
-- `docs/guides/`：快速开始与插件开发指南
-- `spec/`：JSON Schema（`spec/schema/`）、受控词表（`spec/vocab/`）与字段参考文档（`spec/docs/README.md`）
-- `python/n2s/`：核心 Python 包（`core`、`ingest`、`stages`、`pipeline`、`resolvers`、`review`、`player`、`eval`、`llm`）
-- `runtimes/godot-player/`：Godot 4.7 参考播放器工程
-- `examples/` 包含可直接运行的 `wenjiu/`、`minimal/`、`effects-showcase/`、`kongyiji/`、`guxiang/`、`zhufu/`。
-- `eval/`：公版小说金标评测集（《故乡》《祝福》《孔乙己》）与评测报告
+文字、演出指令和用到的素材一起打包成 `.storypack`。Godot 按场景执行这些指令，播放时不用等模型回话。想看看中间发生了什么，可以[用演示原文跑一遍离线生成](.github/CONTRIBUTING.md#跟着一段原文看编排过程)。
 
----
+## 接下来想改进什么
 
-## 构建 Windows x64 便携包
+- 让工坊更准确地认出同一个人的不同称呼，同时避免在身份揭晓前显示真名。
+- 减少多人轮流说话时分错台词、切到下一场后人物站位突然变化的情况。
+- 缩短长篇作品的修改等待时间，改完一句台词或一张图就能尽快回到原处检查效果。
 
-在 Windows x64 上用 Python 3.14 安装上述开发依赖。准备匹配的 Godot 4.7 编辑器、Windows x64 发布模板和 [Python 3.14.6 嵌入式 ZIP](https://www.python.org/downloads/release/python-3146/)。脚本校验 Python 压缩包摘要，仅复制选定的 Git 跟踪资源和运行依赖。以下命令中的三个输入路径按实际位置调整。
+## 许可与素材来源
 
-```powershell
-.\.venv\Scripts\python.exe tools\build_windows.py `
-  --godot .\.tools\godot\Godot_v4.7.2-stable_win64_console.exe `
-  --template .\build\windows_release_x86_64.exe `
-  --python-zip .\build\python-3.14.6-embed-amd64.zip `
-  --output .\dist\Novel2StageStudio-0.1.0-win64.zip
-```
+代码使用 [Apache 2.0](LICENSE)，故事包格式使用 [CC BY 4.0](spec/LICENSE)。《温酒斩华雄》节选自《三国演义》第五回。卡通版使用原创矢量美术，写实版和像素版插画由 ImageGen 生成，三版的 8 段配乐剪辑自 6 首 CC0 乐曲。
 
-构建会在临时目录无头启动工坊并进行离线生成、试玩和存读档检查。上述命令生成 `dist/Novel2StageStudio-0.1.0-win64.zip`，已有同名文件时用 `--output` 指定新路径。发布前仍需在干净系统中验收。
-
-## 许可证
-
-项目代码采用 [Apache License 2.0](LICENSE)，与[包配置](pyproject.toml)一致。原著和素材保留各自的许可，详见[《温酒斩华雄》展演本说明](examples/wenjiu.md#美术和声音)及各作品的许可表。`eval/gold/` 与 `examples/kongyiji/` 中的原著文本来自进入公有领域的鲁迅作品。
+用解压工具打开故事包，在 `manifest.json` 查看原文出处，`licenses/assets.json` 查看素材作者和使用条件。工坊的[立绘](plugins/libraries/n2s_portraits/README.md)、[背景](plugins/libraries/n2s_story_backgrounds/library.json)、[配乐](plugins/libraries/n2s_story_music/README.md)和[音效](plugins/libraries/cc0_fx_foley/README.md)各有自己的许可。
