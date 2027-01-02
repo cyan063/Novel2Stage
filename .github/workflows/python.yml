@@ -32,7 +32,7 @@ jobs:
           n2s validate examples/full-eval-showcase --strict
           n2s validate examples/ferry-lantern --strict
           n2s validate examples/fourth-key.storypack --strict --public
-          n2s validate examples/wenjiu-painterly.storypack --strict --public
+          n2s validate examples/qiyun-rain.storypack --strict --public
           n2s validate examples/wenjiu.storypack --strict --public
           n2s validate examples/kongyiji --strict --public
           n2s validate examples/guxiang --strict --public

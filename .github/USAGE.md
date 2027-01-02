@@ -11,8 +11,8 @@
 | 下载故事包 | 内容 |
 | --- | --- |
 | [废部前夜的第四把钥匙](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/fourth-key.storypack) | 4 场校园短篇，含 12 张表情立绘、4 张背景和 3 张剧情插画。可对照[剧本和美术资料](../examples/fourth-key/)。 |
-| [三国写实版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu-painterly.storypack) | 《温酒斩华雄》共 25 场，采用写实插画。 |
-| [三国卡通版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu.storypack) | 同一段故事和配乐，采用卡通矢量美术。 |
+| [栖云峰夜雨](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/qiyun-rain.storypack) | 3 场仙侠轻喜剧，含 18 张表情立绘、3 张背景和 3 张剧情插画。可对照[剧本和美术资料](../examples/qiyun-rain/)。 |
+| [三国卡通版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu.storypack) | 《温酒斩华雄》共 25 场，采用原创矢量插画，配有 8 段音乐。 |
 
 | 快捷键 | 播放时的操作 |
 | --- | --- |
@@ -101,8 +101,8 @@
 
 ## 素材来源
 
-《废部前夜的第四把钥匙》根据同名原稿改编，插画由 ImageGen 制作。故事及配套美术供 Novel2Stage 作为案例展示和随项目分发，其他用途请另行取得许可。
+《废部前夜的第四把钥匙》和《栖云峰夜雨》根据各自原稿编排，插画由 ImageGen 制作。故事及配套美术供 Novel2Stage 作为案例展示和随项目分发，其他用途请另行取得许可。
 
-《温酒斩华雄》节选自《三国演义》第五回。卡通版采用原创矢量美术，写实版的插画由 ImageGen 生成。两版共用的 8 段配乐剪辑自 6 首 CC0 乐曲。
+《温酒斩华雄》节选自《三国演义》第五回。卡通版采用原创矢量美术，8 段配乐剪辑自 6 首 CC0 乐曲。
 
 用解压工具打开 `.storypack` 文件，可在 `manifest.json` 中查看原文出处，在 `licenses/assets.json` 中查看素材作者和使用条件。内置素材库分别提供[立绘](../plugins/libraries/n2s_portraits/README.md)、[背景](../plugins/libraries/n2s_story_backgrounds/library.json)、[配乐](../plugins/libraries/n2s_story_music/README.md)和[音效](../plugins/libraries/cc0_fx_foley/README.md)的授权信息。

@@ -27,7 +27,7 @@ GODOT = Path("runtimes/godot-player")
 # https://www.python.org/downloads/release/python-3146/ (Windows embeddable, x64).
 PYTHON_SHA256 = "df901e84a896ff1ee720ad03377e0c8d8c2244fda79808aeeaff6316df1cb75c"
 NAME = "Novel2StageStudio"
-DEMO_GROUPS = (("fourth-key",), ("wenjiu-painterly", "wenjiu"))
+DEMO_GROUPS = (("fourth-key",), ("qiyun-rain",), ("wenjiu",))
 
 
 def copy_runtime(engine: Path, python_zip: Path) -> None:
@@ -147,6 +147,8 @@ def stage_demos(source: Path, examples: Path) -> None:
             if pkg.manifest.package_id in ids:
                 raise ValueError(f"{edition} 与其他示例共用存档编号")
             ids.add(pkg.manifest.package_id)
+            if len(editions) == 1:
+                continue
             content = _story_content(pkg)
             if reference is not None and content != reference:
                 raise ValueError(f"{edition} 与 {editions[0]} 的剧情或配乐不一致")
@@ -207,7 +209,7 @@ def build(godot: Path, template: Path, python_zip: Path, target: Path) -> None:
         (out / "使用说明.txt").write_text(
             f"Novel2Stage {__version__} · Windows x64\n\n"
             "1. 把压缩包完整解压到可写文件夹，双击 Novel2StageStudio.exe。\n"
-            "2. 在书架上选《废部前夜的第四把钥匙》或《温酒斩华雄》的写实版、卡通版。"
+            "2. 在书架上选《废部前夜的第四把钥匙》《栖云峰夜雨》或《温酒斩华雄》卡通版。"
             "三个案例分别存档。\n"
             "3. 想做自己的游戏，点「导入小说」。手边没文件可以点「试试示例小说」。\n"
             "4. 在「概览」点「快速试玩」看开头约 3000 字。试玩不会保存到正式作品。\n"

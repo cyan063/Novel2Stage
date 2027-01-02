@@ -13,10 +13,10 @@
 
 <p align="center">
   <a href=".github/fourth-key.webp"><img src=".github/fourth-key.webp" width="32%" alt="废部前夜的第四把钥匙，黄昏的天文部"></a>
-  <a href=".github/playback.webp"><img src=".github/playback.webp" width="32%" alt="写实版，关羽请战"></a>
+  <a href=".github/qiyun-rain.webp"><img src=".github/qiyun-rain.webp" width="32%" alt="栖云峰夜雨，师尊踏进竹舍"></a>
   <a href=".github/cartoon.webp"><img src=".github/cartoon.webp" width="32%" alt="卡通版，关羽请战"></a>
   <br>
-  <sub>实机画面　·　第四把钥匙 / 三国写实版 / 三国卡通版</sub>
+  <sub>实机画面　·　第四把钥匙 / 栖云峰夜雨 / 三国卡通版</sub>
 </p>
 
 Novel2Stage 是一款视觉小说制作工具。导入小说后，工坊会区分旁白和对白，安排人物出场。你可以边试玩边校对台词，为角色选择立绘，再给场景配上背景和音乐。
@@ -28,7 +28,8 @@ Novel2Stage 是一款视觉小说制作工具。导入小说后，工坊会区�
 当前源码的书架提供三个案例，进度分别保存。已安装便携版时，可点击下方链接下载故事包，在书架选择「导入故事包」。
 
 - [《废部前夜的第四把钥匙》](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/fourth-key.storypack)　夏至前夜，天文部收到废部通知，文件袋里却多了一把钥匙。四场校园短篇，附[演出剧本和美术资料](examples/fourth-key/)。
-- 《温酒斩华雄》　[写实版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu-painterly.storypack) · [卡通版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu.storypack)　两版各有 25 场戏，正文和配乐相同。
+- [《栖云峰夜雨》](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/qiyun-rain.storypack)　退亲的信才写到一半，师妹和师姐就找上了门。离子时还有一刻，炉上那盅甜汤又是替谁熬的？三场仙侠轻喜剧，附[演出剧本和美术资料](examples/qiyun-rain/)。
+- [《温酒斩华雄》卡通版](https://github.com/cyan063/Novel2Stage/raw/refs/heads/main/examples/wenjiu.storypack)　从平原相会到诸侯散帐，共 25 场戏，配有原创矢量插画和 8 段配乐。
 
 按 <kbd>空格</kbd> 继续，按 <kbd>Shift</kbd> + <kbd>V</kbd> 对照原文。
 

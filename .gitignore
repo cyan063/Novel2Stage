@@ -13,15 +13,16 @@ build/
 *.epub
 *.key
 n2s.toml
-# Playable demos, their covers and the companion materials for the original story.
+# Playable demos, covers and companion materials.
 /examples/*
 !/examples/fourth-key/
 !/examples/fourth-key.storypack
 !/examples/fourth-key.webp
+!/examples/qiyun-rain/
+!/examples/qiyun-rain.storypack
+!/examples/qiyun-rain.webp
 !/examples/wenjiu.storypack
 !/examples/wenjiu.webp
-!/examples/wenjiu-painterly.storypack
-!/examples/wenjiu-painterly.webp
 /eval/gold/
 /eval/dialogue_cases/
 /eval/quote_probe/

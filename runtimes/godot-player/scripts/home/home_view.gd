@@ -13,7 +13,7 @@ signal project_cover_picked(project_id: String, source_path: String)
 
 const DEMO_EDITIONS := {
 	"fourth-key": "第四把钥匙",
-	"wenjiu-painterly": "三国写实版",
+	"qiyun-rain": "栖云峰夜雨",
 	"wenjiu": "三国卡通版",
 }
 const LIST_COLUMNS: Array[Dictionary] = [
@@ -695,7 +695,7 @@ func _build_showcase() -> void:
 	var title := UITheme.label("选一部故事试玩", "text_primary", "font_size_dialogue", true, "title")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_showcase.add_child(title)
-	var intro := UITheme.label("《废部前夜的第四把钥匙》与《温酒斩华雄》均可离线观看，进度分别保存。", "text_muted")
+	var intro := UITheme.label("每部故事都可以离线观看，阅读进度分别保存。", "text_muted")
 	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_showcase.add_child(intro)

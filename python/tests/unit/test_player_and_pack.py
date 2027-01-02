@@ -169,12 +169,7 @@ def test_cli_public_pack_needs_consent_and_private_export_stays_private(tmp_path
     ("name", "package_id", "scene_id", "block_id"),
     [
         ("fourth-key", "urn:n2s:c48f36f7-20ea-513c-8a10-0c9eb53275da", "sc_0003", "b_1d549d65"),
-        (
-            "wenjiu-painterly",
-            "urn:n2s:e90c73ac-1074-4235-8f70-bd97b314f0b3",
-            "sc_0017",
-            "b_7b3b6de5",
-        ),
+        ("qiyun-rain", "urn:n2s:9bcd2f30-b584-5b28-8f83-3dd5a680ba7e", "sc_0002", "b_75f71483"),
         ("wenjiu", "urn:n2s:b03dae4f-1cf6-5cf0-8268-cc6066a07760", "sc_0017", "b_7b3b6de5"),
     ],
 )
@@ -205,6 +200,12 @@ def test_public_showcase_keeps_saves_tracks_and_art(
         assert sum(a.kind == "portrait" for a in pkg.assets) == 12
         assert sum(a.kind == "background" for a in pkg.assets) == 4
         assert sum(a.kind == "cg" for a in pkg.assets) == 3
+    elif name == "qiyun-rain":
+        original = Path("examples/qiyun-rain/栖云峰夜雨.txt")
+        assert len(pkg.scenes) == 3
+        assert sum(a.kind == "portrait" for a in pkg.assets) == 18
+        assert sum(a.kind == "background" for a in pkg.assets) == 3
+        assert sum(a.kind == "cg" for a in pkg.assets) == 3
     else:
         original = Path("python/tests/fixtures/wenjiu.txt")
         assert len(pkg.scenes) == 25
@@ -221,7 +222,7 @@ def test_public_showcase_keeps_saves_tracks_and_art(
     assert any(line.extensions.get("n2s.brief", {}).get("hold_ms") for line in lines)
     assert {"portrait", "background"} <= {a.kind for a in pkg.assets}
     music = {a.id: a.sha256 for a in pkg.assets if a.kind == "bgm"}
-    assert len(set(music.values())) == len(music) == (0 if name == "fourth-key" else 8)
+    assert len(set(music.values())) == len(music) == (8 if name == "wenjiu" else 0)
     assert music.keys() == {
         block.asset
         for scene in pkg.scenes.values()

@@ -248,6 +248,7 @@ def test_portable_studio_includes_style_dependencies_without_unrelated_plugins(
 @pytest.mark.parametrize(
     ("variant", "error"),
     [
+        ("independent", None),
         ("restaged", None),
         ("missing_book", "缺少示例"),
         ("missing_poster", "缺少示例"),
@@ -267,12 +268,18 @@ def test_portable_studio_checks_all_demos_and_compares_editions_within_story(
     stage = runpy.run_path(str(root / "tools/build_windows.py"))["stage_demos"]
     inputs = tmp_path / "release"
     demos = tmp_path / "studio/examples"
-    editions = ("fourth-key", "wenjiu-painterly", "wenjiu")
+    editions = ("fourth-key", "qiyun-rain", "wenjiu")
+    fixtures = ("guxiang", "kongyiji", "minimal")
+    if variant in {"restaged", "shortened", "music_changed", "same_id"}:
+        # 用同一故事的两个版本单独验证跨版本约束，不依赖当前书架的选书。
+        editions = ("standalone", "first", "alternate")
+        fixtures = ("guxiang", "minimal", "minimal")
+        stage.__globals__["DEMO_GROUPS"] = (editions[:1], editions[1:])
     for number, edition in enumerate(editions, start=1):
-        fixture = "guxiang" if edition == "fourth-key" else "minimal"
+        fixture = fixtures[number - 1]
         source = shutil.copytree(root / "examples" / fixture, tmp_path / edition)
         manifest = json.loads((source / "manifest.json").read_bytes())
-        if edition == "wenjiu":
+        if edition == "alternate":
             ending = source / "story/scenes/sc_0003.json"
             scene = json.loads(ending.read_bytes())
             scene["blocks"][0]["position"] = "left"
